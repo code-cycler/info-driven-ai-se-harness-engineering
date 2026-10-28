@@ -92,8 +92,8 @@ flowchart LR
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
 <!-- 自声明:生成于 2026-10-28T20:50:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);project-state-machine 实现期 P0–P5 完成(hooks 实测回退闭环 / 状态机自举 / 四断言 / 投影两处 / 五件集成 / 本体入库 + 家族联动),P6 dogfood 收口进行中——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:进行中 feature:project-state-machine P6 收口(自举验收 + OD-30/31 回写 + 治理收尾四件 + 终验六门);并行:① 失忆测试 ② howtospeak W02 执行包 ③ W02-Q9 立项评估;其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);project-state-machine 全链收口(F053–F059:P0 hooks 实测回退 / P1 自举 / P2 四断言 / P3 投影 / P4 五件集成 / P5 本体入库 + 家族 9→10 / P6 dogfood 收口;312 实体全量登记,batch-scan 毕)——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:主线待定(候选:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估);其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。

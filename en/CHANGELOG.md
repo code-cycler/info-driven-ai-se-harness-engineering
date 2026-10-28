@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: a37a9c05e98f
+zh-hash: caa1cd75013e
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,12 @@ zh-hash: a37a9c05e98f
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## project-state admitted: the 10th skill + the project state machine lands end to end (2026-10-28, project-state-machine)
+
+- **Skill family 9→10 (skill behavior change)**: `project-state` (project state machine, cross-cutting infrastructure type, [ADR-0028](../harness/adr/0028-project-state-skill-family-tenth.md)) admitted — file-level entity state (role/lifecycle + git-derived freshness) + the evolution state tree (unique mainline pointer) + host capability probing; CRUD in two primitive groups embedded into design-Q / long-running / retro-Q / doctor-harness main flows (P4 integration, engine untouched). Family-count wording synced repo-wide (CLAUDE / philosophy_v7 / practical_v1 / README / methodology §3.3.1 / CONTEXT, zh & en).
+- **Mainline-status single-sourcing (artifact structure change)**: the TODO header and CLAUDE status section are henceforth the state machine's projection zones (psm fences, no hand edits; update via conversation or hand-editing harness/state/state.json); new scripts/state-check.py with four assertions (projection consistency · blocking / count single source · reminder / registration rate · reminder / feature_list↔tree · blocking, exit 0/1/2); audit-check.py's count check migrated and deleted ([ADR-0027](../harness/adr/0027-unified-state-model-projection-oneway.md); OD-30/31 closed).
+- **Hooks field result**: the ZCode desktop's configuration-file hooks runner measured dead in the current version (P0 triple evidence); the hook track degrades to mainline carrying, with the fixture left in place for plug-in re-verification. en mirrors translated in the same batch.
 
 ## README gains an "Epilogue" section: a question never asked aloud (2026-10-18)
 

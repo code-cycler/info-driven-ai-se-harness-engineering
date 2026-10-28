@@ -6,9 +6,9 @@
 产生该批高危 3 条(CLAUDE.md 状态节过期、README 中英残留旧计数、TODO 滞后于
 feature_list)。本脚本补第四道机器断言:
 
-  A. skill 计数一致性(宽松模式,防「8 个核心方法论 skill」类变体漏网——
-     F051 验收用精确子串 grep 的教训):skills/ 目录实数 vs 全仓已知计数表述;
-     含「收为/增为/曾经/历史」等叙事词的行视为历史注记,不计入断言
+  A.(已迁移删除,2026-10-28 P6/F059)skill 计数一致性检查整体迁移至
+     scripts/state-check.py 断言②(状态机实体统计为源;ADR-0027;P2 起并行兜底,
+     全仓 batch-scan 毕后本批删除)
   B. TODO 主线 vs feature_list:passes=true 的 feature 仍列于 TODO 未勾
      `- [ ]` 清单 → 违规;TODO 已勾 `- [x]` 而 passes 未 true → 提示
 
@@ -19,10 +19,9 @@ check-only:只报告,绝不修改文件。
 
 EXIT 码:0 = 无违规;1 = 有违规(供提交前例行检查/钩子使用)。
 
-职责迁移注记(2026-10-28,P2/F055):检查 A(skill 计数)的**单源断言职责**已由
-scripts/state-check.py 断言②接管(ADR-0027,以状态机实体统计为源);本段 skills/ 实数
-口径并行兜底至 P6 删除(状态机 batch-scan 全量前,实体统计未全量,需本段保绿——
-L1 契约「断言②接管语义」)。检查 B(TODO vs feature_list)不迁移。
+职责迁移完成(2026-10-28,P2/F055 起,P6/F059 删除):检查 A(skill 计数)已整体迁移至
+scripts/state-check.py 断言②(ADR-0027,以状态机实体统计为源;P2–P6 期间本段并行兜底,
+全仓 batch-scan 毕后删除——本行即删除时点)。检查 B(TODO vs feature_list)保留在本脚本。
 """
 import json
 import re
@@ -165,14 +164,11 @@ def main() -> int:
     if not skills_dir.is_dir():
         print(f"错误: 未找到 skills/ 目录({skills_dir})", file=sys.stderr)
         return 1
-    actual = len([p for p in skills_dir.iterdir() if p.is_dir()])
-
-    v1, n1 = check_counts(repo, actual)
     v2, n2 = check_todo_vs_features(repo)
-    violations = v1 + v2
-    notes = n1 + n2
+    violations = v2
+    notes = n2
 
-    print(f"skill 目录实数 = {actual};计数表述扫描 {len(COUNT_FILES)} 文件。")
+    print("检查 A(计数)已迁移 state-check.py 断言②(P6/F059,ADR-0027);本脚本现仅检查 B(TODO 主线 vs feature_list)。")
     for line in violations:
         print(line)
     print(f"-- 提示 {len(notes)} 条(OK 行/跳过/非违规提示,从略;--verbose 可看)--")
@@ -183,7 +179,7 @@ def main() -> int:
     if violations:
         print(f"\n共 {len(violations)} 处内容真实性违规。修复后复跑本脚本。")
         return 1
-    print("内容真实性断言通过:计数一致 + TODO 主线与 feature_list 无冲突。")
+    print("内容真实性断言通过:TODO 主线与 feature_list 无冲突(计数已迁 state-check)。")
     return 0
 
 

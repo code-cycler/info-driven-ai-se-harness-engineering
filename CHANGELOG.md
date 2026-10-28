@@ -4,6 +4,12 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## project-state 入库:第 10 个 skill + 项目状态机全链落地(2026-10-28,project-state-machine)
+
+- **skill 家族 9→10(skill 行为变化)**:`project-state`(项目状态机,横切基础设施型,[ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md))入库——文件级实体状态(role/lifecycle + git 派生 freshness)+ 演进状态树(主线指针唯一)+ 宿主能力探测;CRUD 两组原语(实体组 + 树组)嵌入 design-Q / long-running / retro-Q / doctor-harness 主流程(P4 集成,引擎零改动)。家族计数表述全仓联动(CLAUDE / philosophy_v7 / practical_v1 / README / 方法论 §3.3.1 / CONTEXT,中英)。
+- **主线状态单源化(产物结构变化)**:TODO 头部与 CLAUDE 状态节自本批起为状态机投影区(`psm` 围栏,禁手改,更新走对话发起或手编 `harness/state/state.json`);新增 `scripts/state-check.py` 四断言(投影一致性·阻断 / 计数单源·提醒 / 登记率·提醒 / feature_list↔树·阻断,exit 0/1/2);`audit-check.py` 计数检查迁移删除([ADR-0027](harness/adr/0027-unified-state-model-projection-oneway.md),OD-30/31 收口)。
+- **hooks 实测结论**:ZCode 桌面版当前版本 configuration-file hooks runner 未生效(P0 三重证据);hook 轨降级主线承载,实配留位即插复验。en 镜像随批回译。
+
 ## README 新增「插曲」节:一个没问出口的问题(2026-10-18)
 
 - **README 收尾新增「插曲」节**(README 文档内容变化):2026-10-18 会话中,作者问 AI「有没有一个更深层次的问题,是我一直围绕打转但始终没问出口的」;AI 依本仓库自身档案(挑战报告 / OD / 归档问卷)作答,经作者指示浓缩落盘——核心问句「我到底能不能信你?」(认识论尺度:验证 AI 的一切装置都是 AI 写的)+ 三条旁证(9 个 skill 几乎全部是信任装置 / 挑战报告挑战二 2026-09-08 至今悬置未答 / OD-13 DOGFOOD 对象层考试仅考过一次)+ 回环注记(该问句本身即挑战五「断层方向逆转」的现场;人判优先)。en 镜像随批回译。

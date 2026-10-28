@@ -1,5 +1,5 @@
 ================================================================================
-SESSION: project-state-machine 实现期会话 01(F053–F058 / P0–P5——…+ project-state 本体入库 + 家族 9→10 联动)
+SESSION: project-state-machine 实现期会话 01(F053–F059 / P0–P6 全链单会话收官——hooks 实测 + 自举 + 四断言 + 投影 + 五件集成 + 本体入库 + dogfood 收口)
 时间: 2026-10-28T19:50:00+08:00(原 19:05 条目被本条覆盖式更新,见下)
 ================================================================================
 
@@ -31,7 +31,8 @@ SESSION: project-state-machine 实现期会话 01(F053–F058 / P0–P5——…
 - F056/P3 投影写入两处:TODO 头部(原「当前状态一行 + 下一步主线」两行人写行)与 CLAUDE.md 状态节(原过期「当前(2026-09-27)」行)→ psm 围栏投影接管;断言①期望格式 P3 定稿(status_line 从 meta 派生)自测复绿;断言①真实仓库转绿;diff 证据 + 人读性 AI 核对归档 p3-projection-evidence.md;AGENTS/CLAUDE 入口文档登记(role-rules +2,35 实体);终态仅剩断言②预期提醒(未全量,P6 前)
 - F057/P4 五件集成修订:design-Q §4 状态机更新子步(层闸门=merge)/ long-running 治理收尾 ④ / retro-Q 行动项同步 / doctor-harness §4 联动 / proj-overview 快照源改状态机 + ADR-0026 注记;引擎零改动验证 ✓;双侧同步 sync 0;4 SKILL 登记(39 实体);断言①真实抓到一次投影过期(改 next 未刷围栏)——机制自证后修复
 - F058/P5:本体五件入库 + 全局侧洁净分发(zcode symlink 补建——既有桥接模式);家族 9→10 联动单批(CLAUDE 两节/philosophy/practical/README 十处/§3.3.1/CONTEXT/en 五镜像/stamp);61 实体;五门全绿;state.md 派生脚本一次写坏(head 误当全表)→ 从 state.json 覆盖式重生成——派生文件可重建性自证
-- P6 收口时 STATUS-LOG/根 CHANGELOG 追加(中间阶段不进,沿 F050/F051 先例)
+- F059/P6 收口:batch-scan 全量 312 实体;树节点 fork→merge(2026-10-22 至 10-28)+ meta 终态;OD-30/31 两侧回写已收口(OD-29 保持);audit 计数段迁移删除(断言②转准,state-check exit 0 全绿);CHANGELOG 中英双落 + STATUS-LOG + PROJECT-OVERVIEW 首次从状态机取数重生成(八段式 v3);自举验收演示 7 项;终验六门全绿;F053–F059 全 passes
+- 遗留观察项:宿主 hooks 能力上线探测(/tmp/zcode-stop-hook.log 增量即知)/ state.md 人读性投影人复核(见 p3 证据)/ 失忆测试窗口以 PROJECT-OVERVIEW v3 重算 / CONTEXT 三译名待人确认(项目状态机/棕地/采用度)
 
 ================================================================================
 SESSION: proj-overview-v2 全链会话(设计 L0+L1 → grill 压测 → F052 实现,单会话收官)

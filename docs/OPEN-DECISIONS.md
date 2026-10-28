@@ -366,7 +366,7 @@
 
 ## OD-30 家族计数/主线状态多写收敛——单源化方向(双向门 · 2026-09-27 skill-audit)
 
-- **状态**:open
+- **状态**:已收口(2026-10-28 project-state-machine 吸收:重访触发②命中——计数单源 = state-check 断言②接管并以状态机统计为源(audit 计数段已删)/ 主线状态 = 投影单向化(TODO 头部与 CLAUDE 状态节 psm 围栏);[ADR-0027](../harness/adr/0027-unified-state-model-projection-oneway.md))
 - **问题**:「skill 家族规模 + 项目主线状态」类事实在五处双写:CLAUDE.md 状态节(L90 区)与 skill 家族节(L41 区)、TODO.md 头部、philosophy_v7(canonical 计数句)、practical_v1(执行体计数 + §8.3 表)、README.md 结构树——任何联动清单(如 F051 十处)漏项即漂移。2026-09-27 skill-audit 审查出 41 条发现中至少 7 条直接由此产生(CLAUDE.md「8 skill + P4 待执行」过期、README 中英残留「8 个」、philosophy 止步「八个」、practical 未收录第 9 skill 等),与 [CONTEXT](CONTEXT.md)「两类漂移」节自述的文件-文件漂移病理同构。
 - **来源**:[harness/design/skill-audit/03-report-global-docs.md](../harness/design/skill-audit/03-report-global-docs.md) 共性根因 1;问卷 [confirm-skill-audit-fix-w01](../harness/questionnaires/archive/) Q4=C 裁决(单源化不混批、落本 OD)。
 - **推迟原因**:收敛单源 = 动 canonical 哲学文件表述结构 + README 目录树结构,单向门级;与 41 条修复混批风险高。Q4 裁决:结构性变更留给专门 feature。
@@ -377,7 +377,7 @@
 
 ## OD-31 跨会话强制 handoff——「不留尾巴」会话边界关卡(双向门 · 2026-09-27 skill-audit)
 
-- **状态**:open
+- **状态**:已收口(2026-10-28 project-state-machine 吸收:机器闸 = state-check.py 断言(exit 0/1/2)+ 终验六门,承载候选 A 语义;hook 轨 P0 实测 ZCode 桌面版 runner 未生效 → 降级主线承载,B 的 DoD 清单已内建 long-running 治理收尾固定项;Stop 实配留位,宿主支持后可恢复评估;[ADR-0027](../harness/adr/0027-unified-state-model-projection-oneway.md))
 - **问题**:仓库已有四个跨会话载体(long-running 的 `feature_list.json` + `claude-progress.txt`、TODO.md、STATUS-LOG、PROJECT-OVERVIEW 认读第一入口),但**全部依赖「记得写」,没有会话边界的强制关卡**——skill-audit 41 条中至少 5 条是「会话尾巴」直接产物(TODO F052 滞后、两笔 CHANGELOG 绕过、PROJECT-OVERVIEW 当日过期、STATUS-LOG 漏记 P4 收口)。
 - **来源**:问卷 confirm-skill-audit-fix-w01 补充声明(用户提出:「是否有机制或流程可以强制跨会话信息传递或 Handoff,使每次会话不留尾巴」)。
 - **候选方向**(未决,不混批实施):

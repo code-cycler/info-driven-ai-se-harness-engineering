@@ -2,6 +2,10 @@
 
 > 承接原 CLAUDE.md「仓库状态」节的历史条目(ADR-0024 P3 迁移,2026-08-20,原文逐字保留)。**只记内部工作状态时间线**;对外可感知变更见仓库根 [CHANGELOG.md](../CHANGELOG.md)(其记录规则明确排除内部治理);当前状态快照见 [CLAUDE.md](../CLAUDE.md)。追加式,只增不改。
 
+## project-state-machine 实现期单会话收官(P0–P6 / F053–F059,2026-10-28)
+
+- 用户发起 long-running(单线程串行),design-Q 三层 + grill 压测(R1–R9 回灌)后实现期 P0–P6 单会话推进:P0 hooks 实测(runner 未生效三重证据,hook 轨降级)/ P1 状态机自举(HARNESS-RULES §六类目前置 + state.json 28 实体)/ P2 state-check.py 四断言(自测 T1–T10)/ P3 投影两处落地(psm 围栏 + diff 证据)/ P4 五件集成修订(引擎零改动)/ P5 project-state 入库 + 家族 9→10 全仓联动 / P6 全量 batch-scan(312 实体)+ 树节点 fork→merge + OD-30/31 收口 + audit 计数段迁移删除 + PROJECT-OVERVIEW 首次从状态机取数重生成;终验六门全绿。中途实锤:断言③首跑抓 3 未登记、断言①真实抓投影过期一次、state.md 派生事故一次(从 state.json 覆盖式重建)——状态机自证闭环。详见 `.claude/claude-progress.txt` 会话 01 与 git log。
+
 ## 2026-09-27:skill 体系全量审查 + 41+1 条修复批(confirm-skill-audit-fix)
 
 三路并行 subagent 只读审查(问卷四件套/实现治理五件套/全局文档一致性)+ 主会话高危逐条复核 → **高 6 / 中 17 / 低 18 共 41 条 + 主会话自查 1 条**(sync-check 项目侧锚定盲区);双侧同步/脱敏/i18n 三门禁全绿(印证根因:「有脚本的地方不漂移,靠人肉清单的地方必漏」)。用户经 action-Q 问卷(W00 14/14 确认 + W01 六题裁决:Q1-Q4/Q6 选 C、Q5 ①-⑤全选)裁决全数修复 + 根因拷问。执行:三批次并行 subagent(全局文档 A ×13 / 问卷四 skill B ×17+3 / 治理五 skill C ×14)+ 主会话批次 D;审查报告三份 + 根因拷问 + 修复计划归档 [harness/design/skill-audit/](../design/skill-audit/)。**高危收口**:CLAUDE.md 状态节重写(8 skill+P4 待执行 → 9 skill+收口)、README 中英「8 个核心方法论 skill」残留、TODO F052 滞后、D34 归档规则四方同步(全文制)、LN 副本本地化(grill L4/L12 矛盾 + retro 旧词)、grill-with-docs ADR 落点统一 harness 制。**预防治理五项落地**:audit-check.py(计数/状态机器断言,新增第四道门禁)、四方 PR「修订前置检查」节(OD-8 步骤化)、sync-check 双向扫描(含家族特征文件分流)、long-running「治理收尾固定项」(F052 教训机制化)、审查知识归档。**新 OD ×2**:OD-30(计数/状态五处双写单源化待决)、OD-31(跨会话强制 handoff,补充声明新需求)。收尾发现:全局侧 proj-overview/DESIGN.md 被某次 dogfood 错当生成留痕载体(某外部项目 @c8e8202),已抢救迁移至全局侧 DOGFOOD-LOG 并删除错位文件。9 skill CHANGELOG 各落汇总条 + 根 CHANGELOG 中英双落 + 本条。**补注**:governance-history-split P4(F042/F043)收口当时漏记本 log 条目,证据由 feature_list passes/git 08-20 承载,特此补注。

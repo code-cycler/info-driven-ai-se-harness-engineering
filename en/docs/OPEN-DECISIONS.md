@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/OPEN-DECISIONS.md
-zh-hash: 8c24ad064d51
+zh-hash: c0f994434bbd
 ---
 [中文](../../docs/OPEN-DECISIONS.md) · **English**
 
@@ -375,7 +375,7 @@ zh-hash: 8c24ad064d51
 
 ## OD-30 Converging the multi-written family count / mainline status — single-source direction (two-way door · 2026-09-27 skill-audit)
 
-- **Status**: open
+- **Status**: closed (2026-10-28: absorbed by project-state-machine — revisit trigger ② hit; count single-sourcing = state-check assertion ② taking over with the state machine as source (the audit count section deleted), mainline status = one-way projection (psm fences in the TODO header and CLAUDE status section); ADR-0027)
 - **Problem**: "skill family size + project mainline status" facts are written in five places: the CLAUDE.md status section and skill-family section, the TODO.md header, philosophy_v7 (canonical count sentence), practical_v1 (executor count + §8.3 table), and the README.md structure tree — any linkage checklist that misses an item drifts. The 2026-09-27 skill audit found that at least 7 of its 41 findings were produced directly by this (the CLAUDE.md "8 skills + P4 pending" staleness, the README zh/en "8 core" residue, philosophy stuck at "eight", practical missing the 9th skill, etc.) — isomorphic to the file-to-file drift pathology described in the CONTEXT "Two types of drift" section.
 - **Source**: [harness/design/skill-audit/03-report-global-docs.md](../../harness/design/skill-audit/03-report-global-docs.md) common root cause 1; questionnaire confirm-skill-audit-fix-w01 Q4=C adjudication (single-sourcing not mixed into the fix batch; recorded in this OD).
 - **Deferral reason**: converging to a single source = touching the canonical philosophy file's wording structure + the README tree structure, one-way-door grade; mixing it into the 41-item fix batch is high-risk. Q4 adjudication: structural change is left to a dedicated feature.
@@ -386,7 +386,7 @@ zh-hash: 8c24ad064d51
 
 ## OD-31 Forced cross-session handoff — a "no loose ends" session-boundary gate (two-way door · 2026-09-27 skill-audit)
 
-- **Status**: open
+- **Status**: closed (2026-10-28: absorbed by project-state-machine — the machine gate = state-check.py assertions (exit 0/1/2) + the six-gate final check, carrying candidate A semantics; the hook track measured dead on ZCode desktop (P0) → degraded to mainline carrying; B's DoD checklist already built into long-running's fixed governance close-out; the Stop fixture stays in place for re-evaluation once hosts support it; ADR-0027)
 - **Problem**: the repository already has four cross-session carriers (long-running's `feature_list.json` + `claude-progress.txt`, TODO.md, STATUS-LOG, PROJECT-OVERVIEW as the first-reading entry), but **all depend on "remembering to write" — there is no forced gate at the session boundary** — at least 5 of the skill audit's 41 findings were direct products of "session loose ends" (TODO F052 staleness, two CHANGELOG bypasses, PROJECT-OVERVIEW same-day staleness, STATUS-LOG missing the P4-closure entry).
 - **Source**: questionnaire confirm-skill-audit-fix-w01 supplementary declaration (user asked: "is there a mechanism or process to force cross-session information transfer or handoff, so each session leaves no loose ends").
 - **Candidate directions** (undecided; not implemented in this batch):

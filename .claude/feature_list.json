@@ -883,10 +883,10 @@
         "治理收尾:根 CHANGELOG 中英双落 + STATUS-LOG 一条 + skill CHANGELOG + PROJECT-OVERVIEW 重生成(首次从状态机取数)",
         "终验六门:脱敏 0/sync 0/i18n 0/harness 0/audit 无迁移残留/state-check 0 阻断"
       ],
-      "passes": false,
-      "notes": "收尾面板裁决(2026-10-22):单线程串行 / dogfood 跳过(P1+P6 已内建)/ grill-Q 压测接受(压测完成后再议 long-running 发起)",
+      "passes": true,
+      "notes": "P6 完成(2026-10-28):自举验收演示 7 项全过(设计套 5/ADR 2/问卷 6/TODO 块/树 fork→merge 轨迹/312 实体全量/映射);OD-30/31 两侧回写已收口(被 project-state-machine 吸收,ADR-0027 链接),OD-29 保持 open(第⑤条在位);audit 计数段迁移删除(断言②转准:状态机 10 = 表述 10,state-check exit 0 全绿);治理收尾四件(CHANGELOG 中英双落 + STATUS-LOG + skill CHANGELOG P5 已建 + PROJECT-OVERVIEW 首次从状态机取数重生成);终验六门全绿",
       "created_at": "2026-10-22T00:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-10-28T23:10:00+08:00"
     }
   ]
 }
