@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/CONTEXT.md
-zh-hash: 95ff01626f43
+zh-hash: 86fd2be4dbf0
 ---
 [中文](../../docs/CONTEXT.md) · **English**
 
@@ -183,7 +183,7 @@ The decision engine, in two branches (details in [methodology_v5 §4.3](methodol
 
 ## The skill family
 
-The methodology's executable carriers, 9 core skills: design-questionnaire / grill-questionnaire / grill-with-docs / retro-questionnaire / long-running-agent / delegate + **action-questionnaire** (the confirm-list questionnaire: a detail-confirmation list before informal write actions, a lightweight prelude, admitted 2026-08-01) + **doctor-harness** (harness evolution governance: layering/migration/validation/traces, cross-cutting like delegate, admitted 2026-08-08) + **proj-overview** (human-readable project-mastery view generator: read-only derived, the derived-view route responding to metasystem bloat, [ADR-0026](../../harness/adr/0026-proj-overview-derived-view-route.md), admitted 2026-09-25). **grill retired 2026-08-19** (to `waste/skills/grill/`; its general × single-point niche is carried by grill-with-docs general mode, see [OD-12](OPEN-DECISIONS.md)). This repository is its single source of truth ([ADR-0001](../../harness/adr/0001-source-of-truth.md)); the single entry routing, inputs / outputs / decision power / hard boundaries / handoff conditions are in [methodology_v5 §3.3.1](methodology/methodology_v5.md).
+The methodology's executable carriers, 10 core skills: design-questionnaire / grill-questionnaire / grill-with-docs / retro-questionnaire / long-running-agent / delegate + **action-questionnaire** (the confirm-list questionnaire: a detail-confirmation list before informal write actions, a lightweight prelude, admitted 2026-08-01) + **doctor-harness** (harness evolution governance: layering/migration/validation/traces, cross-cutting like delegate, admitted 2026-08-08) + **proj-overview** (human-readable project-mastery view generator: read-only derived, the derived-view route responding to metasystem bloat, [ADR-0026](../../harness/adr/0026-proj-overview-derived-view-route.md), admitted 2026-09-25) + **project-state** (project state machine: entity state + evolution tree + one-way projection + four assertions, the unified-state-model route, [ADR-0028](../../harness/adr/0028-project-state-skill-family-tenth.md), admitted 2026-10-28). **grill retired 2026-08-19** (to `waste/skills/grill/`; its general × single-point niche is carried by grill-with-docs general mode, see [OD-12](OPEN-DECISIONS.md)). This repository is its single source of truth ([ADR-0001](../../harness/adr/0001-source-of-truth.md)); the single entry routing, inputs / outputs / decision power / hard boundaries / handoff conditions are in [methodology_v5 §3.3.1](methodology/methodology_v5.md).
 
 ### Question dimensions quick reference (2026-08-19, retro skill-family W01 supplementary statement)
 

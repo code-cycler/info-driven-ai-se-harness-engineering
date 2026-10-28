@@ -869,10 +869,10 @@
         "本体:SKILL.md(横切基础设施型)+ DESIGN.md + CHANGELOG(项目侧)+ FORK-NOTES(双侧)+ 全局侧分发洁净同步",
         "联动单批:CLAUDE.md 两节 / philosophy_v7 计数句 / practical_v1+§8.3 表 / README 结构树计数 / 方法论 §3.3.1 路由表 / CLAUDE 协作 mermaid 图 / en 镜像(SKILL 回译+TRANSLATABLE 扩容)"
       ],
-      "passes": false,
-      "notes": "DoD = 五处计数 10 一致 + sync 0 + i18n 0 + 脱敏 0 + harness 0(F051 十处规模先例,防 9/10 并存窗口)",
+      "passes": true,
+      "notes": "P5 完成(2026-10-28):本体五件(SKILL/DESIGN/CHANGELOG/FORK-NOTES + en 回译含 i18n 三字段)入库 skills/project-state/;全局侧洁净分发(SKILL+FORK-NOTES)含 zcode symlink 补建;家族 9→10 联动单批:CLAUDE 两节(家族节计数+mermaid 节点+速查表行)/ philosophy_v7 计数句+修订记录 / practical_v1 计数+§8.3 状态行 / README 十处(目录/标题/承诺/协作图/第 10 卡片/维度表/结构树/主路径/结尾/反思)/ §3.3.1 路由行+计数+修订记录 / CONTEXT 家族节 / en 五镜像同步回译+stamp / TRANSLATABLE(skills/* glob 自动覆盖);五门全绿;61 实体;断言③抓 17 未登记并全登记",
       "created_at": "2026-10-22T00:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-10-28T22:20:00+08:00"
     },
     {
       "id": "F059",

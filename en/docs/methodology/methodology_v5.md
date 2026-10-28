@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/methodology/methodology_v5.md
-zh-hash: 673cbc3cf0e3
+zh-hash: ab8953132f77
 ---
 [中文](../../../docs/methodology/methodology_v5.md) · **English**
 
@@ -14,7 +14,8 @@ zh-hash: 673cbc3cf0e3
 > **Revision log** (committed or released versions only, one line per level; added 2026-08-19, aligned with philosophy v7's traceability pattern): **2026-08-19 in-version revision: §4.1 cognitive-state wiring sentence + §4.3 criterion-conflict priority sentence + §3.3.1 criterion-anchor pointer note + §8 failure mode #25 (grill boundary deep dive + grill-boundary-canonical-w01 re-stress; content revision, not structural change — per the canonical version-bump criteria, no version bump)**.
 > **2026-09-25 in-version revision: §3.3.1 routing table gains a proj-overview row + family count 8→9 (member-set sync, same pattern as the grill-retirement precedent, [ADR-0026](../../../harness/adr/0026-proj-overview-derived-view-route.md); content revision, not structural change, no version bump)**.
 > **2026-09-26 in-version revision: §3.3.1 proj-overview row description synced to the v2 spec (trigger column gains "first-reading entry (human context reload)"; output column becomes "eight sections + governance-file summary + BFS/DFS graphs"; member-description sync, grill-proj-overview-v2 W01 Q1; content revision, not structural change, no version bump)**.
-> **2026-09-26 in-version revision (second, same day): §3.3.1 proj-overview row artifact path changed to the repo root `PROJECT-OVERVIEW.md` (first-reading-entry discoverability first, user adjudication; HARNESS-RULES §6 category landing spot synced; no version bump)**.
+> **2026-09-26 in-version revision (second, same day): §3.3.1 proj-overview row artifact path changed to the repo root `PROJECT-OVERVIEW.md` (first-reading-entry discoverability first, user adjudication; HARNESS-RULES §6 category landing spot synced; no version bump)**.> **2026-09-26 in-version revision (second, same day): §3.3.1 proj-overview row artifact path changed to the repo root `PROJECT-OVERVIEW.md` (first-reading-entry discoverability first, user adjudication; HARNESS-RULES §6 category landing spot synced; no version bump)**.
+> **2026-10-28 in-version revision: §3.3.1 routing table gains a project-state row + family count 9→10 (member set synced, ADR-0028; content revision, not structural; no bump)**.
 >
 > **Section numbering (v5)**: the body uses continuous numbering "§0–§9 + Appendix C/D". Mapping from old v4 numbers: §二→§一, §三→§二, §四→§三, §五→§四, §七→§五, §九→§六, §十→§七, §十一→§八, §十二→§九 (subsections follow: e.g. §4.3.1→§3.3.1, §5.3→§4.3, §7.3→§5.3; §7.4–7.6 belong to the practice file, numbering unchanged). Missing numbers §一/§六/§八 (v4 and earlier) moved into the philosophy file (§一/§六 → philosophy §1/§2) and the practice file (§8) respectively. Historical documents and archived questionnaires keep their original numbering; compatibility strategy follows [ADR-0017](../../../harness/adr/0017-philosophy-section-compatibility.md).
 >
@@ -319,7 +320,7 @@ Where v1 locked retrospectives to the end and Grill to the vision and implementa
 
 #### 3.3.1 Skill niche routing and the minimal cross-skill contract (v7 W02)
 
-The nine skills stay independent; no umbrella-control skill for now. The single authoritative routing table follows; it answers "when to enter, what is produced, who holds decision power, where the hard boundaries are, when to hand off". Every time a real case reveals repeated mis-triggering or handoff ambiguity, update the routing evidence first — do not rush to merge entry points or rename things. (2026-08-19: grill retired and merged into grill-with-docs general mode; the family shrank from 9 to 8, see [OD-12](../OPEN-DECISIONS.md); 2026-09-25: proj-overview admitted, the family grew from 8 to 9, see [ADR-0026](../../../harness/adr/0026-proj-overview-derived-view-route.md))
+The ten skills stay independent; no umbrella-control skill for now. The single authoritative routing table follows; it answers "when to enter, what is produced, who holds decision power, where the hard boundaries are, when to hand off". Every time a real case reveals repeated mis-triggering or handoff ambiguity, update the routing evidence first — do not rush to merge entry points or rename things. (2026-08-19: grill retired and merged into grill-with-docs general mode; the family shrank from 9 to 8, see [OD-12](../OPEN-DECISIONS.md); 2026-09-25: proj-overview admitted, the family grew from 8 to 9, see [ADR-0026](../../../harness/adr/0026-proj-overview-derived-view-route.md); 2026-10-28: project-state admitted, family 9→10, see [ADR-0028](../../../harness/adr/0028-project-state-skill-family-tenth.md))
 
 | Entry | Trigger / input | Minimal output | Decision power | Must not overstep | Handoff condition |
 |---|---|---|---|---|---|
@@ -332,6 +333,7 @@ The nine skills stay independent; no umbrella-control skill for now. The single 
 | `action-questionnaire` | an informal action about to run; action details unconfirmed | confirm-list, user confirmation record | the user confirms action details and one-way doors | never replace architecture design, risk trade-offs, or authorization | confirmed → execute; design change found → back to `design-questionnaire` / `grill-questionnaire` |
 | `doctor-harness` | harness layout, migration, archiving, or compliance validation | rules, migration records, validation results | rules and canonical authority confirmed by the human | never replace methodology-claim judgment or business design | content conflict found → the corresponding canonical / ADR; layout done → return to the invoking skill |
 | `proj-overview` | mastery recovery / re-orientation / first-reading entry (human context reload); the project's structural, governance, and status file surfaces | `PROJECT-OVERVIEW.md` (repo root; human-readable derived view: eight sections + governance-file summary + BFS/DFS graphs) | the human decides whether to update the status-tracking file and the view; the AI never ghost-writes the snapshot | adds no source of authority, does not participate in norm-priority adjudication, never proxies one-way-door decisions | view stale and a one-way door involved → verify against the source files; view misleading → revise the artifact spec |
+| `project-state` | state-machine update / backfill / drift repair; entity & tree CRUD, projection, assertions (2026-10-28, ADR-0028) | `harness/state/` master updates + projection refresh + state-check assertion results | state is factual record; judgment-bearing transitions (merge/kill) adjudicated by process events or the human | no view rendering / layout governance / execution orchestration (four-neighbor boundary); never touches outside the fences | file-to-file drift → auto-repair the carrier; file-to-reality drift → ADR-0016 human adjudication |
 
 > Note (2026-08-19, re-stress grill-boundary-canonical-w01 Q1): the criterion anchor for routing between the two families = the **three cognitive states**; see [§4.3](#43-two-grill-families) and [philosophy §3.1](philosophy_v7.md). This table is the contract layer and does not duplicate criterion content.
 

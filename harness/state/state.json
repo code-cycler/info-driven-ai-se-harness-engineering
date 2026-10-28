@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-10-28T20:50:00+08:00",
+    "generated_at": "2026-10-28T22:00:00+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "进行中 feature:project-state-machine(P5 skill 本体 + 家族 9→10 联动 → P6 收口);并行:① 失忆测试 ② howtospeak W02 执行包 ③ W02-Q9 立项评估;其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
-    "status_line": "方法论双 canonical(v5/v7)+ 9 skill;project-state-machine 实现期进行中(P0 hooks 实测回退闭环 + P1 状态机自举 32 实体 + P2 四断言自测 10/10 已完成,P3 投影写入落地中);howtospeak 双波压测闭环(2026-10-18)——历史状态时间线见 harness/STATUS-LOG.md"
+    "next": "进行中 feature:project-state-machine P6 收口(自举验收 + OD-30/31 回写 + 治理收尾四件 + 终验六门);并行:① 失忆测试 ② howtospeak W02 执行包 ③ W02-Q9 立项评估;其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
+    "status_line": "方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);project-state-machine 实现期 P0–P5 完成(hooks 实测回退闭环 / 状态机自举 / 四断言 / 投影两处 / 五件集成 / 本体入库 + 家族联动),P6 dogfood 收口进行中——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
@@ -42,6 +42,10 @@
       "lifecycle": "生效",
       "freshness_note": "以源文件为准(只读派生视图,L1 语义覆盖声明例)"
     },
+    "README.md": {
+      "role": "其他",
+      "lifecycle": "生效"
+    },
     "TODO.md": {
       "role": "核心状态",
       "lifecycle": "生效"
@@ -54,6 +58,22 @@
       "role": "治理",
       "lifecycle": "生效"
     },
+    "docs/methodology/methodology_v5.md": {
+      "role": "方法论 canonical",
+      "lifecycle": "生效"
+    },
+    "docs/methodology/philosophy_v7.md": {
+      "role": "方法论 canonical",
+      "lifecycle": "生效"
+    },
+    "docs/methodology/practical_v1.md": {
+      "role": "方法论 canonical",
+      "lifecycle": "生效"
+    },
+    "en/README.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
     "en/docs/CONTEXT.md": {
       "role": "镜像",
       "lifecycle": "生效"
@@ -62,8 +82,52 @@
       "role": "镜像",
       "lifecycle": "生效"
     },
+    "en/docs/methodology/methodology_v5.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/docs/methodology/philosophy_v7.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/docs/methodology/practical_v1.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/skills/design-questionnaire/SKILL.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/skills/doctor-harness/SKILL.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/skills/long-running-agent/SKILL.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/skills/proj-overview/SKILL.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/skills/project-state/": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/skills/project-state/SKILL.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/skills/retro-questionnaire/SKILL.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
     "harness/STATUS-LOG.md": {
       "role": "核心状态",
+      "lifecycle": "生效"
+    },
+    "harness/adr/0026-proj-overview-derived-view-route.md": {
+      "role": "治理",
       "lifecycle": "生效"
     },
     "harness/adr/0027-unified-state-model-projection-oneway.md": {
@@ -154,11 +218,35 @@
       "role": "代码",
       "lifecycle": "生效"
     },
+    "skills/doctor-harness/SKILL.md": {
+      "role": "代码",
+      "lifecycle": "生效"
+    },
     "skills/long-running-agent/SKILL.md": {
       "role": "代码",
       "lifecycle": "生效"
     },
     "skills/proj-overview/SKILL.md": {
+      "role": "代码",
+      "lifecycle": "生效"
+    },
+    "skills/project-state/": {
+      "role": "代码",
+      "lifecycle": "生效"
+    },
+    "skills/project-state/CHANGELOG.md": {
+      "role": "代码",
+      "lifecycle": "生效"
+    },
+    "skills/project-state/DESIGN.md": {
+      "role": "代码",
+      "lifecycle": "生效"
+    },
+    "skills/project-state/FORK-NOTES.md": {
+      "role": "代码",
+      "lifecycle": "生效"
+    },
+    "skills/project-state/SKILL.md": {
       "role": "代码",
       "lifecycle": "生效"
     },
@@ -187,7 +275,7 @@
           "todo": "TODO.md(project-state-machine 块)",
           "feature_list": "F053–F059"
         },
-        "note": "设计期已收口;P0–P4 完成(hook 轨降级 / 自举 39 实体 / 四断言 / 投影两处 / 五件集成修订);P5 本体 + 家族联动进行中"
+        "note": "P0–P5 完成;P6 dogfood 收口进行中"
       }
     ]
   },

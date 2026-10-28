@@ -38,7 +38,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## skill 家族协作
 
-9 个 skill 构成 **5 环节闭环 + 横切**(衔接协议详见方法论 [§4.3](docs/methodology/methodology_v5.md#43-两族-grill) 与各 SKILL.md「主流程」末尾;v5 连续化前的旧编号 §5.3 已映射至 §4.3;proj-overview 2026-09-25 入库,见 [ADR-0026](harness/adr/0026-proj-overview-derived-view-route.md)):
+10 个 skill 构成 **5 环节闭环 + 横切**(衔接协议详见方法论 [§4.3](docs/methodology/methodology_v5.md#43-两族-grill) 与各 SKILL.md「主流程」末尾;v5 连续化前的旧编号 §5.3 已映射至 §4.3;proj-overview 2026-09-25 入库见 [ADR-0026](harness/adr/0026-proj-overview-derived-view-route.md);project-state 2026-10-28 入库见 [ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md)):
 
 ```mermaid
 flowchart LR
@@ -52,6 +52,7 @@ flowchart LR
     GW["grill-with-docs<br/>(实现期单点深钻,一问一答,正交可任意插入<br/>含通用模式承载原 grill 场景<br/>②未成形·需即时反馈)"] -.-> DQ
     DH["doctor-harness(harness 演进治理<br/>分层/迁移/校验/留痕,横切如 delegate)"] -.-> DQ
     PO["proj-overview(人读项目掌控视图生成<br/>只读派生,横切)"] -.-> DQ
+    PS["project-state(项目状态机:实体+树+投影+断言<br/>状态基础设施,横切)"] -.-> DQ
 ```
 
 **落盘路径速查**(产物均落**宿主项目** `项目根/harness/`,硬编码不配置化——方案 R 已于 2026-08-07 放弃、回归硬编码,见 [ADR-0011](harness/adr/0011-abandon-plan-r-hardcode-harness.md)):
@@ -67,6 +68,7 @@ flowchart LR
 | delegate | `<项目根>/delegation.md`(白名单·禁区·开关)+ `delegation-log.md`(追加式,只增不改) |
 | doctor-harness | 组织 harness/ 区(分层/迁移/校验/留痕)+ **治理历史载体维护**(CHANGELOG/FORK-NOTES/STATUS-LOG 布局与增量记录,ADR-0024);规则权威 `skills/doctor-harness/HARNESS-RULES.md`(第九节 = 治理历史布局);校验 `scripts/harness-check.py` |
 | proj-overview | 人读掌控视图(认读第一入口)→ 项目根 `PROJECT-OVERVIEW.md`(只读派生,八段式 + 治理文件 summary + 竖向 BFS/DFS 图,覆盖式重生成;以源文件为准,不新增权威源——[ADR-0026](harness/adr/0026-proj-overview-derived-view-route.md)) |
+| project-state | 状态机主档 `harness/state/`(state.json 机读 + state.md 人读 + role-rules.json);投影 → TODO 头部 + CLAUDE 状态节(psm 围栏);断言 `scripts/state-check.py`(四断言,exit 0/1/2);CRUD 两组原语(实体组 + 树组);只做状态模型 + CRUD + 断言 + 探测四件事——[ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md) |
 
 两族分流判据锚 = **认知状态三态**(① 知道·可离线 → 批量;② 未成形·需即时反馈 → 单点;③ 不知道自己不知道 → 对抗维度逼出),详见 [CONTEXT](docs/CONTEXT.md)「Grill 家族」节(2026-08-19,复压 grill-boundary-canonical-w01 Q8)。
 
@@ -90,8 +92,8 @@ flowchart LR
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
 <!-- 自声明:生成于 2026-10-28T20:50:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 9 skill;project-state-machine 实现期进行中(P0 hooks 实测回退闭环 + P1 状态机自举 32 实体 + P2 四断言自测 10/10 已完成,P3 投影写入落地中);howtospeak 双波压测闭环(2026-10-18)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:进行中 feature:project-state-machine(P5 skill 本体 + 家族 9→10 联动 → P6 收口);并行:① 失忆测试 ② howtospeak W02 执行包 ③ W02-Q9 立项评估;其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);project-state-machine 实现期 P0–P5 完成(hooks 实测回退闭环 / 状态机自举 / 四断言 / 投影两处 / 五件集成 / 本体入库 + 家族联动),P6 dogfood 收口进行中——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:进行中 feature:project-state-machine P6 收口(自举验收 + OD-30/31 回写 + 治理收尾四件 + 终验六门);并行:① 失忆测试 ② howtospeak W02 执行包 ③ W02-Q9 立项评估;其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。
