@@ -1,4 +1,35 @@
 ================================================================================
+SESSION: project-state-machine 实现期会话 01(F053/P0 主体——hooks 实测六步)
+时间: 2026-10-28T19:05:00+08:00
+================================================================================
+
+## 完成的任务
+- 用户发起 long-running(单线程串行,收尾面板裁决);从落盘文件重建上下文(progress/feature_list/L2/git log)
+- 设计期产物补提交(commit 6e4f580):三层设计套 + ADR-0027/0028 + OD/CONTEXT 修订 + 问卷 6 份归档 + F053–F059 + en 回译补账(CONTEXT/OD 两份——设计期漏跑 i18n,P0 四门抓出欠账并当场补译 + stamp)
+- F053/P0 六步:①Stop 最小实配(.zcode/config.json + hooks/stop-echo.sh,手动喂样例 exit=0/日志落盘;真实触发观察留下一回合——Stop 事件 = 回复完成时,回合内无法自触发);②事件集差异表(WebFetch code.claude.com 官方文档:ZCode 七事件 ⊂ Claude Code 事件集真子集,SessionEnd/SubagentStop 为超集项,Stop+SessionStart 两侧都有 → hook 轨可移植);③sync-check 路径核对——重大发现:~/.zcode/skills 全部为指向 ~/.claude/skills 的 symlink(同源桥接,非手工同步),失配定性修正为「隐式依赖 symlink 约定」;脚本改双路径兼容(存在即逐侧校验,exit=0 双侧绿);顺手记录断链残留 grill(退役清理两侧未同步);④SessionStart 选装评估 = 推荐选装,落点 P2 后;⑤证据归档 p0-hooks-evidence.md;⑥回退未触发
+- 四门绿:脱敏 0 / sync 0 / i18n 0 / harness-check exit=0
+
+## 修改的文件
+- .zcode/config.json + .zcode/hooks/stop-echo.sh(新建,P0 实配本体)
+- scripts/skills-sync-check.py(check_side 抽取 + 双路径兼容,docstring 注记)
+- harness/design/project-state-machine/p0-hooks-evidence.md(新建,台账销项文件)
+- en/docs/CONTEXT.md + en/docs/OPEN-DECISIONS.md(设计期欠账回译 + stamp)
+- .claude/feature_list.json(F053 notes)+ TODO.md(28 行 P0 进度 + 适配实据③补实测结论)
+
+## Git 提交
+- 6e4f580: feat(design): project-state-machine 设计全链收口(设计期批次 18 文件)
+- 本会话提交: feat(harness): P0 hooks 实测(F053)——见提交 B
+
+## 遇到的问题
+- i18n-check 无 --help 支持(参数被当 repo 路径,全量误报缺镜像)——用法看源码 grep,勿传 --help
+- 设计期收尾漏跑 i18n-check → en 两份过期漂移在 P0 四门暴露;教训:设计期收尾的门清单与实现期四门一致,别裁
+- ~/.zcode/skills = symlink 桥接架构是 P0 实测才浮出的事实,修正了 grill 压测期「路径失配」定性(非假绿,是隐式依赖)
+
+## 下一步计划
+- F053 收尾(下一会话/下一回合第一件事):查 /tmp/zcode-stop-hook.log 增量 + ~/.zcode/v2/logs/<当日>.log hook 记录 → 确认真实触发 → 台账①销项 + F053 passes:true;若无增量 → 热加载不成立,新会话复验;复验仍不触发 → P0 第 6 步回退
+- F054/P1 状态机核心(state.json 四顶层 + 自举首登记 + role 推断规则表 + state.md 派生);规格 = L1 契约(唯一规格源)+ L2 P1 节
+
+================================================================================
 SESSION: proj-overview-v2 全链会话(设计 L0+L1 → grill 压测 → F052 实现,单会话收官)
 时间: 2026-09-26T21:00:00+08:00
 ================================================================================

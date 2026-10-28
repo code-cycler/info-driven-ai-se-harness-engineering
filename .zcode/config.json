@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash \"${ZCODE_PROJECT_DIR}/.zcode/hooks/stop-echo.sh\"",
+              "timeout": 10
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

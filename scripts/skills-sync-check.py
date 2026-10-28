@@ -2,9 +2,14 @@
 """skill 双侧同步校验脚本(2026-08-19 机制化,confirm-skills-sync-mechanism-w00 全确认;
 2026-08-20 ADR-0024 升级类规则)。
 
-对比 repo skills/ 下每个 skill 与 ~/.claude/skills/<同名>/ :
+对比 repo skills/ 下每个 skill 与全局侧 ~/.claude/skills/<同名>/ 及 ~/.zcode/skills/<同名>/ :
   ① 双向存在性(仅项目有 / 仅全局有的文件)——**历史层类规则豁免**(见下)
   ② 两侧共有文件的逐字节内容一致
+
+双路径兼容(2026-10-28,F053/P0 step3,grill W01 Q8):候选全局侧 = ~/.claude/skills
+(Claude Code)与 ~/.zcode/skills(ZCode 实际加载路径),存在即逐侧独立校验,输出行
+带侧标签;任一侧违规 exit 1。修正前脚本仅锚定 ~/.claude/skills,ZCode 侧漂移不在
+校验范围(依赖用户手工保持两侧一致这一未声明假设)。
 
 双侧常态性形态分工(ADR-0024,2026-08-20):规则本体(SKILL.md/引擎文件/FORK-NOTES)
 双侧逐字节一致;历史层(CHANGELOG)仅项目侧存在。两类类规则:
@@ -69,22 +74,8 @@ def collect_files(root: Path) -> set[str]:
     }
 
 
-def main() -> int:
-    repo_root = (
-        Path(sys.argv[1]).resolve()
-        if len(sys.argv) > 1
-        else Path(__file__).resolve().parent.parent
-    )
-    repo_skills = repo_root / "skills"
-    global_skills = Path.home() / ".claude" / "skills"
-
-    if not repo_skills.is_dir():
-        print(f"错误: 未找到 repo skills/ 目录({repo_skills})", file=sys.stderr)
-        return 1
-    if not global_skills.is_dir():
-        print(f"错误: 未找到全局 skill 目录({global_skills})", file=sys.stderr)
-        return 1
-
+def check_side(repo_skills: Path, global_skills: Path, side: str):
+    """对单个全局侧执行完整校验;返回 (violations, exempted, stale, notes),行已带侧标签。"""
     violations: list[str] = []
     exempted: list[str] = []
     stale_exceptions: list[str] = []
@@ -94,7 +85,7 @@ def main() -> int:
         skill = skill_dir.name
         gdir = global_skills / skill
         if not gdir.is_dir():
-            violations.append(f"{skill}: 全局侧缺失整个 skill 目录")
+            violations.append(f"[{side}] {skill}: 全局侧缺失整个 skill 目录")
             continue
 
         p_files = collect_files(skill_dir)
@@ -102,21 +93,21 @@ def main() -> int:
 
         for rel in sorted(p_files - g_files):
             if rel in HISTORY_LAYER:  # 历史层:仅项目侧存在 = 合法(ADR-0024)
-                layer_notes.append(f"{skill}/{rel}: 历史层,仅项目侧存在(合法)")
+                layer_notes.append(f"[{side}] {skill}/{rel}: 历史层,仅项目侧存在(合法)")
             else:
-                violations.append(f"{skill}/{rel}: 仅项目侧存在(全局缺失)")
+                violations.append(f"[{side}] {skill}/{rel}: 仅项目侧存在(全局缺失)")
         for rel in sorted(g_files - p_files):
             if rel in GLOBAL_ONLY:  # 全局侧私有类:仅全局侧存在 = 合法(ADR-0024 Q2-C)
-                layer_notes.append(f"{skill}/{rel}: 全局侧私有,仅全局侧存在(合法)")
+                layer_notes.append(f"[{side}] {skill}/{rel}: 全局侧私有,仅全局侧存在(合法)")
             else:
-                violations.append(f"{skill}/{rel}: 仅全局侧存在(项目缺失)")
+                violations.append(f"[{side}] {skill}/{rel}: 仅全局侧存在(项目缺失)")
         for rel in sorted(p_files & g_files):
             key = f"{skill}/{rel}"
             if (skill_dir / rel).read_bytes() != (gdir / rel).read_bytes():
                 if key in EXCEPTIONS:  # 例外按 skill/相对路径 精确匹配
-                    exempted.append(f"{key}: 豁免(裁决出处: {EXCEPTIONS[key]})")
+                    exempted.append(f"[{side}] {key}: 豁免(裁决出处: {EXCEPTIONS[key]})")
                 else:
-                    violations.append(f"{key}: 内容不一致")
+                    violations.append(f"[{side}] {key}: 内容不一致")
 
     for key in EXCEPTIONS:
         skill, _, rel = key.partition("/")
@@ -124,7 +115,7 @@ def main() -> int:
         g_file = global_skills / skill / rel
         if p_file.is_file() and g_file.is_file():
             if p_file.read_bytes() == g_file.read_bytes():
-                stale_exceptions.append(f"{key}: 例外项两侧已一致,可考虑移除白名单")
+                stale_exceptions.append(f"[{side}] {key}: 例外项两侧已一致,可考虑移除白名单")
 
     # 双向扫描(Q5④,2026-09-27):补「全局侧独有 skill」方向盲区。
     # 分流:含家族特征文件 → 疑似家族 skill 漂移(违规);否则个人无关 skill(提示);
@@ -138,11 +129,49 @@ def main() -> int:
         gdir = global_skills / gname
         gfiles = {p.name for p in gdir.rglob("*") if p.is_file()}
         if gfiles & set(FAMILY_MARKERS):
-            violations.append(f"[skill] {gname}: 全局侧独有且含家族特征文件,疑似家族 skill 项目侧缺失——入库或在 GLOBAL_SKILL_EXEMPT 登记出处")
+            violations.append(f"[{side}] {gname}: 全局侧独有且含家族特征文件,疑似家族 skill 项目侧缺失——入库或在 GLOBAL_SKILL_EXEMPT 登记出处")
         else:
             unrelated.append(gname)
     if unrelated:
-        layer_notes.append(f"[skill] {', '.join(unrelated)}: 全局侧独有(个人安装的无关 skill,{len(unrelated)} 个,正常)")
+        layer_notes.append(f"[{side}] {', '.join(unrelated)}: 全局侧独有(个人安装的无关 skill,{len(unrelated)} 个,正常)")
+
+    return violations, exempted, stale_exceptions, layer_notes
+
+
+def main() -> int:
+    repo_root = (
+        Path(sys.argv[1]).resolve()
+        if len(sys.argv) > 1
+        else Path(__file__).resolve().parent.parent
+    )
+    repo_skills = repo_root / "skills"
+
+    if not repo_skills.is_dir():
+        print(f"错误: 未找到 repo skills/ 目录({repo_skills})", file=sys.stderr)
+        return 1
+
+    # 双路径兼容(2026-10-28,F053/P0 step3):候选全局侧存在即逐侧校验
+    candidate_sides = [
+        ("~/.claude/skills", Path.home() / ".claude" / "skills"),
+        ("~/.zcode/skills", Path.home() / ".zcode" / "skills"),
+    ]
+    sides = [(label, path) for label, path in candidate_sides if path.is_dir()]
+    if not sides:
+        print("错误: 未找到任何全局 skill 目录(~/.claude/skills 与 ~/.zcode/skills 均不存在)", file=sys.stderr)
+        return 1
+
+    violations: list[str] = []
+    exempted: list[str] = []
+    stale_exceptions: list[str] = []
+    layer_notes: list[str] = []
+    for label, gdir in sides:
+        v, e, s, n = check_side(repo_skills, gdir, label)
+        violations += v
+        exempted += e
+        stale_exceptions += s
+        layer_notes += n
+    if len(sides) > 1:
+        layer_notes.insert(0, f"双全局侧在位,逐侧校验: {', '.join(label for label, _ in sides)}")
 
     for line in violations:
         print(line)

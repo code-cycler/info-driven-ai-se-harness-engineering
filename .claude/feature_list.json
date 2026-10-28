@@ -806,7 +806,7 @@
         "失败回退(若实测失败):hook 轨降级 DoD 三问主线,能力探测矩阵更新,L1 契约不返工"
       ],
       "passes": false,
-      "notes": "台账 pending 2 项在此销项(ZCode Stop 实配 / Claude Code 事件集);DoD = 证据归档 + 差异表 + 四门绿",
+      "notes": "P0 主体完成(2026-10-28):step1 Stop 实配在位+链路已验(真实触发观察留下一回合,查 /tmp/zcode-stop-hook.log 增量);step2 差异表落证据文档(ZCode 七事件 ⊂ Claude Code 事件集);step3 sync-check 双路径修订落地(symlink 桥接发现,exit=0);step4 选装评估=推荐(P2 后落);step5 证据归档 p0-hooks-evidence.md;step6 回退未触发。台账②已销、台账①链路已验待触发确认。四门绿。passes 待真实触发确认后置 true",
       "created_at": "2026-10-22T00:00:00+08:00",
       "last_tested": null
     },
