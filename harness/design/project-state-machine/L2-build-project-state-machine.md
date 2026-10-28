@@ -54,7 +54,7 @@ flowchart TD
 1. 四断言实现(承 L1 断言判据表):① 派生区一致性(阻断)② 家族计数单源·读侧(提醒)③ 会话改动登记率(提醒)④ feature_list ↔ 树映射(阻断)。
 2. exit code 语义:`0` 全过 / `1` 提醒级发现 / `2` 阻断级发现;单命令 `python3 scripts/state-check.py` 可跑。
 3. 自测用例集 T1–Tn:每断言 ≥1 正 ≥1 反用例,自测全绿(i18n-check T1–T7 先例)。
-4. **audit 职责迁移同批**(W00#7):断言②落地批内删除 audit-check.py 对应计数检查段;两脚本头部注记「职责迁移:计数单源断言 → state-check(ADR-0027,日期)」;audit 其余检查不破坏。
+4. **audit 职责迁移同批**(W00#7):断言②落地批内删除 audit-check.py 对应计数检查段;两脚本头部注记「职责迁移:计数单源断言 → state-check(ADR-0027,日期)」;audit 其余检查不破坏。**实现期对齐注记(2026-10-28 P2)**:按 [L1 契约](L1-contract-project-state.md)断言②接管语义(grill R6b 修订,后出且为上游):audit 计数段(skills/ 实数)**并行兜底至 P6 删除**,P2 批内不删——P2–P6 期间状态机未全量(实体渐进登记),需 audit 实数段继续保绿;P6 batch-scan 全量后删除该段,断言②升为唯一计数断言。两脚本头部迁移注记照加。
 - **DoD**:四断言自测全绿 + exit code 实证 + audit 迁移 diff + 四门绿。
 
 ### P3 · 投影写入两处

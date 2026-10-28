@@ -832,10 +832,10 @@
         "exit code 0/1/2 语义 + 单命令可跑 + 自测用例 T1–Tn(每断言≥1正≥1反)全绿",
         "audit 职责迁移同批:删 audit-check.py 对应计数段 + 两脚本头部职责迁移注记(ADR-0027)"
       ],
-      "passes": false,
-      "notes": "DoD = 自测全绿 + exit code 实证 + audit 迁移 diff + 四门绿",
+      "passes": true,
+      "notes": "P2 完成(2026-10-28):state-check.py 四断言(①围栏一致性·阻断 ②计数单源·提醒 ③登记率·提醒 ④feature_list↔树映射·阻断)+ exit 0/1/2 实证 + --help/--selftest/--changes/--verbose;内建自测 T1–T10 全绿(每断言 ≥1 正 ≥1 反);真实仓库 exit=1(仅预期过渡提醒:①×2 围栏 P3 落地 ②未全量 P6 前);断言③首跑即抓出 3 未登记文件并登记(32 实体);L1/L2 规格张力按 L1 裁决(audit 计数段并行兜底至 P6)+ L2 对齐注记;audit 顺手修粒度缺陷(区间引用部分完成误报);四门 + audit 全绿",
       "created_at": "2026-10-22T00:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-10-28T20:30:00+08:00"
     },
     {
       "id": "F056",

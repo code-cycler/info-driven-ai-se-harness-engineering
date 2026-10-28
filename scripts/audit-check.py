@@ -18,6 +18,11 @@ check-only:只报告,绝不修改文件。
   python3 scripts/audit-check.py /path/to/repo   # 显式指定 repo 根
 
 EXIT 码:0 = 无违规;1 = 有违规(供提交前例行检查/钩子使用)。
+
+职责迁移注记(2026-10-28,P2/F055):检查 A(skill 计数)的**单源断言职责**已由
+scripts/state-check.py 断言②接管(ADR-0027,以状态机实体统计为源);本段 skills/ 实数
+口径并行兜底至 P6 删除(状态机 batch-scan 全量前,实体统计未全量,需本段保绿——
+L1 契约「断言②接管语义」)。检查 B(TODO vs feature_list)不迁移。
 """
 import json
 import re
@@ -125,20 +130,25 @@ def check_todo_vs_features(repo: Path) -> tuple[list[str], list[str]]:
         fid, ok = f.get("id"), f.get("passes")
         if isinstance(fid, str) and isinstance(ok, bool):
             passes[fid] = ok
-    open_ids: dict[str, str] = {}  # fid -> 行摘录
+    open_lines: list[tuple[int, set[str]]] = []  # (行号, 行内引用 id 集)
     done_ids: set[str] = set()
     for i, line in enumerate(todo_path.read_text(encoding="utf-8").splitlines(), 1):
         ids = feature_ids_in(line)
         if not ids:
             continue
         if RE_TODO_OPEN.match(line):
-            for fid in ids:
-                open_ids.setdefault(fid, f"TODO.md:{i}")
+            open_lines.append((i, ids))
         elif RE_TODO_DONE.match(line):
             done_ids.update(ids)
-    for fid, loc in sorted(open_ids.items()):
-        if passes.get(fid) is True:
-            violations.append(f"[todo] {loc}: {fid} 已 passes=true 但 TODO 仍为未勾 `- [ ]` —— {fid} 主线状态滞后")
+    # 粒度语义(2026-10-28 P2 修正):行内引用的 feature **全部** passes=true 才违规
+    # (该勾未勾);部分完成 = 父级追踪条目未勾合法,降为提示——区间引用形态
+    # (F053–F059)的项目状态机实现期条目首现此场景。
+    for i, ids in open_lines:
+        passed = {fid for fid in ids if passes.get(fid) is True}
+        if passed and passed == ids:
+            violations.append(f"[todo] TODO.md:{i}: 行内 {len(passed)}/{len(ids)} feature 全部 passes=true 但 TODO 仍为未勾 `- [ ]` —— 主线状态滞后")
+        elif passed:
+            notes.append(f"[todo] TODO.md:{i}: 行内 {len(passed)}/{len(ids)} 已 passes(部分完成,父条目未勾合法,提示)")
     for fid in sorted(done_ids):
         if passes.get(fid) is False:
             notes.append(f"[todo] {fid}: TODO 已勾但 feature_list passes=false(非 passes=true 校验口径,提示)")
