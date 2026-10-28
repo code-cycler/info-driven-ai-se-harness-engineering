@@ -51,6 +51,7 @@ description: harness 演进治理 skill——处理「项目根/harness/」区(d
 ### 4. 演进留痕
 
 - 每次迁移/规则修订,在项目仓库 skills/doctor-harness/CHANGELOG.md(仅项目侧)追加一条(日期 + 变更 + 原因),可回溯「harness 为什么长这样」。
+- **状态机联动(若项目启用 project-state,2026-10-28 P4 集成)**:治理历史三件写入(CHANGELOG/FORK-NOTES/DOGFOOD-LOG)与归档 / 迁移操作 → 触发状态批量更新(涉及文件 batch register/update,迁移 = 路径改名追踪);无状态机项目跳过。
 
 ## 与家族的分工
 

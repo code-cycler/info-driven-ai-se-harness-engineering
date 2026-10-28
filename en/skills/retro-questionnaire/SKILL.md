@@ -3,7 +3,7 @@ name: retro-questionnaire
 description: Batch-questionnaire retrospective for projects / stages. Generates a Markdown retrospective questionnaire per the methodology's four sections (what went well / problems and cause hypotheses / architecture deviations / lessons learned) + Action Items; after the user answers offline, results land in the host project's docs/retro/<topic>_vN.md and TODO.md, and used questionnaires are archived. Proactively proposed after a stage's DoD verification; can also be manually triggered anytime (record promptly, like memory). Triggers: stage retrospective, project retrospective, "retro this", "do a retro", retro, DoD verification passed. Use when a development stage or project is done and a structured retrospective questionnaire should be generated, answered, and sedimented.
 lang: en
 en-source: skills/retro-questionnaire/SKILL.md
-zh-hash: 508ce6a3811c
+zh-hash: 5a36b6e2621a
 ---
 
 [中文](../../../skills/retro-questionnaire/SKILL.md) · **English**
@@ -50,7 +50,7 @@ Turn retrospectives from "relying on self-discipline" into "triggered, structure
 3. **User answers**: file editing as the primary path; verbal quick-answers are transcribed verbatim into the questionnaire file. Do not parse until the user announces "done answering".
 4. **Process and land** (per [PROCESSING-RULES.md](../../../skills/retro-questionnaire/PROCESSING-RULES.md)):
    - Retro document: host project `docs/retro/<topic>_vN.md` (_vN increments; final/new/copy forbidden), structure = four sections + Action Items
-   - Action items → host project `TODO.md` (problem → action → verification timing)
+   - Action items → host project `TODO.md` (problem → action → verification timing); projects with project-state enabled also register this wave's products (retro doc + TODO changes + questionnaire archive, 2026-10-28 P4 integration)
    - Processing report (in conversation)
    - Questionnaire archived to `harness/questionnaires/archive/`, with the processing report in full appended at the tail
 5. **Termination**: one retro usually completes in a single wave; for new questions raised by the answers, judge "no more information to interrogate" to decide whether a supplementary wave is needed.

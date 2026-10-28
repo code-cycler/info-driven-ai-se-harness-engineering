@@ -6,7 +6,7 @@
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
 <!-- 自声明:生成于 2026-10-28T20:50:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 9 skill;project-state-machine 实现期进行中(P0 hooks 实测回退闭环 + P1 状态机自举 32 实体 + P2 四断言自测 10/10 已完成,P3 投影写入落地中);howtospeak 双波压测闭环(2026-10-18)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:进行中 feature:project-state-machine(P4 集成修订五件 → P5 skill 本体 + 家族 9→10 → P6 收口);并行:① 失忆测试(PROJECT-OVERVIEW 三问走三分钟导读档,结果回填 proj-overview DESIGN)② howtospeak W02 执行包(W02-Q3/Q4/Q5/Q8,见 TODO 🟣 块)③ W02-Q9 立项评估;其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+- 下一步:进行中 feature:project-state-machine(P5 skill 本体 + 家族 9→10 联动 → P6 收口);并行:① 失忆测试 ② howtospeak W02 执行包 ③ W02-Q9 立项评估;其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)

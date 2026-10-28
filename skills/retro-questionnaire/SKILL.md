@@ -43,7 +43,7 @@ description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(�
 3. **用户作答**:文件编辑为主;对话速答逐字转写进问卷文件。用户宣布「答完了」之前不解析。
 4. **处理落盘**(按 [PROCESSING-RULES.md](./PROCESSING-RULES.md)):
    - retro 文档:宿主项目 `docs/retro/<主题>_vN.md`(_vN 递增,禁 final/new/copy),结构 = 四节 + Action Items
-   - 行动项 → 宿主项目 `TODO.md`(问题 → 行动 → 核验时机)
+   - 行动项 → 宿主项目 `TODO.md`(问题 → 行动 → 核验时机);启用 project-state 的项目同步 register 登记本波产物(retro 文档 + TODO 改动 + 问卷归档,2026-10-28 P4 集成)
    - 处理报告(对话内)
    - 问卷归档 `harness/questionnaires/archive/`,尾部附处理报告全文
 5. **终止**:一份 retro 通常一波完成;答案引出的新问题按「再无可盘问的信息」判断是否出补充波。

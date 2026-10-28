@@ -3,7 +3,7 @@ name: long-running-agent
 description: "Constraint system for long-running, multi-session complex projects. Incremental work, the feature_list.json feature list, claude-progress.txt progress records, end-to-end test verification (a feature is marked passes:true only after passing tests), clean Git state, conventional commits. Single agent working one feature at a time by default; extension capability: preparation mode (planning parallel threads + task packages, human review and confirmation) and execution mode (multi-worktree parallelism, preferring Claude Code's native multi-agent inter-communication: the main session spawns background agents each resident in a worktree + SendMessage communication). Triggers: multi-session / long-horizon projects, feature_list tracking needed, long engineering tasks, work spanning context windows, design-questionnaire layered-design (LN) close stop-point handing off into the implementation phase, preparation mode, execution mode, multi-worktree parallelism. Use when a project enters long-running implementation spanning multiple sessions / context windows, or after design-questionnaire hands off (single or multi-worktree modes)."
 lang: en
 en-source: skills/long-running-agent/SKILL.md
-zh-hash: ba1f318b931d
+zh-hash: a8334b610434
 ---
 
 [中文](../../../skills/long-running-agent/SKILL.md) · **English**
@@ -343,7 +343,7 @@ When the code is in a bad state:
 [ ] 6. Report to the user
 ```
 
-**Fixed governance close-out items (not trimmable)**: ① tick off the corresponding feature block in TODO.md; ② append entries to the root CHANGELOG (for externally visible changes) and STATUS-LOG; ③ this skill's own CHANGELOG (if the skill itself changed). F052 lesson: the DoD omitted the TODO tick-off, leaving the mainline status stale.
+**Fixed governance close-out items (not trimmable)**: ① tick off the corresponding feature block in TODO.md; ② append entries to the root CHANGELOG (for externally visible changes) and STATUS-LOG; ③ this skill's own CHANGELOG (if the skill itself changed). F052 lesson: the DoD omitted the TODO tick-off, leaving the mainline status stale; ④ **state-machine sync (if the project has project-state enabled; 2026-10-28 P4 integration)**: at stage close-out, sync the tree node (node ↔ feature mapping, merge / active semantics) + register this batch's products as entities; `feature_list.json` stays as-is, `claude-progress.txt` untouched (L1 four-neighbor contract); projects without a state machine skip this.
 
 ### Mandatory enforcement
 

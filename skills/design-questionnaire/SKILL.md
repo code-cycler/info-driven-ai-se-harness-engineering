@@ -81,6 +81,7 @@ description: 项目启动初始化与重大功能设计的批量问卷式 grill�
 - 输出**处理报告**(对话内,格式见 PROCESSING-RULES.md):每题去向、新增/更新的文件、异常处理、逃生舱处置、下一波候选、本阶段覆盖度。
 - 每层 W00 的处理报告必须含 preview 统计(勾选采纳数、取消勾选不采纳数、转 W01 正式题数)+ 取消默认率(opt-in 开关开启时,见 PROCESSING-RULES.md「预勾设防」);层覆盖清单必须检查 W00 存在性——无 W00 的层视为流程缺口。
 - 用户无异议 → 问卷 status: processed → archived,移入 `harness/questionnaires/archive/`。
+- **状态机更新(若项目启用 project-state,2026-10-28 P4 集成)**:本波产物(问卷 / 层文件 / ADR / OD / CONTEXT / TODO 改动)全部 register/update 进 `harness/state/state.json`(键序稳定,操作原语与投影协议见 project-state skill 规格);**层闸门通过 = 树节点状态更新**(merge 语义)。无状态机的项目跳过本子步(L1 契约降级矩阵:DoD 三问承载)。
 
 ### 5. 循环与终止(LN 制:层闸门)
 

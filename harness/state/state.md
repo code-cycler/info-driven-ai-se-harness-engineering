@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **35** 个(自举首批 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进,义务 = 全文件强制记录)
-- role 分布:核心状态 5 / 治理 9 / 设计套 5 / 归档 6 / 镜像 2 / 脚本 3 / 代码 2 / 其他 3
+- 实体 **39** 个(自举首批 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进,义务 = 全文件强制记录)
+- role 分布:核心状态 5 / 治理 9 / 设计套 5 / 归档 6 / 镜像 2 / 脚本 3 / 代码 6 / 其他 3
 - 状态树:节点 1,主线指针 = `project-state-machine`(活跃)
 
 ## 实体状态表
@@ -19,7 +19,7 @@
 | AGENTS.md | 治理 | 生效 |
 | CHANGELOG.md | 核心状态 | 生效 |
 | CLAUDE.md | 治理 | 生效 |
-| PROJECT-OVERVIEW.md | 核心状态 | 生效(freshness 语义覆盖:以源文件为准,只读派生视图) |
+| PROJECT-OVERVIEW.md | 核心状态 | 生效(以源文件为准(只读派生视图,L1 语义覆盖声明例)) |
 | TODO.md | 核心状态 | 生效 |
 | docs/CONTEXT.md | 治理 | 生效 |
 | docs/OPEN-DECISIONS.md | 治理 | 生效 |
@@ -45,8 +45,12 @@
 | scripts/audit-check.py | 脚本 | 生效 |
 | scripts/skills-sync-check.py | 脚本 | 生效 |
 | scripts/state-check.py | 脚本 | 生效 |
+| skills/design-questionnaire/SKILL.md | 代码 | 生效 |
 | skills/doctor-harness/CHANGELOG.md | 代码 | 生效 |
 | skills/doctor-harness/HARNESS-RULES.md | 代码 | 生效 |
+| skills/long-running-agent/SKILL.md | 代码 | 生效 |
+| skills/proj-overview/SKILL.md | 代码 | 生效 |
+| skills/retro-questionnaire/SKILL.md | 代码 | 生效 |
 
 ## 演进状态树
 
@@ -59,7 +63,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | project-state-machine | feature | 项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028) | 活跃 | 2026-10-22 至今 | [设计套](../design/project-state-machine/) · [问卷归档](../questionnaires/archive/project-state-machine/) · TODO 块 · feature_list F053–F059 |
 
-注:设计期(design-Q 三层 + grill 压测 R1–R9 回灌)已收口并入主线;P0 完成(hook 轨降级主线承载);P1 自举完成;P0–P3 完成(hook 轨降级 / 状态机自举 / 四断言 / 投影两处落地);P4 集成修订进行中。
+注:设计期(design-Q 三层 + grill 压测 R1–R9 回灌)已收口并入主线;P0 完成(hook 轨降级主线承载);P1 自举完成;P0–P4 完成(hook 轨降级 / 状态机自举 / 四断言 / 投影两处 / 五件集成修订);P5 本体 + 家族联动进行中。
 
 ## 宿主能力档案(host)
 

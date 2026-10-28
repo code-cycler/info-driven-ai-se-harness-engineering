@@ -3,7 +3,7 @@ name: design-questionnaire
 description: Batch-questionnaire grill for project initialization and major feature design. Generates multi-wave Markdown questionnaires (option checkboxes + escape hatch + custom answers); after the user answers offline, results land by type into harness/design/ layered design files (LN naming: the L0-vision goal layer always present, L1+/L2 added dynamically on demand; legacy VISION/HLD/LLD accepted as aliases) / ADR / OPEN-DECISIONS / CONTEXT; used questionnaires archived. In-layer loops until no more information to interrogate; crossing layers requires a human gate; the close always stops to ask about multi-threaded start. Coexists with, and divides labor from, the one-by-one grill / grill-with-docs (they handle implementation-phase single-point deep dives). Triggers: new-project initialization, new feature design, help me design, produce a questionnaire, initialize the project design, conceive / global design / phased / layered design stages. Use when starting a project or feature where the layered design (L0-vision first, more levels on demand) should be completed via batched questionnaires instead of one-by-one Q&A.
 lang: en
 en-source: skills/design-questionnaire/SKILL.md
-zh-hash: 25a3b0d8fbb4
+zh-hash: bd006c62e1ee
 ---
 
 [中文](../../../skills/design-questionnaire/SKILL.md) · **English**
@@ -88,6 +88,7 @@ Replace "one-by-one grill" with "multi-wave questionnaire grill": each wave gene
 - Output the **processing report** (in conversation; format per PROCESSING-RULES.md): each item's destination, new/updated files, anomaly handling, escape-hatch dispositions, next-wave candidates, this stage's coverage.
 - Each layer's W00 processing report must contain preview statistics (ticked-adopted count, unticked-unadopted count, moved-to-W01 formal-question count) + the untick-default rate (when the opt-in switch is on; see PROCESSING-RULES.md "pre-tick safeguard"); the layer coverage checklist must check W00 existence — a layer without W00 counts as a process gap.
 - No user objection → questionnaire status: processed → archived, moved into `harness/questionnaires/archive/`.
+- **State-machine update (if the project has project-state enabled; 2026-10-28 P4 integration)**: register/update all this wave's products (questionnaires / layer files / ADR / OD / CONTEXT / TODO changes) into `harness/state/state.json` (stable key order; operation primitives and projection protocol per the project-state skill spec); **a layer gate passing = a tree-node status update** (merge semantics). Projects without a state machine skip this sub-step (L1 contract degradation matrix: carried by the three DoD questions).
 
 ### 5. Loop and termination (LN naming: layer gates)
 

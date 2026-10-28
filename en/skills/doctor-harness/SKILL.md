@@ -3,7 +3,7 @@ name: doctor-harness
 description: harness evolution-governance skill — handles the authoritatizing of organization rules, migration tooling/flows, layout compliance validation, and evolution record-keeping for the project's "project-root/harness/" zone (design/ + questionnaires/ + adr/). Harness files go strictly under the `harness/` parent plus subfolder layering within it, never polluting the project root; layering rules live in HARNESS-RULES.md (the single authoritative source). Triggers: harness layering / reorganization, harness file migration, validating the harness layout, "how should harness files be laid out", "where does this file go", harness organization chaos needing governance, layer reform / migration (LN-naming legacy-set migration), legacy normalization (restructuring a project without harness files into the standard layout). Use when harness file organization, migration, or layout validation is needed.
 lang: en
 en-source: skills/doctor-harness/SKILL.md
-zh-hash: aade27db2d19
+zh-hash: 413f4fcd7ea4
 ---
 
 [中文](../../../skills/doctor-harness/SKILL.md) · **English**
@@ -58,6 +58,7 @@ When there is a directory-restructuring need (e.g. the design/ layering landing)
 ### 4. Evolution record-keeping
 
 - Every migration / rule revision appends one entry (date + change + reason) to the project repository's skills/doctor-harness/CHANGELOG.md (project side only), so "why the harness looks like this" stays traceable.
+- **State-machine linkage (if the project has project-state enabled; 2026-10-28 P4 integration)**: writing the governance-history trio (CHANGELOG / FORK-NOTES / DOGFOOD-LOG) and archive / migration operations → triggers a batch state update (batch register/update of involved files; migration = path-rename tracking); projects without a state machine skip this.
 
 ## Division of labor within the family
 

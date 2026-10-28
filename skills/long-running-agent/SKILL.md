@@ -335,7 +335,7 @@ type:`feat` / `fix` / `refactor` / `test` / `docs` / `chore`。
 [ ] 6. 向用户报告
 ```
 
-**治理收尾固定项(不可裁剪)**:① TODO.md 对应 feature 块勾销 ② 根 CHANGELOG(涉对外可感知变更)与 STATUS-LOG 追加条目 ③ 本 skill 自身 CHANGELOG(若 skill 有变更)——F052 教训:DoD 漏列 TODO 勾销导致主线状态滞后。
+**治理收尾固定项(不可裁剪)**:① TODO.md 对应 feature 块勾销 ② 根 CHANGELOG(涉对外可感知变更)与 STATUS-LOG 追加条目 ③ 本 skill 自身 CHANGELOG(若 skill 有变更)——F052 教训:DoD 漏列 TODO 勾销导致主线状态滞后;④ **状态机同步(若项目启用 project-state,2026-10-28 P4 集成)**:阶段收口同步树节点(节点 ↔ feature 映射,merge / 活跃语义)+ 本批产物实体登记;`feature_list.json` 原样兼容、`claude-progress.txt` 不动(L1 四邻契约);无状态机项目跳过。
 
 ### 强制执行
 

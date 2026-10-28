@@ -857,10 +857,10 @@
         "design-Q 第4步加状态机更新子步 / long-running 阶段收口同步 / retro-Q action items 同步 / doctor-harness 三件写入+归档迁移触发 / proj-overview 快照源改状态机",
         "全部双侧同步;引擎文件(QUESTIONNAIRE-FORMAT/PROCESSING-RULES 等)git diff 为空"
       ],
-      "passes": false,
-      "notes": "DoD = 五件修订在位 + sync-check 0 + 引擎零改动 + 四门绿",
+      "passes": true,
+      "notes": "P4 完成(2026-10-28):五件修订在位——design-Q §4 尾「状态机更新」子步(层闸门=merge)/ long-running 治理收尾固定项 ④ 树节点同步 / retro-Q 行动项同步登记 / doctor-harness §4 状态机联动(治理历史+迁移触发批量更新)/ proj-overview 快照源改 state.json 生成时取数 + ADR-0026 修订注记在案;引擎文件 git diff 为空验证 ✓;五件双侧同步 + sync 0;第 5 项 HARNESS-RULES 类目已于 P1 前置完成;本批 4 SKILL.md 登记(39 实体);断言①真实抓投影过期一次(机制自证);四门+audit 全绿",
       "created_at": "2026-10-22T00:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-10-28T21:30:00+08:00"
     },
     {
       "id": "F058",
