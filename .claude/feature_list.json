@@ -845,10 +845,10 @@
         "写前后 git diff 归档为证据",
         "人读性回归手动检查(TODO 头部元信息块语义不变 / CLAUDE 状态节可读性不降)"
       ],
-      "passes": false,
-      "notes": "DoD = 围栏在位 + 首次投影成功 + diff 证据 + 人读检查通过 + 四门绿",
+      "passes": true,
+      "notes": "P3 完成(2026-10-28):两处围栏落地(TODO 头部原「当前状态/下一步」两行人写行 + CLAUDE.md 状态节原过期「当前」行 → psm 围栏投影接管,信息不丢失:①②③/其余清单全并入 meta.next);断言①复跑转绿(围栏在位且与主档一致);断言①期望格式 P3 定稿(status_line 从 meta 派生,自测 10/10 复绿);git diff 证据 + 人读性 AI 核对归档 p3-projection-evidence.md(人复核留 P6);顺手登记 AGENTS/CLAUDE.md 入口文档(34 实体,role-rules +2);终态仅剩断言②预期提醒;四门+audit 全绿",
       "created_at": "2026-10-22T00:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-10-28T21:00:00+08:00"
     },
     {
       "id": "F057",

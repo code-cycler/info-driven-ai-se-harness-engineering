@@ -97,13 +97,14 @@ def load_state(repo: Path) -> dict:
 
 # ── 断言① 派生区一致性 ──
 def expected_projection(state: dict) -> list:
-    """围栏内期望内容行(时间戳行除外——单独比对 ts 与 meta.generated_at)。"""
-    node = next((n for n in state["tree"]["nodes"] if n["id"] == state["tree"]["mainline"]), None)
-    main = f"- 主线:{node['id']}({node['type']} · {node['status']} · {node['started']} 起)" if node else "- 主线:<主线指针无对应节点>"
+    """围栏内期望内容行(时间戳行除外——单独比对 ts 与 meta.generated_at)。
+    格式 = L1 投影协议「当前状态一行 + 下步主线」(P3 定稿:status_line 从 meta 派生,
+    非 tree 节点行——TODO 头部语义是项目整体状态,树节点只是其一)。"""
+    st = state["meta"].get("status_line", "")
     nxt = state["meta"].get("next", "")
     return [
         f"<!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->",
-        main,
+        f"- 当前状态:{st}" if st else "- 当前状态:<!-- 待补 -->",
         f"- 下一步:{nxt}" if nxt else "- 下一步:<!-- 待定 -->",
     ]
 
@@ -263,7 +264,7 @@ def selftest() -> int:
                              "started": "2026-10-22", "ended": None,
                              "links": {"feature_list": "F001–F002"}, "note": ""}
         state = {
-            "meta": {"schema_version": 1, "generated_at": "2026-10-28T19:35:00+08:00", "next": "T 下一步"},
+            "meta": {"schema_version": 1, "generated_at": "2026-10-28T19:35:00+08:00", "status_line": "T 当前状态", "next": "T 下一步"},
             "entities": dict(entities_extra or {}),
             "tree": {"mainline": node["id"], "nodes": [node]},
             "host": {"current": "zcode", "profiles": {}},

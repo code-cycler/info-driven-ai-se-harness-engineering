@@ -2,28 +2,114 @@
   "meta": {
     "description": "role 推断规则表(文件路径 → 实体角色)。顺序 = 优先级,先中先用(先 exact 后 prefix,归档前缀先于所属目录前缀)。人可改:改后影响新登记与批量回填,存量实体 role 以 state.json 为准(显式 update 才迁移)。",
     "source": "L2-build P1 第 3 条(规格 = L1 契约「状态 schema 三维最小集」)",
-    "updated": "2026-10-28"
+    "updated": "2026-10-28(P3 补入口文档两条)"
   },
   "rules": [
-    {"match": "exact", "path": "TODO.md", "role": "核心状态"},
-    {"match": "exact", "path": "CHANGELOG.md", "role": "核心状态"},
-    {"match": "exact", "path": "PROJECT-OVERVIEW.md", "role": "核心状态"},
-    {"match": "exact", "path": "harness/STATUS-LOG.md", "role": "核心状态"},
-    {"match": "exact", "path": ".claude/feature_list.json", "role": "核心状态"},
-    {"match": "prefix", "path": "harness/questionnaires/archive/", "role": "归档"},
-    {"match": "prefix", "path": "waste/", "role": "归档"},
-    {"match": "prefix", "path": "harness/adr/", "role": "治理"},
-    {"match": "prefix", "path": "harness/state/", "role": "治理"},
-    {"match": "exact", "path": "docs/CONTEXT.md", "role": "治理"},
-    {"match": "exact", "path": "docs/OPEN-DECISIONS.md", "role": "治理"},
-    {"match": "prefix", "path": "docs/methodology/", "role": "方法论 canonical"},
-    {"match": "prefix", "path": "harness/design/", "role": "设计套"},
-    {"match": "prefix", "path": "harness/questionnaires/", "role": "问卷"},
-    {"match": "prefix", "path": "skills/", "role": "代码"},
-    {"match": "prefix", "path": "scripts/", "role": "脚本"},
-    {"match": "prefix", "path": "en/", "role": "镜像"},
-    {"match": "prefix", "path": ".zcode/", "role": "其他"},
-    {"match": "default", "path": "", "role": "其他"}
+    {
+      "match": "exact",
+      "path": "CLAUDE.md",
+      "role": "治理"
+    },
+    {
+      "match": "exact",
+      "path": "AGENTS.md",
+      "role": "治理"
+    },
+    {
+      "match": "exact",
+      "path": "TODO.md",
+      "role": "核心状态"
+    },
+    {
+      "match": "exact",
+      "path": "CHANGELOG.md",
+      "role": "核心状态"
+    },
+    {
+      "match": "exact",
+      "path": "PROJECT-OVERVIEW.md",
+      "role": "核心状态"
+    },
+    {
+      "match": "exact",
+      "path": "harness/STATUS-LOG.md",
+      "role": "核心状态"
+    },
+    {
+      "match": "exact",
+      "path": ".claude/feature_list.json",
+      "role": "核心状态"
+    },
+    {
+      "match": "prefix",
+      "path": "harness/questionnaires/archive/",
+      "role": "归档"
+    },
+    {
+      "match": "prefix",
+      "path": "waste/",
+      "role": "归档"
+    },
+    {
+      "match": "prefix",
+      "path": "harness/adr/",
+      "role": "治理"
+    },
+    {
+      "match": "prefix",
+      "path": "harness/state/",
+      "role": "治理"
+    },
+    {
+      "match": "exact",
+      "path": "docs/CONTEXT.md",
+      "role": "治理"
+    },
+    {
+      "match": "exact",
+      "path": "docs/OPEN-DECISIONS.md",
+      "role": "治理"
+    },
+    {
+      "match": "prefix",
+      "path": "docs/methodology/",
+      "role": "方法论 canonical"
+    },
+    {
+      "match": "prefix",
+      "path": "harness/design/",
+      "role": "设计套"
+    },
+    {
+      "match": "prefix",
+      "path": "harness/questionnaires/",
+      "role": "问卷"
+    },
+    {
+      "match": "prefix",
+      "path": "skills/",
+      "role": "代码"
+    },
+    {
+      "match": "prefix",
+      "path": "scripts/",
+      "role": "脚本"
+    },
+    {
+      "match": "prefix",
+      "path": "en/",
+      "role": "镜像"
+    },
+    {
+      "match": "prefix",
+      "path": ".zcode/",
+      "role": "其他"
+    },
+    {
+      "match": "default",
+      "path": "",
+      "role": "其他"
+    }
   ],
   "notes": [
     "L2 P1 第 3 条原文目录映射全量在列;P1 自举补充四条(harness/adr/、harness/state/、docs/CONTEXT.md、docs/OPEN-DECISIONS.md → 治理)——治理资产语义明确,防其落入「其他」默认;不认同可改",
