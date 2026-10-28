@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "schema_version": 1,
+    "generated_at": "2026-10-28T19:35:00+08:00",
+    "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
+    "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
+    "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进"
+  },
+  "entities": {
+    ".claude/feature_list.json": {
+      "role": "核心状态",
+      "lifecycle": "生效"
+    },
+    ".zcode/config.json": {
+      "role": "其他",
+      "lifecycle": "生效"
+    },
+    ".zcode/hooks/stop-echo.sh": {
+      "role": "其他",
+      "lifecycle": "生效"
+    },
+    "CHANGELOG.md": {
+      "role": "核心状态",
+      "lifecycle": "生效"
+    },
+    "PROJECT-OVERVIEW.md": {
+      "role": "核心状态",
+      "lifecycle": "生效",
+      "freshness_note": "以源文件为准(只读派生视图,L1 语义覆盖声明例)"
+    },
+    "TODO.md": {
+      "role": "核心状态",
+      "lifecycle": "生效"
+    },
+    "docs/CONTEXT.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "docs/OPEN-DECISIONS.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "en/docs/CONTEXT.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/docs/OPEN-DECISIONS.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "harness/STATUS-LOG.md": {
+      "role": "核心状态",
+      "lifecycle": "生效"
+    },
+    "harness/adr/0027-unified-state-model-projection-oneway.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/adr/0028-project-state-skill-family-tenth.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/design/project-state-machine/L0-vision-project-state-machine.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/design/project-state-machine/L1-contract-project-state.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/design/project-state-machine/L2-build-project-state-machine.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/design/project-state-machine/p0-hooks-evidence.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/questionnaires/archive/project-state-machine/feature-project-state-machine-L0-vision-w00.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/project-state-machine/feature-project-state-machine-L0-vision-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/project-state-machine/feature-project-state-machine-L1-contract-w00.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/project-state-machine/feature-project-state-machine-L1-contract-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/project-state-machine/feature-project-state-machine-L2-build-w00.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/project-state-machine/grill-project-state-machine-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/state/role-rules.json": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/state/state.json": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/state/state.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "scripts/skills-sync-check.py": {
+      "role": "脚本",
+      "lifecycle": "生效"
+    },
+    "skills/doctor-harness/HARNESS-RULES.md": {
+      "role": "代码",
+      "lifecycle": "生效"
+    }
+  },
+  "tree": {
+    "mainline": "project-state-machine",
+    "nodes": [
+      {
+        "id": "project-state-machine",
+        "type": "feature",
+        "title": "项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028)",
+        "status": "活跃",
+        "started": "2026-10-22",
+        "ended": null,
+        "links": {
+          "design": "harness/design/project-state-machine/",
+          "questionnaires": "harness/questionnaires/archive/project-state-machine/",
+          "adr": [
+            "harness/adr/0027-unified-state-model-projection-oneway.md",
+            "harness/adr/0028-project-state-skill-family-tenth.md"
+          ],
+          "todo": "TODO.md(project-state-machine 块)",
+          "feature_list": "F053–F059"
+        },
+        "note": "设计期(design-Q 三层 + grill 压测 R1–R9 回灌)已收口;P0 完成 2026-10-28(hook 轨降级主线承载);P1 状态机核心自举进行中"
+      }
+    ]
+  },
+  "host": {
+    "detected_at": "2026-10-28",
+    "current": "zcode",
+    "profiles": {
+      "zcode": {
+        "hooks": {
+          "events_documented": [
+            "SessionStart",
+            "UserPromptSubmit",
+            "PreToolUse",
+            "PermissionRequest",
+            "PostToolUse",
+            "PostToolUseFailure",
+            "Stop"
+          ],
+          "runner": "未生效(P0 实测:configuration-file hooks 未运行,三重证据;实配留位即插复验)",
+          "has_SessionEnd": false,
+          "has_SubagentStop": false
+        },
+        "subagent": true,
+        "skill": true,
+        "evidence": "harness/design/project-state-machine/p0-hooks-evidence.md"
+      },
+      "claude-code": {
+        "hooks": {
+          "events": "超集(含 SessionEnd/SubagentStop/Notification/PreCompact 等,2026-10-28 官方文档核对)",
+          "runner": "在用(用户全局 settings.json 现配 Notification/PermissionRequest)"
+        },
+        "subagent": true,
+        "skill": true,
+        "evidence": "harness/design/project-state-machine/p0-hooks-evidence.md"
+      },
+      "unknown": {
+        "degrade": "全降级:DoD 三问承载(L1 降级矩阵)"
+      }
+    }
+  }
+}

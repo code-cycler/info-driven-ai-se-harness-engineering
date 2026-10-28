@@ -2,6 +2,13 @@
 
 > harness 组织变更(迁移/规则修订)记录于此,可回溯「harness 为什么长这样」。追加式,只增不改。
 
+## 2026-10-28 · §六新增「项目状态机主档」类目(harness/state/)
+
+- **变更**:第六节新增 `harness/state/` 归属类目——`state.json`(机读主档)+ `state.md`(人读派生)+ `role-rules.json`(role 推断规则,人可改);特性:覆盖式 + git 即版本(同 `feature_list.json` 先例)/ 不进 TRANSLATABLE / harness-check 不校验其内部结构(状态断言归 `scripts/state-check.py`,P2 起)。
+- **理由**:project-state-machine feature 实现期 P1 建目录前置(L2-P4 第 5 项明文「不补则 P1 建目录属越规开工」);布局权威在本文件,先补规则后开工。
+- **影响**:[HARNESS-RULES.md](HARNESS-RULES.md) 第六节 1 条新增(已双侧同步);harness-check.py 无需改(四检查不锚 state/,新目录天然合法)。
+- **出处**:[L1 契约「模块与边界」](../../harness/design/project-state-machine/L1-contract-project-state.md)+ [L2 P4 第 5 项](../../harness/design/project-state-machine/L2-build-project-state-machine.md)。
+
 ## 2026-09-27 · skill-audit 修复批(confirm-skill-audit-fix 裁决)
 
 - **变更**:① 本 CHANGELOG 相对链接断链修复 8 处(7 处 `../../../harness/` + 1 处 `../../../docs/`,均应为 `../../`);② HARNESS-RULES 第五节「三检查/0 违规无输出/只报告不强校验」表述更新为实测行为(四检查 + 分层报告无条件打印);③ 第一节裸放判例清单 4 件补全为 7 件(+hld_v1/lld_v1/methodology-audit_v1);④ SKILL §3 与 §2 表述同步(含「如本次分层落地」现场措辞泛化);⑤ scripts/harness-check.py 模块 docstring 同步(仅注释)。历史条目存在内容日期与记录日期混排(如 08-16/08-17 条),自本条起统一按记录日期新在上,存量不重排。

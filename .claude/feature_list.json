@@ -819,10 +819,10 @@
         "role 推断规则表落地(人可改)",
         "DoD:四顶层结构+键序可脚本断言 + 本 feature 工件 query 可得 + state.md 派生一次 + 四门绿"
       ],
-      "passes": false,
-      "notes": "被动数据+规格+脚本,不起服务",
+      "passes": true,
+      "notes": "P1 完成(2026-10-28):前置 = HARNESS-RULES §六 harness/state/ 类目增补(P1 前置,双侧同步 + doctor-harness CHANGELOG 留痕);state.json 四顶层键序断言 ✓ 28 实体自举首登记(role-rules.json 规则表推断,人可改)✓ 树首节点 project-state-machine(活跃,主线指针)✓ host 档案(P0 实测值回填)✓ state.md 派生一次(实体表 28 行逐一对应)✓ DoD 脚本断言全绿 + 四门绿",
       "created_at": "2026-10-22T00:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-10-28T19:45:00+08:00"
     },
     {
       "id": "F055",
