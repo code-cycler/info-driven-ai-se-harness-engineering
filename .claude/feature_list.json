@@ -805,10 +805,10 @@
         "证据三件(命令/输出/最小脚本)归档 harness/design/project-state-machine/p0-hooks-evidence.md",
         "失败回退(若实测失败):hook 轨降级 DoD 三问主线,能力探测矩阵更新,L1 契约不返工"
       ],
-      "passes": false,
-      "notes": "P0 主体完成(2026-10-28):step1 Stop 实配链路已验 + 加载机制双证据(任务启动时加载,同任务不热加载:18:53 上回合 Stop 未触发 + 18:57 本回合 PreToolUse 探针未触发);终判窗口 = 本回合结束(任务启动时 Stop hook 已注册),下一条消息查 /tmp/zcode-stop-hook.log——有新条目即销台账①置 true;无则宿主重启复验一次,仍无走 step6 回退;step2–5 全毕(差异表/双路径修订/选装评估/证据归档),step6 未触发;四门绿",
+      "passes": true,
+      "notes": "P0 收口(2026-10-28):台账①销项(实测结论 = ZCode 桌面版当前版本 configuration-file hooks 未生效,三重证据:Stop 双轮未触发/PreToolUse 探针未触发/全天日志零 hook 记录 + 插件 hooks.json 均为空对象;实配留位作即插复验样本);台账②销项(ZCode 七事件 ⊂ Claude Code 事件集);step6 回退执行(hook 轨降级主线承载,L1 契约不返工);SessionStart 选装改宿主条件性;sync-check 双路径修订落地;证据归档;四门绿",
       "created_at": "2026-10-22T00:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-10-28T19:10:00+08:00"
     },
     {
       "id": "F054",
