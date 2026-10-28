@@ -793,6 +793,100 @@
       "notes": "四步全绿:①SKILL.md 54 行五处修订+DESIGN v2 节(含抽审留痕)+en 回译 stamp 9926b5712b94+双侧 sync 0;②ADR-0026 修订注记+挑战报告注记;③产物 230 行八段式(ADR 26/OD 29 表=源实数,direction LR 0,5 图全 TD,静态校验+浏览器渲染人验通过,分型自检+抽审 3 条人快审通过);④四门终验全绿(desensitize 0/sync 0/i18n 0 en16/harness exit=0)。失忆测试以 v2 为准(≥09-29)",
       "created_at": "2026-09-26T00:00:00+08:00",
       "last_tested": null
+    },
+    {
+      "id": "F053",
+      "name": "P0 hooks 实测(销台账 2 项)——source of truth = harness/design/project-state-machine/L2-build-project-state-machine.md P0 节",
+      "steps": [
+        "ZCode Stop 最小实配:项目级 .zcode/config.json(hooks.enabled:true + Stop 事件 echo 脚本)+ 手动喂样例输入 + 会话结束观察真实触发与日志",
+        "Claude Code hooks 事件集核对:读 ~/.claude/settings.json 现配 + 官方文档,产出与 ZCode 七事件差异表",
+        "sync-check 路径核对:全局侧锚定 ~/.claude/skills/ vs 实际 ~/.zcode/skills/,失配则 P5 前修正脚本(grill W01 Q8)",
+        "SessionStart 断言选装可行性评估(有 hook 宿主选装;无 hook 由投影自声明行兜底,grill W01 Q5)",
+        "证据三件(命令/输出/最小脚本)归档 harness/design/project-state-machine/p0-hooks-evidence.md",
+        "失败回退(若实测失败):hook 轨降级 DoD 三问主线,能力探测矩阵更新,L1 契约不返工"
+      ],
+      "passes": false,
+      "notes": "台账 pending 2 项在此销项(ZCode Stop 实配 / Claude Code 事件集);DoD = 证据归档 + 差异表 + 四门绿",
+      "created_at": "2026-10-22T00:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F054",
+      "name": "P1 状态机核心(自举首登记)——L2 P1 节",
+      "steps": [
+        "建 harness/state/state.json(四顶层+键序稳定,L1 契约)+ state.md 人读派生",
+        "自举首登记:本 feature 全部工件(L0/L1/L2、ADR-0027/0028、五份归档问卷、TODO 块、CONTEXT 修订处)+ 状态树首节点 project-state-machine(fork)",
+        "role 推断规则表落地(人可改)",
+        "DoD:四顶层结构+键序可脚本断言 + 本 feature 工件 query 可得 + state.md 派生一次 + 四门绿"
+      ],
+      "passes": false,
+      "notes": "被动数据+规格+脚本,不起服务",
+      "created_at": "2026-10-22T00:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F055",
+      "name": "P2 state-check.py 四断言——L2 P2 节",
+      "steps": [
+        "四断言实现:① 派生区一致性(阻断)② 家族计数单源读侧(提醒)③ 会话改动登记率(提醒)④ feature_list↔树映射(阻断)",
+        "exit code 0/1/2 语义 + 单命令可跑 + 自测用例 T1–Tn(每断言≥1正≥1反)全绿",
+        "audit 职责迁移同批:删 audit-check.py 对应计数段 + 两脚本头部职责迁移注记(ADR-0027)"
+      ],
+      "passes": false,
+      "notes": "DoD = 自测全绿 + exit code 实证 + audit 迁移 diff + 四门绿",
+      "created_at": "2026-10-22T00:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F056",
+      "name": "P3 投影写入两处——L2 P3 节",
+      "steps": [
+        "TODO 头部 + CLAUDE.md 仓库状态节加 psm 围栏注释 + 首次投影写入",
+        "写前后 git diff 归档为证据",
+        "人读性回归手动检查(TODO 头部元信息块语义不变 / CLAUDE 状态节可读性不降)"
+      ],
+      "passes": false,
+      "notes": "DoD = 围栏在位 + 首次投影成功 + diff 证据 + 人读检查通过 + 四门绿",
+      "created_at": "2026-10-22T00:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F057",
+      "name": "P4 skill 集成修订五件(引擎不动)——L2 P4 节",
+      "steps": [
+        "design-Q 第4步加状态机更新子步 / long-running 阶段收口同步 / retro-Q action items 同步 / doctor-harness 三件写入+归档迁移触发 / proj-overview 快照源改状态机",
+        "全部双侧同步;引擎文件(QUESTIONNAIRE-FORMAT/PROCESSING-RULES 等)git diff 为空"
+      ],
+      "passes": false,
+      "notes": "DoD = 五件修订在位 + sync-check 0 + 引擎零改动 + 四门绿",
+      "created_at": "2026-10-22T00:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F058",
+      "name": "P5 project-state 本体 + 家族 9→10 联动(高 stakes 单批)——L2 P5 节",
+      "steps": [
+        "本体:SKILL.md(横切基础设施型)+ DESIGN.md + CHANGELOG(项目侧)+ FORK-NOTES(双侧)+ 全局侧分发洁净同步",
+        "联动单批:CLAUDE.md 两节 / philosophy_v7 计数句 / practical_v1+§8.3 表 / README 结构树计数 / 方法论 §3.3.1 路由表 / CLAUDE 协作 mermaid 图 / en 镜像(SKILL 回译+TRANSLATABLE 扩容)"
+      ],
+      "passes": false,
+      "notes": "DoD = 五处计数 10 一致 + sync 0 + i18n 0 + 脱敏 0 + harness 0(F051 十处规模先例,防 9/10 并存窗口)",
+      "created_at": "2026-10-22T00:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F059",
+      "name": "P6 dogfood 收口——L2 P6 节",
+      "steps": [
+        "自举验收:本 feature 全程工件+状态树 fork→merge 轨迹 query 可复原;断言①④全绿",
+        "OD-30/OD-31 回写收口(open→已决,链接 ADR-0027);OD-29 保持 open",
+        "治理收尾:根 CHANGELOG 中英双落 + STATUS-LOG 一条 + skill CHANGELOG + PROJECT-OVERVIEW 重生成(首次从状态机取数)",
+        "终验六门:脱敏 0/sync 0/i18n 0/harness 0/audit 无迁移残留/state-check 0 阻断"
+      ],
+      "passes": false,
+      "notes": "收尾面板裁决(2026-10-22):单线程串行 / dogfood 跳过(P1+P6 已内建)/ grill-Q 压测接受(压测完成后再议 long-running 发起)",
+      "created_at": "2026-10-22T00:00:00+08:00",
+      "last_tested": null
     }
   ]
 }

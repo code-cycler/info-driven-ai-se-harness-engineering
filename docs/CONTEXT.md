@@ -40,6 +40,7 @@
 - **文件-文件漂移** = file-to-file drift:同一事实多处双写后不同步(单源失守)。v5 §11.17「引擎漂移」/ §11.22「标准句脱节」均为其实例;既有治理 = 核心定义子串多处一致(ADR-0005)+ 特定文件对脚本(skills-sync-check / i18n-check)+ OD-8 保留现状声明。学科参照:违背 single source of truth 的同步债。
 - **文件-现实漂移** = file-to-reality drift:沉淀文档落后于代码与项目实际状态(文档腐化,documentation rot)。既有对策仅铁律 6「脱节时先更新文档」(原则级自律)与 proj-overview「视图过期→回源核对」(下游兜底),无检测 / 保鲜流程。与第一类不同物:消除双写(单源化)不能消除它——单源也会落后于现实。
 - **纠缠态** = 两类并发时的失效临界:多处副本互不同步、且都落后于现实,读者(人或 AI)无从判断哪个可信——信息资产翻转为信息负债。
+- 修复路径分流(2026-10-22,project-state-machine L1-W01 Q3,详见 [L1 契约](../harness/design/project-state-machine/L1-contract-project-state.md)「部署运维」节 + [ADR-0027](../harness/adr/0027-unified-state-model-projection-oneway.md)):文件-文件漂移 → 状态机权威,自动修载体派生区(留痕);文件-现实漂移 → [ADR-0016](../harness/adr/0016-method-claim-assurance-contract.md)「疑似失效 → 暂停采用 → 人裁决」语义,暂停相关断言升人裁决;分流载体 = state-check.py 断言分级。
 - 边界:retro 粗归因字段「需求漂移」指外部需求变化,不属本节两类(内部文档漂移)。
 
 ## 人机分工术语
@@ -348,5 +349,8 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 文件-文件漂移 | file-to-file drift | 本文件「两类漂移」节——同一事实多处双写不同步 |
 | 文件-现实漂移 | file-to-reality drift | 本文件「两类漂移」节——文档落后于代码/项目实际状态,单源化不消除 |
 | 纠缠态 | entangled drift | 本文件「两类漂移」节——两类并发,无从判断哪个可信;译名 2026-09-25 用户裁决 |
+| 项目状态机 | project state machine(译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)——统一状态模型层:文件级实体状态 + 演进状态树 + CRUD 集成;现有状态文件(TODO / CHANGELOG / STATUS-LOG / PROJECT-OVERVIEW / feature_list)为其载体 / 投影,不新增记录文件;机械状态从 git 派生,状态机只记语义状态(2026-10-22 design-Q L0 立项,W00#1;schema 细节 L1 落定后回填)。**消歧(2026-10-22 grill-project-state-machine W01 Q10)**:与 [ADR-0016](../harness/adr/0016-method-claim-assurance-contract.md)「方法级最小状态协议」(方法**主张**的状态:疑似失效 → 暂停采用 → …)不同词族——本词指文件 / 演进状态;漂移修复路径借用其状态语义 |
+| 棕地 | brownfield(SE 标准词,译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——与绿地(greenfield)对举:一切存量项目,下分「已治理 / 未治理」两个采用度子级(2026-10-22 W01-Q4 裁决「两态 + 采用度子级」,不发明第三态词) |
+| 采用度 | adoption level(借 SE adoption 语义,译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——项目对本方法论的接入深浅(已治理 / 未治理),与绿地 / 棕地形态维度正交;同一项目从未治理变已治理 = 采用度跃迁,不换形态词(2026-10-22 W01-Q4) |
 
 > 首批 18 条(上表第 3–20 行)随 P2 README 翻译提取,人审通过(2026-08-23);第二批 31 条随 P3 四件翻译批量提名,人审通过(2026-08-25);第三批 28 条随 P4 八件 SKILL.md 翻译批量提名,人审通过(2026-08-26,免抽查直收),累计 80 条;后续文件翻译时随翻随补(七步流程第②步,按文件批量)。

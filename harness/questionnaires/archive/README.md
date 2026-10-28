@@ -22,6 +22,7 @@
 | `philosophy-v7/` | philosophy_v7 成稿压测 W01/W02(治理主张、实践闭环与 skill 生态) | 2 |
 | `readme-revamp/` | README 优化 feature(对外第一印象重构)design-Q L0-vision W00 + grill-Q L0 压测 W01 | 2 |
 | `howtospeak/` | Winston《How to Speak》透镜压测 W01(表达/验证/介质)+ W02(可读性六学科透镜) | 2 |
+| `project-state-machine/` | 项目状态机 feature design-Q 全链:L0 W00+W01(强制记录 / 遗忘推迟 / SE 术语)+ L1 W00+W01(八域契约 / 原语 / 漂移修复 / ADR-0027/0028)+ L2 W00(七阶段 DoD)+ grill W01 压测(R1–R9 回灌,单波收口) | 6 |
 
 ## 检索说明
 

@@ -16,6 +16,19 @@
 
 ## 待办(新会话 design-Q 起点)
 
+### 🟣 project-state-machine:项目状态机(design-Q L0 进行中,2026-10-22)
+
+> 来源:用户发起——状态记录类设计(proj-overview / CHANGELOG / TODO / STATUS-LOG / feature_list)统一为一个足够抽象的项目状态机:文件级实体状态(每个文件兜底)+ git 式演进状态树(主线/分支)+ CRUD 嵌入 design-Q 循环或 hook 自动化。入口闸门四问全确认(框架三要素 / 通用机制+dogfood / 分层复用 git / 三层多文件);W00(20/21 采纳,#7 记录义务分层被推翻 → 全文件强制记录)+ W01(六题)处理毕,L0 定稿 [L0-vision-project-state-machine.md](harness/design/project-state-machine/L0-vision-project-state-machine.md)(⏳ 清零);OD-30 / OD-31 挂收口衔接(设计落地后回写);OD-29 第⑤条新增遗忘机制推迟注记;问卷归档 [project-state-machine/](harness/questionnaires/archive/project-state-machine/)(W00 已归档;W01 处理毕待归档)。
+
+- [x] **L0-W01 六题作答与处理**(2026-10-22:Q1 三重触发 / Q2 分级拦截 / Q4 两态 + 采用度子级 / Q6 能力探测抽象均采 ★推荐;Q5 五场景全确认;Q3 遗忘机制用户裁决推迟哲学级 feature → 占位「本 feature 不设计遗忘」+ OD-29 第⑤条重访触发;CONTEXT 英文对照加 3 条译名待人确认:项目状态机 / 棕地 / 采用度)→ 核验:✅ L0 七节定稿、⏳ 清零、OD-29 注记在位
+- [x] **L0 层闸门通过 → L1-contract 启动**(2026-10-22 闸门 AskUserQuestion:无补充;hook 验证裁决 = L1 标注未验证假设 + L2 P0 实配实测)→ 核验:✅ L0 七节定稿、W00/W01 归档、harness-check exit=0
+- [x] **L1-contract W00–W01 处理毕**(2026-10-22:W00 21/21;W01 Q1–Q5 采 ★推荐——两组原语 / 四顶层 + 键序稳定 / 漂移修复两分法 / git 冲突即信号 / 新建 state-check.py + Q6 裁决立 [ADR-0027](harness/adr/0027-unified-state-model-projection-oneway.md)(统一状态模型与投影单向化)+ [ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md)(第 10 个 skill 入库与四邻边界);CONTEXT「两类漂移」节加修复路径分流;⏳ 六点全清)→ 核验:✅ L1 六必含全覆盖 + 两 ADR 在位
+- [x] **L1 层闸门通过 → L2-build 启动**(2026-10-22 闸门 + L2 入口校准同面板:无补充 + 七阶段拆分方向确认)→ 核验:✅ L1 六必含全覆盖、ADR-0027/0028 在位、W00/W01 归档
+- [x] **L2-build W00 处理毕 + 层闸门通过**(2026-10-22:19/20 采纳,#19 按补充声明定稿「不强制会话数,long-running 用户发起」;L2 落盘 [L2-build-project-state-machine.md](harness/design/project-state-machine/L2-build-project-state-machine.md)——七阶段 + DoD + 依赖链;**design-Q 三层全链收口**,收尾面板裁决见下)→ 核验:✅ 设计套三层齐 + 五份问卷归档 + harness-check exit=0
+- [ ] **实现期(用户发起 long-running 承载)**:P0 hooks 实测(销台账 2 项)→ P1 状态机核心(自举首登记)→ P2 state-check.py → P3 投影写入 → P4 集成修订五件 → P5 本体 + 家族 9→10 联动 → P6 dogfood 收口(OD-30/31 回写);每阶段四门回归 → 核验:L2 每阶段 DoD + 终验六门;**收尾面板裁决(2026-10-22):单线程串行 / dogfood 跳过(P1+P6 已内建)/ grill-Q 压测接受(接 write→review 闭环)/ feature_list 草稿已代拟(F053–F059,发起时直接用)**
+- [ ] **类 Claude 工具适配 feature(用户裁决:下个 feature,TODO 级)**:本项目不再强绑定 Claude Code(ZCode),适配所有类 Claude 工具(默认有子代理 / skill / hook 等功能),针对软件差异设计一个适配 skill → 行动:本 feature L1 契约的环境探测做成「能力探测」抽象(W01-Q6),不硬编码产品名,为适配 feature 预留接口;适配 feature 本体由用户发起时另立 design-Q → 核验:L1 落盘时检查能力探测抽象在位;适配 feature 立项时回看本条。**已积累适配实据(2026-10-22,grill-project-state-machine W01)**:① 各工具 AI 默认读**入口文档**不同(ZCode = AGENTS.md / Claude Code = CLAUDE.md,Q1 ✍️)——指针 / 投影落点须随宿主入口适配;② skills-sync-check.py 全局侧锚定 `~/.claude/skills/` 与现环境 `~/.zcode/skills/` 漂移(Q8,本 feature P0 加核对);③ hooks 事件集差异(ZCode 七事件无 SessionEnd,实证;Claude Code 待 L2 实测)
+- [x] **压测工件修订建议 9 条(grill-project-state-machine W01,2026-10-22)**:R1–R9 用户裁决「立即执行全部」已执行毕,逐条 grep 核验 11 处全中(L0 两处 / L1 四处 / ADR-0027 回退预案 / L2 三处含 P0 第三·四项与 P4·P5 联动补项);可沉淀项两条(OD-31 注记 + CONTEXT 消歧)已即时落盘 → 核验:✅ grep 11/11 在位;write→review 闭环完成(design-Q 三层 + grill-Q 单波收口 + R1–R9 回灌)
+
 ### 🟣 Winston《How to Speak》透镜压测产出(grill-Q howtospeak W01,2026-10-18)
 
 > 来源:[grill-howtospeak-w01](harness/questionnaires/archive/howtospeak/grill-howtospeak-w01.md)(透镜 = MIT OCW《How to Speak》;表达/验证/介质三组攻击面,D1–D8 全开;10 题:9 采 ★推荐 + Q8 推翻推荐选 D 推迟;0 逃生舱 0 跑偏)。补充声明新需求(AI 生成文件文字可读性治理)已立 [OD-32](docs/OPEN-DECISIONS.md);冷验证试点立 [OD-33](docs/OPEN-DECISIONS.md);课程概念已入 [CONTEXT「外源透镜概念分立」节](docs/CONTEXT.md)(译名待人确认)。⚠ 项 = 措辞裁量 / canonical 审查,批量授权不含、须逐条确认。

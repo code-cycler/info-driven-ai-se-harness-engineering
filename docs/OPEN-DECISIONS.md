@@ -361,8 +361,8 @@
 - **推迟原因**:证据不足以支撑方法论级重构;且「AI 能按需检索、人不能」为未验证假设(AI 侧检索质量零观察)——若 AI 侧也劣化,解法层从人读层升为信息架构层,方向未定前大动 = 盲动。
 - **当前占位方案**:①两类漂移术语区分已进 [CONTEXT](CONTEXT.md)「两类漂移」节(2026-09-25);②候选轻量切片记录在案、不在深钻会话实施:retro 问卷加 harness 体检节(改 skill 规格,需正式流程 + 双侧同步)/ OD·ADR 清账触发器(可先以约定形式生效:每次 retro 过一遍已决未清项,本条即首个适用对象)/ doctor-harness 体检职能扩展;③多人(大团队)场景「预期糟糕」为纯理论判断(零实践),挂起关联本条——单人线出结论后再评估是否升级多人扩展议题(v4 受众收窄不因此自动翻案)。
 - **可逆性**:双向门(机制纯加法,git 可回退;不动方法论主文件 v5 / philosophy)。
-- **重访触发条件**:①下次大项目实践观察到 AI 侧检索劣化实锤(错误决策溯源至过时文档命中);②出现「无从判断哪个可信」的具体事件或 harness 规模再翻倍;③ proj-overview v2 落地后人失控感未缓解;④积累 ≥2 个具体翻车事件(经验条→实证条)。满足任一 → 评估升格 design-Q 立项(信息衰减治理 / 容量治理)或直接落轻量切片。
-- **关联**:[methodology_v5 §二 信息生命周期](methodology/methodology_v5.md)、[CONTEXT](CONTEXT.md)「两类漂移」节、proj-overview v2 feature(进行中)、OD-8 / OD-23(文件-文件漂移既有治理)。
+- **重访触发条件**:①下次大项目实践观察到 AI 侧检索劣化实锤(错误决策溯源至过时文档命中);②出现「无从判断哪个可信」的具体事件或 harness 规模再翻倍;③ proj-overview v2 落地后人失控感未缓解;④积累 ≥2 个具体翻车事件(经验条→实证条);⑤(2026-10-22,project-state-machine L0-W01 Q3 用户裁决)用户发起哲学级信息生命周期 / 记忆机制 feature——「可遗忘 / 破坏式更新」语义(软遗忘 / 硬遗忘 / 分对象)随该 feature 一并裁决;此前 project-state-machine 状态机不设计遗忘机制,膨胀风险登记为其已知缺口(人脑记忆类比:可记住 / 可检索已有,缺可遗忘)。满足任一 → 评估升格 design-Q 立项(信息衰减治理 / 容量治理)或直接落轻量切片。
+- **关联**:[methodology_v5 §二 信息生命周期](methodology/methodology_v5.md)、[CONTEXT](CONTEXT.md)「两类漂移」节、proj-overview v2 feature(进行中)、OD-8 / OD-23(文件-文件漂移既有治理)、[project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「记忆机制缺口」风险条(遗忘机制推迟注记,2026-10-22)。
 
 ## OD-30 家族计数/主线状态多写收敛——单源化方向(双向门 · 2026-09-27 skill-audit)
 
@@ -381,7 +381,7 @@
 - **问题**:仓库已有四个跨会话载体(long-running 的 `feature_list.json` + `claude-progress.txt`、TODO.md、STATUS-LOG、PROJECT-OVERVIEW 认读第一入口),但**全部依赖「记得写」,没有会话边界的强制关卡**——skill-audit 41 条中至少 5 条是「会话尾巴」直接产物(TODO F052 滞后、两笔 CHANGELOG 绕过、PROJECT-OVERVIEW 当日过期、STATUS-LOG 漏记 P4 收口)。
 - **来源**:问卷 confirm-skill-audit-fix-w01 补充声明(用户提出:「是否有机制或流程可以强制跨会话信息传递或 Handoff,使每次会话不留尾巴」)。
 - **候选方向**(未决,不混批实施):
-  - A. **Claude Code Stop/SessionEnd 钩子**:会话结束触发脚本,断言「feature_list 有 passes=false 则 TODO 必有未勾项;本会话改动文件对应 CHANGELOG 是否已追加」——把收尾变成 exit code 拦截(机器闸,最强)。
+  - A. **Claude Code Stop/SessionEnd 钩子**(注记 2026-10-22,grill-project-state-machine W01 Q7:ZCode 仅七事件、**无 SessionEnd**,`Stop` 可用——事件集实证见 [project-state-machine L1](../harness/design/project-state-machine/L1-contract-project-state.md)「hook 环境约束」;Claude Code 事件集差异 L2-P0 实测):会话结束触发脚本,断言「feature_list 有 passes=false 则 TODO 必有未勾项;本会话改动文件对应 CHANGELOG 是否已追加」——把收尾变成 exit code 拦截(机器闸,最强)。
   - B. **会话收尾 DoD 清单化**:任何会话结束前固定三问(TODO 勾了吗/CHANGELOG 记了吗/派生视图该刷新吗)——流程闸,弱于 A。
   - C. **pre-commit hook**:「改 SKILL.md 必同时改 CHANGELOG」git 层拦截——只覆盖提交面,覆盖不了「改了没提交」的尾巴。
   - 倾向 A+C 组合(会话边界 + 提交边界双闸,B 作无钩子环境兜底);实施涉 hooks 配置与脚本,属新 feature。
