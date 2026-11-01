@@ -12,8 +12,8 @@ TODO 长期立项位「类 Claude 工具适配 feature」(用户裁决:下个 fe
 1. **新建家族第 11 个 skill:host-bootstrap**(横切工具型,proj-overview / project-state 同款定位,不进五环节闭环);skill 本体落 `skills/host-bootstrap/`(SKILL.md + HOST-MATRIX.json + ENTRY-TEMPLATES.md 双侧一致;DESIGN.md / CHANGELOG.md 仅项目侧,ADR-0024 双侧形态分工)。
 2. **三邻边界**:host-bootstrap = 本项目**向外落地**(新环境落装/体检/适配);doctor-harness = **仓内 harness 治理**(对内,职责不动);project-state = **探测权威**(host 档案 + 三能力位 + 降级矩阵——host-bootstrap 调用不重造,不直写 state.json)。落装后各 skill 自有产物由各 skill 自产,host-bootstrap 不代产。
 3. **数据非逻辑**:宿主差异以 `HOST-MATRIX.json` 种子矩阵承载(初始三条:ZCode / Claude Code / Codex),未知宿主走「探测 + 问人 → 确认后入矩阵」协议——探测/路径逻辑零产品名硬编码(L0 验收②)。
-4. **sync-check 多锚改造**:`scripts/skills-sync-check.py` 全局侧锚点单值 → 锚列表(默认读矩阵,`--anchors` 可覆盖),check-only 不选边语义不变;铁律 8 表述「双侧」→「N 侧」。回归 DoD 进 L2。
-5. **家族计数 10→11 联动一次收口**(实现期):五处计数(CLAUDE.md 两节 / philosophy / practical / README)+ 方法论 §3.3.1 路由表 + CONTEXT skill 家族节 + i18n(en 镜像,SKILL.md 进 TRANSLATABLE)+ 双侧同步,随 skill 入库单批完成(ADR-0028 同款)。
+4. **sync-check 多锚改造**(grill W01-Q1 措辞修正:现状已是双路径硬编码,F053/P0):`scripts/skills-sync-check.py` 双路径硬编码 → **矩阵驱动 N 锚**(默认读矩阵,`--anchors` 可覆盖;容错三档,损坏回退+stderr 警告),check-only 不选边语义不变;铁律 8 表述「双侧」→「N 侧」。回归 DoD 进 L2(基准 = 现双路径版输出等价)。
+5. **家族计数 10→11 联动一次收口**(实现期;grill W01-Q3 修正:「五处计数」实为**约七处措辞,以 L2-P2 DoD 精确 grep 清单为准**——README ×4 / CLAUDE ×1 / CONTEXT ×1 / practical ×1):CLAUDE.md 两节 / philosophy / practical / README + 方法论 §3.3.1 路由表 + CONTEXT skill 家族节(**含五词条补登记**,grill W01-Q5)+ i18n(en 镜像,SKILL.md 由 glob 自动纳入 TRANSLATABLE)+ 双侧同步,随 skill 入库单批完成(ADR-0028 同款)。
 6. **入口文档操作语义单向门化**:已有内容只追加/合并不覆盖,本项目内容以 `<!-- hb:begin/end -->` 标记区注入(绝不复用 `psm:` 前缀);写全局层前强制 confirm + diff 预览 + 落地清单留痕。
 
 ## 替代方案(被否决)

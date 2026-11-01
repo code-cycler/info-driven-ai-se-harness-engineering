@@ -8,7 +8,7 @@
 | 阶段 | 内容(一句) | 依赖 | 独立可验证 |
 |---|---|---|---|
 | **P0 本体编写** | 项目侧五件齐(SKILL.md / HOST-MATRIX.json / ENTRY-TEMPLATES.md / DESIGN.md / CHANGELOG.md) | 无 | DoD-P0 |
-| **P1 sync-check 多锚改造** | 锚单值 → 锚列表(读矩阵 + `--anchors`)+ 铁律 8「双侧」→「N 侧」表述同步 | P0(矩阵可读) | DoD-P1 |
+| **P1 sync-check 多锚改造** | 双路径硬编码 → 矩阵驱动 N 锚(读矩阵 + `--anchors`)+ 铁律 8「双侧」→「N 侧」表述同步(grill W01-Q1 重定义) | P0(矩阵可读) | DoD-P1 |
 | **P2 双侧同步 + 联动批** | 全局侧分发三件 + 家族 10→11 五处计数 + §3.3.1 路由表 + CONTEXT + en 镜像 + TODO 适配条收口 | P0 + P1(本体与改造定稿才分发) | DoD-P2 |
 | **P3 双宿主 dogfood** | ZCode 重装体检(棕地)+ Codex 从零落地(绿地)+ OD-2 回写 | P2(装好才 dogfood;en 镜像滞后可并行) | DoD-P3 |
 
@@ -20,13 +20,13 @@
 
 1. `SKILL.md`:双模式七步主流程(模式判别→能力探测→粒度问人→skills 分发→入口文档→产物三件→使用指引)+ 决策规则(粒度三档/单向门 confirm/降级矩阵第四级/失败路径三分);正文零产品名。
 2. `HOST-MATRIX.json`:三种子(ZCode / Claude Code / Codex[skills_paths=unverified]),schema 依 L1 §2.1。
-3. `ENTRY-TEMPLATES.md`:全局/项目级入口文档模板,含 `<!-- hb:begin/end -->` 围栏 + 三行自声明(时间戳/源版本 HEAD 短 hash/围栏外不动)。
+3. `ENTRY-TEMPLATES.md`:全局/项目级入口文档模板,含 `<!-- hb:begin/end -->` 围栏 + 三行自声明(时间戳/源版本 HEAD 短 hash/围栏外不动)+ **三初态分支**(grill W01-Q9:不存在/为空 → 新建骨架+围栏;symlink → realpath 写入,拒绝跳过留痕)。
 4. `DESIGN.md`(项目侧):三层设计决策记录 + 问卷裁决链。
 5. `CHANGELOG.md`(项目侧):首条 = 本 feature 入库。
 
 ### P1 sync-check 多锚改造
 
-1. `scripts/skills-sync-check.py`:全局侧锚点改锚列表;默认读 `skills/host-bootstrap/HOST-MATRIX.json` 的 skills_paths.user;`--anchors path1,path2` 覆盖;矩阵缺失时回退单锚现状并提示。
+1. `scripts/skills-sync-check.py`:**现状 = 双路径硬编码**(F053/P0)——改**矩阵驱动 N 锚**;默认读 `skills/host-bootstrap/HOST-MATRIX.json` 的 skills_paths.user;`--anchors path1,path2` 覆盖。**容错三档**(grill W01-Q8):矩阵文件缺失 → 回退现双路径现状 + 提示;json 解析失败/schema 校验失败 → 同回退 + **stderr 显式警告**(防静默误读);矩阵合法 → 矩阵驱动。
 2. 铁律 8 表述同步:CLAUDE.md + `skills/doctor-harness/HARNESS-RULES.md`(双侧)「双侧」→「N 侧」。
 
 ### P2 双侧同步 + 家族 10→11 联动批
@@ -36,6 +36,7 @@
 3. 方法论 §3.3.1 路由表加 host-bootstrap 行(横切工具型)+ CONTEXT skill 家族节。
 4. en 镜像:SKILL.md 进 TRANSLATABLE + 回译 + stamp。
 5. TODO 适配实据条收口注记(三条实据均获承载位)。
+6. **CONTEXT 五词条补登记**(grill W01-Q5):宿主(host)/ 落装 / 种子矩阵(HOST-MATRIX)/ 绿地模式 / 棕地模式(复用 project-state 译名,顺手销「待人确认」注)——本批落盘(时点 = P2,用户裁决)。
 
 ### P3 双宿主 dogfood
 
@@ -53,8 +54,8 @@
 | 阶段 | DoD(全可脚本/文件验证) |
 |---|---|
 | P0 | 五件齐(wc/grep)+ HOST-MATRIX.json 可解析(python json.load)+ SKILL.md 正文零产品名硬编码(grep;矩阵文件豁免)+ 脱敏 0 命中 |
-| P1 | `--anchors` 生效(双锚实测 `~/.claude/skills/` + `~/.zcode/skills/`)+ **单锚调用输出与改造前等价(回归)** + check-only 不选边语义不变 |
-| P2 | skills-sync-check 0 违规(多锚)+ i18n-check 0(镜像就位)+ 「10 个核心 skill」living 清零(grep;历史留痕除外)+ harness-check 0 + state-check 全绿 |
+| P1 | `--anchors` 生效(双锚实测 `~/.claude/skills/` + `~/.zcode/skills/`)+ **默认矩阵驱动输出与现双路径版等价(回归;grill W01-Q1 基准修正)** + 容错三档实测(缺失/损坏/合法三态各跑一次)+ check-only 不选边语义不变 |
+| P2 | skills-sync-check 0 违规(多锚)+ i18n-check 0(镜像就位;glob 自动纳入,无需改白名单)+ 「10 个核心 skill」living 清零——**精确 grep 清单七处**(grill W01-Q3:README:16/84/86/213 + CLAUDE.md:41 + CONTEXT:178 + practical_v1:10;历史留痕除外)+ harness-check 0 + state-check 全绿 |
 | P3 | 两宿主各一份产物三件(落目标环境)+ L0 验收五条逐项核验表 + OD-2 状态更新 diff 证据 |
 
 ## 五、依赖与预估

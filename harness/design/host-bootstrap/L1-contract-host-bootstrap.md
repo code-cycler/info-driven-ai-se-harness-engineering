@@ -19,7 +19,7 @@
 
 | 模块 | 职责(一句) | 输入 → 输出 |
 |---|---|---|
-| ① skills 分发 | 矩阵驱动装 skills 到宿主路径 | 矩阵 skills_paths + 粒度名单 → 软链/拷贝 + diff 前置证据 |
+| ① skills 分发 | 矩阵驱动装 skills 到宿主路径;**首装 vs 升级两分**(grill W01-Q7 ⚠ 逐条确认:首装 = 目标不存在直接装;升级 = 目标存在且 diff 为版本差、源 = 本仓 main → git 可回退原则下正常覆盖,落地清单留 diff 摘要;仅非版本差语义漂移(用户手改痕迹)→ 抢救协议问人) | 矩阵 skills_paths + 粒度名单 → 软链/拷贝 + diff 前置证据 |
 | ② 全局入口 | 宿主全局入口文档注入本项目路由 | 模板 + 矩阵 entry_doc → hb 围栏区写入(confirm 前置) |
 | ③ 项目级入口 | 项目入口文档同语义落位 | 同②(层级 = project) |
 | ④ sync-check 多锚 | 全局侧锚点单值改锚列表 | HOST-MATRIX.skills_paths → `--anchors` 覆盖参数;check-only 语义不变 |
@@ -30,41 +30,36 @@
 
 ### 2.1 种子矩阵 schema(W00-#4,json)
 
-`skills/host-bootstrap/HOST-MATRIX.json`,每宿主一条:
+`skills/host-bootstrap/HOST-MATRIX.json`,每宿主一条(**矩阵只存落装静态信息,不存能力探测结果**——能力位唯一权威 = host 档案,见 2.5;grill W01-Q2 瘦身裁决,消除双源漂移):
 
 ```json
 {
   "host": "zcode",
   "entry_doc": {"name": "AGENTS.md", "level": "global|project|layered"},
-  "skills_paths": {"user": "~/.zcode/skills/", "project": ".zcode/skills/"},
-  "capabilities": {
-    "hooks": {"events": ["..."], "runner_effective": "verified|unverified|absent"},
-    "subagent": true,
-    "skill_mechanism": "verified|unverified|absent"
-  },
+  "skills_paths": {"user": "~/.zcode/skills/", "project": ".zcode/skills/ 或 null"},
   "status": "verified|unverified",
   "evidence": "出处(实测/文档/用户确认)",
   "last_probed": "YYYY-MM-DD"
 }
 ```
 
-初始种子三条:ZCode(verified;hooks runner_effective=unverified——p0-hooks-evidence 实测锚)/ Claude Code(verified)/ Codex(entry_doc=AGENTS.md 分层发现 verified;**skills_paths=unverified**——2026-04 有发现回归报道,L2 dogfood 实测销项)。**dsh / pi / hermes 不进矩阵**(走 2.2)。
+**`project` 键可空**(null = 该宿主无项目级 skills 机制,分发时跳过并落地清单留痕;grill W01-Q6);**`user` 键必有**。初始种子三条:ZCode(verified;project = `.zcode/skills/` 本仓实测)/ Claude Code(verified)/ Codex(entry_doc = AGENTS.md 分层发现 verified;**user = `~/.agents/skills/` 标 unverified**(2026-04 有发现回归报道,L2-P3 实测销项);**project = null**(未验证))。**dsh / pi / hermes 不进矩阵**(走 2.2)。
 
 ### 2.2 未知宿主协议(W00-#5)
 
 矩阵查无 → 探测(常见目录/文档名扫描)+ 问人(入口文档名?skills 目录?)→ 人确认后**当场写入矩阵**(unverified 起步,探测毕升 verified);新增条目入落地清单留痕。
 
-### 2.3 sync-check 多锚接口(W00-#6)
+### 2.3 sync-check 多锚接口(W00-#6;grill W01-Q1 重定义)
 
-`scripts/skills-sync-check.py` 全局侧锚点 = 单值 → **锚列表**:默认读 HOST-MATRIX.json 的 skills_paths(user 级),`--anchors` 参数可覆盖;逐锚 check-only 不选边语义不变;铁律 8 表述随修订「双侧」→「N 侧」。**改造属代码改动,回归 DoD 进 L2**。
+`scripts/skills-sync-check.py` **现状 = 双路径硬编码**(`~/.claude/skills` + `~/.zcode/skills`,2026-10-28 F053/P0 已修正;TODO 适配实据②的「单锚」描述过时)——本 feature 改造 = **去硬编码 → 矩阵驱动 N 锚**:默认读 HOST-MATRIX.json 的 skills_paths(user 级),`--anchors` 参数可覆盖;逐锚 check-only 不选边语义不变;铁律 8 表述随修订「双侧」→「N 侧」。**改造属代码改动,回归 DoD 进 L2(回归基准 = 现双路径版输出,两锚等价)**。
 
 ### 2.4 入口文档标记区格式(W00-#7)
 
-`<!-- hb:begin -->` / `<!-- hb:end -->` 围栏;内含三行自声明:生成时间戳 / 源版本(本仓 HEAD 短 hash)/「围栏外内容不属于本项目,更新只动围栏内」。**绝不复用 `psm:` 前缀**(psm = 状态机投影,hb = 落装内容,职责分立)。围栏区更新 = 覆盖式(仅围栏内),围栏外一律不动(L0 #6 不覆盖语义)。
+`<!-- hb:begin -->` / `<!-- hb:end -->` 围栏;内含三行自声明:生成时间戳 / 源版本(本仓 HEAD 短 hash)/「围栏外内容不属于本项目,更新只动围栏内」。**绝不复用 `psm:` 前缀**(psm = 状态机投影,hb = 落装内容,职责分立)。围栏区更新 = 覆盖式(仅围栏内),围栏外一律不动(L0 #6 不覆盖语义)。**三种非常规初态分支**(grill W01-Q9,落 ENTRY-TEMPLATES):① 文档不存在 / ② 存在但为空 → 新建 = 围栏区 + 围栏外最小骨架(一行「本文件由宿主 AI 工具读取」),自声明保留;③ symlink → 跟随 realpath 写入(落地清单标注),拒绝则跳过留痕。
 
-### 2.5 能力探测对接契约(W00-#8)
+### 2.5 能力探测对接契约(W00-#8;grill W01-Q2 强化)
 
-读 project-state host 档案(`harness/state/state.json` 顶层 `host` 键);探测原语调用 project-state;结果回写走 project-state 更新原语——**本 skill 不直写 state.json**。无状态机项目降级:直接探测三能力位,结果仅入探测报告不落档。
+**能力位数据唯一权威 = project-state host 档案**(顶层 `host` 键;字段结构 = `events_documented` / `runner`(自由文本)/ `has_SessionEnd` 等以其既有 schema 为准,本 skill 不复制不映射——矩阵不含能力位)。探测原语调用 project-state;结果回写走 project-state 更新原语——**本 skill 不直写 state.json**。无状态机项目降级:直接探测三能力位,结果仅入探测报告不落档。
 
 ## 三、全局选型 + 被否决项
 
@@ -80,9 +75,9 @@
 
 1. 模式判别(判据三源)→ 2. 能力探测(三能力位 + 降级矩阵定档)→ 3. 粒度问人(三档,新采纳者推最小切片)→ 4. skills 分发(diff 前置 + 软链/拷贝)→ 5. 入口文档(全局 confirm → 项目级)→ 6. 产物三件落盘(`harness/bootstrap/`)→ 7. 使用指引(按受众双档裁剪)。
 
-**升级提醒义务**(W00-#13):拷贝安装宿主,体检/补装时比对矩阵记录源版本 vs 本仓 HEAD → 落后即差距清单首行提示「git pull 后重拷或转软链」;软链安装免提醒。
+**升级提醒义务**(W00-#13;grill W01-Q10 补注):拷贝安装宿主,体检/补装时比对矩阵记录源版本 vs 本仓 HEAD → 落后即差距清单首行提示「git pull 后重拷或转软链」;软链安装免提醒。**多锚环境任一侧更新后,下一次 host-bootstrap 体检(棕地)自动覆盖各侧核对;常态监控不属本 skill 职责(非 daemon),滞后容忍 = 用户自选**(隐性期望显式化)。
 
-**i18n 义务**(W00-#15):使用指引等产物跟随目标环境用户语言,不进本仓 TRANSLATABLE;SKILL.md 本体**进白名单**(en 镜像,与家族 skill 同批)。
+**i18n 义务**(W00-#15;grill W01-Q4 修正):使用指引等产物跟随目标环境用户语言,不进本仓 TRANSLATABLE;**SKILL.md 由既有 glob `skills/*/SKILL.md` 自动纳入 TRANSLATABLE,无需改白名单**;en 镜像随 P2 同批交付。
 
 ## 五、ADR 识别
 

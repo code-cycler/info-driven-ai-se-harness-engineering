@@ -6,7 +6,7 @@
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
 <!-- 自声明:生成于 2026-11-01T11:45:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill(feature,design-Q 三层全链收口 2026-11-01:L0/L1+ADR-0030/L2 四阶段 P0–P3,收尾面板四裁决毕;fork 自 state-sqlite 双活——state-sqlite 压测中,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:host-bootstrap grill-Q 压测设计套(8 维:矩阵 schema 完备性/hb 围栏冲突/降级矩阵边界/多锚改造回归风险等;对象 = L0/L1/L2+ADR-0030)→ 压测毕接 long-running 规划段(单线程;从 L2 四阶段反推 feature_list,不写实现代码,规划完停点问衔接);并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+- 下一步:host-bootstrap long-running 规划段(单线程;从 L2 四阶段反推 feature_list:F 编号四条对应 P0–P3;不写实现代码;规划完停点四选项人裁决);Q5 术语五词条挂 P2 联动批;并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -43,7 +43,9 @@
 - [x] **L1 层闸门通过 → L2-build 启动**(2026-11-01:无补充;同面板确认四阶段拆分方向 P0–P3) → 核验:✅ 裁决记录入树 note
 - [x] **L2-build W00 作答 + 处理毕 → L2 定稿**(2026-11-01:14/14 全采,零留空零逃生舱,无 W01——三层 W00 全采模式;四阶段 P0 本体/P1 多锚改造/P2 联动批/P3 双宿主 dogfood,每阶段 DoD 脚本化含 P1 回归等价验证;#14 收尾面板预适配 = dogfood 问免(P3 内建)) → 核验:✅ [L2-build-host-bootstrap.md](harness/design/host-bootstrap/L2-build-host-bootstrap.md) 五必含全覆盖 + 设计套三层齐 + 五份问卷全归档
 - [x] **L2 层闸门通过 + design-Q 收尾面板四裁决**(2026-11-01:无补充;**单线程串行** / **grill-Q 压测接受**(对象 = 三层设计套 + ADR-0030,接 write→review 闭环) / **压测毕接 long-running 规划段**(单线程;从 L2 四阶段反推 feature_list,不写实现代码,规划完停点问衔接);dogfood 问免 = P3 内建(#14 预适配)) → 核验:✅ 裁决记录在案(本行 + 树 note);**design-Q 三层全链收口**
-- [ ] **grill-Q 压测设计套**(8 维攻击面候选:矩阵 schema 完备性 / hb 围栏与 psm 冲突面 / 降级矩阵边界 / 多锚改造回归风险 / 未知宿主协议漏洞 / 入口文档不覆盖语义边界 / dogfood 降级路径 / ADR-0030 边界一致性) → 核验:压测报告 + 漏洞处理(工件修订须人授权) + 可沉淀项回灌 ADR/OD/CONTEXT
+- [x] **grill-Q 压测设计套毕**(2026-11-01 单波 10 题收口,[grill-host-bootstrap-w01](harness/questionnaires/archive/host-bootstrap/grill-host-bootstrap-w01.md):10/10 全采 ★推荐,0 逃生舱 0 跑偏;D1–D8 全覆盖;**D7 硬矛盾 2**——①sync-check 已双路径硬编码(F053/P0),L1 §2.3「单值→锚列表」前提失效 → 重定义「硬编码→矩阵驱动」 ②矩阵 capabilities 与 host 档案 schema 不同构 → 矩阵瘦身单源化;轻 2(五处计数实为十处 / TRANSLATABLE glob 自动覆盖)+ D8 术语零词条五补 + D1/D2/D4/D5 六条;**初版问卷格式违规被用户退回一次**(agent 未读 grill-Q FORMAT 原文,修正后交付,归因记 OD-26 provisional)) → 核验:✅ 处理报告在档 + D1–D8 覆盖矩阵在档
+- [x] **压测修订 9 条执行毕**(2026-11-01 用户授权「立即执行全部(⚠Q7 除外)」:Q1 重定义矩阵驱动化 / Q2 矩阵瘦身删 capabilities / Q3 grep 清单七处进 DoD / Q4 glob 表述 / Q6 project 可空 / Q8 容错三档 / Q9 三初态 / Q10 滞后容忍显式化 / Q5 落为 P2 义务登记) → 核验:✅ 五项 grep 全过(「单值→锚列表」清零 / capabilities 删净 / 七处在 DoD / 容错三档 L2+ADR / ADR 修正注记 ×2)
+- [x] **⚠Q7 逐条确认毕**(2026-11-01 AskUserQuestion:确认两分语义,落 L1 §一模块①) → 核验:✅ L1 模块表含两分语义 + 修正注记;**write→review 闭环全链完成(design-Q 三层 + grill-Q 单波 + 修订 10/10)**
 - [ ] **long-running 规划段**(压测毕接;从 L2 四阶段反推 feature_list:F 编号四条对应 P0–P3;不写实现代码;规划完停点四选项人裁决) → 核验:feature_list 落盘 + 停点裁决记录
 
 ### 🟣 project-state-machine:项目状态机(design-Q L0 进行中,2026-10-22)
