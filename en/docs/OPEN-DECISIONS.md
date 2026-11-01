@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/OPEN-DECISIONS.md
-zh-hash: c0f994434bbd
+zh-hash: c5fe0dbc7984
 ---
 [中文](../../docs/OPEN-DECISIONS.md) · **English**
 
@@ -423,3 +423,13 @@ zh-hash: c0f994434bbd
 - **Related**: OD-6 (revisit trigger ②), OD-32 (validation source), CONTEXT "cold-reader test" entry, the proj-overview amnesia test (human-judged uninformed-validation precedent), philosophy §8.1 L3 (cold AI is a self-audit supplement to the human-reviewed AI oracle, not a replacement for independent human review).
 
 - **2026-10-18 pilot results (both completed same day, general-purpose subagent with zero project context)**: ① README entry — the retelling matched author intent closely: both pillar questions accurate; all three differentiation dimensions hit ("articles only / frameworks only" + the Anthropic Playbook contrasts: team vs individual / serial-interview vs batch-questionnaire / more delegation vs less-delegation-auditable); the third question correctly identified "practiced and verified on Claude Code" and "industry-level bidirectional convergence" while reading out the "awaits market validation" honesty note. **Pass.** ② Methodology retelling — the free retelling accurately translated the core thesis ("the problem isn't the model — it's that with background missing, the AI self-directs and fabricates decisions in an information vacuum"); all three questions hit: dual pillars incl. "either one missing and the product is zero", both causal chains complete (the information-gap chain + the no-guardrail symmetric chain), all five applicability-boundary items. **Pass.** **Limitations (honesty notes)**: the subagent shares the main session's model family (not a cross-model test); the three questions' wording carries built-in prompting (inherent to the OD-33 design); the "5-minute" limit has no time-pressure semantics for a subagent; pilot ①'s free retelling stays close to original wording (memory stronger than translation). **The three-way ruling awaits the user** (human judgment first); the zero-information-loss finding is also positive baseline evidence for OD-32 readability.
+
+## OD-34 state-sqlite db-track dogfood effectiveness — the write-medium trust anchor awaits real-world validation (two-way door · 2026-11-01 state-sqlite)
+
+- **Status**: observing
+- **Problem**: the state-sqlite feature positions SQLite as a write-medium trust anchor (CRUD write paths go through db constrained interfaces; state.json is mechanically exported from the db; ruled in ADR-0029). Both of its core value claims lack real-world evidence: ① "mechanical assertions against AI hallucination" — whether schema constraints (CHECK enums / primary-key uniqueness / foreign keys) actually block hallucinated values in real sessions, or instead cause friction by wrongly rejecting legitimate writes; ② "query adoption rate" — at the current scale of 314 entities JSON direct reads are effortless, so whether SQL query capability will actually be used (the user's "enable for large projects" expectation awaits validation).
+- **Source**: [feature-state-sqlite L0-W00](../../harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w00.md) #15 (adopted) + supplementary statement; [L0-W01](../../harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w01.md) all-C rulings (Q1 write-medium trust anchor / Q6 rollback plan).
+- **Current placeholder**: the L0 acceptance criteria embed a hallucination-injection demo (three rejection evidences) and db ↔ state.json round-trip idempotence (byte-level) as pre-dogfood evidence; the ADR-0029 rollback-plan section is in place (db track fails → write path switches back to direct JSON editing in one shot, db downgrades to a read-only projection, assertion ⑤ retained).
+- **Reversibility**: two-way door (rollback plan in place; one-shot write-path switch-back).
+- **Revisit trigger**: ① two consecutive real sessions after implementation show constraint mis-rejection (legitimate writes blocked); ② hard evidence of exporter defects corrupting state.json; ③ zero use of the query capability ≥ 30 days after landing; ④ maintenance cost perceived as excessive (human feedback). Any one met → trigger the ADR-0029 rollback-plan evaluation.
+- **Related**: ADR-0029 (ruling carrier, closed out at L1), OD-17 (doctor-harness usage-rate validation, the isomorphic precedent), OD-31 (closed; session-tail defense links to the hook-track initiative).

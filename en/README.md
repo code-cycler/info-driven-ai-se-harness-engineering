@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: README.md
-zh-hash: 1e2d5d4160b6
+zh-hash: f6c825d76208
 ---
 [中文](../README.md) · **English**
 
@@ -50,6 +50,7 @@ Most comparable work is either "articles only" or "framework only":
 - **Articles only**: the reasoning is well explained, but there is no runnable executable — you know the *why*, not how to run it.
 - **Framework only**: it runs, but it doesn't tell you why it is designed this way — it works, but you don't know where its boundaries are.
 - **External reference**: Anthropic's recent "[AI-Native SDLC Playbook](https://claude.com/blog/the-ai-native-sdlc-playbook)" is structurally aligned with this methodology on "humans write intent, AI runs the middle, machine-verifiable outputs, traceability throughout" (industry-level convergent evolution) — but it targets teams, uses serial interview-style interaction, and defaults to broad delegation. This methodology targets individuals, uses batch questionnaires, and defaults to narrow, auditable delegation.
+- **Landscape comparison** (2026-11-01): a systematic external comparison (GitHub Spec Kit / BMAD-METHOD / SuperClaude / Anthropic Playbook / AWS Kiro / Memory Bank family) confirms the industry has converged on "spec-first + Markdown artifacts + humans at the gates + versioned traceability"; batch-questionnaire interaction, the grill adversarial stress-test stage, and minimal + auditable delegation are unique to this project (full report: [harness/design/landscape-audit_v1.md](../harness/design/landscape-audit_v1.md), Chinese).
 
 This repository is **methodology + ready-to-run skill executables** in one — the articles explain why, the skills let you actually run it. (This positioning awaits market validation; see [OD-6](../docs/OPEN-DECISIONS.md).)
 

@@ -4,9 +4,9 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-01T09:45:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);project-state-machine 全链收口(F053–F059:P0 hooks 实测回退 / P1 自举 / P2 四断言 / P3 投影 / P4 五件集成 / P5 本体入库 + 家族 9→10 / P6 dogfood 收口;312 实体全量登记,batch-scan 毕)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:主线待定(候选:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估);其余待办:CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+<!-- 自声明:生成于 2026-11-01T11:00:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = state-sqlite 查询投影设计期(feature,design-Q L0,2026-11-01 fork);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:state-sqlite 设计期收口在即:L1 定稿(六必含 + 四表自洽性修正)+ ADR-0029 落盘(accepted),待过 L1 层闸门(含四表修正人复核)→ design-Q 收尾面板(四问:多线程 / dogfood / grill-Q 压测 / long-running 规划段衔接);实现期 DoD 基底 = L0 验收五条 + L1 契约;候选主线挂起:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选,SessionStart 三方比对) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -20,6 +20,22 @@
 
 ## 待办(新会话 design-Q 起点)
 
+### 🟣 state-sqlite:状态机 SQLite 查询投影(design-Q L0 进行中,2026-11-01)
+
+> 来源:用户发起「升级项目状态机为基于 sqlite 的数据库,相当于一个可选功能」。入口闸门已确认(2026-11-01):定位 = **只读查询投影**(第三派生载体,ADR-0027 单向化延伸,主档与三重契约不动)、「可选」= 按项目规模分级采用、L0+L1 两层多文件;环境实测毕(python 3.12.9 + sqlite3 3.54.0 最小程序跑通,建库/查询/二进制头实证)。W00(16 要点)已生成待作答。
+
+- [x] **L0 W00 作答 + 处理毕**(2026-11-01:11/16 采纳;#2/#5/#10/#12/#13 转 W01;**补充声明引出方向重定向**——「用机械断言对抗 AI 幻觉」把 feature 从查询投影升格为信任架构;#4 条件项随 #2 留空激活:持久 `.db` 治理面成立) → 核验:✅ W00 归档 + 处理报告在档;L0 文件定稿随 W01 毕
+- [x] **L0 W01 作答 + 处理毕**(2026-11-01:7/7 全采 ★推荐,零逃生舱——Q1 写介质信任锚定案 / Q1.1 全原语经 db + re-import / Q2 断言⑤ + hook 轨联动 / Q3 验收五条 / Q4 中等增量 / Q5 风险四条 / Q6 ADR-0029 四方评估 + 回退预案) → 核验:✅ [L0-vision-state-sqlite.md](harness/design/state-sqlite/L0-vision-state-sqlite.md) 七节定稿 + OD-34 双侧挂入 + ADR-0029 识别毕(L1 收口)
+- [ ] **L0 层闸门(五信号复审)+ L1-contract 启动** → 核验:L1 六必含全覆盖 + ADR-0029(或修订归属)裁决落盘
+
+### 🟣 host-bootstrap:类 Claude 工具适配·环境落地引导 skill(design-Q L0 进行中,2026-11-01 fork)
+
+> 来源:用户发起(基于 landscape-audit_v1 同类比对调研 + 下方适配实据条;点名工具 zcode / claude code / codex / dsh / pi / hermes)。入口闸门 + 定模已确认(2026-11-01):范围 = **三合一**(移植·宿主能力适配 + 落装·skills 分发与入口文档 + 引导·使用指引);工具名单 = AI 先调研公开工具(快照已入 [W00 出题依据](harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w00.md):codex 机制较全,dsh / pi / hermes 未确认项显式标注);层数 = L0+L1 默认 + L2 五信号拍板,多文件;slug = host-bootstrap(对齐 project-state「宿主」术语)。W00 处理毕(17/18 采纳;#3 触发词转 W01——补充声明:绿地/棕地双模式 + **主受众 = 新采纳本方法论的用户**)。
+
+- [x] **L0 W00 作答 + 处理毕**(2026-11-01:17/18 采纳,单向门气质 2 条均显式确认;补充声明两层处置 → W01-Q1/Q3;未验证假设台账 3 项在档) → 核验:✅ W00 归档 + 处理报告在档;L0 文件定稿随 W01 毕
+- [ ] **L0 W01 作答 + 处理**(四题:模式分流与触发词 / 落装粒度默认 / 受众×指引形态 / 体检差距基准) → 核验:L0 七节定稿 + ⏳ 清零
+- [ ] **L0 层闸门(五信号拍板 L2 与否)→ L1-contract** → 核验:L1 六必含 + 能力探测接口对接契约(project-state 抽象二次确认,见下方适配条核验义务)
+
 ### 🟣 project-state-machine:项目状态机(design-Q L0 进行中,2026-10-22)
 
 > 来源:用户发起——状态记录类设计(proj-overview / CHANGELOG / TODO / STATUS-LOG / feature_list)统一为一个足够抽象的项目状态机:文件级实体状态(每个文件兜底)+ git 式演进状态树(主线/分支)+ CRUD 嵌入 design-Q 循环或 hook 自动化。入口闸门四问全确认(框架三要素 / 通用机制+dogfood / 分层复用 git / 三层多文件);W00(20/21 采纳,#7 记录义务分层被推翻 → 全文件强制记录)+ W01(六题)处理毕,L0 定稿 [L0-vision-project-state-machine.md](harness/design/project-state-machine/L0-vision-project-state-machine.md)(⏳ 清零);OD-30 / OD-31 挂收口衔接(设计落地后回写);OD-29 第⑤条新增遗忘机制推迟注记;问卷归档 [project-state-machine/](harness/questionnaires/archive/project-state-machine/)(W00 已归档;W01 处理毕待归档)。
@@ -30,7 +46,7 @@
 - [x] **L1 层闸门通过 → L2-build 启动**(2026-10-22 闸门 + L2 入口校准同面板:无补充 + 七阶段拆分方向确认)→ 核验:✅ L1 六必含全覆盖、ADR-0027/0028 在位、W00/W01 归档
 - [x] **L2-build W00 处理毕 + 层闸门通过**(2026-10-22:19/20 采纳,#19 按补充声明定稿「不强制会话数,long-running 用户发起」;L2 落盘 [L2-build-project-state-machine.md](harness/design/project-state-machine/L2-build-project-state-machine.md)——七阶段 + DoD + 依赖链;**design-Q 三层全链收口**,收尾面板裁决见下)→ 核验:✅ 设计套三层齐 + 五份问卷归档 + harness-check exit=0
 - [x] **实现期(用户发起 long-running 承载,P0–P6 单会话收官)**:P0 hooks 实测(销台账 2 项)→ P1 状态机核心(自举首登记)→ P2 state-check.py → P3 投影写入 → P4 集成修订五件 → P5 本体 + 家族 9→10 联动 → P6 dogfood 收口(OD-30/31 回写);每阶段四门回归 → 核验:L2 每阶段 DoD + 终验六门;**收尾面板裁决(2026-10-22):单线程串行 / dogfood 跳过(P1+P6 已内建)/ grill-Q 压测接受(接 write→review 闭环)/ feature_list 草稿已代拟(F053–F059,发起时直接用)**;**P0 完成(F053 ✅,2026-10-28)**:台账②事件集销项(ZCode 七事件 ⊂ Claude Code 事件集);台账①Stop 实配销项(实测结论 = **ZCode 桌面版当前版本 hooks runner 未生效**,三重证据,实配留位作即插复验样本)→ step6 回退执行:hook 轨降级、CRUD 主线 = skill 流程内嵌、SessionStart 断言改宿主条件性、L1 契约不返工;sync-check 双路径修订 + 证据归档 [p0-hooks-evidence.md](harness/design/project-state-machine/p0-hooks-evidence.md) + 四门绿 → 下一步 P1(F054);**P1 完成(F054 ✅,2026-10-28)**:前置 HARNESS-RULES §六 `harness/state/` 类目增补(双侧同步 + doctor-harness CHANGELOG)→ [state.json](harness/state/state.json)(四顶层 + 键序稳定断言 ✓,28 实体自举首登记,[role-rules.json](harness/state/role-rules.json) 规则推断)+ [state.md](harness/state/state.md) 派生(实体表逐一对应)+ host 档案(P0 实测值)+ 树首节点(主线指针)+ DoD 断言全绿 + 四门绿 → 下一步 P2(F055);**P2 完成(F055 ✅,2026-10-28)**:[state-check.py](scripts/state-check.py) 四断言(①围栏一致性·阻断 / ②计数单源·提醒 / ③登记率·提醒 / ④feature_list↔树·阻断)+ exit 0/1/2 实证 + 内建自测 T1–T10 全绿;真实仓库 exit=1(仅预期过渡提醒);断言③首跑即抓 3 未登记文件(状态机自证);L1/L2 张力按 L1 裁决:audit 计数段并行兜底至 P6(L2 对齐注记在位);audit 顺手修区间引用粒度缺陷;四门 + audit 全绿 → 下一步 P3(F056);**P3 完成(F056 ✅,2026-10-28)**:两处 psm 围栏落地(TODO 头部 + CLAUDE.md 状态节,原人写行语义全量并入投影,信息不丢失)+ 断言①转绿 + diff 证据 [p3-projection-evidence.md](harness/design/project-state-machine/p3-projection-evidence.md)(人读性 AI 核对,人复核留 P6)+ 入口文档 AGENTS/CLAUDE 登记(35 实体)→ **本行所在的 TODO 头部「当前状态/下一步」与 CLAUDE 状态节自本条起为状态机投影区,更新走对话发起或手编 state.json,禁手改围栏内** ;**P4 完成(F057 ✅,2026-10-28)**:五件集成修订(design-Q 状态机更新子步 / long-running 治理收尾④ / retro-Q 同步登记 / doctor-harness 联动 / proj-overview 快照源改状态机 + ADR-0026 注记),引擎零改动 + 双侧同步 + en 五份回译;**P5 完成(F058 ✅,2026-10-28)**:project-state 本体五件入库(家族第 10 个,ADR-0028)+ 家族 9→10 全仓联动(CLAUDE/philosophy/practical/README/§3.3.1/CONTEXT/en 五镜像)+ 全局侧分发 + 五门绿 + 61 实体 → 下一步 P6(F059);**P6 完成(F059 ✅,2026-10-28)**:自举验收 7 项演示全过 + 全量 batch-scan 312 实体 + 树 fork→merge + OD-30/31 收口(audit 计数段迁移删除,断言②转准 state-check exit 0)+ 治理收尾四件(CHANGELOG 中英双落 / STATUS-LOG / PROJECT-OVERVIEW 首次从状态机取数重生成)+ **终验六门全绿**——F053–F059 全 7/7 passes,feature 收口 ✅
-- [ ] **hook 轨恢复评估(project-state-machine P0 回退通道命中,2026-11-01)**:宿主 hooks 已上线(10-29 起 Stop / PreToolUse 真实触发,`/tmp/zcode-stop-hook.log` 证据;host 档案已重探翻正)→ 候选两件:① SessionStart 断言选装(`.zcode/config.json` 挂 state-check.py,P0 已评估可行,轻量)② Stop 自动登记轨(hook 轨 CRUD,涉 skill 规格面) → 行动:由用户发起——①可直接做,②走 design-Q/修订批 → 核验:①装后新会话启动即见断言速查输出;② dogfood 一个会话的自动登记率
+- [ ] **hook 轨立项(正式候选;P0 回退通道命中 2026-11-01 + state-sqlite L0-W01 Q2-C 升级 2026-11-01)**:宿主 hooks 已上线(10-29 起 Stop / PreToolUse 真实触发,`/tmp/zcode-stop-hook.log` 证据;host 档案已重探翻正)→ 候选两件(state-sqlite 落地后比对源含 db ↔ json ↔ git 三方):① SessionStart 断言选装(`.zcode/config.json` 挂 state-check.py,P0 已评估可行,轻量)② Stop 自动登记轨(hook 轨 CRUD,涉 skill 规格面) → 行动:由用户发起——①可直接做,②走 design-Q/修订批 → 核验:①装后新会话启动即见断言速查输出;② dogfood 一个会话的自动登记率
 - [ ] **类 Claude 工具适配 feature(用户裁决:下个 feature,TODO 级)**:本项目不再强绑定 Claude Code(ZCode),适配所有类 Claude 工具(默认有子代理 / skill / hook 等功能),针对软件差异设计一个适配 skill → 行动:本 feature L1 契约的环境探测做成「能力探测」抽象(W01-Q6),不硬编码产品名,为适配 feature 预留接口;适配 feature 本体由用户发起时另立 design-Q → 核验:L1 落盘时检查能力探测抽象在位;适配 feature 立项时回看本条。**已积累适配实据(2026-10-22,grill-project-state-machine W01)**:① 各工具 AI 默认读**入口文档**不同(ZCode = AGENTS.md / Claude Code = CLAUDE.md,Q1 ✍️)——指针 / 投影落点须随宿主入口适配;② skills-sync-check.py 全局侧锚定 `~/.claude/skills/` 与现环境 `~/.zcode/skills/` 漂移(Q8,本 feature P0 加核对);③ hooks 事件集差异(ZCode 七事件无 SessionEnd,实证;Claude Code 事件集 L2-P0 已实测 = 严格超集,差异表见 [p0-hooks-evidence.md](harness/design/project-state-machine/p0-hooks-evidence.md) 第 2 节)
 - [x] **压测工件修订建议 9 条(grill-project-state-machine W01,2026-10-22)**:R1–R9 用户裁决「立即执行全部」已执行毕,逐条 grep 核验 11 处全中(L0 两处 / L1 四处 / ADR-0027 回退预案 / L2 三处含 P0 第三·四项与 P4·P5 联动补项);可沉淀项两条(OD-31 注记 + CONTEXT 消歧)已即时落盘 → 核验:✅ grep 11/11 在位;write→review 闭环完成(design-Q 三层 + grill-Q 单波收口 + R1–R9 回灌)
 

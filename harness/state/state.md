@@ -1,12 +1,12 @@
 # 项目状态机 · 人读派生视图(state.md)
 
-> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成,以 state.json 为准;生成时间 2026-11-01 09:45(+08:00);生成触发 = P6 全量 batch-scan + 树节点 merge(F059 收口)。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
+> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成,以 state.json 为准;生成时间 2026-11-01 11:00(+08:00);生成触发 = state-sqlite L1 定稿 + ADR-0029 落盘 + L1-W00 归档(design-Q 同批沉淀)。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
 
 ## 概览
 
-- 实体 **312** 个(全量 batch-scan 毕,2026-10-28;全文件强制记录落地)
-- role 分布:归档 102 / 设计套 69 / 代码 57 / 治理 35 / 镜像 19 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
-- 状态树:节点 1,主线指针 = `project-state-machine`(**已合并**,2026-10-22 至 2026-10-28)
+- 实体 **319** 个(全量 batch-scan 毕 2026-10-28;2026-11-01 增量登记 +8:L0/L1 问卷归档 ×3 / L0·L1 层文件 / ADR-0029 / landscape-audit_v1 / L1-W00)
+- role 分布:归档 105 / 设计套 72 / 代码 57 / 治理 36 / 镜像 19 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
+- 状态树:节点 2,主线指针 = `state-sqlite`(**活跃**,2026-11-01 fork;前节点 project-state-machine 已合并)
 
 ## 实体状态表
 
@@ -86,6 +86,7 @@
 | harness/adr/0026-proj-overview-derived-view-route.md | 治理 | 生效 |
 | harness/adr/0027-unified-state-model-projection-oneway.md | 治理 | 生效 |
 | harness/adr/0028-project-state-skill-family-tenth.md | 治理 | 生效 |
+| harness/adr/0029-sqlite-write-medium-trust-anchor.md | 治理 | 生效 |
 | harness/design/VISION.md | 设计套 | 生效 |
 | harness/design/designq-digital-levels/HLD.md | 设计套 | 生效 |
 | harness/design/designq-digital-levels/LLD.md | 设计套 | 生效 |
@@ -129,6 +130,7 @@
 | harness/design/i18n-support/L0-vision-i18n-support.md | 设计套 | 生效 |
 | harness/design/i18n-support/L1-contract-en-mirror-governance.md | 设计套 | 生效 |
 | harness/design/i18n-support/L2-build-i18n-phases-dod.md | 设计套 | 生效 |
+| harness/design/landscape-audit_v1.md | 设计套 | 生效(一次性调研报告(2026-11-01 快照,star 数等外部事实会漂移)) |
 | harness/design/lld_v1.md | 设计套 | 生效 |
 | harness/design/lld_v2.md | 设计套 | 生效 |
 | harness/design/methodology-audit_v1.md | 设计套 | 生效 |
@@ -155,6 +157,8 @@
 | harness/design/skill-spec-revamp/HLD.md | 设计套 | 生效 |
 | harness/design/skill-spec-revamp/LLD.md | 设计套 | 生效 |
 | harness/design/skill-spec-revamp/VISION.md | 设计套 | 生效 |
+| harness/design/state-sqlite/L0-vision-state-sqlite.md | 设计套 | 生效 |
+| harness/design/state-sqlite/L1-contract-state-sqlite.md | 设计套 | 生效 |
 | harness/questionnaires/archive/README.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-action-q-sync-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-canonical-sync-7to8-w00.md | 归档 | 已收口 |
@@ -162,12 +166,12 @@
 | harness/questionnaires/archive/_misc/confirm-dogfood-feedback-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-grill-niche-distinguish-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-grill-niche-doc-revisions-w00.md | 归档 | 已收口 |
-| harness/questionnaires/archive/_misc/confirm-项目A-reference-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-pregou-switch-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-skill-harness-sink-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-skill-niche-overlap-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-skills-sync-mechanism-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-testing-preflight-w00.md | 归档 | 已收口 |
+| harness/questionnaires/archive/_misc/confirm-项目A-reference-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/grill-boundary-canonical-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/grill-design-q-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/grill-methodology-improvement-w01.md | 归档 | 已收口 |
@@ -256,6 +260,9 @@
 | harness/questionnaires/archive/skill-spec-revamp/feature-skill-spec-revamp-vision-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/skill-spec-revamp/grill-skill-spec-revamp-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/skills-harness-consistency/feature-skills-harness-consistency-hld-w00.md | 归档 | 已收口 |
+| harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w00.md | 归档 | 生效 |
+| harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w01.md | 归档 | 生效 |
+| harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L1-contract-w00.md | 归档 | 生效 |
 | harness/state/role-rules.json | 治理 | 生效 |
 | harness/state/state.json | 治理 | 生效 |
 | harness/state/state.md | 治理 | 生效 |
@@ -329,19 +336,21 @@
 
 ```mermaid
 flowchart TD
-    MAIN["主线 mainline"] --> PSM["project-state-machine<br/>feature · 已合并<br/>2026-10-22 至 2026-10-28"]
+    MAIN["主线 mainline"] --> PROJECT_STATE_MACHINE["project-state-machine<br/>feature · 合并<br/>2026-10-22 至 2026-10-28"]
+    MAIN["主线 mainline"] --> STATE_SQLITE["state-sqlite<br/>feature · 活跃<br/>2026-11-01 至 …"]
 ```
 
 | id | 类型 | 标题 | 状态 | 起止 | 链接 |
 |---|---|---|---|---|---|
-| project-state-machine | feature | 项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028) | 合并 | 2026-10-22 至 2026-10-28 | [设计套](../design/project-state-machine/) · [问卷归档](../questionnaires/archive/project-state-machine/) · TODO 块 · feature_list F053–F059 |
+| project-state-machine | feature | 项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028) | 合并 | 2026-10-22 至 2026-10-28 | [设计套](../design/project-state-machine/) · [问卷](harness/questionnaires/archive/project-state-machine/) · [ADR-0027](../adr/0027-unified-state-model-projection-oneway.md)、[ADR-0028](../adr/0028-project-state-skill-family-tenth.md) |
+| state-sqlite | feature | 状态机 SQLite 查询投影(只读派生·按项目规模可选采用) | 活跃 | 2026-11-01 至 — | [设计套](../design/state-sqlite/) · [问卷](harness/questionnaires/) · [ADR-0029](../adr/0029-sqlite-write-medium-trust-anchor.md) |
 
-注:fork 2026-10-22 → merge 2026-10-28(六门全绿收口);全轨迹与死亡快照说明见 state.json 树节点 note。
+注:project-state-machine:fork 2026-10-22 → merge 2026-10-28(六门全绿收口);state-sqlite:fork 2026-11-01(L0 过闸 + L1 定稿待闸门,ADR-0029 accepted;问卷归档 [archive/state-sqlite/](../questionnaires/archive/state-sqlite/))。全轨迹与死亡快照说明见 state.json 树节点 note。
 
 ## 宿主能力档案(host)
 
 | 宿主 | hooks | subagent | skill | 证据 |
 |---|---|---|---|---|
-| zcode(当前) | 文档七事件 / **runner 已生效**(2026-11-01 复验:10-29 起 Stop/PreToolUse 真实触发;10-28 实测「未生效」被宿主更新取代);无 SessionEnd、SubagentStop | ✅ | ✅ | [p0-hooks-evidence.md](../design/project-state-machine/p0-hooks-evidence.md) |
-| claude-code | 事件集超集(含 SessionEnd/SubagentStop 等);runner 在用 | ✅ | ✅ | 同上(第 2 节) |
-| 未知宿主 | 全降级:DoD 三问承载(L1 降级矩阵) | — | — | L1 契约 |
+| zcode <br/> | {'events_documented': ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PermissionRequest', 'PostToolUse', 'PostToolUseFailure', 'Stop'], 'runner': '已生效(2026-11-01 复验:10-29 15:10 起 /tmp/zcode-stop-hook.log 出现真实 Stop 触发记录,11-01 09:36 起 PreToolUse 亦触发——宿主更新后 runner 上线;10-28 P0 实测「未生效」结论已被新事实取代)', 'has_SessionEnd': False, 'has_SubagentStop': False} | True | True | harness/design/project-state-machine/p0-hooks-evidence.md |
+| claude-code | {'events': '超集(含 SessionEnd/SubagentStop/Notification/PreCompact 等,2026-10-28 官方文档核对)', 'runner': '在用(用户全局 settings.json 现配 Notification/PermissionRequest)'} | True | True | harness/design/project-state-machine/p0-hooks-evidence.md |
+| unknown | — | — | — | — |

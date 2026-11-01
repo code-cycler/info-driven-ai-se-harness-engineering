@@ -42,6 +42,7 @@
 - **只有文章**:讲得清道理,但没有可直接运行的执行体——知其然,不知怎么跑;
 - **只有框架**:跑得起来,但不告诉你为什么这样设计——能跑,但不知边界在哪。
 - **外部参照**:Anthropic 最新《[AI-Native SDLC Playbook](https://claude.com/blog/the-ai-native-sdlc-playbook)》与本方法论在「人写意图、AI 跑中间、机器可验证、全程留痕」上同构(行业级双向收敛),但面向团队、串行面试式、默认多放权——本方法论面向个人、批量问卷式、默认少放权且放的可审计。
+- **同类比对**(2026-11-01):一轮系统性外部比对(GitHub Spec Kit / BMAD-METHOD / SuperClaude / Anthropic Playbook / AWS Kiro / Memory Bank 家族)确认行业已在「spec 先行 + Markdown 工件 + 人守关卡 + 版本化留痕」上收敛;批量问卷交互、grill 对抗压测环节、放权最小化与审计化为本项目独有物(报告全文见 [harness/design/landscape-audit_v1.md](harness/design/landscape-audit_v1.md))。
 
 本仓库是 **方法论 + 可直接运行的 skill 执行体** 一体化——文章讲为什么,skill 让你能直接跑。(此差异化定位待市场验证,见 [OD-6](docs/OPEN-DECISIONS.md)。)
 

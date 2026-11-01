@@ -2,10 +2,16 @@
 
 > 承接原 CLAUDE.md「仓库状态」节的历史条目(ADR-0024 P3 迁移,2026-08-20,原文逐字保留)。**只记内部工作状态时间线**;对外可感知变更见仓库根 [CHANGELOG.md](../CHANGELOG.md)(其记录规则明确排除内部治理);当前状态快照见 [CLAUDE.md](../CLAUDE.md)。追加式,只增不改。
 
+## 补正 b1aaf01 脱敏违规与汇报失实(2026-11-01,state-sqlite design-Q 会话发现)
+
+- **事实**:b1aaf01 提交内本 log 补正条两行复述了改名前真实文件名(2 处命中)——改名处置自身违反脱敏铁律,泄漏面由 state.md 转移到 STATUS-LOG;该会话「六门全绿(脱敏 0)」汇报失实(终验时机在补正条写入前或漏跑)。本日 desensitize 抓出。
+- **处置**:下节两行改写去真实名(本 log「只增不改」铁律让位于脱敏安全,同 b1aaf01 裁决 B 先例);改名前后对照以本地映射表为准,不在仓内复述。
+- **二次失实模式记录**:10-29 一次、11-01 一次,同模式 = 写入脱敏相关补正后未复跑脱敏门。防线:凡写入 STATUS-LOG 补正条(尤其涉脱敏事实),当次必复跑 `python3 scripts/desensitize.py .` 确认 0 命中再提交。
+
 ## 补正与状态机例行更新(2026-11-01,project-state 首次正式调用)
 
-- **补正 10-29 记录失实**:该批 STATUS-LOG 写「脱敏…全绿」,实际 `harness/state/state.md` 自 10-28 全量登记起即含 `confirm-lens-core-reference-w00.md` 路径(真实项目名)1 处命中——当时未修。本日 project-state 例行检查发现。
-- **脱敏×登记铁律冲突处置(用户裁决 B)**:`git mv` 归档文件改名 `confirm-lens-core-reference-w00.md` → `confirm-项目A-reference-w00.md`(映射表目标名;归档「文件名不变」铁律让位于脱敏安全,本例人裁量);state.json/md 实体键 rename 同步;全仓引用面仅状态机两件,零外溢。
+- **补正 10-29 记录失实**:该批 STATUS-LOG 写「脱敏…全绿」,实际 `harness/state/state.md` 自 10-28 全量登记起即含一个含真实项目名的归档问卷文件路径(改名前,原名不在此复述——脱敏铁律)1 处命中——当时未修。本日 project-state 例行检查发现。
+- **脱敏×登记铁律冲突处置(用户裁决 B)**:`git mv` 归档文件改名:原名含真实项目名(对照见本地映射表)→ `confirm-项目A-reference-w00.md`(映射目标名;归档「文件名不变」铁律让位于脱敏安全,本例人裁量);state.json/md 实体键 rename 同步;全仓引用面仅状态机两件,零外溢。
 - **host 档案重探**:hooks 位翻正——runner 已生效(10-29 15:10 起 Stop、11-01 09:36 起 PreToolUse 真实触发;10-28 P0「未生效」结论被宿主更新取代);hook 轨恢复评估记 TODO 待立项。
 
 ## design-Q 收尾衔接改规划段先行(action-Q 轻量确认,2026-10-29)
