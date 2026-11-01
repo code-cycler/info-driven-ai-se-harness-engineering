@@ -235,12 +235,18 @@ def infer_role(root: Path, path: str) -> str | None:
 
 
 def is_excluded(root: Path, path: str) -> bool:
-    """排除规则(F069):命中 = 永不登记(batch-scan 跳过 + register 拒绝)。
-    waste/ 前缀先例——退役区登记会使状态机自身只增(ADR-0031 分层语义的机械防线)。"""
+    """排除规则(F069):首条命中规则带 exclude=true = 永不登记(batch-scan 跳过 + register 拒绝)。
+    与 infer_role 同一顺序优先级——exact 豁免条目(如 waste/waste.log 台账自身)先命中即不排除。"""
     rules = json.loads((root / "harness/state/role-rules.json").read_text(encoding="utf-8"))["rules"]
     for r in rules:
-        if r.get("exclude") and r["match"] == "prefix" and path.startswith(r["path"]):
-            return True
+        if r["match"] == "exact":
+            if r["path"] == path:
+                return bool(r.get("exclude"))
+        elif r["match"] == "prefix":
+            if path.startswith(r["path"]):
+                return bool(r.get("exclude"))
+        elif r["match"] == "default":
+            return bool(r.get("exclude"))
     return False
 
 

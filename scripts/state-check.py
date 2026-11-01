@@ -18,6 +18,13 @@
      db 全表语义(经导出器重建)vs 主档 state.json 逐层比对——分叉(手编未回流 / db 未投影 /
      崩溃窗口)即阻断;db 缺失 = 提醒引导 init,.gitignore 已声明 state.db(= 项目采用 db 轨)
      后缺失升阻断;db 损坏/user_version 不匹配 = 阻断(恢复:init 重建)
+  ⑥ 退役实体 ↔ 退役台账一致【阻断】(destructive-update F070,ADR-0031 语义的机械防线;
+     条文 = L1 契约二,waste.log 格式 = 契约三,# 注释行跳过、无 tier 存量条目历史豁免):
+     (⇒) lifecycle=已退役 的实体 ⇒ waste.log 必有匹配条目(实体路径以条目 path(旧路径)
+     或 dest(waste/ 落位)前缀匹配——覆盖「实体键 = waste/ 新路径」存量形态);
+     (⇐) tier∈{hard,purge} 条目 ⇒ 双锚:条目 path 实体(若登记)必已退役 + dest 下实体
+     (若登记,台账 waste.log 自身除外)必已退役;purge 条目 rollback 必为哨值
+     "none(不可回退,脱敏级)"
 
 EXIT 码:0 = 全过;1 = 仅提醒级发现;2 = 有阻断级发现。
 check-only:只报告,绝不修改文件。
@@ -25,7 +32,7 @@ check-only:只报告,绝不修改文件。
 用法:
   python3 scripts/state-check.py [--verbose] [--changes f1,f2] [repo根]
   python3 scripts/state-check.py --help        # 断言清单自述
-  python3 scripts/state-check.py --selftest    # 内建正反用例(T1–T10)
+  python3 scripts/state-check.py --selftest    # 内建正反用例(①–⑥ 每断言 ≥1 正 ≥1 反)
 """
 import json
 import re
@@ -303,6 +310,69 @@ def assert5(repo: Path, state: dict) -> tuple:
     return blocking, remind
 
 
+# ── 断言⑥ 退役实体 ↔ 退役台账一致(F070;waste.log JSON 行台账,# 注释行跳过) ──
+
+PURGE_ROLLBACK_SENTINEL = "none(不可回退,脱敏级)"
+
+
+def _load_waste_log(repo: Path) -> list:
+    """解析 waste/waste.log(每行一 JSON 对象;# 注释行与空行跳过)。文件缺失 = 空表(软遗忘不强制台账)。"""
+    wl = repo / "waste" / "waste.log"
+    if not wl.is_file():
+        return []
+    entries = []
+    for ln, line in enumerate(wl.read_text(encoding="utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        try:
+            entries.append(json.loads(line))
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"waste.log 第 {ln} 行非 JSON:{exc}——台账格式见 destructive-update L1 契约三")
+    return entries
+
+
+def _waste_entry_matches(entry: dict, entity_path: str) -> bool:
+    """实体路径 vs 台账条目锚:旧路径 path 或 waste/ 落位 dest 的前缀匹配(空值不匹配)。"""
+    for k in ("path", "dest"):
+        v = str(entry.get(k, "") or "")
+        if v and entity_path.startswith(v):
+            return True
+    return False
+
+
+def assert6(repo: Path, state: dict) -> tuple:
+    blocking = []
+    entries = _load_waste_log(repo)
+    ents = state["entities"]
+    # (⇒) lifecycle=已退役 ⇒ 台账有匹配条目(锚 = 实体旧路径;path 或 dest 前缀匹配)
+    for p in sorted(p for p, e in ents.items() if e.get("lifecycle") == "已退役"):
+        if not any(_waste_entry_matches(en, p) for en in entries):
+            blocking.append(f"[⑥] 实体 {p} 已退役但 waste.log 无匹配条目(锚 = 旧路径 path / 落位 dest)"
+                            "——台账补录或恢复 lifecycle(条文 = destructive-update L1 契约二)")
+    # (⇐) tier∈{hard,purge} 条目 ⇒ 双锚 + purge 哨值(无 tier 存量条目历史豁免,不校验)
+    for en in entries:
+        if en.get("tier") not in ("hard", "purge"):
+            continue
+        path, dest = str(en.get("path", "")), str(en.get("dest", ""))
+        if en.get("tier") == "purge" and en.get("rollback") != PURGE_ROLLBACK_SENTINEL:
+            blocking.append(f"[⑥] purge 条目 {path} rollback 必为哨值 {PURGE_ROLLBACK_SENTINEL!r}"
+                            f"(实际 {en.get('rollback')!r})——purge 无回退,字段语义 = 显式声明")
+        if path:
+            for pp in sorted(ents):
+                if pp.startswith(path) and ents[pp].get("lifecycle") != "已退役":
+                    blocking.append(f"[⑥] 台账 {path}(tier={en.get('tier')})下实体 {pp} lifecycle="
+                                    f"{ents[pp].get('lifecycle')}(应已退役)")
+        if dest:
+            for dp in sorted(ents):
+                if dp == "waste/waste.log" or not dp.startswith(dest):
+                    continue  # 台账自身非退役对象(F070 裁定)
+                if ents[dp].get("lifecycle") != "已退役":
+                    blocking.append(f"[⑥] 台账 dest {dest} 下实体 {dp} lifecycle="
+                                    f"{ents[dp].get('lifecycle')}(应已退役)")
+    return blocking, []
+
+
 def run_all(repo: Path, changes=None, verbose=False, quiet=False) -> int:
     state = load_state(repo)
     b1, r1 = assert1(repo, state)
@@ -310,7 +380,8 @@ def run_all(repo: Path, changes=None, verbose=False, quiet=False) -> int:
     r3, n3 = assert3(repo, state, changes)
     b4, r4 = assert4(repo, state)
     b5, r5 = assert5(repo, state)
-    blocking, remind, notes = b1 + b4 + b5, r1 + r2 + r3 + r4 + r5, n3
+    b6, r6 = assert6(repo, state)
+    blocking, remind, notes = b1 + b4 + b5 + b6, r1 + r2 + r3 + r4 + r5 + r6, n3
     if not quiet:
         print(f"状态机断言:实体 {len(state['entities'])} / 树节点 {len(state['tree']['nodes'])} / 主线 {state['tree']['mainline']}")
         for line in blocking:
@@ -334,7 +405,7 @@ def selftest() -> int:
     results = []
 
     def mk_fixture(entities_extra=None, tree_node=None, fl_features=None, todo_fence=None, claude_fence=None,
-                   count_texts=None, init_db=False, diverge_db=False, gitignore_db=False):
+                   count_texts=None, init_db=False, diverge_db=False, gitignore_db=False, waste_log=None):
         root = Path(tempfile.mkdtemp(prefix="psm-selftest-"))
         st = root / "harness" / "state"
         st.mkdir(parents=True)
@@ -366,6 +437,10 @@ def selftest() -> int:
         (root / "CLAUDE.md").write_text(claude_fence if claude_fence is not None else good_fence, encoding="utf-8")
         if gitignore_db:
             (root / ".gitignore").write_text("state.db\nstate.db-wal\nstate.db-shm\n", encoding="utf-8")
+        if waste_log is not None:
+            wdir = root / "waste"
+            wdir.mkdir(parents=True, exist_ok=True)
+            (wdir / "waste.log").write_text(waste_log, encoding="utf-8")
         if init_db or diverge_db:
             import subprocess
             r = subprocess.run([sys.executable, str(Path(__file__).parent / "state-db.py"),
@@ -410,6 +485,20 @@ def selftest() -> int:
     run_case("⑤反:db 直改未投影 → 阻断", 2, **{**base, "init_db": True, "diverge_db": True})
     run_case("⑤反:db 缺失但 .gitignore 已声明 → 阻断", 2, **{**base, "gitignore_db": True})
     run_case("⑤基线:db 缺失且未采用 → 提醒", 1, **base)
+    # ⑥(F070):retired_ents = waste/ 新路径键实体(grill 存量形态);wl_hard = 六字段 hard 条目
+    retired_ents = {**ents, "waste/skills/g/SKILL.md": {"role": "代码", "lifecycle": "已退役"}}
+    wl_hard = ('{"ts":"2026-11-02","path":"skills/g/","dest":"waste/skills/g/","tier":"hard",'
+               '"reason":"T","rollback":"waste/skills/g/ 找回","by":"user-decision"}')
+    run_case("⑥正:已退役实体 ↔ hard 条目双锚匹配(⑤叠加提醒)", 1,
+             entities_extra=retired_ents, waste_log=wl_hard)
+    run_case("⑥反:已退役实体无台账条目 → 阻断", 2, entities_extra=retired_ents)
+    run_case("⑥反:purge 条目 rollback 非哨值 → 阻断", 2, entities_extra=retired_ents,
+             waste_log=wl_hard.replace('"tier":"hard"', '"tier":"purge"'))
+    run_case("⑥反:hard 条目 path 实体在但生效(双锚 ⇐)→ 阻断", 2, **base,
+             waste_log=wl_hard.replace("skills/g/", "skills/s1/").replace("waste/skills/g/", "waste/skills/s1/"))
+    run_case("⑥豁免:无 tier 存量条目不做 ⇐ 校验(⑤叠加提醒)", 1, **base,
+             waste_log='{"ts":"2026-08-19","path":"skills/s1/","dest":"waste/skills/s1/",'
+                      '"reason":"T 五字段历史形态","by":"user-decision"}')
 
     ok = all(r[3] for r in results)
     print(f"\n自测 {len(results)} 用例: {'全绿 ✓' if ok else '存在失败 ✗'}")

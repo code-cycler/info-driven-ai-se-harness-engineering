@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **348** 个(时点 = 2026-11-02T01:25:25+08:00)
-- role 分布:归档 114 / 设计套 77 / 代码 63 / 治理 38 / 镜像 21 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
+- 实体 **349** 个(时点 = 2026-11-02T01:31:51+08:00)
+- role 分布:归档 114 / 设计套 77 / 代码 63 / 治理 39 / 镜像 21 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
 - 状态树:节点 4,主线指针 = `destructive-update`(活跃);活跃:destructive-update/state-sqlite;前链 host-bootstrap/project-state-machine 已合并
 
 ## 实体状态表
@@ -359,7 +359,8 @@
 | skills/retro-questionnaire/docs/questionnaires/archive/hld-w01.md | 代码 | 生效 |
 | skills/retro-questionnaire/docs/questionnaires/archive/vision-w01.md | 代码 | 生效 |
 | skills/retro-questionnaire/docs/questionnaires/archive/vision-w02.md | 代码 | 生效 |
-| waste/skills/grill/SKILL.md | 归档 | 已收口 |
+| waste/skills/grill/SKILL.md | 归档 | 已退役 |
+| waste/waste.log | 治理 | 生效 |
 
 ## 演进状态树
 

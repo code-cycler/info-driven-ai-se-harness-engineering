@@ -41,6 +41,11 @@
       "role": "核心状态"
     },
     {
+      "match": "exact",
+      "path": "waste/waste.log",
+      "role": "治理"
+    },
+    {
       "match": "prefix",
       "path": "harness/questionnaires/archive/",
       "role": "归档"
@@ -115,6 +120,6 @@
     "L2 P1 第 3 条原文目录映射全量在列;P1 自举补充四条(harness/adr/、harness/state/、docs/CONTEXT.md、docs/OPEN-DECISIONS.md → 治理)——治理资产语义明确,防其落入「其他」默认;不认同可改",
     "L2 原文「*archive*」按实际目录形态实现为 harness/questionnaires/archive/ 前缀;出现其他归档区时在此追加前缀规则",
     "根状态五件(TODO / CHANGELOG / STATUS-LOG / PROJECT-OVERVIEW / .claude/feature_list.json)exact 匹配 → 核心状态(L1 投影首期写入两处与三处读侧断言的锚点实体)",
-    "exclude 规则(2026-11-02 F069):命中 = 永不登记(batch-scan 跳过 + register 拒绝),非「登记为某 role」——waste/ 是退役区,登记会使状态机自身只增(ADR-0031 分层语义的机械防线);存量 waste/ 实体(2026-08-19 grill 先例两条)保留不动,lifecycle 由断言⑥存量迁移条款处置"
+    "exclude 规则(2026-11-02 F069):首条命中带 exclude=true = 永不登记(batch-scan 跳过 + register 拒绝),非「登记为某 role」——waste/ 是退役区,登记会使状态机自身只增(ADR-0031 分层语义的机械防线);exact 豁免条目(waste/waste.log → 治理)先命中即登记:台账自身是活治理载体非退役对象;存量 waste/ 实体(2026-08-19 grill 先例两条)保留不动,lifecycle 由断言⑥存量迁移条款处置"
   ]
 }

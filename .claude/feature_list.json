@@ -1033,10 +1033,10 @@
         "role-rules.json 增 waste/ 前缀排除规则(batch-scan 不登记 waste/ 下新文件;存量已登记实体由 F070 迁移)",
         "验证:grep「退役治理」HARNESS-RULES 命中 + grep「体检节」RETRO-SKELETONS 命中 + skills-sync-check.py 0 违规 + 脱敏 0"
       ],
-      "passes": false,
-      "last_tested": null,
+      "passes": true,
+      "last_tested": "2026-11-02T02:05:00+08:00",
       "created_at": "2026-11-02T00:00:00+08:00",
-      "notes": "依赖链头;canonical 不涉(纯规则文档);与 host-bootstrap 重叠文件(skills 双侧)按并行协调单文件串行(grill Q7)"
+      "notes": "DoD 全绿:grep×2 + sync-check 0(三宿主四侧哈希全等)+ 脱敏 0 + state-check exit 0(348 实体)+ is_excluded 六断言 + batch-scan 幂等 + register waste/ 双拒绝 exit 2;顺修 state-sqlite 漏项 state-db.py 补登记"
     },
     {
       "id": "F070",
@@ -1047,10 +1047,10 @@
         "内建自测:负例注入(伪造缺台账的已退役实体 → exit 2;伪造 purge 条目 rollback 非 none → exit 2)——自测用例入脚本 T 系列",
         "验证:python3 scripts/state-check.py --verbose 显示断言⑥过 + 存量实体 state.json 核对已退役 + 全体断言回归 exit≤1 + state-sqlite 会话联动注记(断言集涉其 F062 规划段,挂其 TODO)"
       ],
-      "passes": false,
-      "last_tested": null,
+      "passes": true,
+      "last_tested": "2026-11-02T02:30:00+08:00",
       "created_at": "2026-11-02T00:00:00+08:00",
-      "notes": "依赖 F069(六字段格式先落);实脚本功能,可全脚本化验证;state-sqlite 联动 = 告知其会话断言⑥已进 state-check(其 F062 断言⑤对接)"
+      "notes": "DoD 全绿:selftest 19/19(⑥×5)+ 真仓 exit 0(⑥ 激活态)+ 存量迁移 grill 实体已退役 + waste.log 补登记 349 实体;顺修 exclude 误伤活台账(is_excluded 首条命中语义 + exact 豁免)"
     },
     {
       "id": "F071",
