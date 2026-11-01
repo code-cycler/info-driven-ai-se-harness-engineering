@@ -1,9 +1,25 @@
 ================================================================================
-SESSION: host-bootstrap 规划段会话(grill 收口批补提交 + F065–F068 反推落盘)
-时间: 2026-11-02T00:22:32+08:00(按 long-running §5.1 从落盘文件重建上下文)
+SESSION: host-bootstrap 规划段 + 实现期会话(F065–F068 单会话全链,停点裁决 = 本会话继续)
+时间: 2026-11-02(起点 00:22;实现段追加于规划段之上)
 ================================================================================
 
-## 完成的任务
+## 实现期段(F065–F068,2026-11-02 追加)
+
+### 完成的任务
+- F065 本体五件(7be32ff):SKILL(零产品名 grep 0)/矩阵三种子/模板三初态/DESIGN D1–D16/CHANGELOG;实体 ×6;并行批先 re-import 再登记(F064 覆盖事故模式规避)
+- F066 矩阵驱动 N 锚(d80f2a0):--anchors > 矩阵 verified(unverified 跳过 stderr 注记)> 回退双路径;容错三档实测;回归 = stdout 与基准字节一致 diff×5;铁律 8 N 化(CLAUDE 两处 + HARNESS-RULES 一行,双全局侧同步;形态分工与触发类名刻意保持);doctor-harness CHANGELOG 留痕
+- F067 联动批(eddaa3c,16 文件):两锚分发→sync 即 0;计数 10→11 living 清零(实际面 = 快照七处超集,含 philosophy/methodology/state.json status_line);第 11 卡片/速查表两行(顺修 project-state 缺位)/协作图节点/§3.3.1 路由行;CONTEXT 五词条(四新增 + 棕地销注);en 六镜像盖章(顺修 en/README 存量 9 漂移);TODO 适配条收口
+- F068 双宿主 dogfood(5d96c2f):ZCode 棕地(判据 2/3,差距 G1/G4 补齐,G2 grill 残留记录归人)+ Codex 现实棕地降级(原计划绿地)——真实路径实测修正 ~/.agents→~/.codex(unverified 价值实证,人确认升 verified)+ 补齐 8→11 + 预装 8 目录版本漂移覆盖同步(G5,两分语义)+ 三入口 hb 注入(面板四问全 ★)+ 产物三件 + OD-2 触发②首命中补注;L0 验收五条核验表(①部分达成如实注记);树 merge + 治理收口四件
+### Git 提交
+ef34f25(grill 收口补提交,解除 state-sqlite F064 阻塞)→ 6c5aa35(规划段)→ 7be32ff → d80f2a0 → eddaa3c → 5d96c2f
+### 遗留(归属明确)
+G2 ~/.zcode/skills/grill 退役残留(归人/退役台账机制)/ en/docs/OPEN-DECISIONS 全量重译 + 3 未登记文件(归 destructive-update 会话,含本批 OD-2 注)/ state-sqlite F064 治理收口(阻塞已解除待其续)/ 绿地七步全链(留待真实新环境,DESIGN 复验项)
+### 下一步计划
+- host-bootstrap 全链收口(feature_list F065–F068 全 passes);主线在 destructive-update 会话
+
+## 规划段(00:22,原文保留于下)
+
+### 完成的任务
 - 恢复动作:上一会话 grill 收口批 8 文件未提交(压缩前未及落定,恰为并行 state-sqlite F064 治理收口的在案阻塞)——state-check/脱敏双绿后提交 ef34f25,阻塞解除
 - 规划段:从 L2 四阶段反推 feature_list F065–F068(F065 本体五件 → F066 sync-check 矩阵驱动 N 锚 → F067 双侧同步+家族 10→11 联动批 → F068 双宿主 dogfood+治理收口);F 编号顺延自 state-sqlite F060–F064(设计期预排的 F060–F063 作废)
 - 树映射回填:host-bootstrap 节点 links.feature_list = F065–F068;meta.next/status_line 更新(state-sqlite 段按其 F064 notes 事实修正为「治理收口待续·阻塞已解除」)
