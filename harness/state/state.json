@@ -5,7 +5,7 @@
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "state-sqlite design-Q 收口(收尾面板四裁决:单线程/dogfood 随实现内建(回 OD-34)/grill-Q 压测接受/压测后接 long-running 规划段)→ 当前:grill-Q 压测 L0/L1(8 维)→ 压测毕接 long-running 规划段(从 L1 反推 feature_list,不写代码);候选主线挂起:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
+    "next": "host-bootstrap L1-contract W00 作答(模块边界/种子矩阵 schema/标记区格式/探测对接/sync-check 多锚/选型+被否决项/ADR-0030 识别)→ W01 → L1 层闸门 → L2-build;并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;候选主线挂起:失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
     "status_line": "方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill 设计期(feature,design-Q L0,2026-11-01 fork 自 state-sqlite,双活——state-sqlite L1 层闸门已过待收尾面板,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
@@ -458,6 +458,10 @@
       "role": "设计套",
       "lifecycle": "生效"
     },
+    "harness/design/host-bootstrap/L0-vision-host-bootstrap.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
     "harness/design/human-project-view/L0-vision-human-project-view.md": {
       "role": "设计套",
       "lifecycle": "生效"
@@ -751,6 +755,10 @@
       "role": "归档",
       "lifecycle": "生效"
     },
+    "harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w01.md": {
+      "role": "归档",
+      "lifecycle": "生效"
+    },
     "harness/questionnaires/archive/howtospeak/grill-howtospeak-w01.md": {
       "role": "归档",
       "lifecycle": "已收口"
@@ -1019,8 +1027,12 @@
       "role": "归档",
       "lifecycle": "生效"
     },
-    "harness/questionnaires/feature-host-bootstrap-L0-vision-w01.md": {
+    "harness/questionnaires/feature-host-bootstrap-L1-contract-w00.md": {
       "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/questionnaires/grill-state-sqlite-w01.md": {
+      "role": "问卷",
       "lifecycle": "生效"
     },
     "harness/state/role-rules.json": {
@@ -1307,10 +1319,10 @@
         "started": "2026-11-01",
         "links": {
           "design": "harness/design/host-bootstrap/",
-          "questionnaires": "harness/questionnaires/",
+          "questionnaires": "harness/questionnaires/archive/host-bootstrap/",
           "todo": "TODO.md(host-bootstrap 块)"
         },
-        "note": "fork 2026-11-01 自 state-sqlite(未合并,双活并存);主线指针切至 host-bootstrap(语义判断 = 用户本会话发起为当前焦点,state-sqlite 会话恢复时可切回);来源 = TODO 适配条立项位 + landscape-audit_v1 同类比对;design-Q L0 进行中(W00 毕,W01 待作答)"
+        "note": "fork 2026-11-01 自 state-sqlite(双活,指针语义判断);design-Q L0 定稿 + 层闸门通过(2026-11-01:无补充;五信号②③⑤命中,人拍板加 L2 三层全链);当前 L1-contract W00 待作答"
       },
       {
         "id": "project-state-machine",

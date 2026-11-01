@@ -6,7 +6,7 @@
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
 <!-- 自声明:生成于 2026-11-01T11:20:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill 设计期(feature,design-Q L0,2026-11-01 fork 自 state-sqlite,双活——state-sqlite L1 层闸门已过待收尾面板,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:state-sqlite design-Q 收口(收尾面板四裁决:单线程/dogfood 随实现内建(回 OD-34)/grill-Q 压测接受/压测后接 long-running 规划段)→ 当前:grill-Q 压测 L0/L1(8 维)→ 压测毕接 long-running 规划段(从 L1 反推 feature_list,不写代码);候选主线挂起:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+- 下一步:host-bootstrap L1-contract W00 作答(模块边界/种子矩阵 schema/标记区格式/探测对接/sync-check 多锚/选型+被否决项/ADR-0030 识别)→ W01 → L1 层闸门 → L2-build;并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;候选主线挂起:失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -37,8 +37,9 @@
 > 来源:用户发起(基于 landscape-audit_v1 同类比对调研 + 下方适配实据条;点名工具 zcode / claude code / codex / dsh / pi / hermes)。入口闸门 + 定模已确认(2026-11-01):范围 = **三合一**(移植·宿主能力适配 + 落装·skills 分发与入口文档 + 引导·使用指引);工具名单 = AI 先调研公开工具(快照已入 [W00 出题依据](harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w00.md):codex 机制较全,dsh / pi / hermes 未确认项显式标注);层数 = L0+L1 默认 + L2 五信号拍板,多文件;slug = host-bootstrap(对齐 project-state「宿主」术语)。W00 处理毕(17/18 采纳;#3 触发词转 W01——补充声明:绿地/棕地双模式 + **主受众 = 新采纳本方法论的用户**)。
 
 - [x] **L0 W00 作答 + 处理毕**(2026-11-01:17/18 采纳,单向门气质 2 条均显式确认;补充声明两层处置 → W01-Q1/Q3;未验证假设台账 3 项在档) → 核验:✅ W00 归档 + 处理报告在档;L0 文件定稿随 W01 毕
-- [ ] **L0 W01 作答 + 处理**(四题:模式分流与触发词 / 落装粒度默认 / 受众×指引形态 / 体检差距基准) → 核验:L0 七节定稿 + ⏳ 清零
-- [ ] **L0 层闸门(五信号拍板 L2 与否)→ L1-contract** → 核验:L1 六必含 + 能力探测接口对接契约(project-state 抽象二次确认,见下方适配条核验义务)
+- [x] **L0 W01 作答 + 处理毕**(2026-11-01:4/4 全采 ★推荐,零逃生舱——Q1 绿地/棕地双模式·探测自动判别 / Q2 粒度三档·启动问人 / Q3 指引双档一体·按受众裁剪 / Q4 体检基准 = main HEAD 可指定) → 核验:✅ [L0-vision-host-bootstrap.md](harness/design/host-bootstrap/L0-vision-host-bootstrap.md) 七节定稿 + ⏳ 清零 + W00/W01 全归档
+- [x] **L0 层闸门通过 → 加 L2 三层全链**(2026-11-01:无补充;五信号②③⑤命中,人拍板加 L2——sync-check 代码改造需回归 DoD + 双宿主 dogfood 天然分阶段) → 核验:✅ 裁决记录入树 note
+- [ ] **L1-contract W00 作答 + 处理**(15 要点:skill 五件形态 / 四件套边界 / 矩阵 schema(json)/ 未知宿主协议 / sync-check 多锚接口 / hb 标记区格式 / 探测对接契约 / 选型+被否决 / 产物落点 / 最小切片名单 / 七步流程 / 升级提醒 / ADR-0030 / i18n 义务) → 核验:L1 六必含全覆盖 + ADR-0030(或归属修订)裁决
 
 ### 🟣 project-state-machine:项目状态机(design-Q L0 进行中,2026-10-22)
 
