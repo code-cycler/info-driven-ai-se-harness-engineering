@@ -1,7 +1,35 @@
 ================================================================================
-SESSION: project-state-machine 实现期会话 01(F053–F059 / P0–P6 全链单会话收官——hooks 实测 + 自举 + 四断言 + 投影 + 五件集成 + 本体入库 + dogfood 收口)
-时间: 2026-10-28T19:50:00+08:00(原 19:05 条目被本条覆盖式更新,见下)
+SESSION: state-sqlite 实现期会话 02(F060 / P0 骨架与 bootstrap——压缩后恢复,DDL 反推 + state-db.py init)
+时间: 2026-11-01T14:35:00+08:00(会话经 /compact,按 long-running §5.1 从落盘文件重建上下文)
 ================================================================================
+
+## 完成的任务
+- 启动检查:git 干净(4fa5b17)→ feature_list F060–F064 全 false → state-check exit 0(328);随即发现并行会话 host-bootstrap 活动中(state.json 改未提交:登记 grill-host-bootstrap-w01.md,328→329)——F060 全部 DoD 验证改在 /tmp 隔离副本跑(--repo-root 参数),真仓 state.db 延迟至 F063(.gitignore 落位)后 init,零干扰并行会话、工作树不脏
+- F060 实现(scripts/state-db.py,约 290 行):
+  ①「数据定 schema」反推(R1)落地:启动即扫 state.json 四顶层字段集/枚举/键序——抓出 L1 示例三处现实差异:entities/tree 实为 dict 复合结构非数组(导出组装按实际形态)、profiles 键序非字典序 → host_profiles 增 ord 列承载(反推差异 1)、现主档无尾换行 → 导出器不加 '\n'(反推差异 2,L1 导出协议文字与现实不符,逐字节同构优先)
+  ② DDL 四表(枚举封闭集 = 机械断言本体)+ WAL + busy_timeout=5000 + user_version=1(不匹配拒绝静默打开)
+  ③ 导出器:R2 键序模板(meta 7 键语义序/entities 按码点序/nodes 按 id/host_profiles 按 ord)+ schema_version int 特判(唯一非字符串 meta 值,免类型漂移)
+  ④ init:建库导入+首导出逐字节比对(不一致不覆盖主档,exit 5)+ last_export_hash(sha256 前 12 位)+ 二跑 no-op + 未导出事务拒绝 exit 1 + 主档 JSON 损坏干净拒绝(T4b 实测抓出 traceback 裸崩后补的防御)
+- DoD 五用例全绿(/tmp):T1 往返幂等(字节一致+主档零改动)/ T2 no-op / T3 未导出事务拒绝 / T4 合法手编拒绝且不覆盖 + T4b 损坏干净拒绝 / T5 WAL+版本+CHECK 四枚举(非法 role/lifecycle/type/status)+PK 全部机械拒绝+meta 11 键
+
+## 修改的文件
+- scripts/state-db.py: 新建(DDL 反推+导出器+init;F061 增写路径,F062 增 query/断言⑤)
+- .claude/feature_list.json: F060 passes:true + 反推两差异与实测结论入 notes
+- .claude/claude-progress.txt: 本条
+
+## Git 提交
+- 本批:feat(state-sqlite): F060 骨架与 bootstrap——DDL 反推+state-db.py init,DoD 五用例绿
+
+## 遇到的问题
+- 首版导出器按 L1 字面 "+ '\n'" 尾换行 → T1 首跑即字节不一致(StopIteration 暴露差异在尾部:长度不同)——实测主档 0 尾换行,「与现手工格式逐字节同构」优先于 L1 文字,修导出器;留痕 F063 规格修订面同步修 L1 文字
+- T4b:破坏性手编(非法 JSON)令 init traceback 裸崩——补 try/except 干净拒绝+git checkout 恢复指引
+- scripts/state-db.py 尚未登记 entities(断言③过渡态提醒):并行会话占状态机区未提交,F061 开工时对齐+登记,不在他方未提交窗口抢写
+
+## 下一步计划
+- F061/P1 写路径:register/update/retire/batch-scan(exit 2/3 语义+悬空引用应用层校验)+ role 推断引擎(role-rules.json exact 前置+prefix 首条命中)+ 导出三件套(state.json+state.md 重生成+两处 psm 围栏,时间戳=generated_at 单源)+ re-import(hash 拒绝窗口 exit 6);DoD=幻觉注入三条拒绝+写后三重派生物一致;开工先查并行会话 state.json 是否已提交,再对齐+登记 scripts/state-db.py
+
+================================================================================
+
 
 ## 完成的任务
 - F053/P0 全链收口:三轮触发判定 + 回合内排查(插件 hooks.json 均为空对象 → runner 自动启用条件不成立)→ 实测结论 = ZCode 桌面版当前版本 configuration-file hooks 未生效(三重证据)→ step6 回退执行(hook 轨降级主线承载、SessionStart 断言改宿主条件性、L1 契约不返工、实配留位即插复验);台账①②双销,F053 passes:true
