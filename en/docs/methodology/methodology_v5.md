@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/methodology/methodology_v5.md
-zh-hash: d90c046801a8
+zh-hash: 26700cbdaf0e
 ---
 [中文](../../../docs/methodology/methodology_v5.md) · **English**
 
@@ -158,7 +158,9 @@ flowchart TB
     D --> E["✅ Verify<br>grill-Q stress test / dogfood / tests / review"]
     E --> F["💾 Sediment<br>commit + sync docs + retro"]
     F --> G["🔍 Trace back<br>Git history / retired-file archive / archived questionnaires"]
+    G --> H["♻ Retire / decay<br>soft-forgetting folding / hard-forgetting retirement (waste/ ledger trail)"]
     G -.->|new requirements| A
+    H -.->|"misjudged rollback (ledger rollback drill)"| G
 ```
 
 Every stage's information must have a place on disk, ensuring:
@@ -171,7 +173,7 @@ Every stage's information must have a place on disk, ensuring:
 
 - **Batch questionnaires** (design-Q/grill-Q/retro-Q): changing the "one question, one answer" flow into "multi-wave offline answering"; the questionnaire file itself is the sedimented decision record, traceable after archiving.
 - **Dogfood feedback**: gaps found by self-verifying the product are immediately fed back into the spec — a "verify → structure" feedback loop.
-- **Archive by moving, never delete**: processed questionnaires move into archive/ with unchanged filenames; information is never lost.
+- **Archive by moving, never delete — and carriers may retire** (2026-11-02 [ADR-0031](../../../harness/adr/0031-iron3-information-loss-layering.md) layering): processed questionnaires move into archive/ with unchanged filenames — **decisions and rationale are never lost**; the information carriers themselves may be downgraded, folded, or retired per the per-object strategy (`waste/` + retirement-ledger trail; hard forgetting requires explicit human adjudication — AI never executes it autonomously). Verbatim answers belong to the non-destructible list and are never hard-forgotten.
 
 ---
 

@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/methodology/philosophy_v7.md
-zh-hash: 0e1775c3c983
+zh-hash: cc86fc52ab60
 ---
 [中文](../../../docs/methodology/philosophy_v7.md) · **English**
 
@@ -237,7 +237,7 @@ The de-blackboxing countermeasure is **not new mechanisms** but consolidating th
 
 This table proves status layering, not downstream effect. Minimal evidence must trace back to original sources, reproducible commands / outputs, human-review / play-through records, or processing reports; units without evidence stay "unverified".
 
-- **delegation-log** (delegate decision traces) + **ADR / CONTEXT / OPEN-DECISIONS** (decision records) + **archived questionnaires, move-only** (process traceability) + **code review by humans** (pr-review's "AI never approves"; the concrete tool or skill is wired at the practice layer — this repo currently has no same-named active skill) + **dogfood traces** (process records) + **desensitization gate / harness-check** (pre-release validation) + **retro** (post-hoc organizational learning) + **long-running traces** (claude-progress cross-session records + feature_list's "passes true only after E2E passes").
+- **delegation-log** (delegate decision traces) + **ADR / CONTEXT / OPEN-DECISIONS** (decision records) + **archived questionnaires, move-only** (process traceability; 2026-11-02 [ADR-0031](../../../harness/adr/0031-iron3-information-loss-layering.md) layered note: decisions and rationale are never lost, carriers themselves may be downgraded / folded / retired per the per-object strategy, with the waste/ ledger trail) + **code review by humans** (pr-review's "AI never approves"; the concrete tool or skill is wired at the practice layer — this repo currently has no same-named active skill) + **dogfood traces** (process records) + **desensitization gate / harness-check** (pre-release validation) + **retro** (post-hoc organizational learning) + **long-running traces** (claude-progress cross-session records + feature_list's "passes true only after E2E passes").
 
 This instrument set makes the **basis and results** of AI decisions "auditable, traceable, recoverable" — but §4.1's L1 (the reasoning chain) remains opaque: what traces record is the AI's **self-reported** reasons, not its actual reasoning process. **The black box is checked, not fully opened.**
 

@@ -1,9 +1,9 @@
 ---
 name: retro-questionnaire
-description: Batch-questionnaire retrospective for projects / stages. Generates a Markdown retrospective questionnaire per the methodology's four sections (what went well / problems and cause hypotheses / architecture deviations / lessons learned) + Action Items; after the user answers offline, results land in the host project's docs/retro/<topic>_vN.md and TODO.md, and used questionnaires are archived. Proactively proposed after a stage's DoD verification; can also be manually triggered anytime (record promptly, like memory). Triggers: stage retrospective, project retrospective, "retro this", "do a retro", retro, DoD verification passed. Use when a development stage or project is done and a structured retrospective questionnaire should be generated, answered, and sedimented.
+description: Batch-questionnaire retrospective for projects / stages. Generates a Markdown retrospective questionnaire per the methodology's four sections (what went well / problems and cause hypotheses / architecture deviations / lessons learned) + a harness health-check section + Action Items; after the user answers offline, results land in the host project's docs/retro/<topic>_vN.md and TODO.md, and used questionnaires are archived. Proactively proposed after a stage's DoD verification; can also be manually triggered anytime (record promptly, like memory). Triggers: stage retrospective, project retrospective, "retro this", "do a retro", retro, DoD verification passed. Use when a development stage or project is done and a structured retrospective questionnaire should be generated, answered, and sedimented.
 lang: en
 en-source: skills/retro-questionnaire/SKILL.md
-zh-hash: 5a36b6e2621a
+zh-hash: c8ff532829c6
 ---
 
 [中文](../../../skills/retro-questionnaire/SKILL.md) · **English**
@@ -46,10 +46,10 @@ Turn retrospectives from "relying on self-discipline" into "triggered, structure
   3. **Gather more information**: extra facts found while reading (unrecorded problems, deviations, leftovers) go into the questionnaire's question grounds as well;
   4. **Save information promptly**: evidence and findings are written into the questionnaire / retro document immediately, not batched until processing time.
 
-2. **Generate the retro questionnaire**: pose questions per [RETRO-SKELETONS.md](../../../skills/retro-questionnaire/RETRO-SKELETONS.md), format per [QUESTIONNAIRE-FORMAT.md](../../../skills/retro-questionnaire/QUESTIONNAIRE-FORMAT.md), written to the host project's `harness/questionnaires/retro-<topic>-w<NN>.md`. When this wave has ≤ 3 questions, generate no file; ask directly with AskUserQuestion (small-wave threshold). **Harness file layering: see HARNESS-RULES.md** (doctor-harness is the normative authority; not inlined here).
+2. **Generate the retro questionnaire**: pose questions per [RETRO-SKELETONS.md](../../../skills/retro-questionnaire/RETRO-SKELETONS.md), format per [QUESTIONNAIRE-FORMAT.md](../../../skills/retro-questionnaire/QUESTIONNAIRE-FORMAT.md), written to the host project's `harness/questionnaires/retro-<topic>-w<NN>.md`. When this wave has ≤ 3 questions, generate no file; ask directly with AskUserQuestion (small-wave threshold). **Harness file layering: see HARNESS-RULES.md** (doctor-harness is the normative authority; not inlined here). Harness health-check data = objective statistics gathered at question time (scale numbers never from memory); when the host has no harness area, skip the whole section — never fabricate.
 3. **User answers**: file editing as the primary path; verbal quick-answers are transcribed verbatim into the questionnaire file. Do not parse until the user announces "done answering".
 4. **Process and land** (per [PROCESSING-RULES.md](../../../skills/retro-questionnaire/PROCESSING-RULES.md)):
-   - Retro document: host project `docs/retro/<topic>_vN.md` (_vN increments; final/new/copy forbidden), structure = four sections + Action Items
+   - Retro document: host project `docs/retro/<topic>_vN.md` (_vN increments; final/new/copy forbidden), structure = four sections + harness health-check section (when a harness area exists) + Action Items
    - Action items → host project `TODO.md` (problem → action → verification timing); projects with project-state enabled also register this wave's products (retro doc + TODO changes + questionnaire archive, 2026-10-28 P4 integration)
    - Processing report (in conversation)
    - Questionnaire archived to `harness/questionnaires/archive/`, with the processing report in full appended at the tail
@@ -60,7 +60,7 @@ Turn retrospectives from "relying on self-discipline" into "triggered, structure
 
 <supporting-info>
 
-- Retro skeleton template (four sections + Action Items): [RETRO-SKELETONS.md](../../../skills/retro-questionnaire/RETRO-SKELETONS.md)
+- Retro skeleton template (four sections + harness health-check section + Action Items): [RETRO-SKELETONS.md](../../../skills/retro-questionnaire/RETRO-SKELETONS.md)
 - Engine copies (drift must be declared): [QUESTIONNAIRE-FORMAT.md](../../../skills/retro-questionnaire/QUESTIONNAIRE-FORMAT.md), [PROCESSING-RULES.md](../../../skills/retro-questionnaire/PROCESSING-RULES.md)
 - This skill's design documents (project side only): the project repository's skills/retro-questionnaire/docs/ (VISION / hld_v1), decision index DESIGN.md
 

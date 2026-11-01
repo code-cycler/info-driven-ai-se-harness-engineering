@@ -1063,10 +1063,10 @@
         "canonical 审查通道:修订草案人审 + 用户批准(记录留档——批处理报告或 TODO 核验行);版本内修订不升版(CONTEXT 升版判据,默认)",
         "验证:grep「退役/衰减」methodology_v5 §二 + grep「决策与理由永不丢」CLAUDE.md + CONTEXT 成对词条互指在位 + i18n-check.py 0 违规(en 四镜像)+ 脱敏 0 + 与 host-bootstrap 重叠文件(CLAUDE/CONTEXT)单文件串行协调记录在案"
       ],
-      "passes": false,
-      "last_tested": null,
+      "passes": true,
+      "last_tested": "2026-11-02T03:00:00+08:00",
       "created_at": "2026-11-02T00:00:00+08:00",
-      "notes": "⚠ canonical 审查通道必走(人审+用户批准);独立于 F069/F070 但试点(F073)依赖本条;en 同批防 i18n 漂移"
+      "notes": "canonical 审查通道已走(用户三裁决 2026-11-02:全部批准/保留回退虚线/照用三译名);四件落盘 + en 五件回译 stamp;i18n 剩 1 = OPEN-DECISIONS 既有遗留归 F074;台账③前置重验:哲学联动句位置修正为 §4.4"
     },
     {
       "id": "F072",
