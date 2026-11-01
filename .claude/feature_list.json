@@ -887,6 +887,78 @@
       "notes": "P6 完成(2026-10-28):自举验收演示 7 项全过(设计套 5/ADR 2/问卷 6/TODO 块/树 fork→merge 轨迹/312 实体全量/映射);OD-30/31 两侧回写已收口(被 project-state-machine 吸收,ADR-0027 链接),OD-29 保持 open(第⑤条在位);audit 计数段迁移删除(断言②转准:状态机 10 = 表述 10,state-check exit 0 全绿);治理收尾四件(CHANGELOG 中英双落 + STATUS-LOG + skill CHANGELOG P5 已建 + PROJECT-OVERVIEW 首次从状态机取数重生成);终验六门全绿",
       "created_at": "2026-10-22T00:00:00+08:00",
       "last_tested": "2026-10-28T23:10:00+08:00"
+    },
+    {
+      "id": "F060",
+      "name": "P0 骨架与 bootstrap——DDL 反推 + state-db.py init(L1 模块表/接口契约 R1)",
+      "steps": [
+        "DDL 反推脚本:扫描 harness/state/state.json 全字段集生成/校验四表 DDL(host_profiles=JSON 列式,tree_nodes 含 merged_into,meta 含 last_export_hash)——L1 示例 DDL 与反推不一致时以反推为准并留痕",
+        "scripts/state-db.py 骨架:WAL + busy_timeout=5000 + PRAGMA user_version=1 + CHECK 枚举(10 role/4 lifecycle/4 status/3 type)",
+        "init 子命令:从现 state.json 一次性建库导入(约 328 实体)+ 首次导出;库已存在且一致 = no-op 成功;有未导出事务 = 拒绝(exit 1)",
+        "DoD:init 后导出的 state.json 与原文件字节一致(往返幂等 bootstrap 侧,grill 原型已预演通过,实现复验)"
+      ],
+      "passes": false,
+      "notes": "规划段产物(2026-11-01,从 L1-contract 反推);依赖:无(首项)",
+      "created_at": "2026-11-01T12:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F061",
+      "name": "P1 写路径——CRUD 全原语 + role 推断引擎 + 导出三件套(L1 接口契约 R4/R9)",
+      "steps": [
+        "register/update/retire/batch-scan 四写子命令:exit 2=约束拒绝(PK/CHECK)/3=不存在;悬空引用应用层校验(设计套目录存在/feature id 在 feature_list)",
+        "role 推断引擎:读 harness/state/role-rules.json(exact 前置+prefix,首条命中;顺序=优先级),register 缺省推断",
+        "导出三件套(写后必投影):写事务 COMMIT→rename state.json + 重生成 state.md + 刷 TODO/CLAUDE 两处 psm 围栏(时间戳=generated_at 单源)+ 更新 last_export_hash(SHA-256 前 12 位)",
+        "re-import:json 全量覆盖 db(容忍键序);db 有未导出事务(hash 不匹配)拒绝并升人(exit 6)",
+        "DoD:幻觉注入演示三条(非法 lifecycle/重复路径/悬空引用各一条拒绝实证,验收①);任一写操作后三重派生物(state.json/state.md/围栏)一致"
+      ],
+      "passes": false,
+      "notes": "依赖 F060;本 feature 信任锚核心",
+      "created_at": "2026-11-01T12:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F062",
+      "name": "P2 查询与断言⑤——query --sql 只读 + state-check 扩展(L1 接口契约)",
+      "steps": [
+        "query 子命令:PRAGMA query_only=ON 只读连接直连 state.db,仅 SELECT(exit 4=非 SELECT/语法错),结果表格输出",
+        "state-check.py 断言⑤:db 全表 vs state.json 语义比对(阻断);db 缺失=提醒引导 init(首次)/既存后缺失升阻断",
+        "DoD:三类查询场景(role+lifecycle 过滤/GROUP BY 聚合/大库扫描)与 JSON 直读一致性比对同结果(验收③);手造 db/json 分叉被断言⑤检出"
+      ],
+      "passes": false,
+      "notes": "依赖 F061",
+      "created_at": "2026-11-01T12:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F063",
+      "name": "P3 规格修订面——SKILL.md+en / HARNESS-RULES / .gitignore(L1 模块表)",
+      "steps": [
+        "skills/project-state/SKILL.md 中等增量:主档结构节双轨存储两三行(db 受约束写介质/state.json 机械导出主档)+ CRUD 节五原语改述经 db + query --sql + re-import 行 + 断言节加⑤ + 投影协议节注记围栏刷新由 export 承担;en 回译同批(frontmatter 三字段)",
+        "双侧同步(项目侧/全局侧 symlink)+ skills/project-state/CHANGELOG 条目",
+        "HARNESS-RULES §六 harness/state/ 类目改述(state.db=写介质非派生物,gitignore 理由=可重建+二进制不进 git)+ doctor-harness CHANGELOG;双侧同步",
+        ".gitignore 追加 state.db/state.db-wal/state.db-shm",
+        "DoD:sync-check 0 违规;i18n-check 0 违规(--stamp 刷新)"
+      ],
+      "passes": false,
+      "notes": "依赖 F061(规格描述须与实现一致);不涉 canonical",
+      "created_at": "2026-11-01T12:00:00+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F064",
+      "name": "P4 验收六条全量 demo + 治理收口(L0 验收;dogfood 随实现内建)",
+      "steps": [
+        "验收②往返幂等全链:导出→导入→再导出字节一致",
+        "验收⑥崩溃注入:写事务中途 kill 进程→重启断言⑤检出分叉→init 重建或 re-import 恢复一致(三步脚本可验)",
+        "验收④主档零改动回归:查询/导出过程 state.json diff 为空;验收⑤六门全绿(脱敏 0/sync 0/i18n 0/harness 0/audit/state-check 0 阻断)",
+        "dogfood(随实现内建,收尾面板裁决):本 feature 收口即以 state-db.py 管理状态机自身状态,首个真实使用会话结果回 OD-34",
+        "治理收尾固定项:TODO state-sqlite 块勾销 + CHANGELOG(对外可感知:query --sql/写路径变化)中英双落 + STATUS-LOG + 状态机树节点 merge(F060–F064)+ feature_ids_in 回填"
+      ],
+      "passes": false,
+      "notes": "依赖 F060–F063 全毕;终验批",
+      "created_at": "2026-11-01T12:00:00+08:00",
+      "last_tested": null
     }
   ]
 }

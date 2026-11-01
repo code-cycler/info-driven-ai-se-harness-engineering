@@ -5,7 +5,7 @@
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "host-bootstrap L2 层闸门 + design-Q 收尾面板(三问:多线程 / grill-Q 压测(三层+ADR-0030) / long-running 规划段衔接(从 L2 四阶段反推 feature_list);dogfood 问免 = P3 内建)→ 实现期 P0 本体编写起步;并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
+    "next": "host-bootstrap grill-Q 压测设计套(8 维:矩阵 schema 完备性/hb 围栏冲突/降级矩阵边界/多锚改造回归风险等;对象 = L0/L1/L2+ADR-0030)→ 压测毕接 long-running 规划段(单线程;从 L2 四阶段反推 feature_list,不写实现代码,规划完停点问衔接);并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
     "status_line": "方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill 设计期(feature,design-Q L0,2026-11-01 fork 自 state-sqlite,双活——state-sqlite L1 层闸门已过待收尾面板,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
@@ -1341,7 +1341,7 @@
             "harness/adr/0030-host-bootstrap-skill-family-eleventh.md"
           ]
         },
-        "note": "fork 2026-11-01 自 state-sqlite(双活);三层全链定稿:L0(17/18+W01 4/4)+ L1(15/15,ADR-0030)+ L2(14/14,四阶段 P0-P3)——design-Q 三层收口,待 L2 层闸门 + 收尾面板(三问:多线程/grill-Q/long-running 规划段;dogfood 问免=P3 内建)"
+        "note": "fork 2026-11-01 自 state-sqlite(双活);design-Q 三层全链收口(2026-11-01:L0 17/18+W01 4/4 / L1 15/15+ADR-0030 / L2 14/14 四阶段 P0-P3);收尾面板四裁决 = L2 闸门过 + 单线程串行 + grill-Q 压测接受(三层+ADR-0030) + 压测后接 long-running 规划段(feature_list 从 L2 反推;dogfood 问免 = P3 内建)"
       },
       {
         "id": "project-state-machine",
@@ -1375,9 +1375,10 @@
           "todo": "TODO.md(state-sqlite 块)",
           "adr": [
             "harness/adr/0029-sqlite-write-medium-trust-anchor.md"
-          ]
+          ],
+          "feature_list": "F060–F064"
         },
-        "note": "fork 2026-11-01(design-Q 启动;用户发起「升级项目状态机为基于 sqlite 的数据库,可选功能」;入口闸门确认:定位 = 只读查询投影(ADR-0027 单向化延伸)、「可选」= 按项目规模分级、L0+L1 两层多文件;环境实测毕 python 3.12.9 + sqlite3 3.54.0);W00 处理毕(11/16 采纳,5 转 W01;补充声明引出信任架构方向重定向——用机械断言对抗 AI 幻觉);W01 全 C 定案(写介质信任锚/全原语经 db+re-import/断言⑤/验收五条/中等增量/风险四条/ADR-0029 四方+回退预案);L0 定稿+OD-34 挂观察;L0 层闸门通过(2026-11-01:无补充 + 维持 L0+L1 不加 L2)→ L1-contract 启动;L1-W00 15/15 采纳单波收口;四表自洽性修正(三表丢 host 违 L0 验收②,上层契约优先);L1 定稿 + ADR-0029 accepted;待 L1 层闸门 + 收尾面板;L1 层闸门通过 + 四表修正人追认(2026-11-01 11:15,协议 2 层间裁决复核闭环);design-Q 收口(收尾面板四裁决:单线程/dogfood 内建/grill-Q 压测/压测后规划段);grill-Q 压测收口(10/10 全 B,R1–R9 修订回灌 L0/L1/ADR-0029:DDL 反推/键序模板/COMMIT→rename+分叉弱化/写后必投影三件套/last_export_hash/第五方否决项/同工作树并发警告/崩溃注入验收/role 推断引擎)"
+        "note": "fork 2026-11-01(design-Q 启动;用户发起「升级项目状态机为基于 sqlite 的数据库,可选功能」;入口闸门确认:定位 = 只读查询投影(ADR-0027 单向化延伸)、「可选」= 按项目规模分级、L0+L1 两层多文件;环境实测毕 python 3.12.9 + sqlite3 3.54.0);W00 处理毕(11/16 采纳,5 转 W01;补充声明引出信任架构方向重定向——用机械断言对抗 AI 幻觉);W01 全 C 定案(写介质信任锚/全原语经 db+re-import/断言⑤/验收五条/中等增量/风险四条/ADR-0029 四方+回退预案);L0 定稿+OD-34 挂观察;L0 层闸门通过(2026-11-01:无补充 + 维持 L0+L1 不加 L2)→ L1-contract 启动;L1-W00 15/15 采纳单波收口;四表自洽性修正(三表丢 host 违 L0 验收②,上层契约优先);L1 定稿 + ADR-0029 accepted;待 L1 层闸门 + 收尾面板;L1 层闸门通过 + 四表修正人追认(2026-11-01 11:15,协议 2 层间裁决复核闭环);design-Q 收口(收尾面板四裁决:单线程/dogfood 内建/grill-Q 压测/压测后规划段);grill-Q 压测收口(10/10 全 B,R1–R9 修订回灌 L0/L1/ADR-0029:DDL 反推/键序模板/COMMIT→rename+分叉弱化/写后必投影三件套/last_export_hash/第五方否决项/同工作树并发警告/崩溃注入验收/role 推断引擎);long-running 规划段落盘:F060 骨架/bootstrap→F061 写路径+三件套→F062 查询+断言⑤→F063 规格修订面→F064 验收六条+收口(单线程串行,依赖链线性);实现停点待人裁决"
       }
     ]
   },

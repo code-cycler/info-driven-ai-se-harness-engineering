@@ -93,7 +93,7 @@ flowchart LR
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
 <!-- 自声明:生成于 2026-11-01T11:45:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill 设计期(feature,design-Q L0,2026-11-01 fork 自 state-sqlite,双活——state-sqlite L1 层闸门已过待收尾面板,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:host-bootstrap L2 层闸门 + design-Q 收尾面板(三问:多线程 / grill-Q 压测(三层+ADR-0030) / long-running 规划段衔接(从 L2 四阶段反推 feature_list);dogfood 问免 = P3 内建)→ 实现期 P0 本体编写起步;并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+- 下一步:host-bootstrap grill-Q 压测设计套(8 维:矩阵 schema 完备性/hb 围栏冲突/降级矩阵边界/多锚改造回归风险等;对象 = L0/L1/L2+ADR-0030)→ 压测毕接 long-running 规划段(单线程;从 L2 四阶段反推 feature_list,不写实现代码,规划完停点问衔接);并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。
