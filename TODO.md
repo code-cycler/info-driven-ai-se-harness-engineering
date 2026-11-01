@@ -4,9 +4,9 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T01:31:51+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;destructive-update 破坏式更新/可遗忘能力机制链收口 2026-11-02(F069–F072/F074:铁律 3 分层[ADR-0031]+断言⑥+退役治理节+体检节+索引修补;F073 试点延迟挂起待 b 级实锤,OD-29 收口条件改挂试点);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:F073 试点挂起待真实 b 级实锤(判定三级三条件全中+人显式裁决触发→独立小批:retire 首用+台账六字段首条+验证性找回演练+体检节首验+阈值校准→OD-29 收口);其余待办:state-sqlite F064 治理收口(阻塞已解除)/hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)
+<!-- 自声明:生成于 2026-11-02T02:02:10+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;state-sqlite SQLite 写介质信任锚全链收口 2026-11-02(F060–F064:DDL 反推+CRUD 受约束写入口机械拒幻觉+导出三件套+query --sql+断言⑤+真仓 init,L0 验收六条全达成,ADR-0029;state.json 唯一主档与三重契约全程保持);前链 destructive-update / host-bootstrap / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:OD-34 观察 state.db dogfood 有效性(重访触发四条:约束误拒连续 2 次/导出器缺陷/≥30 天查询零使用/维护成本超预期;树/meta 写无 db 原语 = 已知缺口,手编+re-import 通道承载,体验入 OD-34);其余待办:F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -39,9 +39,9 @@
 - [x] **state-sqlite 联动**(断言⑥已进 state-check 且全绿(F070,含 db 轨语义比对不涉——断言⑥只读 json 与台账);其 F062 断言⑤侧无冲突实证;retire 启用告知随 F073 挂起;本项目侧注记毕,其会话侧 TODO 已在 destructive-update F070 批时挂入) → 核验:L0 验收 8 ✓(联动条目挂双方在案)
 - [x] **host-bootstrap 并行协调**(双活期实现:其 F065–F068 先收口(9f97868)后本会话进 F069+;重叠文件 CLAUDE/CONTEXT/skills 三宿主零竞争——F071 修订批单会话执行,host-bootstrap 遗留 G2/en-OD 重译如实承接[en-OD 本批落,G2 归人];「先同步再实验」OD-24 全程未违) → 核验:✅ 修订批无同文件双批冲突
 
-### 🟣 state-sqlite:状态机 SQLite 查询投影(design-Q L0 进行中,2026-11-01)
+### 🟣 state-sqlite:状态机 SQLite 写介质信任锚(全链收口 2026-11-02:F060–F064 毕,L0 验收六条全达成,树已 merge)
 
-> 来源:用户发起「升级项目状态机为基于 sqlite 的数据库,相当于一个可选功能」。入口闸门已确认(2026-11-01):定位 = **只读查询投影**(第三派生载体,ADR-0027 单向化延伸,主档与三重契约不动)、「可选」= 按项目规模分级采用、L0+L1 两层多文件;环境实测毕(python 3.12.9 + sqlite3 3.54.0 最小程序跑通,建库/查询/二进制头实证)。W00(16 要点)已生成待作答。
+> 来源:用户发起「升级项目状态机为基于 sqlite 的数据库,相当于一个可选功能」。入口闸门已确认(2026-11-01):定位 = **只读查询投影**(第三派生载体,ADR-0027 单向化延伸,主档与三重契约不动)、「可选」= 按项目规模分级采用、L0+L1 两层多文件;环境实测毕(python 3.12.9 + sqlite3 3.54.0 最小程序跑通,建库/查询/二进制头实证)。全链完成:design-Q L0+L1 + grill-Q R1–R9 回灌 + long-running F060–F064(验收六条全达成);dogfood 有效性观察 = OD-34。
 
 - [x] **L0 W00 作答 + 处理毕**(2026-11-01:11/16 采纳;#2/#5/#10/#12/#13 转 W01;**补充声明引出方向重定向**——「用机械断言对抗 AI 幻觉」把 feature 从查询投影升格为信任架构;#4 条件项随 #2 留空激活:持久 `.db` 治理面成立) → 核验:✅ W00 归档 + 处理报告在档;L0 文件定稿随 W01 毕
 - [x] **L0 W01 作答 + 处理毕**(2026-11-01:7/7 全采 ★推荐,零逃生舱——Q1 写介质信任锚定案 / Q1.1 全原语经 db + re-import / Q2 断言⑤ + hook 轨联动 / Q3 验收五条 / Q4 中等增量 / Q5 风险四条 / Q6 ADR-0029 四方评估 + 回退预案) → 核验:✅ [L0-vision-state-sqlite.md](harness/design/state-sqlite/L0-vision-state-sqlite.md) 七节定稿 + OD-34 双侧挂入 + ADR-0029 识别毕(L1 收口)
@@ -50,6 +50,9 @@
 - [x] **design-Q 收尾面板四裁决**(2026-11-01):单线程(无 worktree)/ dogfood 随实现内建(首用即 dogfood,结果回 OD-34)/ **grill-Q 压测接受**(write→review 闭环)/ 压测后接 long-running **规划段**(从 L1 反推,规划完必停四选项) → 核验:✅ 裁决记录在案(本行 + 树 note)
 - [x] **grill-Q 压测 L0/L1 设计套**(2026-11-01:前置实测四项抓三处 DDL vs 现实缺口 + 跨域事务缺陷 + 投影缺口;W01 10 题 10/10 全采 ★,0 跑偏 0 逃生舱;**R1–R9 修订全部执行**(用户授权):DDL 反推/键序模板/COMMIT→rename+分叉弱化/写后必投影三件套/last_export_hash/ADR 第五方否决项/同工作树并发警告/崩溃注入验收第 6 条/role 推断引擎;Q9 = 暂不进 CONTEXT(ADR-0029 单点权威)) → 核验:✅ 问卷归档 + 三工件修订在案 + 六门回归
 - [x] **long-running 规划段落盘**(2026-11-01:F060 骨架/bootstrap(DDL 反推)→ F061 写路径(CRUD+role 推断+导出三件套+re-import)→ F062 查询+断言⑤ → F063 规格修订面(SKILL+en/HARNESS-RULES/.gitignore)→ F064 验收六条 demo+治理收口;单线程串行依赖链;树节点 feature_list 映射 F060–F064 回填,断言④过) → 核验:✅ feature_list 总 64 条 + 实现停点四选项待人裁决
+- [x] **F060–F062 实现毕**(2026-11-01 压缩后恢复会话,/tmp 隔离副本全程 DoD 零干扰并行双活):F060 DDL「数据定 schema」反推抓 L1 两现实差异(host_profiles ord 列承载非字典序 profiles 键序/现主档无尾换行——均回灌 L1 文字)+init 五用例(往返幂等字节一致);F061 CRUD 四原语+role 推断+悬空校验(投影前)+导出三件套+re-import——幻觉注入四条拒绝实证(非法 lifecycle·CHECK/重复路径·PK/幻觉文件路径·存在性加强/悬空引用·投影前),**意外实证 D6:json 截断损坏+db 在位→下一写操作投影自动重建,信任环双向闭合**;F062 query --sql(query_only+仅 SELECT)三类查询与 JSON 直读一致+断言⑤(语义比对复用导出器;db 缺失判据=.gitignore 的 state.db 行)+selftest 扩 14 用例 → 核验:✅ 各 feature DoD 全绿(1e0f585/7fcfc40/5bc7659)
+- [x] **F063 规格修订面+真仓 init 毕**(2026-11-01:SKILL.md 六处[主档结构双轨/CRUD 经 db/query --sql/re-import/断言⑤/投影三件套注记]+en 同批回译 stamp+双侧同步+project-state CHANGELOG;HARNESS-RULES §六类目改述[state.db=写介质非派生物]+doctor-harness CHANGELOG 双侧;**.gitignore 三行与真仓 init 同批落位**(顺序陷阱:先 ignore 后 init 的窗口 = 断言⑤「采用后缺失」阻断),329 实体往返幂等主档零改动) → 核验:✅ 六门绿(sync 0/i18n 0/脱敏 0/harness 0/audit 0/state 提醒③仅 state-db.py 未登记过渡态)(c91df68)
+- [x] **F064 验收六条 demo+治理收口毕**(2026-11-02 阻塞解除[并行双活会话全部落定]后续段:验收②全链往返幂等/⑥崩溃注入双场景[事务中真 SIGKILL→WAL 回滚不分叉=安全侧;COMMIT 后→断言⑤检出→export 恢复,三步脚本可验]/④主档零改动/⑤六门/①③ F061/F062 引证;**export 覆盖事故回灌真 no-op 修复**(三件产物内容全同=零写入,合 L1 字面);CHANGELOG 中英双落+STATUS-LOG;治理收口走 **手编→re-import 通道 = 树/meta 写缺口 dogfood 首用**(断言⑤/① 复验 exit 0);scripts/state-db.py 登记由 destructive-update F069 批顺修;树节点 merge + meta 更新 + 问卷 links 指归档路径) → 核验:✅ F064 passes:true + 六门终验 + 双活协调素材(不抢写策略/断言⑤约束双方)回 OD-34(b7c86f5+本批)
 
 ### 🟣 host-bootstrap:类 Claude 工具适配·环境落地引导 skill(全链收口 2026-11-02:F065–F068 毕 + 双宿主 dogfood,树已 merge)
 

@@ -166,7 +166,24 @@ SESSION: state-sqlite 实现期会话 02(F060+F061 / P0 骨架与 P1 写路径�
 - 树/meta 写无 db 原语(L1 八子命令封闭):收口状态机更新将走手编+re-import 通道(铁律保留的兜底),体验观察记 OD-34
 
 ### Git 提交(F064 前段)
-- (本批)feat(harness) state-sqlite F064 验收六条达成+project 真 no-op 修复(治理收口待并行会话落定)
+- b7c86f5: feat(harness) state-sqlite F064 验收六条达成+project 真 no-op 修复
+
+## F064 收口段(2026-11-02 02:10,阻塞解除后)
+
+### 完成的任务
+- 阻塞解除确认:并行双活会话全部落定(host-bootstrap F065–F068 + destructive-update F069–F074 均已提交,工作树干净);期间 destructive-update 会话顺修 scripts/state-db.py 登记(348→349 实体)并独立采用 re-import 通道——dogfood 素材
+- 治理收口走手编→re-import 通道(树/meta 写缺口的 dogfood 首用):手编 state.json(树节点 merge+ended=2026-11-02+note 追加+问卷 links 指归档路径+meta 三键[status_line 收口叙事/next 更新含 OD-34 观察/generated_at])→ re-import 全量回流(349 实体)→ 三件套自动对齐 → 断言⑤①复验 exit 0
+- TODO state-sqlite 块收口(标题[进行中→全链收口]+来源段过时句修正+实现期三勾销条目[F060–F062/F063/F064 各含核验]);F064 passes:true——F060–F064 全 passes,feature 终态
+- STATUS-LOG 收口条(脱敏复验);skill 计数不变(11,state-db = project-state 增强)
+
+### 修改的文件
+- harness/state/{state.json(手编+导出器重排),state.md(重生成)} + TODO.md(围栏[投影]+块收口) + CLAUDE.md(围栏[投影]) + .claude/{feature_list.json(F064 true),claude-progress.txt(本段)} + harness/STATUS-LOG.md
+
+### Git 提交(F064 收口)
+- (本批)feat(harness): state-sqlite F064 治理收口——F060–F064 全 passes,feature 全链终态
+
+### 下一步(会话收尾)
+- 六门终验+提交;long-running 会话结束检查清单(治理收尾固定项四件全落:TODO 勾销/CHANGELOG 双落/STATUS-LOG/状态机同步[树 merge+登记在案])
 
 ### 下一步(收口续)
 - 并行会话状态机区落定后:手编 state.json(state-sqlite 树节点→合并+note 追加+meta status_line/next 更新)→ re-import 回流(树/meta 写通道 dogfood)→ 投影三件套自动对齐 → TODO state-sqlite 块勾销 → scripts/state-db.py register 登记 → F064 passes:true → 状态机提交(提交即锚点)

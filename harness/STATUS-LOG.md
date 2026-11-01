@@ -10,6 +10,10 @@
 
 > 承接原 CLAUDE.md「仓库状态」节的历史条目(ADR-0024 P3 迁移,2026-08-20,原文逐字保留)。**只记内部工作状态时间线**;对外可感知变更见仓库根 [CHANGELOG.md](../CHANGELOG.md)(其记录规则明确排除内部治理);当前状态快照见 [CLAUDE.md](../CLAUDE.md)。追加式,只增不改。
 
+## state-sqlite F064 治理收口·全链终态(2026-11-02)
+
+并行双活会话(host-bootstrap/destructive-update)全部落定、阻塞解除后完成 F064 收口段:治理收口状态机更新走**手编→re-import 通道**(树/meta 写无 db 原语的缺口 dogfood 首用——树节点 merge+meta 三键经手编 json 全量回流 db,三件套自动对齐,断言⑤①复验 exit 0);TODO state-sqlite 块勾销;F064 passes:true,F060–F064 全 passes,state-sqlite feature 全链终态(design-Q→grill-Q→规划段→实现五 feature,跨三个自然日两个上下文窗口)。dogfood 素材回 OD-34:①双活协调三场景(不抢写策略/export 覆盖事故→真 no-op 修复/断言⑤对双会话的约束)②re-import 通道被 destructive-update 会话独立采用(「状态机键迁移走手编→re-import 通道」)③树/meta 写通道体验(本批)。skill 计数不变(11;state-db 是 project-state 增强,非新 skill)。
+
 ## state-sqlite 实现期 F060–F063 全链 + F064 验收六条达成(2026-11-01,压缩后恢复单会话)
 
 按 long-running §5.1 从落盘文件重建(压缩后实现停点裁决执行),F060–F063 全 passes、F064 验收六条全达成:/tmp 隔离副本全程 DoD(零干扰并行 host-bootstrap 会话),真仓 init(329 实体,往返幂等字节一致,主档零改动)。F060:DDL「数据定 schema」反推抓 L1 两现实差异(host_profiles 增 ord 列承载 profiles 非字典序;现主档无尾换行,L1 导出协议文字以反推为准修正)+init 五用例。F061:CRUD 四原语+role 推断+悬空校验(投影前)+导出三件套+re-import,幻觉注入四条拒绝实证(验收①),**意外实证 D6:json 截断损坏+db 在位→下一写操作投影自动重建——信任环双向闭合**。F062:query --sql(query_only+仅 SELECT)三类查询与 JSON 直读一致(验收③)+断言⑤(语义比对复用导出器;db 缺失判据=.gitignore 的 state.db 行,与 F063 同批落位防「采用后缺失」窗口阻断)+selftest 扩 14 用例。F063:SKILL.md 六处+en 回译+双侧同步+HARNESS-RULES §六改述+CHANGELOG×2+.gitignore 三行+真仓 init(与 .gitignore 同批,顺序陷阱处置)。F064:验收②全链幂等/⑥崩溃注入双场景(事务中 SIGKILL→WAL 回滚不分叉;COMMIT 后→断言⑤检出→export 恢复)/④主档零改动/⑤六门。**事故留痕**:验收④顺手 export 把并行会话 state.md 未提交手写叙述覆盖为机械模板(信息源在 json 未损,实质无损;state.md 自 F061 起语义=全文机械生成)——回灌 project() 真 no-op 修复(三件产物内容全同=零写入,堵「顺手覆盖」类事故)。已知缺口:树组/meta 写无 db 原语(L1 八子命令封闭)——dogfood 收口走手编+re-import 通道并回 OD-34 观察;F064 治理收口段(树 merge/TODO 勾销/scripts/state-db.py 登记/围栏刷新)待并行会话状态机区未提交改动落定(混文件无法分组提交,不替它提交半成品)。提交链:1e0f585→7fcfc40→5bc7659→c91df68(+本批)。

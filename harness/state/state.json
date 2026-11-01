@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-11-02T01:31:51+08:00",
+    "generated_at": "2026-11-02T02:02:10+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "F073 试点挂起待真实 b 级实锤(判定三级三条件全中+人显式裁决触发→独立小批:retire 首用+台账六字段首条+验证性找回演练+体检节首验+阈值校准→OD-29 收口);其余待办:state-sqlite F064 治理收口(阻塞已解除)/hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)",
-    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;destructive-update 破坏式更新/可遗忘能力机制链收口 2026-11-02(F069–F072/F074:铁律 3 分层[ADR-0031]+断言⑥+退役治理节+体检节+索引修补;F073 试点延迟挂起待 b 级实锤,OD-29 收口条件改挂试点);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
+    "next": "OD-34 观察 state.db dogfood 有效性(重访触发四条:约束误拒连续 2 次/导出器缺陷/≥30 天查询零使用/维护成本超预期;树/meta 写无 db 原语 = 已知缺口,手编+re-import 通道承载,体验入 OD-34);其余待办:F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)",
+    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;state-sqlite SQLite 写介质信任锚全链收口 2026-11-02(F060–F064:DDL 反推+CRUD 受约束写入口机械拒幻觉+导出三件套+query --sql+断言⑤+真仓 init,L0 验收六条全达成,ADR-0029;state.json 唯一主档与三重契约全程保持);前链 destructive-update / host-bootstrap / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
@@ -1472,18 +1472,19 @@
         "id": "state-sqlite",
         "type": "feature",
         "title": "状态机 SQLite 查询投影(只读派生·按项目规模可选采用)",
-        "status": "活跃",
+        "status": "合并",
         "started": "2026-11-01",
+        "ended": "2026-11-02",
         "links": {
           "design": "harness/design/state-sqlite/",
-          "questionnaires": "harness/questionnaires/",
+          "questionnaires": "harness/questionnaires/archive/state-sqlite/",
           "todo": "TODO.md(state-sqlite 块)",
           "adr": [
             "harness/adr/0029-sqlite-write-medium-trust-anchor.md"
           ],
           "feature_list": "F060–F064"
         },
-        "note": "fork 2026-11-01(design-Q 启动;用户发起「升级项目状态机为基于 sqlite 的数据库,可选功能」;入口闸门确认:定位 = 只读查询投影(ADR-0027 单向化延伸)、「可选」= 按项目规模分级、L0+L1 两层多文件;环境实测毕 python 3.12.9 + sqlite3 3.54.0);W00 处理毕(11/16 采纳,5 转 W01;补充声明引出信任架构方向重定向——用机械断言对抗 AI 幻觉);W01 全 C 定案(写介质信任锚/全原语经 db+re-import/断言⑤/验收五条/中等增量/风险四条/ADR-0029 四方+回退预案);L0 定稿+OD-34 挂观察;L0 层闸门通过(2026-11-01:无补充 + 维持 L0+L1 不加 L2)→ L1-contract 启动;L1-W00 15/15 采纳单波收口;四表自洽性修正(三表丢 host 违 L0 验收②,上层契约优先);L1 定稿 + ADR-0029 accepted;待 L1 层闸门 + 收尾面板;L1 层闸门通过 + 四表修正人追认(2026-11-01 11:15,协议 2 层间裁决复核闭环);design-Q 收口(收尾面板四裁决:单线程/dogfood 内建/grill-Q 压测/压测后规划段);grill-Q 压测收口(10/10 全 B,R1–R9 修订回灌 L0/L1/ADR-0029:DDL 反推/键序模板/COMMIT→rename+分叉弱化/写后必投影三件套/last_export_hash/第五方否决项/同工作树并发警告/崩溃注入验收/role 推断引擎);long-running 规划段落盘:F060 骨架/bootstrap→F061 写路径+三件套→F062 查询+断言⑤→F063 规格修订面→F064 验收六条+收口(单线程串行,依赖链线性);实现停点待人裁决"
+        "note": "fork 2026-11-01(design-Q 启动;用户发起「升级项目状态机为基于 sqlite 的数据库,可选功能」;入口闸门确认:定位 = 只读查询投影(ADR-0027 单向化延伸)、「可选」= 按项目规模分级、L0+L1 两层多文件;环境实测毕 python 3.12.9 + sqlite3 3.54.0);W00 处理毕(11/16 采纳,5 转 W01;补充声明引出信任架构方向重定向——用机械断言对抗 AI 幻觉);W01 全 C 定案(写介质信任锚/全原语经 db+re-import/断言⑤/验收五条/中等增量/风险四条/ADR-0029 四方+回退预案);L0 定稿+OD-34 挂观察;L0 层闸门通过(2026-11-01:无补充 + 维持 L0+L1 不加 L2)→ L1-contract 启动;L1-W00 15/15 采纳单波收口;四表自洽性修正(三表丢 host 违 L0 验收②,上层契约优先);L1 定稿 + ADR-0029 accepted;待 L1 层闸门 + 收尾面板;L1 层闸门通过 + 四表修正人追认(2026-11-01 11:15,协议 2 层间裁决复核闭环);design-Q 收口(收尾面板四裁决:单线程/dogfood 内建/grill-Q 压测/压测后规划段);grill-Q 压测收口(10/10 全 B,R1–R9 修订回灌 L0/L1/ADR-0029:DDL 反推/键序模板/COMMIT→rename+分叉弱化/写后必投影三件套/last_export_hash/第五方否决项/同工作树并发警告/崩溃注入验收/role 推断引擎);long-running 规划段落盘:F060 骨架/bootstrap→F061 写路径+三件套→F062 查询+断言⑤→F063 规格修订面→F064 验收六条+收口(单线程串行,依赖链线性);实现停点待人裁决;实现期收口 2026-11-02(F060–F064:DDL 反推两差异回灌/CRUD+导出三件套+re-import/query --sql+断言⑤/SKILL 六处+en+真仓 init/验收六条全达成含崩溃注入双场景;双活协调期不抢写策略+断言⑤约束双方,export 覆盖事故回灌真 no-op 修复——素材回 OD-34;树/meta 写走手编+re-import 通道 = 缺口 dogfood 首用)"
       }
     ]
   },
