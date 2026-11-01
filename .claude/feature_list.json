@@ -956,9 +956,9 @@
         "治理收尾固定项:TODO state-sqlite 块勾销 + CHANGELOG(对外可感知:query --sql/写路径变化)中英双落 + STATUS-LOG + 状态机树节点 merge(F060–F064)+ feature_ids_in 回填"
       ],
       "passes": false,
-      "notes": "依赖 F060–F063 全毕;终验批",
+      "notes": "验收六条全达成(2026-11-01 本会话):①幻觉注入三条+加强(F061 D1)/②全链往返幂等(re-import→export 字节一致)/③三类查询一致(F062)/④主档零改动(真仓 query+export 全程 shasum 不变)/⑤六门(F063 批+复验)/⑥崩溃注入双场景(事务中 SIGKILL→WAL 回滚不分叉[安全侧];COMMIT 后→断言⑤检出→export 恢复[三步脚本可验])。**治理收口段受阻待续**(passes 暂 false 的原因):树节点 merge/TODO 勾销/scripts/state-db.py 登记/围栏刷新需写状态机区,而并行 host-bootstrap 会话 8 文件未提交改动混在同文件(无法分组提交,不替它提交半成品)——待其落定后完成;CHANGELOG 中英双落+STATUS-LOG 已先行(本批)。dogfood 首个真实协调场景(不抢写策略+断言③过渡态提醒)回 OD-34;树/meta 写无 db 原语缺口 = 收口走手编+re-import 通道,观察记 OD-34。事故留痕:验收④顺手 export 覆盖并行会话 state.md 未提交叙述(信息源在 json 未损)→ project() 真 no-op 修复(内容全同=零写入)",
       "created_at": "2026-11-01T12:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-11-01T18:20:00+08:00"
     }
   ]
 }

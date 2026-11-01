@@ -377,21 +377,44 @@ def refresh_fences(root: Path, conn: sqlite3.Connection) -> list:
 
 
 def project(root: Path, conn: sqlite3.Connection, trigger: str) -> bool:
-    """写后必投影三件套:state.json 原子替换 + state.md 重生成 + 两处围栏刷新 + last_export_hash。"""
+    """写后必投影三件套:state.json 原子替换 + state.md 重生成 + 两处围栏刷新 + last_export_hash。
+    内容全同 = 真 no-op 零写入(L1「内容无差异 = no-op」;防对他人未提交载体的顺手覆盖,2026-11-01 事故回灌)。"""
     validate_dangling(root, conn)
     text = build_export_text(conn)
     json_path = root / "harness/state/state.json"
-    changed_json = (not json_path.exists()) or json_path.read_text(encoding="utf-8") != text
-    if changed_json:
+    md_path = root / "harness/state/state.md"
+    md_text = build_state_md(conn)
+    fence = fence_text(dict(conn.execute("SELECT key, value FROM meta")))
+    carriers = []
+    for rel in PROJECTION_CARRIERS:
+        f = root / rel
+        cur = f.read_text(encoding="utf-8") if f.is_file() else None
+        new = FENCE_RE.sub(lambda _: fence, cur, count=1) if cur is not None and FENCE_RE.search(cur) else None
+        carriers.append((rel, f, cur, new))
+    json_changed = (not json_path.exists()) or json_path.read_text(encoding="utf-8") != text
+    md_changed = (not md_path.exists()) or md_path.read_text(encoding="utf-8") != md_text
+    fence_changed = any(new is None or new != cur for _, _, cur, new in carriers)
+    if not (json_changed or md_changed or fence_changed):
+        stored = dict(conn.execute("SELECT key, value FROM meta")).get("last_export_hash")
+        if stored == sha12(text):
+            print(f"投影 no-op({trigger}):三件产物内容全同,零写入")
+            return False
+    if json_changed:
         tmp = json_path.with_suffix(".json.tmp")
         tmp.write_text(text, encoding="utf-8")
         os.replace(tmp, json_path)
-    (root / "harness/state/state.md").write_text(build_state_md(conn), encoding="utf-8")
-    refresh_fences(root, conn)
+    if md_changed:
+        md_path.write_text(md_text, encoding="utf-8")
+    for rel, f, cur, new in carriers:
+        if new is None:
+            raise ExportAborted(f"{rel} 缺 psm 围栏(投影载体被破坏,升人)")
+        if new != cur:
+            f.write_text(new, encoding="utf-8")
     conn.execute("INSERT OR REPLACE INTO meta VALUES('last_export_hash', ?)", (sha12(text),))
     conn.commit()
-    print(f"投影 ✓({trigger}):state.json {'已更新' if changed_json else '无差异'} · state.md 重生成 · 围栏已刷")
-    return changed_json
+    print(f"投影 ✓({trigger}):state.json {'已更新' if json_changed else '无差异'}"
+          f" · state.md {'重生成' if md_changed else '无差异'} · 围栏{'已刷' if fence_changed else '无差异'}")
+    return json_changed
 
 
 def now_iso() -> str:

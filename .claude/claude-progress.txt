@@ -71,7 +71,27 @@ SESSION: state-sqlite 实现期会话 02(F060+F061 / P0 骨架与 P1 写路径�
 - .gitignore(+4 行含注释)/harness/design/state-sqlite/L1-contract-state-sqlite.md(反推差异回灌)/.claude/feature_list.json(F063 passes:true)/.claude/claude-progress.txt(本段)
 
 ### Git 提交(F063)
-- (本批)feat(harness) state-sqlite F063 规格修订面+真仓 init
+- c91df68: feat(harness) state-sqlite F063 规格修订面+真仓 init(六门绿)
+
+---
+
+## F064 段(验收六条 demo+部分收口,2026-11-01 18:20)
+
+### 完成的任务
+- 验收六条全达成:②全链往返幂等(re-import→export 字节一致)/⑥崩溃注入双场景(事务中真 SIGKILL→WAL 回滚不分叉=安全侧实证;COMMIT 后崩溃窗口→断言⑤检出→export 恢复,三步脚本可验)/④主档零改动(真仓 query×2+export 全程 shasum 不变)/⑤六门/①③ F061/F062 引证(D1 四条+Q1–Q3)
+- **事故与修复**:验收④顺手执行 export 把并行会话真仓 state.md 未提交手写叙述覆盖为机械模板(信息源在 json 未损,实质无损;state.md 自 F061 起语义=全文机械生成,目标态即此)——回灌 project() 真 no-op 修复:三件产物内容全同 = 零写入(符合 L1「内容无差异 = no-op」字面;堵「顺手覆盖他人未提交载体」类事故);真仓 export 复验 no-op 零写入 + selftest 14 用例回归全绿 + 副本写路径回归
+- CHANGELOG 中英双落(对外可感知:SQLite 写介质轨/query --sql/断言⑤/三件套)+ stamp;STATUS-LOG 实现期全链条目(脱敏复验 0 命中——防线句执行)
+
+### 受阻待续(F064 保持 passes:false 的原因)
+- 治理收口段需写状态机区(TODO 勾销/树节点 merge/feature_ids_in 回填/scripts/state-db.py 登记/围栏刷新),但并行 host-bootstrap 会话 8 文件未提交改动混在同文件(state.json/state.md/TODO/CLAUDE)——无法分组提交,不替它提交半成品;待其落定后完成收口+F064 翻绿
+- dogfood 首个真实协调场景已产生观察素材(不抢写策略/断言③过渡态/断言⑤对双会话的约束)——回 OD-34
+- 树/meta 写无 db 原语(L1 八子命令封闭):收口状态机更新将走手编+re-import 通道(铁律保留的兜底),体验观察记 OD-34
+
+### Git 提交(F064 前段)
+- (本批)feat(harness) state-sqlite F064 验收六条达成+project 真 no-op 修复(治理收口待并行会话落定)
+
+### 下一步(收口续)
+- 并行会话状态机区落定后:手编 state.json(state-sqlite 树节点→合并+note 追加+meta status_line/next 更新)→ re-import 回流(树/meta 写通道 dogfood)→ 投影三件套自动对齐 → TODO state-sqlite 块勾销 → scripts/state-db.py register 登记 → F064 passes:true → 状态机提交(提交即锚点)
 
 ### 下一步
 - F064/P4 验收六条全量 demo+治理收口:验收②往返幂等全链/⑥崩溃注入(kill→断言⑤检出→恢复)/④主档零改动/⑤六门;dogfood(经 db 轨管理本 feature 收口的状态机更新——树/meta 写缺口此时实锤,按 ADR-0021 治理路径补);TODO 勾销+CHANGELOG 中英双落+STATUS-LOG+树节点 merge+scripts/state-db.py 登记(等并行会话落定)

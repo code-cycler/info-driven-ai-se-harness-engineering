@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: ba59ccac2d8d
+zh-hash: e70234b75a9e
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,12 @@ zh-hash: ba59ccac2d8d
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## project-state gains a SQLite write-medium track: mechanical assertions against AI hallucination (2026-11-01, state-sqlite)
+
+- **Optional dual track (skill behavior change)**: `project-state` adds `state.db` (SQLite write medium, [ADR-0029](../harness/adr/0029-sqlite-write-medium-trust-anchor.md)) — the entity-group CRUD primitives go through `scripts/state-db.py` (eight subcommands: init/register/update/retire/batch-scan/query/export/re-import), a constrained write entry where schema CHECK enums / primary-key uniqueness / dangling-reference checks **mechanically reject hallucinated values at the write entry** (rejection evidence for each of: illegal lifecycle, duplicate path, hallucinated file path, dangling links); state.json is mechanically exported by the db (overwriting; the sole master and the triple contract — git-diff readability / hand-edit fallback / lock-free merging — all preserved; hand edits flow back via `re-import`, refused and escalated if the db has unexported transactions). Commands always exist, no explicit switch: a small project not using it = naturally not enabled; a large project enables it (carried by `.gitignore`; recovery source = state.json in git).
+- **Query capability (artifact structure change)**: `query --sql` (query_only read-only connection, SELECT only) — SQL filtering / aggregation / large-inventory scans, consistency with direct JSON reads verified; `state-check.py` adds assertion ⑤ (db ↔ state.json semantic comparison, blocking): divergence detected in both directions (hand edits not flowed back / db not projected / crash window); db missing = a reminder guiding init (escalates to blocking once `.gitignore` declares state.db); crash-injection acceptance: kill inside a transaction → WAL rollback, no divergence; kill after COMMIT → assertion ⑤ detects → export/re-import recovers.
+- **Mandatory post-write triple projection**: after any write — atomic state.json replace + state.md overwrite-regeneration + both TODO/CLAUDE psm fences refreshed (timestamp = generated_at, single source); all-identical content = a true no-op with zero writes. Dogfood effectiveness is tracked as OD-34.
 
 ## design-Q→long-running handoff goes plan-first (skill behavior change, 2026-10-29)
 

@@ -4,6 +4,12 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## project-state 新增 SQLite 写介质轨:机械断言对抗 AI 幻觉(2026-11-01,state-sqlite)
+
+- **可选双轨(skill 行为变化)**:`project-state` 新增 `state.db`(SQLite 写介质,[ADR-0029](harness/adr/0029-sqlite-write-medium-trust-anchor.md))——CRUD 实体组原语经 `scripts/state-db.py`(八子命令:init/register/update/retire/batch-scan/query/export/re-import)受约束写入口:schema CHECK 枚举/主键唯一/悬空引用校验**在写入口机械拒幻觉值**(非法 lifecycle、重复路径、幻觉文件路径、悬空 links 各有拒绝实证);state.json 由 db 机械导出(覆盖式,唯一主档与三重契约——git diff 可读/手编兜底/无锁合并——全部保持;手编经 `re-import` 回流,db 有未导出事务时拒绝升人)。命令恒在、无显式开关:小项目不用 = 天然不启用,大项目启用(`.gitignore` 承载,恢复源 = git 里 state.json)。
+- **查询能力(产物结构变化)**:`query --sql`(query_only 只读连接,仅 SELECT)——SQL 过滤/聚合/大库扫描,与 JSON 直读一致性已验;`state-check.py` 新增断言⑤(db↔state.json 语义比对,阻断):分叉双方向检出(手编未回流/db 未投影/崩溃窗口),db 缺失 = 提醒引导 init(`.gitignore` 声明后升阻断);崩溃注入验收:事务中 kill → WAL 回滚不分叉,COMMIT 后 kill → 断言⑤检出 → export/re-import 恢复。
+- **写后必投影三件套**:任一写操作后 state.json 原子替换 + state.md 覆盖式重生成 + TODO/CLAUDE 两处 psm 围栏刷新(时间戳 = generated_at 单源);内容全同 = 真 no-op 零写入。dogfood 有效性观察 = OD-34。en 镜像随批回译。
+
 ## design-Q→long-running 衔接改规划段先行(skill 行为变化,2026-10-29)
 
 - **收尾衔接语义变化**:design-questionnaire 收尾面板第 4 问与 long-running-agent §5.4 的衔接,由「压测后直接进入实现期」改为「只进**规划段**」——反推 feature_list.json 落盘、不写任何实现代码;规划完成后**实现停点提问**(四选项:本会话继续 / 压缩上下文后继续 / 新会话实现(推荐)/ 暂不衔接)由人决定是否、在哪个上下文进实现。动机:重型会话至压测收尾上下文已膨胀,而实现期本就从落盘文件重建(long-running §5.3),规划落盘后另起上下文零损失;多线程准备模式语义不变(= 规划段的多线程超集)。en 镜像随批回译。
