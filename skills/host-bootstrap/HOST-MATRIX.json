@@ -1,0 +1,29 @@
+{
+  "_schema": "host-bootstrap 种子矩阵(L1 §2.1,ADR-0030 决策 3:数据非逻辑)。矩阵只存落装静态信息,不存能力探测结果——能力位唯一权威 = project-state host 档案(harness/state/state.json 顶层 host 键),本矩阵不复制不映射(grill W01-Q2 瘦身裁决)。skills_paths.project 可空(null = 该宿主无项目级 skills 机制,分发时跳过并在落地清单留痕;grill W01-Q6)。未知宿主协议:查无 → 探测 + 问人 → 人确认后当场写入(unverified 起步,探测毕升 verified),新增条目入落地清单留痕(L1 §2.2)。",
+  "hosts": [
+    {
+      "host": "zcode",
+      "entry_doc": {"name": "AGENTS.md", "level": "layered"},
+      "skills_paths": {"user": "~/.zcode/skills/", "project": ".zcode/skills/"},
+      "status": "verified",
+      "evidence": "本仓实测:user 路径 ~/.zcode/skills/ 装载在用(skills-sync-check 锚点);AGENTS.md 分层路由(全局 + 项目入口路由 CLAUDE.md);project 级 .zcode/ 机制本仓实配(config.json + hooks)",
+      "last_probed": "2026-11-01"
+    },
+    {
+      "host": "claude-code",
+      "entry_doc": {"name": "CLAUDE.md", "level": "layered"},
+      "skills_paths": {"user": "~/.claude/skills/", "project": ".claude/skills/"},
+      "status": "verified",
+      "evidence": "本仓实测:user 路径 ~/.claude/skills/ 双侧同步在用(skills-sync-check 锚点);CLAUDE.md 全局 + 项目分层在用;project 级路径为官方文档口径(未在本仓实例化)",
+      "last_probed": "2026-11-01"
+    },
+    {
+      "host": "codex",
+      "entry_doc": {"name": "AGENTS.md", "level": "layered"},
+      "skills_paths": {"user": "~/.agents/skills/", "project": null},
+      "status": "unverified",
+      "evidence": "entry_doc = 官方文档(AGENTS.md 分层发现机制);user 路径 ~/.agents/skills/ 2026-04 有发现机制回归报道、未实测——整条标 unverified,落装前先实探测销项(F068/P3);project = null(未验证该宿主有项目级机制)",
+      "last_probed": "2026-11-01"
+    }
+  ]
+}

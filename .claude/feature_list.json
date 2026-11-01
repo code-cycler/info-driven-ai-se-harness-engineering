@@ -972,10 +972,10 @@
         "CHANGELOG.md(仅项目侧):首条 = 本 feature 入库",
         "DoD:五件齐(wc/grep)+ HOST-MATRIX.json 可解析(python json.load)+ SKILL.md 正文零产品名硬编码(grep;矩阵文件豁免)+ 脱敏 0 命中 + 五件实体登记(state.json/state.md 派生同步)"
       ],
-      "passes": false,
-      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = harness/design/host-bootstrap/L2-build-host-bootstrap.md P0 节;无前置依赖",
+      "passes": true,
+      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = harness/design/host-bootstrap/L2-build-host-bootstrap.md P0 节;无前置依赖 | 实测收口(2026-11-02,停点裁决 = 本会话继续):五件齐(HOST-MATRIX.json 2035B/ENTRY-TEMPLATES 2835B/SKILL 5198B/DESIGN 3312B/CHANGELOG 1094B)+ json.load 可解析且 schema 枚举全过(user 必有/project 可 null/status/level 枚举)+ SKILL.md 零产品名 grep 0 命中(zcode|claude|codex|dsh|\\bpi\\b|hermes,不区分大小写)——DESIGN/CHANGELOG 历史层实名 = project-state DESIGN D11 先例,非运行规格不在约束面 + 脱敏 0 + 实体登记 6 条(五件+目录,role=代码推断)+ 投影三件套对齐(re-import 双轮:先回流 destructive-update 并行批再登记,防覆盖)+ state-check exit 0(提醒② 11≠10 = F067 联动批预期过渡态,提醒③ destructive-update 两目录归其会话)",
       "created_at": "2026-11-02T00:22:32+08:00",
-      "last_tested": null
+      "last_tested": "2026-11-02T00:32:00+08:00"
     },
     {
       "id": "F066",

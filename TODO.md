@@ -4,9 +4,9 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T00:22:32+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill(feature,write→review 闭环完成 2026-11-01;long-running 规划段落盘 2026-11-02:F065–F068 对应 L2 四阶段 P0–P3,单线程串行;实现停点四选项待人裁决;fork 自 state-sqlite 双活——state-sqlite F064 治理收口待续[阻塞已解除]);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:host-bootstrap 实现期 F065–F068(单线程串行:F065 本体五件→F066 sync-check 多锚→F067 双侧同步+联动批→F068 双宿主 dogfood;实现停点待人裁决:本会话/压缩后/新会话/暂不衔接);Q5 术语五词条挂 F067(P2)联动批;并行 state-sqlite:F064 治理收口待续(阻塞已解除——host-bootstrap 设计批 ef34f25 已提交);其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+<!-- 自声明:生成于 2026-11-02T00:31:55+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0 定稿 2026-11-02:L0-W00 21/21 全采无 W01;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065 本体五件入库毕,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:destructive-update L1-contract W00(分对象矩阵八类格值/触发阈值量化/state-check 断言条文/waste.log 六字段样例/宿主项目实例化指引;L0 层闸门通过后启动);双活 host-bootstrap:实现期 F065 毕→F066 sync-check 多锚(停点裁决 = 本会话继续,单线程串行);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -19,6 +19,17 @@
 - ✅ ADR-0001/0002/0003 + OD-1～9 + CONTEXT 迁移(脱敏重写、重编号)
 
 ## 待办(新会话 design-Q 起点)
+
+### 🟣 destructive-update:破坏式更新 / 可遗忘能力(design-Q L0 定稿 2026-11-02;L1 待启)
+
+> 来源:用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合,多维度考量」。= [OD-29](docs/OPEN-DECISIONS.md) 触发⑤席位承接(语义已裁:三档遗忘 + 不可破坏清单 + AI 权限边界,注记在 OD-29)。定模:feature 模式 L0+L1 两层多文件,slug = destructive-update;L0-W00 21/21 全采零留空,无 W01 直接定稿 [L0-vision-destructive-update.md](harness/design/destructive-update/L0-vision-destructive-update.md)。**事实修正(W00#14 处理时核实)**:lifecycle 枚举在规格层(project-state-machine L1 契约)与脚本层(state-db.py CHECK)均已含「已退役」,仅数据层零使用——状态机侧工作 = 启用 `retire` 原语 + 补退役↔台账断言,非扩展枚举;state-sqlite DDL 无需改。
+
+- [ ] **L1-contract 契约层**(分对象矩阵八类格值 / 触发信号量化阈值 / state-check 断言条文 / waste.log 六字段样例 / doctor-harness 校验规则 / 宿主项目实例化最小指引;含被否决项 ≥1) → 核验:L1 六必含全覆盖 + L0 验收 1
+- [ ] **canonical 修订批**(⚠ canonical:方法论 §二生命周期图补「退役 / 衰减」环节 + 铁律 3 分层表述 + 哲学联动句;走 canonical 审查通道人审 + 用户批准) → 核验:L0 验收 2
+- [ ] **状态机启用 + 断言**(`retire` 首次真实使用 + 「退役实体↔退役台账一致」断言进 state-check 且绿) → 核验:L0 验收 3
+- [ ] **waste.log 泛化 + 试点 1–2 例含回退演练**(六字段格式 + 试点候选:OD-20 B3/C5/C7 双写收敛 / 110 份归档问卷体检压缩 / canonical 历史版本 v2–v6 处置;随收尾面板 dogfood 问衔接) → 核验:L0 验收 4/5
+- [ ] **全仓联动 + OD-29 收口**(CLAUDE.md 铁律 3 重述 / CONTEXT 术语三条(三档遗忘 / 不可破坏清单 / 三分级判定)/ 哲学相关句 / OD-29 重访触发更新) → 核验:L0 验收 6/7
+- [ ] **state-sqlite 联动**(断言集对接其 F060–F064 规划段 + retire 首次写路径启用告知;挂双方 TODO——本项目侧 = 本条,其会话侧待其恢复时同步) → 核验:L0 验收 8
 
 ### 🟣 state-sqlite:状态机 SQLite 查询投影(design-Q L0 进行中,2026-11-01)
 
@@ -46,7 +57,8 @@
 - [x] **grill-Q 压测设计套毕**(2026-11-01 单波 10 题收口,[grill-host-bootstrap-w01](harness/questionnaires/archive/host-bootstrap/grill-host-bootstrap-w01.md):10/10 全采 ★推荐,0 逃生舱 0 跑偏;D1–D8 全覆盖;**D7 硬矛盾 2**——①sync-check 已双路径硬编码(F053/P0),L1 §2.3「单值→锚列表」前提失效 → 重定义「硬编码→矩阵驱动」 ②矩阵 capabilities 与 host 档案 schema 不同构 → 矩阵瘦身单源化;轻 2(五处计数实为十处 / TRANSLATABLE glob 自动覆盖)+ D8 术语零词条五补 + D1/D2/D4/D5 六条;**初版问卷格式违规被用户退回一次**(agent 未读 grill-Q FORMAT 原文,修正后交付,归因记 OD-26 provisional)) → 核验:✅ 处理报告在档 + D1–D8 覆盖矩阵在档
 - [x] **压测修订 9 条执行毕**(2026-11-01 用户授权「立即执行全部(⚠Q7 除外)」:Q1 重定义矩阵驱动化 / Q2 矩阵瘦身删 capabilities / Q3 grep 清单七处进 DoD / Q4 glob 表述 / Q6 project 可空 / Q8 容错三档 / Q9 三初态 / Q10 滞后容忍显式化 / Q5 落为 P2 义务登记) → 核验:✅ 五项 grep 全过(「单值→锚列表」清零 / capabilities 删净 / 七处在 DoD / 容错三档 L2+ADR / ADR 修正注记 ×2)
 - [x] **⚠Q7 逐条确认毕**(2026-11-01 AskUserQuestion:确认两分语义,落 L1 §一模块①) → 核验:✅ L1 模块表含两分语义 + 修正注记;**write→review 闭环全链完成(design-Q 三层 + grill-Q 单波 + 修订 10/10)**
-- [x] **long-running 规划段落盘**(2026-11-02:从 L2 四阶段反推 feature_list——F065 本体五件(矩阵三种子/首装 vs 升级两分/三初态分支)→ F066 sync-check 矩阵驱动 N 锚(容错三档 + 铁律 8「N 侧」)→ F067 双侧同步 + 家族 10→11 联动批(七处 grep 清单 + CONTEXT 五词条 + en 镜像)→ F068 双宿主 dogfood(ZCode 棕地 / Codex 绿地降级预案 + OD-2 回写 + 治理收口);单线程串行依赖链;F 编号顺延自 state-sqlite F060–F064;树节点 feature_list 映射 F065–F068 回填,断言④过;投影链路首用 = 手编 state.json → re-import → 三件套对齐) → 核验:✅ feature_list 总 68 条 + 实现停点四选项待人裁决(本会话/压缩后/新会话/暂不衔接)
+- [x] **long-running 规划段落盘**(2026-11-02:从 L2 四阶段反推 feature_list——F065 本体五件(矩阵三种子/首装 vs 升级两分/三初态分支)→ F066 sync-check 矩阵驱动 N 锚(容错三档 + 铁律 8「N 侧」)→ F067 双侧同步 + 家族 10→11 联动批(七处 grep 清单 + CONTEXT 五词条 + en 镜像)→ F068 双宿主 dogfood(ZCode 棕地 / Codex 绿地降级预案 + OD-2 回写 + 治理收口);单线程串行依赖链;F 编号顺延自 state-sqlite F060–F064;树节点 feature_list 映射 F065–F068 回填,断言④过;投影链路首用 = 手编 state.json → re-import → 三件套对齐) → 核验:✅ feature_list 总 68 条 + **实现停点裁决 = 本会话继续(2026-11-02,F065 即起)**
+- [x] **F065 本体编写毕**(P0,2026-11-02:[skills/host-bootstrap/](skills/host-bootstrap/) 五件入库——SKILL.md(双模式七步主流程 + 决策规则,正文零产品名)/ HOST-MATRIX.json(三种子:zcode·verified / claude-code·verified / codex·unverified[user 路径 2026-04 回归报道,F068 实测销项;project=null])/ ENTRY-TEMPLATES.md(hb 围栏 + 三行自声明 + 三初态分支)/ DESIGN.md(决策表 D1–D16)/ CHANGELOG.md(首条入库);实体登记 6 条(五件 + 目录);并行协调 = destructive-update 批先 re-import 回流再登记,F064 覆盖事故模式规避) → 核验:✅ DoD 全绿——五件齐 + json.load 过 + schema 枚举全过 + SKILL.md 零产品名 grep 0 命中 + 脱敏 0 + state-check exit 0(提醒② 11≠10 = F067 预期过渡态);**过渡态在案:skills-sync-check 报全局侧缺失 = F067 分发前预期**
 
 ### 🟣 project-state-machine:项目状态机(design-Q L0 进行中,2026-10-22)
 
