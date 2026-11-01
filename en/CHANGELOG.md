@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: caa1cd75013e
+zh-hash: ba59ccac2d8d
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,10 @@ zh-hash: caa1cd75013e
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## design-Q→long-running handoff goes plan-first (skill behavior change, 2026-10-29)
+
+- **Closing-handoff semantics change**: the handoff between design-questionnaire's closing panel question 4 and long-running-agent §5.4 changes from "straight into the implementation phase after the stress test" to "into the **planning segment** only" — reverse-derive feature_list.json and persist it, writing no implementation code; after planning completes, an **implementation stop-point inquiry** (four options: continue in this session / continue after compacting context / implement in a new session (recommended) / hold off for now) lets the human decide whether, and in which context, to enter implementation. Motivation: by the stress-test close of a heavy session the context is already bloated, while the implementation phase rebuilds from files on disk anyway (long-running §5.3) — once planning is persisted, starting a fresh context costs nothing; the multi-threaded preparation-mode semantics are unchanged (= the planning segment's multi-threaded superset). en mirrors translated in the same batch.
 
 ## project-state admitted: the 10th skill + the project state machine lands end to end (2026-10-28, project-state-machine)
 

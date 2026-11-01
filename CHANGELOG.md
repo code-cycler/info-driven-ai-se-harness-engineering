@@ -4,6 +4,10 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## design-Q→long-running 衔接改规划段先行(skill 行为变化,2026-10-29)
+
+- **收尾衔接语义变化**:design-questionnaire 收尾面板第 4 问与 long-running-agent §5.4 的衔接,由「压测后直接进入实现期」改为「只进**规划段**」——反推 feature_list.json 落盘、不写任何实现代码;规划完成后**实现停点提问**(四选项:本会话继续 / 压缩上下文后继续 / 新会话实现(推荐)/ 暂不衔接)由人决定是否、在哪个上下文进实现。动机:重型会话至压测收尾上下文已膨胀,而实现期本就从落盘文件重建(long-running §5.3),规划落盘后另起上下文零损失;多线程准备模式语义不变(= 规划段的多线程超集)。en 镜像随批回译。
+
 ## project-state 入库:第 10 个 skill + 项目状态机全链落地(2026-10-28,project-state-machine)
 
 - **skill 家族 9→10(skill 行为变化)**:`project-state`(项目状态机,横切基础设施型,[ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md))入库——文件级实体状态(role/lifecycle + git 派生 freshness)+ 演进状态树(主线指针唯一)+ 宿主能力探测;CRUD 两组原语(实体组 + 树组)嵌入 design-Q / long-running / retro-Q / doctor-harness 主流程(P4 集成,引擎零改动)。家族计数表述全仓联动(CLAUDE / philosophy_v7 / practical_v1 / README / 方法论 §3.3.1 / CONTEXT,中英)。

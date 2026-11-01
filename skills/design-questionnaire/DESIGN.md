@@ -79,7 +79,7 @@ HLD/LLD 判别法则 + 最小必含 = design-Q 专属,**不扩散**到 retro/gri
 | 题量上限 | 每波 10(原 10–15,grill-Q 压测裁决收紧) | 四份 QUESTIONNAIRE-FORMAT 规则 8 |
 | 小波阈值 | 四份统一 ≤3(action-Q 原 ≤4 有意分叉修订,不撤销 confirm-list 语义分叉) | 四份 SKILL.md 第 2 步 + PROCESSING-RULES 提问波 |
 
-## 设计决策(D31–D38 · grill-design-q 三透镜压测)
+## 设计决策(D31–D39;D31–D38 出 grill-design-q 压测,D39 出 action-Q 轻量确认)
 
 | # | 决策 | 结论 | 出处 |
 |---|---|---|---|
@@ -91,6 +91,7 @@ HLD/LLD 判别法则 + 最小必含 = design-Q 专属,**不扩散**到 retro/gri
 | D36 | delegate 白名单接口 | 触发三条件与(feature 模式 + delegation.md 存在且开关开 + **人当次会话明示**);白名单内不出独立题、合并**单题「白名单包确认」**;留痕双落(处理报告清单 + delegation-log 逐例);残余张力落 OD-27 | Q5-C + ⚠ 三点细则 |
 | D37 | 形态×协议交叉表 | STAGE-SKELETONS 补「形态 × 协议」交叉表;「修订自检清单」不建,进 OD-28 观察(对齐 ADR-0023 升格机制) | Q10-A |
 | D38 | 规格同步修复 | 落盘映射表 + SKILL.md 落盘行修 LN 制(旧三件仅存量豁免);W00→W01 时序明确(W00 处理后生成 W01),FORMAT「追加区」机制废止 | Q1-B + Q2-A |
+| D39 | 收尾第 4 问规划段先行 | design-Q→long-running 衔接从「直接进实现」改为「只衔规划段」(反推 feature_list 落盘,不动代码);规划完成后由 long-running **实现停点提问**(四选项:本会话 / 压缩后 / 新会话★ / 暂不)由人定——重型会话至此上下文已膨胀,实现期从落盘文件重建零损失;多线程准备模式语义不变 | action-Q 轻量确认 2026-10-29 |
 
 ## 问卷格式核心(详见 QUESTIONNAIRE-FORMAT.md)
 

@@ -100,7 +100,7 @@ description: 项目启动初始化与重大功能设计的批量问卷式 grill�
   1. **多线程开工询问(面板首问,保持必停裁决地位)**:「实现期是否多线程(worktree)同时开工?」单线程 → 直接进入衔接提议;多线程 → 提示转 long-running-agent **准备模式**(规划并行线程 + 任务包,人审查确认后开工)。防 AI 静默开 worktree 的单向门语义不变。
   2. **dogfood 验证(可选)**:若设计产物是可自用的工具 / 流程 / 模板(skill、方法论、问卷本身),提议用产物在真实小案例上完整走一遍闭环,dogfood 发现的格式 / 流程缺口即时回修规格。用户可跳过;跳过与结果都记入项目仓库 DESIGN.md 的「设计决策(D13–D22 · dogfood 修订期)」节(仅项目侧)。
   3. **提议压测(grill-questionnaire 衔接,可选)**:提议「要不要用 grill-questionnaire 压测刚产出的设计?」,接上 write→review 闭环。用户可拒,拒绝即跳过。
-  4. **提议 long-running-agent 衔接(可选)**:压测被**拒**时紧接提议「是否进入长期实现(long-running-agent)?」;压测被**接受**时,压测完成后再提议。用户可拒,拒绝即跳过,后续随时手动调用。衔接时 long-running-agent 从本 skill 产出的**层文件(LN)**反推 feature_list(规则:最低构建语义层;无构建层则从 L0 验收标准,见 long-running SKILL.md),不依赖会话上下文。设计→实现跨阶段衔接,由人决定是否进入。
+  4. **提议 long-running-agent 衔接(可选;只衔规划段,不直接进实现)**:压测被**拒**时紧接提议「是否进入长期实现的规划段(long-running-agent)?」;压测被**接受**时,压测完成后再提议。用户可拒,拒绝即跳过,后续随时手动调用。衔接时 long-running-agent 只做**规划段**:从本 skill 产出的**层文件(LN)**反推 feature_list 并落盘(规则:最低构建语义层;无构建层则从 L0 验收标准,见 long-running SKILL.md),不写任何实现代码;规划完成后由 long-running **实现停点提问**「是否衔接实现」(重型会话至此上下文已膨胀,而规划产物已落盘、实现期从落盘文件重建零损失——四选项:本会话继续 / 压缩后继续 / 新会话实现 / 暂不衔接,见 long-running SKILL.md §5.4)。设计→实现跨阶段衔接,由人决定是否进入。
 
 ## 与 grill / grill-with-docs 的分工
 

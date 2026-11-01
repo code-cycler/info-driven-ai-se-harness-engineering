@@ -2,6 +2,13 @@
 
 > 本 skill 治理历史(创建起源/裁决时间线/引擎同步/压测修订)。追加式,只增不改;规则现值见 SKILL.md 与各引擎文件,设计决策见 [DESIGN.md](./DESIGN.md)。
 
+## 2026-10-29 · 收尾第 4 问改规划段先行(action-Q 轻量确认)
+
+- **变更**:收尾面板第 4 问重写——design-Q→long-running 衔接从「进入长期实现」改为「只衔**规划段**」(反推 feature_list 落盘,不动代码);规划完成后由 long-running **实现停点提问**(四选项:本会话继续 / 压缩后继续 / 新会话实现★ / 暂不衔接)决定是否与在哪个上下文进实现;提议时机语义(压测拒→紧接 / 接受→压测后再提议)不变。对侧 long-running SKILL.md(description/§5.4/§5.5/§7)同批修订,见其 CHANGELOG;en 镜像随批回译(stamp e292f0876bad)。
+- **原因**:重型任务会话持续到压测收尾时上下文已膨胀,直接进实现违背 long-running「从落盘文件重建、不依赖会话上下文」(其 §5.3)的自身理念;规划产物落盘后实现期另起上下文零损失。用户经 action-Q 轻量模式确认(confirm-list 七条全确认 + 实现停点提问选「四选项显式建议」)。
+- **影响**:SKILL.md#收尾面板第 4 问(已双侧同步);DESIGN.md D39
+- **出处**:本会话 action-Q 轻量确认(对话内确认摘要,免归档)
+
 ## 2026-09-27 · skill-audit 修复批(canonical 侧,confirm-skill-audit-fix 裁决 Q1/Q2/Q5③)
 
 - **变更**:① D34 归档规则「处理报告全文制」四方同步收口(本 skill 为 canonical,grill/retro/action 三副本跟进);② PROCESSING-RULES 新增「修订前置检查(OD-8 执行步骤)」节(改引擎前强制 grep 三副本,同步或声明二选一);③ 落盘映射表结构修复(LN 表后悬空五行并回单表);④ 落盘路径四处补 `<feature>/` 段(SKILL + PR,对齐 STAGE-SKELETONS/HARNESS-RULES 第七节);⑤ FORMAT 规则编号引用修正 ×2(「见规则 15」→13、「按规则 13」→14);⑥ 分工表旧三件命名 LN 化;⑦ 「dogfood 修订」节名引用按 DESIGN 实际节名修正;⑧ 「阶段」残留改「层」(SKILL ×3 + PR ×1);⑨ SKILL 日期注记剥离(见 09-25 条)。

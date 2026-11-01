@@ -2,6 +2,13 @@
 
 > 本 skill 治理历史。本 skill 无 DESIGN.md;无规则本体级双侧分叉,故无 FORK-NOTES。追加式,只增不改。
 
+## 2026-10-29 · design-Q 衔接改规划段先行(新增实现停点提问)
+
+- **变更**:① §5.4 重写——单线程分支从「直接进入实现」改为「进入**规划段**:反推 feature_list.json 落盘,不动任何代码」;新增**实现停点提问**(AskUserQuestion 四选项:本会话继续 / 压缩上下文(`/compact`)后继续 / 新会话实现★(上下文已膨胀时的推荐) / 暂不衔接,选择永远由人做);② §5.5 定位语补与规划段关系(准备模式 = 规划段的多线程超集,自身语义不变);③ §7 触发契约第一条补规划段语义;④ description 改「规划段先行」。对侧 design-Q SKILL.md 收尾面板第 4 问同批修订,见其 CHANGELOG;en 镜像随批回译(stamp 9cd3f723c9bc)。
+- **原因**:重型会话至压测收尾上下文已膨胀,直接进实现与本 skill「从落盘文件重建(§5.3)」理念相悖;规划产物落盘后实现期新会话零损失。用户经 action-Q 轻量模式确认(confirm-list 七条全确认 + 实现停点提问选「四选项显式建议」)。
+- **影响**:SKILL.md#description/§5.4/§5.5/§7(已双侧同步)
+- **出处**:本会话 action-Q 轻量确认(对话内确认摘要,免归档)
+
 ## 2026-09-27 · skill-audit 修复批(confirm-skill-audit-fix 裁决 Q5②)
 
 - **变更**:① §10 会话结束检查清单后新增「治理收尾固定项(不可裁剪)」:TODO 勾销 + 根 CHANGELOG/STATUS-LOG 追加 + 本 skill CHANGELOG——F052 教训(DoD 漏列 TODO 勾销致主线状态滞后)机制化;② §5.3 HARNESS-RULES 引用补定位路径(doctor-harness skill 内,本仓库路径);③ 历史条目笔误「Effective harnesss」→「harnesses」。

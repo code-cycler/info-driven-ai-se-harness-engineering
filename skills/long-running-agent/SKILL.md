@@ -1,6 +1,6 @@
 ---
 name: long-running-agent
-description: "长时间运行、跨多会话复杂项目的约束系统。增量工作、feature_list.json 功能列表、claude-progress.txt 进度记录、端到端测试验证(只有通过测试才标记 passes:true)、Git 整洁状态、约定式提交。默认单 agent 一次一个功能;拓展能力:准备模式(规划并行线程+任务包,人审查确认)与执行模式(多 worktree 并行,优先用 Claude Code 原生多 agent 相互通信:主会话 spawn 后台 agent 各驻 worktree + SendMessage 通信)。触发:多会话/长周期项目、需要 feature_list 跟踪、长期工程任务、跨上下文窗口的工作、design-questionnaire 层级设计(LN)收尾停点后衔接实现期、准备模式、执行模式、多 worktree 并行。Use when a project enters long-running implementation spanning multiple sessions / context windows, or after design-questionnaire hands off (single or multi-worktree modes)."
+description: "长时间运行、跨多会话复杂项目的约束系统。增量工作、feature_list.json 功能列表、claude-progress.txt 进度记录、端到端测试验证(只有通过测试才标记 passes:true)、Git 整洁状态、约定式提交。默认单 agent 一次一个功能;design-Q 收尾衔接**规划段先行**(反推 feature_list 落盘,不动代码,人确认后才进实现);拓展能力:准备模式(规划并行线程+任务包,人审查确认)与执行模式(多 worktree 并行,优先用 Claude Code 原生多 agent 相互通信:主会话 spawn 后台 agent 各驻 worktree + SendMessage 通信)。触发:多会话/长周期项目、需要 feature_list 跟踪、长期工程任务、跨上下文窗口的工作、design-questionnaire 层级设计(LN)收尾停点后衔接、准备模式、执行模式、多 worktree 并行。Use when a project enters long-running implementation spanning multiple sessions / context windows, or after design-questionnaire hands off (plan-first handoff: feature_list built and persisted before any implementation, human gate before coding; single or multi-worktree modes)."
 ---
 
 > 治理历史见项目仓库本 skill 目录 CHANGELOG.md(仅项目侧持有);有意分叉见本目录 FORK-NOTES.md(无此文件 = 无规则本体级分叉)。
@@ -177,17 +177,18 @@ feature_list.json 不存在时,先创建它:
 
 机制自洽:无论上下文是否被压缩,落盘文件都是 source of truth。
 
-### 5.4 与 design-questionnaire 的衔接
+### 5.4 与 design-questionnaire 的衔接(规划段先行)
 
-design-Q 在末层收尾、grill-questionnaire 压测之后,经**多线程停点询问**后触发本 skill(衔接实现期)。停点两分支:
+design-Q 在末层收尾、grill-questionnaire 压测之后,经**多线程停点询问**后触发本 skill(衔接**规划段**,不直接进实现)。停点两分支:
 
-- 单线程分支 → 直接进入实现(本文默认路径);多线程分支 → 进入**准备模式**(见 §5.5)。
+- 单线程分支 → 进入**规划段**:从层文件(LN)反推 feature_list.json 并落盘(反推规则见 §5.3),不动任何代码;多线程分支 → 进入**准备模式**(规划段的多线程超集:反推 feature_list + 规划并行线程 + 任务包,见 §5.5)。
+- 规划段完成必停,**实现停点提问**(AskUserQuestion 四选项,选择永远由人做):重型会话至此上下文已膨胀,而规划产物已全部落盘、实现期从落盘文件重建(§5.3)零损失——①本会话继续实现 ②压缩上下文(`/compact`)后继续 ③新会话实现(上下文已膨胀时的 ★推荐,实现期上下文最干净) ④暂不衔接(后续手动调用,见 §7)。
 - design-Q 产出的层文件(LN)是 feature_list 的 source of truth。
 - 用户可拒绝衔接,随后随时手动调用本 skill(见 §7 触发契约)。
 
 ### 5.5 准备模式与执行模式(多线程拓展能力)
 
-> 定位:**默认 = 单 agent**(本 skill 主体路径,一次一个功能);多 worktree 多 agent = **拓展能力**,可选启用;实现优先用 **Claude Code 原生多 agent 相互通信**——主会话作协调者(spawn 后台 agent 各驻一个 worktree;SendMessage 派发任务包与线程间通信;task-notification 收完成信号);人开多个独立会话是合法 fallback。**模式切换由人确认,AI 不自行开工。**
+> 定位:**默认 = 单 agent**(本 skill 主体路径,一次一个功能);多 worktree 多 agent = **拓展能力**,可选启用;实现优先用 **Claude Code 原生多 agent 相互通信**——主会话作协调者(spawn 后台 agent 各驻一个 worktree;SendMessage 派发任务包与线程间通信;task-notification 收完成信号);人开多个独立会话是合法 fallback。**模式切换由人确认,AI 不自行开工。**与 §5.4 规划段的关系:准备模式 = 规划段的多线程超集——规划段只反推 feature_list,准备模式在此基础上再加并行线程划分与任务包;两者都不动代码,都以人审查为开工闸门。
 
 **准备模式**(不动代码):从层文件重建 feature_list → 规划并行线程(每 worktree 一个 feature 分支 + 任务包)→ **停,人审查确认开工哪些线程**。任务包 schema(每包五字段):线程名/分支、范围(L0 验收锚点)、DoD、依赖与其他线程的边界、禁止越界项。
 
@@ -236,7 +237,7 @@ type:`feat` / `fix` / `refactor` / `test` / `docs` / `chore`。
 
 ## 7. 触发契约
 
-- design-Q LLD 收尾、经 grill-Q 之后**提议一次**,可拒绝。
+- design-Q LLD 收尾、经 grill-Q 之后**提议一次**,可拒绝;提议衔接的是**规划段**(反推 feature_list 落盘,不动代码),规划完成后经实现停点提问(§5.4)由人决定是否进实现、在哪个上下文里进(本会话 / 压缩后 / 新会话)。
 - grill-Q 被拒时紧接提议;grill-Q 被接受时压测完成后再提议。
 - 拒绝后实现期不再自动提议;用户随时可手动调用(`/skill` 或自然语言「启动 long-running-agent」)。
 - 手动触发不受上下文压缩影响——从落盘文件重建(§5.3)。

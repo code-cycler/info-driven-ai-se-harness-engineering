@@ -1,9 +1,9 @@
 ---
 name: long-running-agent
-description: "Constraint system for long-running, multi-session complex projects. Incremental work, the feature_list.json feature list, claude-progress.txt progress records, end-to-end test verification (a feature is marked passes:true only after passing tests), clean Git state, conventional commits. Single agent working one feature at a time by default; extension capability: preparation mode (planning parallel threads + task packages, human review and confirmation) and execution mode (multi-worktree parallelism, preferring Claude Code's native multi-agent inter-communication: the main session spawns background agents each resident in a worktree + SendMessage communication). Triggers: multi-session / long-horizon projects, feature_list tracking needed, long engineering tasks, work spanning context windows, design-questionnaire layered-design (LN) close stop-point handing off into the implementation phase, preparation mode, execution mode, multi-worktree parallelism. Use when a project enters long-running implementation spanning multiple sessions / context windows, or after design-questionnaire hands off (single or multi-worktree modes)."
+description: "Constraint system for long-running, multi-session complex projects. Incremental work, the feature_list.json feature list, claude-progress.txt progress records, end-to-end test verification (a feature is marked passes:true only after passing tests), clean Git state, conventional commits. Single agent working one feature at a time by default; the design-Q close handoff goes **plan-first** (rebuild feature_list and persist it, touching no code; implementation starts only after human confirmation). Extension capability: preparation mode (planning parallel threads + task packages, human review and confirmation) and execution mode (multi-worktree parallelism, preferring Claude Code's native multi-agent inter-communication: the main session spawns background agents each resident in a worktree + SendMessage communication). Triggers: multi-session / long-horizon projects, feature_list tracking needed, long engineering tasks, work spanning context windows, design-questionnaire layered-design (LN) close stop-point handoff, preparation mode, execution mode, multi-worktree parallelism. Use when a project enters long-running implementation spanning multiple sessions / context windows, or after design-questionnaire hands off (plan-first handoff: feature_list built and persisted before any implementation, human gate before coding; single or multi-worktree modes)."
 lang: en
 en-source: skills/long-running-agent/SKILL.md
-zh-hash: a8334b610434
+zh-hash: 9cd3f723c9bc
 ---
 
 [中文](../../../skills/long-running-agent/SKILL.md) · **English**
@@ -184,18 +184,19 @@ When feature_list.json does not exist, create it first:
 
 The mechanism is self-consistent: whether or not context is compacted, the files on disk are the source of truth.
 
-### 5.4 Handoff with design-questionnaire
+### 5.4 Handoff with design-questionnaire (plan-first)
 
-design-Q, after its final-layer close and the grill-questionnaire stress test, triggers this skill (into the implementation phase) via the **multi-threaded stop-point inquiry**. The stop point has two branches:
+design-Q, after its final-layer close and the grill-questionnaire stress test, triggers this skill via the **multi-threaded stop-point inquiry** (handoff into the **planning segment**, not straight into implementation). The stop point has two branches:
 
-- Single-threaded branch → straight into implementation (this file's default path); multi-threaded branch → enter **preparation mode** (see §5.5).
+- Single-threaded branch → enter the **planning segment**: reverse-derive feature_list.json from the layer files (LN) and persist it (derivation rule in §5.3), touching no code; multi-threaded branch → enter **preparation mode** (the planning segment's multi-threaded superset: derive the feature_list + plan parallel threads + task packages, see §5.5).
+- When the planning segment completes, it must stop for the **implementation stop-point inquiry** (AskUserQuestion, four options; the choice is always the human's): by this point of a heavy session the context is already bloated, while all planning products are on disk and the implementation phase rebuilds from files (§5.3) with zero loss — (1) continue in this session, (2) continue after compacting context (`/compact`), (3) implement in a new session (★recommended when context is already bloated: the cleanest implementation context), (4) hold off for now (manually invoke later, see §7).
 - The layer files (LN) design-Q produced are the feature_list's source of truth.
 - The user may refuse the handoff and manually invoke this skill anytime later (see §7 trigger contract).
 - Manual invocation is immune to context compaction — rebuilt from files on disk (§5.3).
 
 ### 5.5 Preparation mode and execution mode (multi-thread extension capability)
 
-> Positioning: **default = single agent** (this skill's main path, one feature at a time); multi-worktree multi-agent = an **extension capability**, optionally enabled; the implementation prefers **Claude Code's native multi-agent inter-communication** — the main session acts as coordinator (spawns background agents each resident in a worktree; SendMessage dispatches task packages and inter-thread communication; task-notification receives completion signals); the human opening multiple independent sessions is a legal fallback. **Mode switches are confirmed by the human; the AI never starts on its own.**
+> Positioning: **default = single agent** (this skill's main path, one feature at a time); multi-worktree multi-agent = an **extension capability**, optionally enabled; the implementation prefers **Claude Code's native multi-agent inter-communication** — the main session acts as coordinator (spawns background agents each resident in a worktree; SendMessage dispatches task packages and inter-thread communication; task-notification receives completion signals); the human opening multiple independent sessions is a legal fallback. **Mode switches are confirmed by the human; the AI never starts on its own.** Relation to the §5.4 planning segment: preparation mode = the planning segment's multi-threaded superset — the planning segment only reverse-derives the feature_list, while preparation mode adds parallel-thread division and task packages on top; neither touches code, and both gate start on human review.
 
 **Preparation mode** (touches no code): rebuild the feature_list from the layer files → plan parallel threads (one feature branch + task package per worktree) → **stop; the human reviews and confirms which threads start**. Task-package schema (five fields per package): thread name/branch, scope (L0 acceptance anchors), DoD, dependencies and boundaries vs. other threads, forbidden-overreach items.
 
@@ -244,7 +245,7 @@ Examples: `feat(student): add ID validation` / `fix(course): fix student-count e
 
 ## 7. Trigger contract
 
-- design-Q's LLD close, after grill-Q, gets **one proposal**, refusable.
+- design-Q's LLD close, after grill-Q, gets **one proposal**, refusable; the proposal hands off into the **planning segment** (reverse-derive the feature_list and persist it, touching no code); after planning completes, the implementation stop-point inquiry (§5.4) lets the human decide whether to enter implementation, and in which context (this session / after compaction / a new session).
 - If grill-Q is refused, propose immediately after; if grill-Q is accepted, propose after the stress test completes.
 - After refusal, no more automatic proposals during implementation; the user can manually invoke anytime (`/skill` or natural language "start long-running-agent").
 - Manual invocation is immune to context compaction — rebuilt from files on disk (§5.3).
