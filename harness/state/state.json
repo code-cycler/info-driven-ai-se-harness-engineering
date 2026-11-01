@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-11-02T00:37:33+08:00",
+    "generated_at": "2026-11-02T00:46:52+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "destructive-update L1-contract W00(分对象矩阵八类格值/触发阈值量化/state-check 断言条文/waste.log 六字段样例/宿主项目实例化指引;L0 层闸门通过后启动);双活 host-bootstrap:实现期 F065/F066 毕→F067 双侧同步+家族 10→11 联动批(停点裁决 = 本会话继续,单线程串行);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案",
-    "status_line": "方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0 定稿 2026-11-02:L0-W00 21/21 全采无 W01;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065 本体 + F066 sync-check 多锚毕,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
+    "next": "destructive-update:grill-Q 压测 L0/L1+ADR-0031(write→review 闭环)→压测毕接 long-running 规划段(从 L1 修改清单八件反推,规划完停点四选项);实现期 = canonical 修订批+断言⑥+retro-Q 体检节+试点含回退演练;双活 host-bootstrap:实现期进行中(F065/F066 毕);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案",
+    "status_line": "方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065/F066/F067 联动批毕——家族 10→11,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
@@ -170,6 +170,14 @@
       "role": "镜像",
       "lifecycle": "生效"
     },
+    "en/skills/host-bootstrap/": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
+    "en/skills/host-bootstrap/SKILL.md": {
+      "role": "镜像",
+      "lifecycle": "生效"
+    },
     "en/skills/long-running-agent/SKILL.md": {
       "role": "镜像",
       "lifecycle": "生效"
@@ -314,6 +322,10 @@
       "role": "治理",
       "lifecycle": "生效"
     },
+    "harness/adr/0031-iron3-information-loss-layering.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
     "harness/design/VISION.md": {
       "role": "设计套",
       "lifecycle": "生效"
@@ -415,6 +427,10 @@
       "lifecycle": "生效"
     },
     "harness/design/destructive-update/L0-vision-destructive-update.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/design/destructive-update/L1-contract-destructive-update.md": {
       "role": "设计套",
       "lifecycle": "生效"
     },
@@ -728,6 +744,10 @@
       "lifecycle": "已收口"
     },
     "harness/questionnaires/archive/destructive-update/feature-destructive-update-L0-vision-w00.md": {
+      "role": "归档",
+      "lifecycle": "生效"
+    },
+    "harness/questionnaires/archive/destructive-update/feature-destructive-update-L1-contract-w00.md": {
       "role": "归档",
       "lifecycle": "生效"
     },
@@ -1372,9 +1392,12 @@
         "links": {
           "design": "harness/design/destructive-update/",
           "questionnaires": "harness/questionnaires/archive/destructive-update/",
-          "todo": "TODO.md(destructive-update 块)"
+          "todo": "TODO.md(destructive-update 块)",
+          "adr": [
+            "harness/adr/0031-iron3-information-loss-layering.md"
+          ]
         },
-        "note": "fork 2026-11-02 自 host-bootstrap(双活,其实现停点四选项待裁决、恢复时可切回主线指针);用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合」;定模 L0+L1 两层多文件;L0-W00 21/21 全采零留空→无 W01 直接定稿 L0(自检③⑤命中维持两层);三原则硬约束 = 三档语义/不可破坏清单/AI 权限边界;事实修正:retire 原语规格/脚本层已在,状态机侧 = 启用+补断言非扩枚举;OD-29 语义承接注记在案;L0 层闸门通过 2026-11-02(无补充,自检③⑤命中维持 L0+L1 两层,台账三项待 L1 出题前重验)"
+        "note": "fork 2026-11-02 自 host-bootstrap(双活,其实现停点四选项待裁决、恢复时可切回主线指针);用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合」;定模 L0+L1 两层多文件;L0-W00 21/21 全采零留空→无 W01 直接定稿 L0(自检③⑤命中维持两层);三原则硬约束 = 三档语义/不可破坏清单/AI 权限边界;事实修正:retire 原语规格/脚本层已在,状态机侧 = 启用+补断言非扩枚举;OD-29 语义承接注记在案;L0 层闸门通过 2026-11-02(无补充,自检③⑤命中维持 L0+L1 两层,台账三项待 L1 出题前重验);L1-contract W00 19/19 全采→无 W01 直接定稿 L1(六必含全;矩阵八类格值/断言⑥/waste.log 六字段/三档流程表;ADR-0031 落盘 accepted——铁律 3 语义分层);L1 层闸门通过 + design-Q 收尾面板四裁决 2026-11-02(无补充;单线程串行/试点即 dogfood 免单独轮/grill-Q 压测接受(L0/L1+ADR-0031)/压测毕接 long-running 规划段)——design-Q 两层全链收口"
       },
       {
         "id": "host-bootstrap",

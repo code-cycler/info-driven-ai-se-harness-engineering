@@ -175,7 +175,7 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 
 ## skill 家族
 
-方法论的可执行载体,10 个核心 skill:design-questionnaire / grill-questionnaire / grill-with-docs / retro-questionnaire / long-running-agent / delegate + **action-questionnaire**(确认式问卷:非正式行动写操作前的细节确认清单,轻量前奏,2026-08-01 入库)+ **doctor-harness**(harness 演进治理:分层/迁移/校验/留痕,横切如 delegate,2026-08-08 入库)+ **proj-overview**(人读项目掌控视图生成器:只读派生,回应元系统膨胀的视图派生路线,[ADR-0026](../harness/adr/0026-proj-overview-derived-view-route.md),2026-09-25 入库)+ **project-state**(项目状态机:实体状态 + 演进树 + 单向投影 + 四断言,统一状态模型路线,[ADR-0028](../harness/adr/0028-project-state-skill-family-tenth.md),2026-10-28 入库)。**grill 已于 2026-08-19 退役**(归 `waste/skills/grill/`;其通用×单点生态位由 grill-with-docs 通用模式承载,见 [OD-12](OPEN-DECISIONS.md))。本仓库为其唯一 source of truth([ADR-0001](../harness/adr/0001-source-of-truth.md));唯一入口路由、输入 / 输出 / 决策权 / 禁止越界 / 交接条件见 [methodology_v5 §3.3.1](methodology/methodology_v5.md#331-skill-生态位路由与跨-skill-最小契约v7-w02)。
+方法论的可执行载体,11 个核心 skill:design-questionnaire / grill-questionnaire / grill-with-docs / retro-questionnaire / long-running-agent / delegate + **action-questionnaire**(确认式问卷:非正式行动写操作前的细节确认清单,轻量前奏,2026-08-01 入库)+ **doctor-harness**(harness 演进治理:分层/迁移/校验/留痕,横切如 delegate,2026-08-08 入库)+ **proj-overview**(人读项目掌控视图生成器:只读派生,回应元系统膨胀的视图派生路线,[ADR-0026](../harness/adr/0026-proj-overview-derived-view-route.md),2026-09-25 入库)+ **project-state**(项目状态机:实体状态 + 演进树 + 单向投影 + 四断言,统一状态模型路线,[ADR-0028](../harness/adr/0028-project-state-skill-family-tenth.md),2026-10-28 入库)+ **host-bootstrap**(环境落地引导:种子矩阵驱动的落装/体检/使用引导三合一,横切工具型向外——本家族向新宿主环境的分发通道,[ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md),2026-11-02 入库)。**grill 已于 2026-08-19 退役**(归 `waste/skills/grill/`;其通用×单点生态位由 grill-with-docs 通用模式承载,见 [OD-12](OPEN-DECISIONS.md))。本仓库为其唯一 source of truth([ADR-0001](../harness/adr/0001-source-of-truth.md));唯一入口路由、输入 / 输出 / 决策权 / 禁止越界 / 交接条件见 [methodology_v5 §3.3.1](methodology/methodology_v5.md#331-skill-生态位路由与跨-skill-最小契约v7-w02)。
 
 ### 提问维度速查(2026-08-19,retro skill-family W01 补充声明)
 
@@ -191,6 +191,8 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 | grill-with-docs | 无固定骨架(纯追问,单点深钻);绑库模式叠加领域词汇表挑战 / 代码交叉核验,通用模式零留痕纯对话 | [SKILL.md](../skills/grill-with-docs/SKILL.md) |
 | long-running / delegate / doctor-harness | 非提问类(约束系统 / 下放治理 / harness 治理) | 各 SKILL.md |
 | proj-overview | 非提问类(只读派生人读视图生成;无问卷无对抗维度) | [SKILL.md](../skills/proj-overview/SKILL.md) |
+| project-state | 非提问类(状态机:CRUD + 投影 + 断言;无问卷无对抗维度) | [SKILL.md](../skills/project-state/SKILL.md) |
+| host-bootstrap | 非提问类(环境落地引导;模式判别三源 + 粒度三档问人 + 未知宿主问人;无问卷无对抗维度) | [SKILL.md](../skills/host-bootstrap/SKILL.md) |
 
 ## 方法论文档三块(ADR-0007)
 
@@ -350,7 +352,11 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 文件-现实漂移 | file-to-reality drift | 本文件「两类漂移」节——文档落后于代码/项目实际状态,单源化不消除 |
 | 纠缠态 | entangled drift | 本文件「两类漂移」节——两类并发,无从判断哪个可信;译名 2026-09-25 用户裁决 |
 | 项目状态机 | project state machine(译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)——统一状态模型层:文件级实体状态 + 演进状态树 + CRUD 集成;现有状态文件(TODO / CHANGELOG / STATUS-LOG / PROJECT-OVERVIEW / feature_list)为其载体 / 投影,不新增记录文件;机械状态从 git 派生,状态机只记语义状态(2026-10-22 design-Q L0 立项,W00#1;schema 细节 L1 落定后回填)。**消歧(2026-10-22 grill-project-state-machine W01 Q10)**:与 [ADR-0016](../harness/adr/0016-method-claim-assurance-contract.md)「方法级最小状态协议」(方法**主张**的状态:疑似失效 → 暂停采用 → …)不同词族——本词指文件 / 演进状态;漂移修复路径借用其状态语义 |
-| 棕地 | brownfield(SE 标准词,译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——与绿地(greenfield)对举:一切存量项目,下分「已治理 / 未治理」两个采用度子级(2026-10-22 W01-Q4 裁决「两态 + 采用度子级」,不发明第三态词) |
+| 棕地 | brownfield(SE 标准词) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——与绿地(greenfield)对举:一切存量项目,下分「已治理 / 未治理」两个采用度子级(2026-10-22 W01-Q4 裁决「两态 + 采用度子级」,不发明第三态词)。2026-11-02 host-bootstrap 复用为体检模式入口(判据三源任一命中即棕地:宿主 skills 目录命中 / 入口文档 hb 围栏 / host 档案),译名销「待人确认」(经 en 首译实际使用,grill W01-Q5) |
+| 绿地模式 | greenfield mode | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md)——目标环境无本家族任何痕迹(判据三源皆无)时的全链落装模式(七步);与棕地对举(2026-11-02 F067 入表) |
+| 宿主 | host | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md) / [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md)——运行本方法论 skill 家族的 AI 编码工具环境(入口文档 / skills 路径 / 能力位因宿主而异);能力位唯一权威 = 状态机 host 档案(project-state 探测),种子矩阵只存落装静态信息(2026-11-02 F067 入表) |
+| 落装 | host bootstrap | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md)——把 skill 家族装入目标宿主环境的动作总称(skills 分发 + 入口文档 hb 围栏注入 + 使用引导,三合一);与裸「拷贝安装」的区别:含入口文档注入与体检语义(ADR-0030)(2026-11-02 F067 入表) |
+| 种子矩阵 | seed matrix(HOST-MATRIX.json) | [host-bootstrap L1 §2.1](../harness/design/host-bootstrap/L1-contract-host-bootstrap.md)——HOST-MATRIX.json:宿主差异的数据载体(入口文档 / skills 路径 / 验证状态),数据非逻辑;未知宿主经探测 + 问人当场入矩阵(unverified 起步)(ADR-0030 决策 3)(2026-11-02 F067 入表) |
 | 采用度 | adoption level(借 SE adoption 语义,译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——项目对本方法论的接入深浅(已治理 / 未治理),与绿地 / 棕地形态维度正交;同一项目从未治理变已治理 = 采用度跃迁,不换形态词(2026-10-22 W01-Q4) |
 
-> 首批 18 条(上表第 3–20 行)随 P2 README 翻译提取,人审通过(2026-08-23);第二批 31 条随 P3 四件翻译批量提名,人审通过(2026-08-25);第三批 28 条随 P4 八件 SKILL.md 翻译批量提名,人审通过(2026-08-26,免抽查直收),累计 80 条;后续文件翻译时随翻随补(七步流程第②步,按文件批量)。
+> 首批 18 条(上表第 3–20 行)随 P2 README 翻译提取,人审通过(2026-08-23);第二批 31 条随 P3 四件翻译批量提名,人审通过(2026-08-25);第三批 28 条随 P4 八件 SKILL.md 翻译批量提名,人审通过(2026-08-26,免抽查直收),累计 80 条;第四批 4 条随 host-bootstrap 入库(en SKILL.md 首译)批量提名、棕地 1 条销注,待人审(2026-11-02 F067);后续文件翻译时随翻随补(七步流程第②步,按文件批量)。

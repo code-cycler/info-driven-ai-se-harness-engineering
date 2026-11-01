@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **337** 个(时点 = 2026-11-02T00:37:33+08:00)
-- role 分布:归档 112 / 设计套 76 / 代码 63 / 治理 37 / 镜像 19 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
+- 实体 **342** 个(时点 = 2026-11-02T00:46:52+08:00)
+- role 分布:归档 113 / 设计套 77 / 代码 63 / 治理 38 / 镜像 21 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
 - 状态树:节点 4,主线指针 = `destructive-update`(活跃);活跃:destructive-update/host-bootstrap/state-sqlite;前链 project-state-machine 已合并
 
 ## 实体状态表
@@ -52,6 +52,8 @@
 | en/skills/doctor-harness/SKILL.md | 镜像 | 生效 |
 | en/skills/grill-questionnaire/SKILL.md | 镜像 | 生效 |
 | en/skills/grill-with-docs/SKILL.md | 镜像 | 生效 |
+| en/skills/host-bootstrap/ | 镜像 | 生效 |
+| en/skills/host-bootstrap/SKILL.md | 镜像 | 生效 |
 | en/skills/long-running-agent/SKILL.md | 镜像 | 生效 |
 | en/skills/proj-overview/SKILL.md | 镜像 | 生效 |
 | en/skills/project-state/ | 镜像 | 生效 |
@@ -88,6 +90,7 @@
 | harness/adr/0028-project-state-skill-family-tenth.md | 治理 | 生效 |
 | harness/adr/0029-sqlite-write-medium-trust-anchor.md | 治理 | 生效 |
 | harness/adr/0030-host-bootstrap-skill-family-eleventh.md | 治理 | 生效 |
+| harness/adr/0031-iron3-information-loss-layering.md | 治理 | 生效 |
 | harness/design/VISION.md | 设计套 | 生效 |
 | harness/design/designq-digital-levels/HLD.md | 设计套 | 生效 |
 | harness/design/designq-digital-levels/LLD.md | 设计套 | 生效 |
@@ -114,6 +117,7 @@
 | harness/design/designq-digital-levels/global-backup/doctor-harness/SKILL.md | 设计套 | 生效 |
 | harness/design/designq-digital-levels/global-backup/long-running-agent/SKILL.md | 设计套 | 生效 |
 | harness/design/destructive-update/L0-vision-destructive-update.md | 设计套 | 生效 |
+| harness/design/destructive-update/L1-contract-destructive-update.md | 设计套 | 生效 |
 | harness/design/doctor-harness/HLD.md | 设计套 | 生效 |
 | harness/design/doctor-harness/LLD.md | 设计套 | 生效 |
 | harness/design/doctor-harness/VISION.md | 设计套 | 生效 |
@@ -192,6 +196,7 @@
 | harness/questionnaires/archive/designq-digital-levels/grill-designq-digital-levels-design-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/designq-digital-levels/retro-designq-digital-levels-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/destructive-update/feature-destructive-update-L0-vision-w00.md | 归档 | 生效 |
+| harness/questionnaires/archive/destructive-update/feature-destructive-update-L1-contract-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/doctor-harness/feature-doctor-harness-hld-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/doctor-harness/feature-doctor-harness-lld-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/doctor-harness/feature-doctor-harness-vision-w00.md | 归档 | 已收口 |
@@ -362,7 +367,7 @@ flowchart TD
 
 | id | 类型 | 标题 | 状态 | 起止 | 链接 |
 |---|---|---|---|---|---|
-| destructive-update | feature | 破坏式更新/可遗忘能力(OD-29 触发⑤席位承接:三档遗忘×分对象矩阵×触发判定×流程权限) | 活跃(主线) | 2026-11-02 至 — | [设计套](../design/destructive-update) · [问卷](../questionnaires/archive/destructive-update) · [TODO 块](../../TODO.md) |
+| destructive-update | feature | 破坏式更新/可遗忘能力(OD-29 触发⑤席位承接:三档遗忘×分对象矩阵×触发判定×流程权限) | 活跃(主线) | 2026-11-02 至 — | [设计套](../design/destructive-update) · [问卷](../questionnaires/archive/destructive-update) · [ADR-0031](../adr/0031-iron3-information-loss-layering.md) · [TODO 块](../../TODO.md) |
 | host-bootstrap | feature | 类 Claude 工具适配·环境落地引导 skill(家族第 11 成员候选) | 活跃 | 2026-11-01 至 — | [设计套](../design/host-bootstrap) · [问卷](../questionnaires/archive/host-bootstrap) · [ADR-0030](../adr/0030-host-bootstrap-skill-family-eleventh.md) · [TODO 块](../../TODO.md) |
 | project-state-machine | feature | 项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028) | 合并 | 2026-10-22 至 2026-10-28 | [设计套](../design/project-state-machine) · [问卷](../questionnaires/archive/project-state-machine) · [ADR-0027](../adr/0027-unified-state-model-projection-oneway.md) · [ADR-0028](../adr/0028-project-state-skill-family-tenth.md) · [TODO 块](../../TODO.md) |
 | state-sqlite | feature | 状态机 SQLite 查询投影(只读派生·按项目规模可选采用) | 活跃 | 2026-11-01 至 — | [设计套](../design/state-sqlite) · [问卷](../questionnaires) · [ADR-0029](../adr/0029-sqlite-write-medium-trust-anchor.md) · [TODO 块](../../TODO.md) |

@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/methodology/practical_v1.md
-zh-hash: 37ce0b4a7e2d
+zh-hash: 844f6310fa35
 ---
 [中文](../../../docs/methodology/practical_v1.md) · **English**
 
@@ -16,7 +16,7 @@ zh-hash: 37ce0b4a7e2d
 
 ## Quick start: the skill workflow in one diagram
 
-This document expounds the methodology's core; the 10 Claude Code skills are its execution bodies. The typical path of a single feature from idea to delivery:
+This document expounds the methodology's core; the 11 Claude Code skills are its execution bodies. The typical path of a single feature from idea to delivery:
 
 ```mermaid
 flowchart TD

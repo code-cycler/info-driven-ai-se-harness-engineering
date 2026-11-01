@@ -1003,10 +1003,10 @@
         "TODO 适配实据条收口注记(三条实据均获承载位:入口差异→矩阵 entry_doc / sync 锚→多锚改造 / hooks 差异→host 档案)",
         "DoD:skills-sync-check 0 违规(多锚)+ i18n-check 0 违规 + 「10 个核心 skill」living 清零(七处 grep)+ harness-check 0 + state-check 0 阻断"
       ],
-      "passes": false,
-      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P2 节;依赖 F065+F066(本体与改造定稿才分发);七处行号为快照值,执行时以 grep 重定位(漂移容忍,L1 §四滞后容忍同源)",
+      "passes": true,
+      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P2 节;依赖 F065+F066(本体与改造定稿才分发);七处行号为快照值,执行时以 grep 重定位(漂移容忍,L1 §四滞后容忍同源) | 实测收口(2026-11-02):全局侧两锚分发三件(~/.claude + ~/.zcode,sync-check 即转 0 违规);living 计数 10→11 实际面 = 快照七处超集——README ×7 + CLAUDE ×2(其一围栏内随 meta status_line)+ CONTEXT ×1 + practical ×1 + philosophy ×2(§4.6.3 计数+修订记录)+ methodology §3.3.1(计数+括注)+ state.json status_line,全部落 11(历史留痕括注保留);结构增位 = README 第 11 卡片/速查表行/协作图 M→N 节点/最小切片落装指引/工具边界两处 + CLAUDE 协作图 HB 节点 + §3.3.1 host-bootstrap 路由行(zh+en)+ CONTEXT 家族节成员 + 速查表两行(host-bootstrap + 顺修 project-state 缺位漂移);CONTEXT 五词条四新增(宿主/落装/种子矩阵/绿地模式)+ 棕地销「待人确认」+ 尾注第四批提名;en 六镜像同步盖章(zh-hash 六件)含顺修 en/README 存量 9 计数漂移;TODO 适配实据条收口(三实据承载位注记);实体登记 en 两件(目录+SKILL);五门 = sync 0/harness 0/state 0(342 实体)/脱敏 0/i18n 剩 1 条(en/docs/OPEN-DECISIONS 过期 = destructive-update 并行会话未提交 OD 改动的回译义务,归其会话,非本批产物)",
       "created_at": "2026-11-02T00:22:32+08:00",
-      "last_tested": null
+      "last_tested": "2026-11-02T00:47:30+08:00"
     },
     {
       "id": "F068",

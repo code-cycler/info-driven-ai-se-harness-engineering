@@ -38,7 +38,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## skill 家族协作
 
-10 个 skill 构成 **5 环节闭环 + 横切**(衔接协议详见方法论 [§4.3](docs/methodology/methodology_v5.md#43-两族-grill) 与各 SKILL.md「主流程」末尾;v5 连续化前的旧编号 §5.3 已映射至 §4.3;proj-overview 2026-09-25 入库见 [ADR-0026](harness/adr/0026-proj-overview-derived-view-route.md);project-state 2026-10-28 入库见 [ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md)):
+11 个 skill 构成 **5 环节闭环 + 横切**(衔接协议详见方法论 [§4.3](docs/methodology/methodology_v5.md#43-两族-grill) 与各 SKILL.md「主流程」末尾;v5 连续化前的旧编号 §5.3 已映射至 §4.3;proj-overview 2026-09-25 入库见 [ADR-0026](harness/adr/0026-proj-overview-derived-view-route.md);project-state 2026-10-28 入库见 [ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md);host-bootstrap 2026-11-02 入库见 [ADR-0030](harness/adr/0030-host-bootstrap-skill-family-eleventh.md)):
 
 ```mermaid
 flowchart LR
@@ -53,6 +53,7 @@ flowchart LR
     DH["doctor-harness(harness 演进治理<br/>分层/迁移/校验/留痕,横切如 delegate)"] -.-> DQ
     PO["proj-overview(人读项目掌控视图生成<br/>只读派生,横切)"] -.-> DQ
     PS["project-state(项目状态机:实体+树+投影+断言<br/>状态基础设施,横切)"] -.-> DQ
+    HB["host-bootstrap(环境落地引导:落装/体检/引导<br/>横切工具型,向外;doctor 对内/PS 探测权威)"] -.-> DQ
 ```
 
 **落盘路径速查**(产物均落**宿主项目** `项目根/harness/`,硬编码不配置化——方案 R 已于 2026-08-07 放弃、回归硬编码,见 [ADR-0011](harness/adr/0011-abandon-plan-r-hardcode-harness.md)):
@@ -91,9 +92,9 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T00:37:33+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0 定稿 2026-11-02:L0-W00 21/21 全采无 W01;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065 本体 + F066 sync-check 多锚毕,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:destructive-update L1-contract W00(分对象矩阵八类格值/触发阈值量化/state-check 断言条文/waste.log 六字段样例/宿主项目实例化指引;L0 层闸门通过后启动);双活 host-bootstrap:实现期 F065/F066 毕→F067 双侧同步+家族 10→11 联动批(停点裁决 = 本会话继续,单线程串行);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案
+<!-- 自声明:生成于 2026-11-02T00:46:52+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065/F066/F067 联动批毕——家族 10→11,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:destructive-update:grill-Q 压测 L0/L1+ADR-0031(write→review 闭环)→压测毕接 long-running 规划段(从 L1 修改清单八件反推,规划完停点四选项);实现期 = canonical 修订批+断言⑥+retro-Q 体检节+试点含回退演练;双活 host-bootstrap:实现期进行中(F065/F066 毕);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。

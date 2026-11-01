@@ -7,7 +7,7 @@
 
 ## 快速上手:skill 使用流程一图
 
-本文阐述方法论内核;10 个 Claude Code skill 是它的执行体。单个功能从念头到交付的典型用法:
+本文阐述方法论内核;11 个 Claude Code skill 是它的执行体。单个功能从念头到交付的典型用法:
 
 ```mermaid
 flowchart TD

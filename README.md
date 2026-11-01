@@ -13,7 +13,7 @@
 - [这是什么](#这是什么)
 - [为什么是这个(差异化)](#为什么是这个差异化)
 - [快速上手:skill 使用流程](#快速上手skill-使用流程)
-- [10 个核心 skill](#10-个核心-skill)
+- [11 个核心 skill](#11-个核心-skill)
 - [工具边界(请先读)](#工具边界请先读)
 - [仓库结构(三区模型)](#仓库结构三区模型)
 - [License](#license)
@@ -28,7 +28,7 @@
 
 > **一句话**:AI 返工的根子是信息断层;把信息管起来——对齐、沉淀、绝不丢失——返工消失,纪律变便宜。
 
-> **赋能承诺**:读完本页并按「最小采用切片」跑通第一个闭环,你将获得——一套对抗「AI 自作主张返工」的完整工作流,以及驱动它的 10 个可直接运行的 skill。
+> **赋能承诺**:读完本页并按「最小采用切片」跑通第一个闭环,你将获得——一套对抗「AI 自作主张返工」的完整工作流,以及驱动它的 11 个可直接运行的 skill。
 
 两大支柱(相乘,缺一为零):
 
@@ -67,9 +67,10 @@ flowchart TD
     J["🩺 /doctor-harness<br/>harness 演进治理(分层/迁移/校验/留痕)"] -.->|设计产物落盘治理| B
     K["🗺️ /proj-overview<br/>人读项目掌控视图<br/>(只读派生,横切)"] -.->|迷失恢复 / 重新定向| A
     L["⚙️ /project-state<br/>项目状态机(实体+树+投影+断言)<br/>(状态基础设施,横切)"] -.->|状态更新 / 漂移修复| E
+    M["🚀 /host-bootstrap<br/>环境落地引导(落装/体检/引导)<br/>(横切工具型,向外)"] -.->|新环境采用本家族| N["🌐 目标宿主环境"]
 ```
 
-**主路径 = 5 环节闭环**:design-Q → grill-Q → dogfood → long-running → retro-Q;grill-with-docs / delegate / action-Q / doctor-harness / proj-overview / project-state 为横切,可任意环节插入。
+**主路径 = 5 环节闭环**:design-Q → grill-Q → dogfood → long-running → retro-Q;grill-with-docs / delegate / action-Q / doctor-harness / proj-overview / project-state / host-bootstrap 为横切,可任意环节插入(host-bootstrap 面向新环境,向外)。
 
 衔接协议:design-Q 收尾主动提议 grill-Q 压测;grill-Q 收尾提议 long-running 进入实现;grill-with-docs(含通用模式)与 delegate 在任意环节可插入;action-Q 为轻量前奏——design-Q 收尾的设计进入实现前、grill-Q / retro-Q 处理的行动项落地前,可先对齐动作细节。各环节产物与触发时机详见方法论文件 [§三](docs/methodology/methodology_v5.md)、实操文件 [§8.3](docs/methodology/practical_v1.md)。
 
@@ -79,11 +80,11 @@ flowchart TD
 
 > 跑通第一个闭环后你将得到:从念头到交付的完整路径(设计 → 压测 → 实现 → 复盘)第一次真实走通,且全程决策留痕。
 
-新项目从 0 跑通第一个闭环只需 3 个文件起步——① 本 README(双支柱与主路径)② [practical_v1.md §8.3](docs/methodology/practical_v1.md)(skill 使用时机表)③ `skills/`(拷入 `~/.claude/skills/` 即用)。方法论 / 哲学 / 实操三件套按需深读,不是采用前置;本仓库的治理体系(ADR / OD / 归档问卷 / CONTEXT)是方法论的生产车间,采用者无需复制。
+新项目从 0 跑通第一个闭环只需 3 个文件起步——① 本 README(双支柱与主路径)② [practical_v1.md §8.3](docs/methodology/practical_v1.md)(skill 使用时机表)③ `skills/`(拷入 `~/.claude/skills/` 即用;或对 AI 说「host-bootstrap 环境落地」,由它引导落装与体检)。方法论 / 哲学 / 实操三件套按需深读,不是采用前置;本仓库的治理体系(ADR / OD / 归档问卷 / CONTEXT)是方法论的生产车间,采用者无需复制。
 
-## 10 个核心 skill
+## 11 个核心 skill
 
-10 个 skill 构成 5 环节闭环 + 横切(见上方协作图)。每张卡片:定位 / 触发 / 产物 / 核心维度或机制。
+11 个 skill 构成 5 环节闭环 + 横切(见上方协作图)。每张卡片:定位 / 触发 / 产物 / 核心维度或机制。
 
 ### /action-questionnaire —— 非正式行动前的细节确认(确认式问卷,轻量前奏)
 
@@ -145,6 +146,12 @@ flowchart TD
 - **产物**:`harness/state/`(state.json 机读主档 + state.md 人读派生 + role-rules.json 推断规则);投影单向写入 TODO 头部与 CLAUDE 状态节(psm 围栏,禁手改);断言 `scripts/state-check.py`
 - **核心机制**:文件级实体状态(role/lifecycle + git 派生 freshness)+ 演进状态树(主线指针唯一)+ 宿主能力探测;CRUD 两组原语嵌入 design-Q / long-running / retro-Q / doctor-harness 主流程;只做状态模型 + CRUD + 断言 + 探测四件事(ADR-0028)
 
+### /host-bootstrap —— 环境落地引导(横切工具型,向外)
+
+- **触发**:「环境落地」「落装」「新环境引导」「宿主适配」「重装体检」「移植方法论」
+- **产物**:目标项目根 `harness/bootstrap/`(探测报告 / 落地清单 / 使用指引)+ 入口文档 hb 围栏注入
+- **核心机制**:种子矩阵驱动(HOST-MATRIX.json;未知宿主探测 + 问人协议)+ 双模式(绿地全链 / 棕地体检)+ 首装 vs 升级两分;对外落地——doctor-harness 对内、project-state 探测权威(ADR-0030)
+
 ### 各 skill 提问 / 确认维度速查
 
 维度 = 各 skill 向你提问 / 确认的角度;名称与权威定义见 CONTEXT。
@@ -158,13 +165,13 @@ flowchart TD
 | action-questionnaire | 隐式骨架六要素(目标/输入/输出/约束/边界/依赖)+ 环境现实核实 | 各 SKILL.md「提取与核实」节 |
 | retro-questionnaire | 方法论四节(进展顺利/出问题与原因假设/架构偏离/学到什么)+ Action Items | [RETRO-SKELETONS.md](skills/retro-questionnaire/RETRO-SKELETONS.md) |
 | grill-with-docs | 无固定骨架(纯追问,单点深钻);绑库模式叠加领域词汇表挑战 / 代码交叉核验,通用模式零留痕纯对话 | [SKILL.md](skills/grill-with-docs/SKILL.md) |
-| long-running / delegate / doctor-harness / proj-overview / project-state | 非提问类(约束系统 / 下放治理 / harness 治理 / 人读视图生成 / 状态机) | 各 SKILL.md |
+| long-running / delegate / doctor-harness / proj-overview / project-state / host-bootstrap | 非提问类(约束系统 / 下放治理 / harness 治理 / 人读视图生成 / 状态机 / 环境落地引导) | 各 SKILL.md |
 
 ## 工具边界(请先读)
 
 - **方法论理念**(双支柱 / 5 环节闭环 / Grill 决策法)工具无关,**可迁移**到任意 AI 编程工作流。
-- **skill 直接运行依赖 Claude Code** 的三项机制:`AskUserQuestion`(批量问卷提问 / 逃生舱)、`subagent`(并行核实,仅 design-Q / grill-Q 使用,其余 skill 不需要)、`SKILL.md` 加载。迁移到其他工具(Cursor / Cline 等)需适配这三项(详见 [docs/OPEN-DECISIONS.md](docs/OPEN-DECISIONS.md) OD-2)。
-- 本方法论**在 Claude Code 上实践验证**;其他工具的适配尚未实测,欢迎反馈。
+- **skill 直接运行依赖 Claude Code** 的三项机制:`AskUserQuestion`(批量问卷提问 / 逃生舱)、`subagent`(并行核实,仅 design-Q / grill-Q 使用,其余 skill 不需要)、`SKILL.md` 加载。迁移到其他工具(Cursor / Cline 等)需适配这三项;落装与宿主差异适配由 host-bootstrap 承载(种子矩阵 + 未知宿主探测协议,[ADR-0030](harness/adr/0030-host-bootstrap-skill-family-eleventh.md);实证进度见 [OD-2](docs/OPEN-DECISIONS.md))。
+- 本方法论**在 Claude Code 上实践验证**;其他工具的适配经 host-bootstrap 落装通道承载,尚未实测,欢迎反馈。
 
 ## 仓库结构(三区模型)
 
@@ -173,7 +180,7 @@ docs/methodology/    方法论文章(CC-BY 4.0)——methodology_v5 + philosophy
 docs/CONTEXT.md      术语表 / harness/adr/ 架构决策记录 / docs/OPEN-DECISIONS.md 待决事项
 harness/design/      AI 流程产物:设计文档套(按 feature/主题子目录:repo/ doctor-harness/ skill-spec-revamp/ 等)
 harness/questionnaires/ 已用问卷归档区(archive/ 按 feature/主题子目录 + README 索引)
-skills/              10 个核心方法论 skill(MIT)
+skills/              11 个核心方法论 skill(MIT)
 scripts/             脱敏检查 / harness 校验等工具
 CHANGELOG.md         仓库级对外变更记录(原 README「发布说明」节,2026-08-20 外移)
 ```
@@ -191,7 +198,7 @@ CHANGELOG.md         仓库级对外变更记录(原 README「发布说明」节
 
 ## 你现在拿到了什么
 
-> 一套可迁移的 AI native 开发方法论(双支柱)+ 10 个即装即用的 skill + 从 3 文件起步的最小采用路径。下一步:回到「快速上手」,挑一个真实小需求走一遍闭环。
+> 一套可迁移的 AI native 开发方法论(双支柱)+ 11 个即装即用的 skill + 从 3 文件起步的最小采用路径。下一步:回到「快速上手」,挑一个真实小需求走一遍闭环。
 
 ## 备注
 
@@ -210,7 +217,7 @@ AI 通读本仓库自己的档案(哲学挑战报告 / 全部开放决策 / 归�
 
 三条旁证,全部出自本仓库自己的记录:
 
-1. 10 个 skill 几乎全部是信任装置——问卷逼真话、grill 攻计划、delegate 拴自主权、doctor 查 harness、long-running 抗失忆、proj-overview 翻译给人;数月产出,几乎只有信任基础设施。
+1. 11 个 skill 几乎全部是信任装置——问卷逼真话、grill 攻计划、delegate 拴自主权、doctor 查 harness、long-running 抗失忆、proj-overview 翻译给人、host-bootstrap 搬新家;数月产出,几乎只有信任基础设施。
 2. 挑战报告最致命的三条中,两条(挑战一操作化、挑战三治理膨胀)先后被接住——分别以谱系化定义与 proj-overview 派生视图回应;唯一没有装置解的挑战二(人审回路自指),反馈区空到今天。
 3. 这门信任只有一种考法——用这套 harness 真正交付一个对象层的东西。考试考过一次([OD-13](docs/OPEN-DECISIONS.md) DOGFOOD,判词「AI 自评可玩 ≠ 人类实际可玩」),之后再没考过。
 
