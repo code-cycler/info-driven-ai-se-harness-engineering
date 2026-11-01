@@ -2,6 +2,13 @@
 
 > harness 组织变更(迁移/规则修订)记录于此,可回溯「harness 为什么长这样」。追加式,只增不改。
 
+## 2026-11-01 · §六「项目状态机主档」类目改述:state.db 双轨(state-sqlite F063)
+
+- **变更**:第六节「项目状态机主档」类目内容清单补第四件 `state.db`(SQLite 写介质,ADR-0029)——**db 是写介质非派生物**(CRUD 唯一写入口;state.json 由其机械导出,主档地位不变);gitignore 理由 = 二进制不进 git + 可从 git 里 state.json `init` 重建(恢复源恒在)。
+- **理由**:state-sqlite feature 实现期 P3(规格 [L1 契约「部署运维」](../../harness/design/state-sqlite/L1-contract-state-sqlite.md));断言⑤的「采用后缺失升阻断」判据 = `.gitignore` 的 state.db 行,规则与判据同批落位。
+- **影响**:HARNESS-RULES.md 第六节 1 处改述(已双侧同步);harness-check.py 零改(不锚 state/ 内部)。
+- **出处**:[ADR-0029](../../harness/adr/0029-sqlite-write-medium-trust-anchor.md) + state-sqlite [L1](../../harness/design/state-sqlite/L1-contract-state-sqlite.md)。
+
 ## 2026-10-28 · §六新增「项目状态机主档」类目(harness/state/)
 
 - **变更**:第六节新增 `harness/state/` 归属类目——`state.json`(机读主档)+ `state.md`(人读派生)+ `role-rules.json`(role 推断规则,人可改);特性:覆盖式 + git 即版本(同 `feature_list.json` 先例)/ 不进 TRANSLATABLE / harness-check 不校验其内部结构(状态断言归 `scripts/state-check.py`,P2 起)。

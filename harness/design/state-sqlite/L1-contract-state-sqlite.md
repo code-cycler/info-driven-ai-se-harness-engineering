@@ -21,7 +21,7 @@
 
 ## 接口契约(硬约束)
 
-### 表结构(`PRAGMA user_version = 1`;**示例 DDL——实现期第一步从 state.json 实际数据反推生成,R1**)
+### 表结构(`PRAGMA user_version = 1`;**示例 DDL——实现期第一步从 state.json 实际数据反推生成,R1**;F060 反推已回灌两差异:① `host_profiles` 增 `ord` 列——profiles 键序(zcode→claude-code→unknown)非字典序,导出格式契约须有列承载;② 现主档无尾换行,导出器不加 `'\n'`——下文导出协议第 3 步的「+ '\n'」以反推为准删除,「逐字节同构」优先)
 
 ```sql
 CREATE TABLE entities (
@@ -74,7 +74,7 @@ CREATE INDEX idx_entities_lifecycle ON entities(lifecycle);
 
 1. 写事务 `BEGIN IMMEDIATE` → 执行写操作 → `UPDATE meta SET value=<now> WHERE key='generated_at'` → `COMMIT`;
 2. COMMIT 成功后:读全表(`entities ORDER BY path` / `tree_nodes ORDER BY id`)构造四顶层 dict——meta 按**固定语义键序模板**组装(导出器常量:`schema_version → generated_at → description → source_of_truth → bootstrap → next → status_line`,新键追加在尾;键序是格式契约不是数据,R2);
-3. `json.dumps(dict, ensure_ascii=False, indent=2) + '\n'` 写临时文件 → `os.replace` 原子替换 `state.json`;同批更新 `last_export_hash`;
+3. `json.dumps(dict, ensure_ascii=False, indent=2)`(无尾换行——现主档 0 尾换行,F060 实测;原文字「+ '\n'」与现实不符,以反推为准)写临时文件 → `os.replace` 原子替换 `state.json`;同批更新 `last_export_hash`;
 4. **投影三件套(R4)**:同批重生成 `state.md`(覆盖式)与刷两处 psm 围栏(TODO 头部 / CLAUDE 状态节,内容 = 指针行 + 自声明行(时间戳 = `generated_at` 单源)+ 当前状态行 + 下一步行)——「写后必导出」升级为「写后必投影」,state.json / state.md / psm 围栏三重派生物零手工。
 - **分叉窗口声明(R3,诚实弱化)**:db COMMIT 与文件 rename 不在同一原子域,崩溃级分叉窗口存在(崩溃在 COMMIT 后 rename 前 = db 新 json 旧,安全侧——db 恢复源恒新);防线 = 断言⑤每次提交前语义比对可检出 + 恢复路径 = `init` 重建或 `re-import`;「窗口可检出 + 可恢复」≠「永不分叉」,不做过强声明。
 

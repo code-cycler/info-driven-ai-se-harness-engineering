@@ -49,7 +49,32 @@ SESSION: state-sqlite 实现期会话 02(F060+F061 / P0 骨架与 P1 写路径�
 - scripts/state-db.py(query 子命令+CLI)/scripts/state-check.py(断言⑤+selftest 14 用例)/.claude/feature_list.json(F062 passes:true)/.claude/claude-progress.txt(本段)
 
 ### Git 提交(F062)
-- (本批)feat(harness) state-sqlite F062 query --sql + 断言⑤
+- 5bc7659: feat(harness) state-sqlite F062 query --sql + 断言⑤(DoD 绿)
+
+---
+
+## F063 段(规格修订面+真仓 init,2026-11-01 17:30)
+
+### 完成的任务
+- SKILL.md 中文侧六处修订:主档结构节改「双轨」(state.db 条目:写介质/机械拒幻觉/机械导出/命令恒在无开关/.gitignore 承载)+CRUD 实体组改述经 state-db.py(含 query --sql 与 re-import 两新行,文件不存在=幻觉路径被拒,字段白名单)+多会话注记(re-import 回流)+投影协议注记(三件套,generated_at 单源)+断言节加⑤;description 不动(F063 steps 未列)
+- en 同批回译(对应四节)+ i18n --stamp(zh-hash ebcb5712a3f0);双侧同步(project-state SKILL.md→~/.claude/skills)
+- HARNESS-RULES §六「项目状态机主档」类目改述:补 state.db 第四件(db=写介质非派生物;gitignore 理由=二进制+可重建)+断言含⑤;doctor-harness CHANGELOG;双侧同步(注意:cp 先于 Edit 执行会同步旧内容——Edit 后必须重新 cp,本批踩过)
+- .gitignore 三行(state.db/-wal/-shm);L1 反推差异回灌:表结构节注记(ord 列+尾换行两差异,示例 DDL 以反推为准的留痕落位)+导出协议第 3 步尾换行文字修正
+- 真仓 init:329 实体建库,往返幂等字节一致,主档零改动;state.db/-wal/-shm 三件被 gitignore 正确忽略(git status 零出现)。顺序陷阱处置:.gitignore(断言⑤升阻断判据)与 init 必须同批——先落 ignore 后 init 的窗口期内 state-check 会「采用后缺失」阻断
+
+### 六门(DoD)
+- 脱敏 0 / sync 0 / i18n 0(en 17 文件)/ harness 0 / audit 0 / state exit 1(唯一提醒=断言③ scripts/state-db.py 未登记:register 会投影三件套覆盖并行会话未提交的 state.md/围栏叙述,按「不抢写他方未提交窗口」策略留 F064 统一登记——db 轨 dogfood 首个真实协调场景,回 OD-34)
+
+### 修改的文件
+- skills/project-state/{SKILL.md(六处),CHANGELOG.md}+en/skills/project-state/SKILL.md(回译+stamp)
+- skills/doctor-harness/{HARNESS-RULES.md(§六改述),CHANGELOG.md}(~/.claude/skills 双侧同步)
+- .gitignore(+4 行含注释)/harness/design/state-sqlite/L1-contract-state-sqlite.md(反推差异回灌)/.claude/feature_list.json(F063 passes:true)/.claude/claude-progress.txt(本段)
+
+### Git 提交(F063)
+- (本批)feat(harness) state-sqlite F063 规格修订面+真仓 init
+
+### 下一步
+- F064/P4 验收六条全量 demo+治理收口:验收②往返幂等全链/⑥崩溃注入(kill→断言⑤检出→恢复)/④主档零改动/⑤六门;dogfood(经 db 轨管理本 feature 收口的状态机更新——树/meta 写缺口此时实锤,按 ADR-0021 治理路径补);TODO 勾销+CHANGELOG 中英双落+STATUS-LOG+树节点 merge+scripts/state-db.py 登记(等并行会话落定)
 
 ### 下一步
 - F063/P3 规格修订面:SKILL.md+en 回译(双轨存储/CRUD 改述/query --sql/re-import/断言⑤/投影注记)+HARNESS-RULES §六+.gitignore 三行(断言⑤升阻断判据落位)+L1 尾换行文字修正+真仓 init(等并行会话状态机区落定)

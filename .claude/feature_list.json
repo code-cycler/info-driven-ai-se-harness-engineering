@@ -940,10 +940,10 @@
         ".gitignore 追加 state.db/state.db-wal/state.db-shm",
         "DoD:sync-check 0 违规;i18n-check 0 违规(--stamp 刷新)"
       ],
-      "passes": false,
-      "notes": "依赖 F061(规格描述须与实现一致);不涉 canonical",
+      "passes": true,
+      "notes": "实测收口:SKILL.md 六处(主档结构双轨含 state.db 条目/CRUD 实体组经 db 改述+query --sql+re-import 行/并发注记/投影注记三件套/断言⑤)+en 同批回译(stamp ebcb5712a3f0)+双侧同步;project-state CHANGELOG+doctor-harness CHANGELOG 各一条;HARNESS-RULES §六类目改述(db=写介质非派生物,gitignore 理由=重建源+二进制)双侧同步;.gitignore 三行;L1 反推差异回灌(表结构节注记 ord 列+导出协议尾换行修正);真仓 init(329 实体,往返幂等字节一致,主档零改动,state.db 三件被 gitignore 正确忽略)。六门:脱敏 0/sync 0/i18n 0/harness 0/audit 0/state exit1(唯一提醒=断言③ scripts/state-db.py 未登记——register 会投影覆盖并行会话未提交叙述,按不抢写策略留 F064)。顺序陷阱已处置:.gitignore 与 init 同批落位(否则断言⑤「采用后缺失」即刻阻断)",
       "created_at": "2026-11-01T12:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-11-01T17:30:00+08:00"
     },
     {
       "id": "F064",
