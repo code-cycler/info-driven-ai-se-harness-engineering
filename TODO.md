@@ -5,8 +5,8 @@
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
 <!-- 自声明:生成于 2026-11-02T01:31:51+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap(host-bootstrap 已合并 2026-11-02:F065–F068 全链 + 双宿主 dogfood,OD-2 首实证,ADR-0030));前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:destructive-update:实现期 F069 起(停点已裁 = 压缩后继续;重建锚点 = .claude/feature_list.json F069–F074 + harness/design/destructive-update/L0+L1 + grill 归档 + TODO destructive-update 块);双活 host-bootstrap:实现期进行中;其余待办:state-sqlite F064 / hook 轨 / CONTRIBUTING / git author / 术语审计 B 方案
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;destructive-update 破坏式更新/可遗忘能力机制链收口 2026-11-02(F069–F072/F074:铁律 3 分层[ADR-0031]+断言⑥+退役治理节+体检节+索引修补;F073 试点延迟挂起待 b 级实锤,OD-29 收口条件改挂试点);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:F073 试点挂起待真实 b 级实锤(判定三级三条件全中+人显式裁决触发→独立小批:retire 首用+台账六字段首条+验证性找回演练+体检节首验+阈值校准→OD-29 收口);其余待办:state-sqlite F064 治理收口(阻塞已解除)/hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -20,7 +20,7 @@
 
 ## 待办(新会话 design-Q 起点)
 
-### 🟣 destructive-update:破坏式更新 / 可遗忘能力(write→review 闭环收口 2026-11-02:design-Q 两层 + grill R1–R8 全执行;实现期 F069/F070/F071/F072 毕,下一 F073)
+### 🟣 destructive-update:破坏式更新 / 可遗忘能力(机制链全收口 2026-11-02:design-Q 两层 + grill + F069–F072/F074;F073 试点延迟挂起待 b 级实锤)
 
 > 来源:用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合,多维度考量」。= [OD-29](docs/OPEN-DECISIONS.md) 触发⑤席位承接(语义已裁:三档遗忘 + 不可破坏清单 + AI 权限边界,注记在 OD-29)。定模:feature 模式 L0+L1 两层多文件,slug = destructive-update;L0-W00 21/21 全采零留空,无 W01 直接定稿 [L0-vision-destructive-update.md](harness/design/destructive-update/L0-vision-destructive-update.md)。**事实修正(W00#14 处理时核实)**:lifecycle 枚举在规格层(project-state-machine L1 契约)与脚本层(state-db.py CHECK)均已含「已退役」,仅数据层零使用——状态机侧工作 = 启用 `retire` 原语 + 补退役↔台账断言,非扩展枚举;state-sqlite DDL 无需改。
 
@@ -30,12 +30,14 @@
 - [x] **F069 机制文档批毕**(P0,2026-11-02:HARNESS-RULES 增第十节「退役治理」(waste/ 布局 + 断言⑥台账一致 + 状态机排除双防线 + 软遗忘折叠规范 + 归档索引同步义务;引 ADR-0031 与 L1 契约,不重复格值)+ waste.log 头部六字段格式注释(存量 grill 条目五字段历史豁免)+ retro-Q RETRO-SKELETONS 增「harness 体检节」(规模三件 + 阈值比对 + 衰减候选清单,SKILL 联动四处)+ role-rules.json waste/ 规则改 exclude 形态 + state-db.py is_excluded 双防线(batch-scan 跳过 / register 拒绝);三宿主分发(~/.claude + ~/.codex + ~/.zcode 四侧哈希全等)+ doctor-harness/retro-Q 双 CHANGELOG 留痕;顺修 state-sqlite 会话登记漏项 scripts/state-db.py 补登记,348 实体) → 核验:✅ grep「退役治理」×1 +「体检」×2 + sync-check 0 违规 + 脱敏 0 + state-check exit 0 + is_excluded 六断言全过(含 wasteland 前缀边界)+ batch-scan 幂等 348/0 + register waste/ 双拒绝 exit 2 实测
 - [x] **F070 断言⑥ + 存量迁移毕**(P1,2026-11-02:state-check.py 增断言⑥【阻断】——(⇒) lifecycle=已退役 ⇒ waste.log 必有匹配条目(锚 = 条目 path 旧路径 / dest 落位前缀匹配,覆盖存量 waste/ 新路径键形态);(⇐) tier∈{hard,purge} 条目 ⇒ 双锚(path 与 dest 前缀下实体若登记必已退役,台账 waste.log 自身除外)+ purge 条目 rollback 必为哨值 none(不可回退,脱敏级);无 tier 存量条目历史豁免(⇐ 不校验,# 注释行跳过);selftest 14→19 用例(⑥ ×5:正/缺台账/哨值/双锚/豁免);**存量迁移**:waste/skills/grill/SKILL.md 误标「已收口」→「已退役」(grill Q1 实测修正,断言⑥⇒ 首个真实锚点);waste/waste.log 补登记(治理/生效,349 实体)——顺修 exclude 规则误伤活台账:is_excluded 改首条命中语义 + role-rules 加 exact 豁免条目,登记率提醒清零) → 核验:✅ selftest 19/19 全绿 + 真仓 exit 0(⑥ 激活态:已退役实体 ↔ 台账 dest 匹配实测过)+ 迁移后实体核对在案 + ①–⑤ 回归无回归
 - [x] **F071 canonical 修订批毕**(P2,2026-11-02,⚠ canonical 审查通道已走:AskUserQuestion 三裁决 = **全部批准落盘 / 保留回退虚线 / 照用三译名**,批准记录在本行):① methodology_v5 §二生命周期图「回溯」后增「♻ 退役/衰减」节点(含「误判回退(台账 rollback 演练)」虚线 H→G)+ 归档句分层化(「决策与理由永不丢失」+ 载体可退役 + 不可破坏清单句)+ 修订记录行;② CLAUDE.md 铁律 3 分层重述(引 ADR-0031 + L1 契约 + waste.log 台账链接);③ CONTEXT 三词条成对入表(三档遗忘[处置维度]↔判定三级[诊断维度]首句互指 + 不可破坏清单,grill W01-Q9 成对消歧裁决落地);④ philosophy_v7 §4.4 归档问卷项分层补述(**前置重验台账③:联动句实际位置 = §4.4 审计装置清单,非原候选 §4.6.3**——计数同步表述不含信息主张)+ 修订记录;⑤ en 同批回译五件(CONTEXT/v5/philosophy/retro SKILL[F069 补译]+ stamp;全部版本内修订不升版) → 核验:✅ grep×4 命中 + i18n 5→1(剩 1 = en/OPEN-DECISIONS host-bootstrap 既有遗留归 F074)+ 脱敏 0 + state-check exit 0
-- [ ] **状态机启用 + 断言**(`retire` 首次真实使用 + 「退役实体↔退役台账一致」断言进 state-check 且绿) → 核验:L0 验收 3
-- [ ] **waste.log 泛化 + 试点 1–2 例含回退演练**(六字段格式已随 F069 落盘(头注释),台账首条待试点;试点候选:OD-20 B3/C5/C7 双写收敛 / 110 份归档问卷体检压缩 / canonical 历史版本 v2–v6 处置;随收尾面板 dogfood 问衔接) → 核验:L0 验收 4/5
+- [x] **状态机启用 + 断言**(F070 毕:断言⑥双向阻断进 state-check 且绿[19 selftest 用例 + 真仓 exit 0];存量 grill 实体迁「已退役」= 断言⑥⇒ 首个真实锚点;`retire` **命令**首用随 F073 挂起——存量迁移走 update,retire 原语幂等待试点首用) → 核验:L0 验收 3 部分达成(断言✓/retire 命令挂起)
+- [x] **waste.log 泛化**(F069 毕:六字段头注释 + tier 语义 + purge 哨值 + 存量豁免;F070 顺修 *.log 通配误伤反排除首入 git)+ **试点延迟**(用户裁决 2026-11-02:三候选均非 b 级,挂起待实锤;台账六字段首条与回退演练届时产出) → 核验:L0 验收 4 部分达成(格式✓/首条挂起)/ 验收 5 挂起
 - [x] **F072 索引修补毕**(P3,2026-11-02:README 表 16→24 行全量补齐(designq-digital-levels / governance-history-split / i18n-support / human-project-view / proj-overview-v2 / host-bootstrap / state-sqlite / destructive-update 八目录;含描述行)+ 存量份数漂移修正三行(_misc 10→17 / methodology 10→12 / philosophy-v5 4→9)+ 年代分组四批(2026-08-08 建仓批 10 / 08-10–08-25 批 7 / 09-25–09-26 批 2 / 10-18–11-02 近期活跃批 5,分组行 = 软遗忘年代折叠形态,分组依据 = git 首现日)+ 头部同步义务注记(引 HARNESS-RULES 第十节⑤)) → 核验:✅ 脚本核对三项全过(目录数 24=24 / 份数 24 行逐行全对 / 分组行 4)+ 规则锚 grep 命中 + state-check exit 0 + 脱敏 0
-- [ ] **全仓联动 + OD-29 收口**(CLAUDE.md 铁律 3 重述 / CONTEXT 术语三条(**成对入表 + 首句互指消歧**,grill W01-Q9 裁决:「三档遗忘(处置维度)」vs「判定三级(诊断维度)」;en/CONTEXT.md 同批回译)/ 哲学相关句 / OD-29 重访触发更新 + 过渡语义句随修订批落地后清理) → 核验:L0 验收 6/7
-- [ ] **state-sqlite 联动**(断言集对接:断言⑥已进 state-check[2026-11-02 F070],其会话恢复时对接其 F062 断言⑤侧;retire 首次写路径启用告知随 F073;挂双方 TODO——本项目侧 = 本条,其会话侧待其恢复时同步) → 核验:L0 验收 8
-- [ ] **host-bootstrap 并行协调**(grill W01-Q7 裁决:重叠文件 CLAUDE/CONTEXT/skills 双侧单文件串行,非重叠文件并行,按「先同步再实验」OD-24;本项目侧 = 本条,其会话侧待其恢复时同步) → 核验:修订批执行时无同文件双批冲突
+- [x] **F073 试点延迟裁决落盘**(P4,2026-11-02 AskUserQuestion:候选判据预核对 = OD-20 B3/C5/C7 属 a 级双写(L1 反例锚)/ 问卷压缩属软遗忘(F072 年代折叠已部分承接)/ canonical 历史属软遗忘低优先且版本谱系不硬遗忘——**三候选均非 b 级实锤**;阈值实测 112/31/20,879 两项命中触发软遗忘;用户裁决「试点延迟」:硬遗忘全流程(retire 命令首用 + waste.log 六字段首条 + 验证性找回演练 + 体检节首验)延迟至真实 b 级实锤(判定三级三条件全中 + 人显式裁决触发),OD-29 收口条件改挂试点;顺修散件归位 confirm-skill-audit-fix w00/w01 裸根违规入 _misc,d841bcc) → 核验:✅ OD-29 挂起注记 + 过渡句已执行注落盘 + feature_list F073 注记挂起
+- [ ] **F073 试点(挂起,待 b 级实锤)**:判定三级 b 条件三全中 + 人显式裁决触发 → 独立小批走全流程(判据核对 → 移 waste/ + retire 首用 → 台账六字段首条 → 验证性找回演练 → 试点 retro 体检节首验 → 阈值校准回评 → OD-29 收口) → 核验:L0 验收 3/4/5 届时达成
+- [x] **全仓联动 + OD-29 注记**(F071 毕:铁律 3 分层 + CONTEXT 三词条成对互指 + 哲学 §4.4 联动句 + en 五件回译,用户三裁决批准;F074 毕:OD-29 机制链收口注 + 过渡句已执行注 + 试点延迟改挂收口条件) → 核验:L0 验收 6 ✓ / 验收 7 = 注记态(收口挂试点)
+- [x] **state-sqlite 联动**(断言⑥已进 state-check 且全绿(F070,含 db 轨语义比对不涉——断言⑥只读 json 与台账);其 F062 断言⑤侧无冲突实证;retire 启用告知随 F073 挂起;本项目侧注记毕,其会话侧 TODO 已在 destructive-update F070 批时挂入) → 核验:L0 验收 8 ✓(联动条目挂双方在案)
+- [x] **host-bootstrap 并行协调**(双活期实现:其 F065–F068 先收口(9f97868)后本会话进 F069+;重叠文件 CLAUDE/CONTEXT/skills 三宿主零竞争——F071 修订批单会话执行,host-bootstrap 遗留 G2/en-OD 重译如实承接[en-OD 本批落,G2 归人];「先同步再实验」OD-24 全程未违) → 核验:✅ 修订批无同文件双批冲突
 
 ### 🟣 state-sqlite:状态机 SQLite 查询投影(design-Q L0 进行中,2026-11-01)
 

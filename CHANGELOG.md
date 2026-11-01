@@ -4,6 +4,12 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## 破坏式更新 / 可遗忘能力机制链:铁律 3 分层语义 + 退役治理规程(2026-11-02,destructive-update)
+
+- **方法论内容变化(canonical,[ADR-0031](harness/adr/0031-iron3-information-loss-layering.md))**:铁律 3「原始信息不丢失」由绝对表述改为分层表述——**决策与理由永不丢**(每处破坏留可回溯最小记录),**信息载体本体可按分对象矩阵降级 / 折叠 / 退役**;§二信息生命周期图「回溯」后新增「退役 / 衰减」环节(含误判回退虚线,呼应回退演练义务);CONTEXT 新术语三条成对入表(**三档遗忘[处置维度]↔ 判定三级[诊断维度]首句互指** + 不可破坏清单);哲学 §4.4 归档项分层补述。en 镜像五件随批回译。
+- **skill 行为变化**:doctor-harness HARNESS-RULES 新增第十节「退役治理」(waste/ 布局 + 台账一致 + 软遗忘折叠规范 + **归档索引同步义务**「新归档子目录必须同步入 README 表」);retro-Q 骨架新增「**harness 体检节**」(规模数字客观统计 + 阈值比对[参考默认 50/30/30,000,宿主自定可零采用]+ 衰减候选清单,宿主未建 harness 区整节跳过)。
+- **工具行为变化**:`state-check.py` 新增**断言⑥**(退役实体↔退役台账双向一致,阻断级:已退役实体必匹配台账条目 / hard·purge 条目双锚校验 / purge 回退必为哨值;selftest 19 用例);`state-db.py` 新增排除规则(role-rules.json `exclude` 字段,首条命中语义 + 台账 exact 豁免——batch-scan 跳过 / register 拒绝 waste/ 前缀,防状态机自身只增);`waste/waste.log` 泛化为六字段统一退役台账并首入 git(`*.log` 通配误伤反排除);archive/README 索引修补(表 16→24 行 + 年代分组折叠)。**试点延迟**(用户裁决):硬遗忘全流程挂起待真实 b 级实锤(判定三级三条件全中 + 人显式裁决触发),[OD-29](docs/OPEN-DECISIONS.md) 挂起注记。
+
 ## 第 11 个 skill 入库:host-bootstrap 环境落地引导 + sync-check 锚点 N 化(2026-11-02,host-bootstrap)
 
 - **新 skill(家族 11)**:`host-bootstrap`(横切工具型,[ADR-0030](harness/adr/0030-host-bootstrap-skill-family-eleventh.md))——把本方法论 skill 家族落装到目标宿主环境:移植(能力探测经 project-state,不重造)+ 落装(种子矩阵 `HOST-MATRIX.json` 驱动 skills 分发 + 入口文档 hb 围栏注入,绝不复用 psm 前缀)+ 引导(使用指引,双档按受众裁剪)三合一;绿地七步全链 / 棕地体检双模式;未知宿主走「探测 + 问人」协议当场入矩阵。首次双宿主 dogfood:ZCode 棕地体检 + Codex 路径实测修正(`~/.codex/skills/`,原 `~/.agents/skills/` 报道失实)与补齐——OD-2「方法论可迁移」获首个本机实证(绿地全链留待真实新环境)。

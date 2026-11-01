@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: 68090f6b9ea1
+zh-hash: d99f2e326ab3
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,12 @@ zh-hash: 68090f6b9ea1
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## Destructive-update / forgettability mechanism chain: iron rule 3 layered semantics + retirement governance rules (2026-11-02, destructive-update)
+
+- **Methodology content change (canonical, [ADR-0031](../harness/adr/0031-iron3-information-loss-layering.md))**: iron rule 3 "no original information is lost" moves from an absolute statement to a layered one — **decisions and rationale are never lost** (every destruction leaves a minimal traceable record), while **the information carriers themselves may be downgraded / folded / retired per the per-object matrix**; the §2 information-lifecycle diagram gains a "retire / decay" stage after "trace back" (with a misjudged-rollback dashed edge, echoing the rollback-drill obligation); three paired glossary entries added to CONTEXT (**three-tier forgetting [disposition] ↔ three-level triage [diagnosis], cross-referenced at first mention** + non-destructible list); philosophy §4.4 archive item gains the layered note. Five en mirrors back-translated in the same batch.
+- **Skill behavior changes**: doctor-harness HARNESS-RULES adds §10 "Retirement governance" (waste/ layout + ledger consistency + soft-forgetting folding norms + **archive-index sync obligation**: every new archive subdirectory must enter the README table in the same action); the retro-Q skeleton gains a "**harness health-check section**" (objective scale statistics + threshold comparison [reference defaults 50/30/30,000, host-tunable or zero-adoption] + decay-candidate list; skipped entirely when the host has no harness area).
+- **Tool behavior changes**: `state-check.py` adds **assertion ⑥** (retired entities ↔ retirement-ledger bidirectional consistency, blocking: retired entities must match ledger entries / hard·purge entries get dual-anchor checks / purge rollback must be the sentinel; 19 selftest cases); `state-db.py` adds exclusion rules (role-rules.json `exclude` field, first-hit semantics + ledger exact exemption — batch-scan skips and register rejects the waste/ prefix, preventing the state machine itself from ever-growing); `waste/waste.log` generalizes into the six-field unified retirement ledger and enters git for the first time (`*.log` glob false-positive un-ignored); archive/README index repair (table 16→24 rows + era-grouped folding). **Pilot deferred** (user adjudication): the hard-forgetting full flow awaits a genuine class-b finding (all three triage conditions + explicit human adjudication); [OD-29](../docs/OPEN-DECISIONS.md) annotated as pending.
 
 ## The 11th skill joins: host-bootstrap environment bootstrap guidance + sync-check anchors go N-way (2026-11-02, host-bootstrap)
 

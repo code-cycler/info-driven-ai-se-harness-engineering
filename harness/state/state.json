@@ -5,8 +5,8 @@
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "destructive-update:实现期 F069 起(停点已裁 = 压缩后继续;重建锚点 = .claude/feature_list.json F069–F074 + harness/design/destructive-update/L0+L1 + grill 归档 + TODO destructive-update 块);双活 host-bootstrap:实现期进行中;其余待办:state-sqlite F064 / hook 轨 / CONTRIBUTING / git author / 术语审计 B 方案",
-    "status_line": "方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap(host-bootstrap 已合并 2026-11-02:F065–F068 全链 + 双宿主 dogfood,OD-2 首实证,ADR-0030));前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
+    "next": "F073 试点挂起待真实 b 级实锤(判定三级三条件全中+人显式裁决触发→独立小批:retire 首用+台账六字段首条+验证性找回演练+体检节首验+阈值校准→OD-29 收口);其余待办:state-sqlite F064 治理收口(阻塞已解除)/hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)",
+    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;destructive-update 破坏式更新/可遗忘能力机制链收口 2026-11-02(F069–F072/F074:铁律 3 分层[ADR-0031]+断言⑥+退役治理节+体检节+索引修补;F073 试点延迟挂起待 b 级实锤,OD-29 收口条件改挂试点);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
@@ -1415,8 +1415,9 @@
         "id": "destructive-update",
         "type": "feature",
         "title": "破坏式更新/可遗忘能力(OD-29 触发⑤席位承接:三档遗忘×分对象矩阵×触发判定×流程权限)",
-        "status": "活跃",
+        "status": "合并",
         "started": "2026-11-02",
+        "ended": "2026-11-02",
         "links": {
           "design": "harness/design/destructive-update/",
           "questionnaires": "harness/questionnaires/archive/destructive-update/",
@@ -1426,7 +1427,7 @@
           ],
           "feature_list": "F069–F074"
         },
-        "note": "fork 2026-11-02 自 host-bootstrap(双活,其实现停点四选项待裁决、恢复时可切回主线指针);用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合」;定模 L0+L1 两层多文件;L0-W00 21/21 全采零留空→无 W01 直接定稿 L0(自检③⑤命中维持两层);三原则硬约束 = 三档语义/不可破坏清单/AI 权限边界;事实修正:retire 原语规格/脚本层已在,状态机侧 = 启用+补断言非扩枚举;OD-29 语义承接注记在案;L0 层闸门通过 2026-11-02(无补充,自检③⑤命中维持 L0+L1 两层,台账三项待 L1 出题前重验);L1-contract W00 19/19 全采→无 W01 直接定稿 L1(六必含全;矩阵八类格值/断言⑥/waste.log 六字段/三档流程表;ADR-0031 落盘 accepted——铁律 3 语义分层);L1 层闸门通过 + design-Q 收尾面板四裁决 2026-11-02(无补充;单线程串行/试点即 dogfood 免单独轮/grill-Q 压测接受(L0/L1+ADR-0031)/压测毕接 long-running 规划段)——design-Q 两层全链收口;grill-Q 压测单波收口 2026-11-02(W01 10/10 全采★,0 跑偏 0 逃生舱;实锤四:断言⑥落地即阻断的 waste 存量错位/索引停在 08-08/purge rollback 自矛盾/判定判据缺失;R1–R8 修订用户授权全执行:校验锚+存量迁移/实体迁移语义/索引两步化/哨值/判据节/并行协调/验证性找回/试点即首检;即时沉淀 Q6→OD-29 过渡句,Q3/Q7/Q9→TODO)——write→review 闭环完成;long-running 规划段落盘 2026-11-02(F069 机制文档批→F070 断言⑥+存量迁移→F071 canonical 批(⚠)→F072 索引修补→F073 试点即首检(retire 首用+验证性找回)→F074 治理收口;单线程串行依赖链;实现停点四选项待人裁决);实现停点裁决 2026-11-02 = 压缩后继续(/compact 后本会话接 F069,从落盘文件重建)"
+        "note": "fork 2026-11-02 自 host-bootstrap(双活,其实现停点四选项待裁决、恢复时可切回主线指针);用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合」;定模 L0+L1 两层多文件;L0-W00 21/21 全采零留空→无 W01 直接定稿 L0(自检③⑤命中维持两层);三原则硬约束 = 三档语义/不可破坏清单/AI 权限边界;事实修正:retire 原语规格/脚本层已在,状态机侧 = 启用+补断言非扩枚举;OD-29 语义承接注记在案;L0 层闸门通过 2026-11-02(无补充,自检③⑤命中维持 L0+L1 两层,台账三项待 L1 出题前重验);L1-contract W00 19/19 全采→无 W01 直接定稿 L1(六必含全;矩阵八类格值/断言⑥/waste.log 六字段/三档流程表;ADR-0031 落盘 accepted——铁律 3 语义分层);L1 层闸门通过 + design-Q 收尾面板四裁决 2026-11-02(无补充;单线程串行/试点即 dogfood 免单独轮/grill-Q 压测接受(L0/L1+ADR-0031)/压测毕接 long-running 规划段)——design-Q 两层全链收口;grill-Q 压测单波收口 2026-11-02(W01 10/10 全采★,0 跑偏 0 逃生舱;实锤四:断言⑥落地即阻断的 waste 存量错位/索引停在 08-08/purge rollback 自矛盾/判定判据缺失;R1–R8 修订用户授权全执行:校验锚+存量迁移/实体迁移语义/索引两步化/哨值/判据节/并行协调/验证性找回/试点即首检;即时沉淀 Q6→OD-29 过渡句,Q3/Q7/Q9→TODO)——write→review 闭环完成;long-running 规划段落盘 2026-11-02(F069 机制文档批→F070 断言⑥+存量迁移→F071 canonical 批(⚠)→F072 索引修补→F073 试点即首检(retire 首用+验证性找回)→F074 治理收口;单线程串行依赖链;实现停点四选项待人裁决);实现停点裁决 2026-11-02 = 压缩后继续(/compact 后本会话接 F069,从落盘文件重建)|机制链收口 2026-11-02(实现停点裁决 = 压缩后继续):F069 机制文档批(HARNESS-RULES 十节/waste.log 六字段/retro-Q 体检节/exclude 双防线)→F070 断言⑥+存量迁移(selftest 19)→F071 canonical 修订批(用户三裁决批准:§二图 H 节点/铁律 3 分层/CONTEXT 成对/哲学 §4.4)→F072 索引修补(16→24+年代折叠)→F074 治理收口;F073 试点延迟挂起(用户裁决:三候选均非 b 级实锤,硬遗忘全流程待 b 级实锤[三条件全中+人裁决],OD-29 收口条件改挂试点,TODO 挂起行在案);提交链 474443c→ccd9d67→d340637→eb6156b→98eb761→d841bcc→(F074 批)"
       },
       {
         "id": "host-bootstrap",

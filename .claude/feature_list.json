@@ -1094,9 +1094,9 @@
         "验证:断言⑥ exit 含试点条目全绿 + waste.log 首条六字段核对 + 演练证据文件在档 + 体检节输出在档 + 试点数据回填 OD-29 注记"
       ],
       "passes": false,
-      "last_tested": null,
+      "last_tested": "2026-11-02T03:50:00+08:00",
       "created_at": "2026-11-02T00:00:00+08:00",
-      "notes": "依赖 F069(格式)/F070(断言)/F071(原则表述)/F072(若选问卷压缩);AI 永不自主执行硬遗忘(L0 三原则,人显式裁决)"
+      "notes": "试点延迟(用户裁决 2026-11-02):三候选判据预核对均非 b 级实锤;阈值 112/31 两项命中软遗忘已由 F072 承接;硬遗忘全流程(retire 命令首用/台账六字段首条/回退演练/体检节首验)挂起待 b 级实锤(三条件全中+人裁决);L0 验收 3 部分达成、4 部分达成、5 挂起;OD-29 收口条件改挂试点;顺修散件归位 d841bcc"
     },
     {
       "id": "F074",
@@ -1108,10 +1108,10 @@
         "状态机:树节点 destructive-update 状态 → 合并(merge 语义,ended 日期)+ 本批产物实体登记 + feature_list↔树断言④过",
         "终验:python3 scripts/state-check.py exit 0/1 + 脱敏 0 + skills-sync-check 0(若 F069 动了双侧)+ i18n-check 0(若动了可翻文件)"
       ],
-      "passes": false,
-      "last_tested": null,
+      "passes": true,
+      "last_tested": "2026-11-02T04:10:00+08:00",
       "created_at": "2026-11-02T00:00:00+08:00",
-      "notes": "依赖链尾(全部前置完成后执行);long-running 治理收尾固定项四件不可裁剪"
+      "notes": "治理收口(试点延迟形态):OD-29 挂起注记+过渡句已执行注;TODO 终态+挂起行;CHANGELOG 中英双落+STATUS-LOG;树节点收口+meta 更新;en/OPEN-DECISIONS OD-2/OD-29 段回译 stamp(i18n 清零);终验六门"
     }
   ]
 }

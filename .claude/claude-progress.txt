@@ -1,4 +1,36 @@
 ================================================================================
+SESSION: destructive-update 实现期会话(F069–F072/F074 机制链收口;F073 试点延迟挂起——压缩后恢复,停点裁决 = 压缩后继续)
+时间: 2026-11-02(按 long-running §5.1 从落盘文件重建)
+================================================================================
+
+## 完成的任务
+- 设计期批入库(474443c:ADR-0031+L0/L1+三问卷+F069–F074 规划;提交后提醒③过渡态自愈——untracked 目录形态致目录级提示,文件级 5/5 已登记)
+- F069 机制文档批(ccd9d67):HARNESS-RULES 第十节退役治理/waste.log 六字段头注释/retro-Q 体检节+SKILL 联动四处/role-rules exclude+state-db is_excluded 双防线;三宿主分发四侧哈希全等;验证 = grep×2+sync 0+is_excluded 六断言+batch-scan 幂等+register waste/ 双拒绝 exit 2;顺修两漏项(state-db.py 补登记 348 实体;waste.log *.log 通配误伤反排除首入 git)
+- F070 断言⑥(d340637):双向阻断(⇒ 前缀锚含 waste/ 新路径存量形态 / ⇐ 双锚前缀匹配+purge 哨值+无 tier 存量豁免);selftest 14→19;存量 grill 实体误标已收口→已退役(断言⑥⇒ 首锚);顺修 exclude 误伤活台账(is_excluded 改首条命中语义+role-rules 加 waste/waste.log exact 治理豁免)——用例设计两错自纠(wl_hard path 不命中 base 实体;⇐ 曾用精确键匹配)
+- F071 canonical 修订批(eb6156b,⚠ 审查通道已走:AskUserQuestion 三裁决 = 全部批准/保留回退虚线/照用三译名):§二图 H 节点(退役/衰减+误判回退虚线)+归档句分层化+铁律 3 分层重述+CONTEXT 三词条成对互指+哲学 §4.4 联动句;台账③前置重验:联动句实际位置 §4.4(非候选 §4.6.3——计数同步不含信息主张);en 五件回译 stamp(CONTEXT/v5/philosophy/retro SKILL[F069 补译,i18n 机制自证抓漏]);i18n 5→1
+- F072 索引修补(98eb761):README 表 16→24(八目录补齐+份数漂移三行修正:_misc 10→17/methodology 10→12/philosophy-v5 4→9)+年代分组四批(软遗忘折叠形态);脚本核对三项全过
+- F073 试点延迟(用户裁决):三候选判据预核对均非 b 级实锤(OD-20=a 级/问卷压缩=软遗忘/canonical 历史=软遗忘低优先+谱系不硬遗忘);阈值实测 112/31/20,879 两项命中;硬遗忘全流程挂起待 b 级实锤;OD-29 收口条件改挂试点;顺修散件归位(d841bcc:confirm w00/w01 裸根违规入 _misc;状态机键迁移首用手编→re-import 兜底通道)
+- F074 治理收口(本批):OD-29 挂起注记+过渡句已执行注;TODO 终态(勾销六行+挂起行);CHANGELOG 中英双落+STATUS-LOG;树节点合并+meta 更新;en/OPEN-DECISIONS OD-2/OD-29 段回译(i18n 清零,销 host-bootstrap F067 遗留「en-OD 全量重译」之 OD-2 部分)
+
+## 修改的文件(本批)
+- docs/OPEN-DECISIONS.md(OD-29 注记)/ CHANGELOG.md+en(条目)/ harness/STATUS-LOG.md / TODO.md(终态)/ .claude/feature_list.json(F073 挂起注记/F074 ✓)
+- harness/state/state.json+state.md(树合并+meta)/ en/docs/OPEN-DECISIONS.md(OD-2/OD-29 回译+stamp)
+
+## Git 提交
+- 474443c(设计期批)→ ccd9d67(F069)→ d340637(F070)→ eb6156b(F071)→ 98eb761(F072)→ d841bcc(散件归位)→(F074 批 = 本记录同批)
+
+## 遇到的问题
+- heredoc 后换行命令脱离 && 链:手编键迁移断言失败(f-string `w{i}` 遇 i='w00' 生成 ww00 双 w)而 re-import 照跑——幸 state.json 未损仅键未迁;教训 = 多步写操作用单脚本原子完成,不用 heredoc 拼行
+- 树节点 status 枚举 = 活跃/合并/挂起/废弃(≠实体 lifecycle 枚举),「已收口」触发 CHECK 拒绝——收口语义用「合并」(host-bootstrap 先例)
+- i18n --stamp 是单文件模式(逐个执行);en/docs/methodology/ 子目录有双 canonical 镜像(早期 ls 只看顶层漏判回译范围)
+
+## 下一步计划
+- F073 试点挂起:待真实 b 级实锤(判定三级三条件全中+人显式裁决)→ 独立小批走全流程(retire 命令首用+台账六字段首条+验证性找回演练+体检节首验+阈值校准)→ OD-29 收口
+- 其余主线待办恢复:state-sqlite F064 治理收口(阻塞已解除)/ hook 轨 / CONTRIBUTING / git author / 术语审计 B / OD-8 等已决项显式重访(候选清单 = L0「不自动翻案」条)
+
+================================================================================
+
+================================================================================
 SESSION: host-bootstrap 规划段 + 实现期会话(F065–F068 单会话全链,停点裁决 = 本会话继续)
 时间: 2026-11-02(起点 00:22;实现段追加于规划段之上)
 ================================================================================
