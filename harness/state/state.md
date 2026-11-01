@@ -1,12 +1,12 @@
 # 项目状态机 · 人读派生视图(state.md)
 
-> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成,以 state.json 为准;生成时间 2026-11-01 11:20(+08:00);生成触发 = 并行会话漂移修复(host-bootstrap 会话更新 meta 后投影漏刷,断言①抓出,本会话机械对齐 + 双活登记;state-sqlite grill-Q W01 出题同批)。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
+> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成,以 state.json 为准;生成触发 = host-bootstrap L1 定稿批(L1 契约 + ADR-0030 + L1-W00 归档;批间时序以 git 提交序为准)。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
 
 ## 概览
 
-- 实体 **324** 个(全量 batch-scan 毕 2026-10-28;2026-11-01 双会话增量登记:state-sqlite 设计套 + host-bootstrap 设计套)
-- role 分布:归档 107 / 设计套 74 / 代码 57 / 治理 36 / 镜像 19 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5 / 问卷 1
-- 状态树:节点 3,主线指针 = `host-bootstrap`(**活跃**,双活:state-sqlite 压测中);前链 project-state-machine 已合并
+- 实体 **327** 个(全量 batch-scan 毕 2026-10-28;2026-11-01 双会话多批增量,最新批 = host-bootstrap L1 定稿 + L2-W00 生成:+L1 契约 / +ADR-0030 / L2-W00)
+- role 分布:归档 108 / 设计套 75 / 代码 57 / 治理 37 / 镜像 19 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5 / 问卷 1
+- 状态树:节点 3,主线指针 = `host-bootstrap`(**活跃**,L1 定稿 + ADR-0030,当前 L2-build W00 待作答;双活:state-sqlite 压测中);前链 project-state-machine 已合并
 
 ## 实体状态表
 
@@ -87,6 +87,7 @@
 | harness/adr/0027-unified-state-model-projection-oneway.md | 治理 | 生效 |
 | harness/adr/0028-project-state-skill-family-tenth.md | 治理 | 生效 |
 | harness/adr/0029-sqlite-write-medium-trust-anchor.md | 治理 | 生效 |
+| harness/adr/0030-host-bootstrap-skill-family-eleventh.md | 治理 | 生效 |
 | harness/design/VISION.md | 设计套 | 生效 |
 | harness/design/designq-digital-levels/HLD.md | 设计套 | 生效 |
 | harness/design/designq-digital-levels/LLD.md | 设计套 | 生效 |
@@ -125,6 +126,7 @@
 | harness/design/hld_v1.md | 设计套 | 生效 |
 | harness/design/hld_v2.md | 设计套 | 生效 |
 | harness/design/host-bootstrap/L0-vision-host-bootstrap.md | 设计套 | 生效 |
+| harness/design/host-bootstrap/L1-contract-host-bootstrap.md | 设计套 | 生效 |
 | harness/design/human-project-view/L0-vision-human-project-view.md | 设计套 | 生效 |
 | harness/design/human-project-view/L1-contract-proj-overview.md | 设计套 | 生效 |
 | harness/design/human-project-view/L2-build-proj-overview-phases-dod.md | 设计套 | 生效 |
@@ -199,6 +201,7 @@
 | harness/questionnaires/archive/harness-file-mgmt/grill-harness-file-mgmt-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w01.md | 归档 | 生效 |
+| harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L1-contract-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/howtospeak/grill-howtospeak-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/howtospeak/grill-howtospeak-w02.md | 归档 | 已收口 |
 | harness/questionnaires/archive/human-project-view/feature-human-project-view-L0-vision-w00.md | 归档 | 已收口 |
@@ -266,7 +269,7 @@
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w01.md | 归档 | 生效 |
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L1-contract-w00.md | 归档 | 生效 |
-| harness/questionnaires/feature-host-bootstrap-L1-contract-w00.md | 设计套 | 生效 |
+| harness/questionnaires/feature-host-bootstrap-L2-build-w00.md | 设计套 | 生效 |
 | harness/questionnaires/grill-state-sqlite-w01.md | 问卷 | 生效 |
 | harness/state/role-rules.json | 治理 | 生效 |
 | harness/state/state.json | 治理 | 生效 |
@@ -348,7 +351,7 @@ flowchart TD
 
 | id | 类型 | 标题 | 状态 | 起止 | 链接 |
 |---|---|---|---|---|---|
-| host-bootstrap | feature | 类 Claude 工具适配·环境落地引导 skill(家族第 11 成员候选) | 活跃(主线) | 2026-11-01 至 — | [设计套](../design/host-bootstrap/)(L0 定稿,L2 已拍板三层全链) · [问卷](../../questionnaires/archive/host-bootstrap/)(L0 毕;L1 W00 活跃中) · [TODO 块](../../../TODO.md) |
+| host-bootstrap | feature | 类 Claude 工具适配·环境落地引导 skill(家族第 11 成员候选,ADR-0030) | 活跃(主线) | 2026-11-01 至 — | [设计套](../design/host-bootstrap/)(L0+L1 定稿,L2 进行中) · [问卷](../../questionnaires/archive/host-bootstrap/)(L0/L1 毕;L2 W00 活跃) · [ADR-0030](../adr/0030-host-bootstrap-skill-family-eleventh.md) · [TODO 块](../../../TODO.md) |
 | project-state-machine | feature | 项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028) | 合并 | 2026-10-22 至 2026-10-28 | [设计套](../design/project-state-machine/) · [问卷](harness/questionnaires/archive/project-state-machine/) · [ADR-0027](../adr/0027-unified-state-model-projection-oneway.md)、[ADR-0028](../adr/0028-project-state-skill-family-tenth.md) |
 | state-sqlite | feature | 状态机 SQLite 查询投影(只读派生·按项目规模可选采用) | 活跃 | 2026-11-01 至 — | [设计套](../design/state-sqlite/) · [问卷](harness/questionnaires/) · [ADR-0029](../adr/0029-sqlite-write-medium-trust-anchor.md) |
 

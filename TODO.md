@@ -4,9 +4,9 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-01T11:20:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-01T11:45:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill 设计期(feature,design-Q L0,2026-11-01 fork 自 state-sqlite,双活——state-sqlite L1 层闸门已过待收尾面板,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:host-bootstrap L1-contract W00 作答(模块边界/种子矩阵 schema/标记区格式/探测对接/sync-check 多锚/选型+被否决项/ADR-0030 识别)→ W01 → L1 层闸门 → L2-build;并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;候选主线挂起:失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+- 下一步:host-bootstrap L2-build W00 作答(四阶段拆分:P0 本体编写/P1 sync-check 多锚改造/P2 双侧同步+家族 10→11 联动批/P3 双宿主 dogfood(OD-2 首实证);每阶段 DoD 脚本化)→ L2 层闸门 → design-Q 收尾面板;并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -29,7 +29,7 @@
 - [x] **L0 层闸门通过 → L1 启动**(2026-11-01:无补充 + 维持 L0+L1 不加 L2,五信号仅⑤命中) → 核验:✅ 闸门记录入树 note
 - [x] **L1-contract W00(15/15 采纳)→ L1 定稿 + 层闸门通过**(2026-11-01:六必含全;**四表自洽性修正人追认**——W00#4「三表」丢 host 违 L0 验收②,上层契约优先修为四表;ADR-0029 落盘 accepted) → 核验:✅ [L1-contract-state-sqlite.md](harness/design/state-sqlite/L1-contract-state-sqlite.md) + [ADR-0029](harness/adr/0029-sqlite-write-medium-trust-anchor.md)
 - [x] **design-Q 收尾面板四裁决**(2026-11-01):单线程(无 worktree)/ dogfood 随实现内建(首用即 dogfood,结果回 OD-34)/ **grill-Q 压测接受**(write→review 闭环)/ 压测后接 long-running **规划段**(从 L1 反推,规划完必停四选项) → 核验:✅ 裁决记录在案(本行 + 树 note)
-- [ ] **grill-Q 压测 L0/L1 设计套**(8 维攻击面:表结构/导出协议/re-import/断言⑤/回退预案/并发/边界) → 核验:压测报告 + 漏洞处理 + 可沉淀项回灌 ADR/OD/CONTEXT
+- [x] **grill-Q 压测 L0/L1 设计套**(2026-11-01:前置实测四项抓三处 DDL vs 现实缺口 + 跨域事务缺陷 + 投影缺口;W01 10 题 10/10 全采 ★,0 跑偏 0 逃生舱;**R1–R9 修订全部执行**(用户授权):DDL 反推/键序模板/COMMIT→rename+分叉弱化/写后必投影三件套/last_export_hash/ADR 第五方否决项/同工作树并发警告/崩溃注入验收第 6 条/role 推断引擎;Q9 = 暂不进 CONTEXT(ADR-0029 单点权威)) → 核验:✅ 问卷归档 + 三工件修订在案 + 六门回归
 - [ ] **long-running 规划段**(从 L1 反推 feature_list:state-db.py / 断言⑤ / SKILL+HARNESS-RULES 修订 / bootstrap+验收 demo;不写实现代码) → 核验:feature_list 落盘 + 实现停点四选项人裁决
 
 ### 🟣 host-bootstrap:类 Claude 工具适配·环境落地引导 skill(design-Q L0 进行中,2026-11-01 fork)
@@ -39,7 +39,9 @@
 - [x] **L0 W00 作答 + 处理毕**(2026-11-01:17/18 采纳,单向门气质 2 条均显式确认;补充声明两层处置 → W01-Q1/Q3;未验证假设台账 3 项在档) → 核验:✅ W00 归档 + 处理报告在档;L0 文件定稿随 W01 毕
 - [x] **L0 W01 作答 + 处理毕**(2026-11-01:4/4 全采 ★推荐,零逃生舱——Q1 绿地/棕地双模式·探测自动判别 / Q2 粒度三档·启动问人 / Q3 指引双档一体·按受众裁剪 / Q4 体检基准 = main HEAD 可指定) → 核验:✅ [L0-vision-host-bootstrap.md](harness/design/host-bootstrap/L0-vision-host-bootstrap.md) 七节定稿 + ⏳ 清零 + W00/W01 全归档
 - [x] **L0 层闸门通过 → 加 L2 三层全链**(2026-11-01:无补充;五信号②③⑤命中,人拍板加 L2——sync-check 代码改造需回归 DoD + 双宿主 dogfood 天然分阶段) → 核验:✅ 裁决记录入树 note
-- [ ] **L1-contract W00 作答 + 处理**(15 要点:skill 五件形态 / 四件套边界 / 矩阵 schema(json)/ 未知宿主协议 / sync-check 多锚接口 / hb 标记区格式 / 探测对接契约 / 选型+被否决 / 产物落点 / 最小切片名单 / 七步流程 / 升级提醒 / ADR-0030 / i18n 义务) → 核验:L1 六必含全覆盖 + ADR-0030(或归属修订)裁决
+- [x] **L1-contract W00 作答 + 处理毕 → L1 定稿**(2026-11-01:15/15 全采,零留空零逃生舱,无 W01(state-sqlite 先例);#4 内含开放措辞裁决 = Codex skills 路径标 unverified(2026-04 回归报道,L2 实测销项)) → 核验:✅ [L1-contract-host-bootstrap.md](harness/design/host-bootstrap/L1-contract-host-bootstrap.md) 六必含全覆盖 + [ADR-0030](harness/adr/0030-host-bootstrap-skill-family-eleventh.md) 落盘(accepted)
+- [x] **L1 层闸门通过 → L2-build 启动**(2026-11-01:无补充;同面板确认四阶段拆分方向 P0–P3) → 核验:✅ 裁决记录入树 note
+- [ ] **L2-build W00 作答 + 处理**(14 要点:四阶段+依赖链 / 每阶段 DoD 脚本化(含 P1 回归等价验证)/ 无新脚本原则 / 失败路径三分 / 外部依赖(Codex 就绪性)/ 预估 / 收尾面板预适配(dogfood 内建)) → 核验:L2 五必含(阶段拆分/详细设计/接口规格/DoD/依赖预估)全覆盖 + W00/W01 视情况归档
 
 ### 🟣 project-state-machine:项目状态机(design-Q L0 进行中,2026-10-22)
 

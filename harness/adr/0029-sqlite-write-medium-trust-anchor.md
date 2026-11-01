@@ -16,7 +16,7 @@ project-state 状态机以 `harness/state/state.json` 为唯一机读主档(ADR-
 **SQLite = 写介质信任锚 + 查询投影;state.json 保持唯一主档地位不变。**
 
 1. **写路径经 db 受约束接口**:CRUD 全原语(register / update / retire / batch-scan)经 `scripts/state-db.py` 写 SQLite——schema CHECK 枚举(非法 lifecycle / role / status / type)、主键唯一(重复路径)、应用层悬空引用校验,幻觉值在写入口被机械拒绝。
-2. **state.json 由 db 机械导出**(覆盖式,写事务内原子完成,「写后必导出」内建):git diff 可读 / 手编兜底 / 无锁合并三重契约由导出保持;导出格式与现手工格式逐字节同构。
+2. **state.json 由 db 机械导出**(覆盖式,「写后必投影」内建——写事务 COMMIT 后原子替换 state.json 并同批重生成 state.md + 刷两处 psm 围栏,三重派生物零手工,grill-Q R4):git diff 可读 / 手编兜底 / 无锁合并三重契约由导出保持;导出格式与现手工格式逐字节同构(键序模板 + DDL 从实际数据反推,grill-Q R1/R2)。**分叉窗口诚实声明(grill-Q R3)**:db COMMIT 与文件 rename 不在同一原子域,崩溃级窗口存在;防线 = 断言⑤提交前语义比对可检出 + `init`/`re-import` 可恢复,不做过强的「永不分叉」声明。
 3. **re-import 兜底回流**:手编 state.json(铁律保留)后全量覆盖 db;db 存在未导出写事务时拒绝并升人。
 4. **`query --sql` 只读连接**(query_only),提供过滤 / 聚合能力。
 5. **断言⑤**:state-check 增 db ↔ state.json 语义比对(阻断级);「可选」= 无显式开关,命令恒在,采用度由使用行为表达(小项目不用 = 天然不启用)。
@@ -27,6 +27,7 @@ project-state 状态机以 `harness/state/state.json` 为唯一机读主档(ADR-
 - **维持 JSON 单主档现状**:无约束无查询——正确性防线停留在「AI 自觉 + 事后断言」,不回应补充声明的写入口防线诉求。
 - **SQLite 只读投影**(db 由 state.json 派生 + 一致性断言):派生同源,state.json 内容幻觉随派生进库,断言只抓 db 过期不抓内容错——对抗幻觉能力名存实亡。
 - **SQLite 可选主档**(项目级切换,db 为主 json 为投影):二进制破三重契约(git diff / 手编 / 合并),契约级重构代价不成比例。
+- **JSON Schema 事后校验**(state.json 保持直编 + `jsonschema` 校验,grill-Q R6 补评):事后非当时——幻觉值已落盘、检出时可能已被读;无查询能力;仍是「AI 自觉跑校验」(依赖记得跑,与旧模式同构)。工具链成本近零是其唯一优势,不足以补偿。
 - **SQL trigger 悬空引用校验 / 字节级断言比对 / 第三方迁移框架**:分别败于 v0 复杂度 / 格式化误报 / 零依赖铁律(见 L1 选型表)。
 
 ## 后果
