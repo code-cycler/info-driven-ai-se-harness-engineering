@@ -1,6 +1,6 @@
 # 项目状态机 · 人读派生视图(state.md)
 
-> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成,以 state.json 为准;生成时间 2026-10-28 22:40(+08:00);生成触发 = P6 全量 batch-scan + 树节点 merge(F059 收口)。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
+> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成,以 state.json 为准;生成时间 2026-11-01 09:45(+08:00);生成触发 = P6 全量 batch-scan + 树节点 merge(F059 收口)。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
 
 ## 概览
 
@@ -162,7 +162,7 @@
 | harness/questionnaires/archive/_misc/confirm-dogfood-feedback-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-grill-niche-distinguish-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-grill-niche-doc-revisions-w00.md | 归档 | 已收口 |
-| harness/questionnaires/archive/_misc/confirm-lens-core-reference-w00.md | 归档 | 已收口 |
+| harness/questionnaires/archive/_misc/confirm-项目A-reference-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-pregou-switch-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-skill-harness-sink-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-skill-niche-overlap-w00.md | 归档 | 已收口 |
@@ -342,6 +342,6 @@ flowchart TD
 
 | 宿主 | hooks | subagent | skill | 证据 |
 |---|---|---|---|---|
-| zcode(当前) | 文档七事件 / **runner 未生效**(P0 实测;实配留位即插复验);无 SessionEnd、SubagentStop | ✅ | ✅ | [p0-hooks-evidence.md](../design/project-state-machine/p0-hooks-evidence.md) |
+| zcode(当前) | 文档七事件 / **runner 已生效**(2026-11-01 复验:10-29 起 Stop/PreToolUse 真实触发;10-28 实测「未生效」被宿主更新取代);无 SessionEnd、SubagentStop | ✅ | ✅ | [p0-hooks-evidence.md](../design/project-state-machine/p0-hooks-evidence.md) |
 | claude-code | 事件集超集(含 SessionEnd/SubagentStop 等);runner 在用 | ✅ | ✅ | 同上(第 2 节) |
 | 未知宿主 | 全降级:DoD 三问承载(L1 降级矩阵) | — | — | L1 契约 |

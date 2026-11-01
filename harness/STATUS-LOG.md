@@ -2,6 +2,16 @@
 
 > 承接原 CLAUDE.md「仓库状态」节的历史条目(ADR-0024 P3 迁移,2026-08-20,原文逐字保留)。**只记内部工作状态时间线**;对外可感知变更见仓库根 [CHANGELOG.md](../CHANGELOG.md)(其记录规则明确排除内部治理);当前状态快照见 [CLAUDE.md](../CLAUDE.md)。追加式,只增不改。
 
+## 补正与状态机例行更新(2026-11-01,project-state 首次正式调用)
+
+- **补正 10-29 记录失实**:该批 STATUS-LOG 写「脱敏…全绿」,实际 `harness/state/state.md` 自 10-28 全量登记起即含 `confirm-lens-core-reference-w00.md` 路径(真实项目名)1 处命中——当时未修。本日 project-state 例行检查发现。
+- **脱敏×登记铁律冲突处置(用户裁决 B)**:`git mv` 归档文件改名 `confirm-lens-core-reference-w00.md` → `confirm-项目A-reference-w00.md`(映射表目标名;归档「文件名不变」铁律让位于脱敏安全,本例人裁量);state.json/md 实体键 rename 同步;全仓引用面仅状态机两件,零外溢。
+- **host 档案重探**:hooks 位翻正——runner 已生效(10-29 15:10 起 Stop、11-01 09:36 起 PreToolUse 真实触发;10-28 P0「未生效」结论被宿主更新取代);hook 轨恢复评估记 TODO 待立项。
+
+## design-Q 收尾衔接改规划段先行(action-Q 轻量确认,2026-10-29)
+
+用户发起 action-Q 轻量模式修复 design Q 循环收尾连续问题:重型会话压测完上下文已膨胀,原流程却直接连 long-running 进实现。修订双侧(中英):design-Q 收尾面板第 4 问 + long-running description/§5.4/§5.5/§7——衔接只进**规划段**(反推 feature_list 落盘不动代码),规划完必停、**实现停点提问**四选项(本会话 / 压缩后 / 新会话★ / 暂不);多线程准备模式语义不变(= 规划段超集)。confirm-list 七条全确认 + 实现停点选「四选项显式建议」;D39 落 DESIGN.md。终验:sync 0 / i18n 0(重 stamp ×2)/ 脱敏 / state-check 全绿。
+
 ## project-state-machine 实现期单会话收官(P0–P6 / F053–F059,2026-10-28)
 
 - 用户发起 long-running(单线程串行),design-Q 三层 + grill 压测(R1–R9 回灌)后实现期 P0–P6 单会话推进:P0 hooks 实测(runner 未生效三重证据,hook 轨降级)/ P1 状态机自举(HARNESS-RULES §六类目前置 + state.json 28 实体)/ P2 state-check.py 四断言(自测 T1–T10)/ P3 投影两处落地(psm 围栏 + diff 证据)/ P4 五件集成修订(引擎零改动)/ P5 project-state 入库 + 家族 9→10 全仓联动 / P6 全量 batch-scan(312 实体)+ 树节点 fork→merge + OD-30/31 收口 + audit 计数段迁移删除 + PROJECT-OVERVIEW 首次从状态机取数重生成;终验六门全绿。中途实锤:断言③首跑抓 3 未登记、断言①真实抓投影过期一次、state.md 派生事故一次(从 state.json 覆盖式重建)——状态机自证闭环。详见 `.claude/claude-progress.txt` 会话 01 与 git log。

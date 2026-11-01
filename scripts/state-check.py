@@ -169,9 +169,10 @@ def assert2(repo: Path, state: dict) -> list:
 # ── 断言③ 会话改动登记率 ──
 def collect_changes(repo: Path) -> "list[str] | None":
     try:
-        out = subprocess.run(["git", "status", "--short"], cwd=repo, capture_output=True, text=True, check=True).stdout
+        # core.quotepath=false:中文路径默认八进制转义,会与 entities 键(真实中文)不匹配 → 断言③误报(2026-11-01 实锤)
+        out = subprocess.run(["git", "-c", "core.quotepath=false", "status", "--short"], cwd=repo, capture_output=True, text=True, check=True).stdout
         head = subprocess.run(
-            ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
+            ["git", "-c", "core.quotepath=false", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
             cwd=repo, capture_output=True, text=True, check=True).stdout
     except (subprocess.SubprocessError, FileNotFoundError):
         return None
