@@ -6,7 +6,7 @@
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
     "next": "host-bootstrap grill-Q 压测设计套(8 维:矩阵 schema 完备性/hb 围栏冲突/降级矩阵边界/多锚改造回归风险等;对象 = L0/L1/L2+ADR-0030)→ 压测毕接 long-running 规划段(单线程;从 L2 四阶段反推 feature_list,不写实现代码,规划完停点问衔接);并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
-    "status_line": "方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill 设计期(feature,design-Q L0,2026-11-01 fork 自 state-sqlite,双活——state-sqlite L1 层闸门已过待收尾面板,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md"
+    "status_line": "方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill(feature,design-Q 三层全链收口 2026-11-01:L0/L1+ADR-0030/L2 四阶段 P0–P3,收尾面板四裁决毕;fork 自 state-sqlite 双活——state-sqlite 压测中,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
