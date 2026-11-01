@@ -959,6 +959,69 @@
       "notes": "验收六条全达成(2026-11-01 本会话):①幻觉注入三条+加强(F061 D1)/②全链往返幂等(re-import→export 字节一致)/③三类查询一致(F062)/④主档零改动(真仓 query+export 全程 shasum 不变)/⑤六门(F063 批+复验)/⑥崩溃注入双场景(事务中 SIGKILL→WAL 回滚不分叉[安全侧];COMMIT 后→断言⑤检出→export 恢复[三步脚本可验])。**治理收口段受阻待续**(passes 暂 false 的原因):树节点 merge/TODO 勾销/scripts/state-db.py 登记/围栏刷新需写状态机区,而并行 host-bootstrap 会话 8 文件未提交改动混在同文件(无法分组提交,不替它提交半成品)——待其落定后完成;CHANGELOG 中英双落+STATUS-LOG 已先行(本批)。dogfood 首个真实协调场景(不抢写策略+断言③过渡态提醒)回 OD-34;树/meta 写无 db 原语缺口 = 收口走手编+re-import 通道,观察记 OD-34。事故留痕:验收④顺手 export 覆盖并行会话 state.md 未提交叙述(信息源在 json 未损)→ project() 真 no-op 修复(内容全同=零写入)",
       "created_at": "2026-11-01T12:00:00+08:00",
       "last_tested": "2026-11-01T18:20:00+08:00"
+    },
+    {
+      "id": "F065",
+      "name": "P0 本体编写——skills/host-bootstrap/ 五件齐(L2 §二 P0 节)",
+      "steps": [
+        "SKILL.md:双模式七步主流程(绿地全链:模式判别→能力探测→粒度问人→skills 分发→入口文档→产物三件→使用指引;棕地从任一步进入)+ 决策规则(粒度三档·新采纳者推最小切片五 skill/单向门 confirm/降级矩阵第四级/失败路径三分)+ 双模式判据三源;正文零产品名硬编码(HOST-MATRIX.json 豁免)",
+        "HOST-MATRIX.json:三种子条目(ZCode:verified,project=.zcode/skills/ 本仓实测 / Claude Code:verified / Codex:entry_doc=AGENTS.md 分层发现 verified,user 路径 unverified[2026-04 回归报道,F068 实测销项],project=null),schema 依 L1 §2.1——矩阵只存落装静态信息,能力位唯一权威 = project-state host 档案(grill Q2 瘦身裁决)",
+        "ENTRY-TEMPLATES.md:全局/项目级入口文档模板 + <!-- hb:begin/end --> 围栏(绝不复用 psm: 前缀,ADR-0030 决策 6)+ 三行自声明(生成时间戳/源版本 HEAD 短 hash/围栏外不动)+ 三初态分支(不存在或为空→新建骨架+围栏;symlink→realpath 写入,拒绝则跳过留痕;grill Q9)",
+        "skills 分发首装 vs 升级两分逻辑承载于 SKILL.md 模块①(首装=目标不存在直接装;升级=版本差且源=本仓 main→正常覆盖留 diff 摘要;仅非版本差语义漂移→抢救协议问人;grill ⚠Q7 逐条确认)",
+        "DESIGN.md(仅项目侧):三层设计决策记录 + 问卷裁决链",
+        "CHANGELOG.md(仅项目侧):首条 = 本 feature 入库",
+        "DoD:五件齐(wc/grep)+ HOST-MATRIX.json 可解析(python json.load)+ SKILL.md 正文零产品名硬编码(grep;矩阵文件豁免)+ 脱敏 0 命中 + 五件实体登记(state.json/state.md 派生同步)"
+      ],
+      "passes": false,
+      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = harness/design/host-bootstrap/L2-build-host-bootstrap.md P0 节;无前置依赖",
+      "created_at": "2026-11-02T00:22:32+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F066",
+      "name": "P1 sync-check 多锚改造——矩阵驱动 N 锚 + 容错三档 + 铁律 8 表述(L2 §二 P1 节)",
+      "steps": [
+        "scripts/skills-sync-check.py:默认读 skills/host-bootstrap/HOST-MATRIX.json 的 skills_paths.user(N 锚);--anchors path1,path2 参数可覆盖;逐锚 check-only 不选边语义不变(现状 = 双路径硬编码 ~/.claude/skills + ~/.zcode/skills,F053/P0)",
+        "容错三档(grill Q8):矩阵文件缺失→回退现双路径 + 提示;json 解析失败或 schema 校验失败→同回退 + stderr 显式警告(防静默误读);矩阵合法→矩阵驱动",
+        "铁律 8 表述「双侧」→「N 侧」:CLAUDE.md + skills/doctor-harness/HARNESS-RULES.md(双侧同步)",
+        "DoD:--anchors 生效(双锚实测 ~/.claude/skills/ + ~/.zcode/skills/)+ 默认矩阵驱动输出与现双路径版等价(回归基准 = 现版输出,两锚等价,grill Q1 基准修正)+ 容错三档实测(缺失/损坏/合法三态各跑一次)+ check-only 不选边语义不变"
+      ],
+      "passes": false,
+      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P1 节 + L1 §2.3;依赖 F065(矩阵可读);改造不是新建(无新脚本原则,L2 §三)",
+      "created_at": "2026-11-02T00:22:32+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F067",
+      "name": "P2 双侧同步 + 家族 10→11 联动批——七处计数 + §3.3.1 路由表 + CONTEXT 五词条 + en 镜像(L2 §二 P2 节)",
+      "steps": [
+        "全局侧分发三件:SKILL.md + HOST-MATRIX.json + ENTRY-TEMPLATES.md(ADR-0024 洁净开箱:DESIGN.md/CHANGELOG.md 仅项目侧)",
+        "家族计数 10→11 精确七处(以 grep 实测为准,ADR-0030 决策 5;历史留痕除外):README.md L16/L84/L86/L213 + CLAUDE.md L41 + docs/CONTEXT.md L178 + docs/methodology/practical_v1.md L10",
+        "方法论 §3.3.1 路由表加 host-bootstrap 行(横切工具型)+ CONTEXT skill 家族节",
+        "CONTEXT 五词条补登记(grill Q5,用户裁决时点 = P2):宿主(host)/落装/种子矩阵(HOST-MATRIX)/绿地模式/棕地模式——复用 project-state 译名,顺手销「待人确认」注",
+        "en 镜像:skills/*/SKILL.md glob 自动纳入 TRANSLATABLE(无需改白名单,grill Q4),en/skills/host-bootstrap/SKILL.md 回译 + i18n-check --stamp + 实体登记",
+        "TODO 适配实据条收口注记(三条实据均获承载位:入口差异→矩阵 entry_doc / sync 锚→多锚改造 / hooks 差异→host 档案)",
+        "DoD:skills-sync-check 0 违规(多锚)+ i18n-check 0 违规 + 「10 个核心 skill」living 清零(七处 grep)+ harness-check 0 + state-check 0 阻断"
+      ],
+      "passes": false,
+      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P2 节;依赖 F065+F066(本体与改造定稿才分发);七处行号为快照值,执行时以 grep 重定位(漂移容忍,L1 §四滞后容忍同源)",
+      "created_at": "2026-11-02T00:22:32+08:00",
+      "last_tested": null
+    },
+    {
+      "id": "F068",
+      "name": "P3 双宿主 dogfood——ZCode 棕地体检 + Codex 绿地全链 + OD-2 回写 + 治理收口(L2 §二 P3 节)",
+      "steps": [
+        "ZCode 重装体检(棕地):模式判别(判据三源:目标宿主 skills 目录命中本项目 skill / 入口文档 hb 标记区存在 / host 档案存在)→ 差距清单(main HEAD 基准)→ 补齐 → 产物三件落 harness/bootstrap/(L1 选型 #10)",
+        "Codex 从零落地(绿地):七步全链;环境未就绪降级 = 矩阵 unverified 保留 + OD-2 注记「Codex 实证推迟」+ 换任一就绪宿主替补(不虚报验收)",
+        "OD-2 状态更新回写(docs/OPEN-DECISIONS.md:重访触发②「有人尝试移植」首次命中;成功与失败都算证据,L0 验收⑤)",
+        "治理收尾固定项:TODO host-bootstrap 块勾销 + 根 CHANGELOG 中英双落(对外可感知:第 11 skill 入库)+ STATUS-LOG 条目 + 状态机树节点 merge(F065–F068,feature_list 映射收口)",
+        "DoD:两宿主各一份产物三件(探测报告/落地清单/使用指引,落目标环境 harness/bootstrap/)+ L0 验收五条逐项核验表 + OD-2 状态更新 diff 证据"
+      ],
+      "passes": false,
+      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P3 节 + L0 验收五条;依赖 F067(装好才 dogfood;en 镜像滞后可并行);外部依赖 = Codex 环境就绪性(用户侧,未就绪走降级);dogfood 问免(design-Q 收尾面板裁决,P3 内建)",
+      "created_at": "2026-11-02T00:22:32+08:00",
+      "last_tested": null
     }
   ]
 }

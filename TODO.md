@@ -4,9 +4,9 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-01T11:45:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill(feature,design-Q 三层全链收口 2026-11-01:L0/L1+ADR-0030/L2 四阶段 P0–P3,收尾面板四裁决毕;fork 自 state-sqlite 双活——state-sqlite 压测中,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:host-bootstrap long-running 规划段(单线程;从 L2 四阶段反推 feature_list:F 编号四条对应 P0–P3;不写实现代码;规划完停点四选项人裁决);Q5 术语五词条挂 P2 联动批;并行 state-sqlite:grill-Q 压测 L0/L1 → 压测毕接 long-running 规划段;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+<!-- 自声明:生成于 2026-11-02T00:22:32+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill(feature,write→review 闭环完成 2026-11-01;long-running 规划段落盘 2026-11-02:F065–F068 对应 L2 四阶段 P0–P3,单线程串行;实现停点四选项待人裁决;fork 自 state-sqlite 双活——state-sqlite F064 治理收口待续[阻塞已解除]);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:host-bootstrap 实现期 F065–F068(单线程串行:F065 本体五件→F066 sync-check 多锚→F067 双侧同步+联动批→F068 双宿主 dogfood;实现停点待人裁决:本会话/压缩后/新会话/暂不衔接);Q5 术语五词条挂 F067(P2)联动批;并行 state-sqlite:F064 治理收口待续(阻塞已解除——host-bootstrap 设计批 ef34f25 已提交);其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -32,7 +32,7 @@
 - [x] **grill-Q 压测 L0/L1 设计套**(2026-11-01:前置实测四项抓三处 DDL vs 现实缺口 + 跨域事务缺陷 + 投影缺口;W01 10 题 10/10 全采 ★,0 跑偏 0 逃生舱;**R1–R9 修订全部执行**(用户授权):DDL 反推/键序模板/COMMIT→rename+分叉弱化/写后必投影三件套/last_export_hash/ADR 第五方否决项/同工作树并发警告/崩溃注入验收第 6 条/role 推断引擎;Q9 = 暂不进 CONTEXT(ADR-0029 单点权威)) → 核验:✅ 问卷归档 + 三工件修订在案 + 六门回归
 - [x] **long-running 规划段落盘**(2026-11-01:F060 骨架/bootstrap(DDL 反推)→ F061 写路径(CRUD+role 推断+导出三件套+re-import)→ F062 查询+断言⑤ → F063 规格修订面(SKILL+en/HARNESS-RULES/.gitignore)→ F064 验收六条 demo+治理收口;单线程串行依赖链;树节点 feature_list 映射 F060–F064 回填,断言④过) → 核验:✅ feature_list 总 64 条 + 实现停点四选项待人裁决
 
-### 🟣 host-bootstrap:类 Claude 工具适配·环境落地引导 skill(design-Q 三层全链收口 2026-11-01;压测→规划段待接)
+### 🟣 host-bootstrap:类 Claude 工具适配·环境落地引导 skill(design-Q 三层全链 + 压测修订毕 2026-11-01;long-running 规划段落盘 2026-11-02,实现停点待裁决)
 
 > 来源:用户发起(基于 landscape-audit_v1 同类比对调研 + 下方适配实据条;点名工具 zcode / claude code / codex / dsh / pi / hermes)。入口闸门 + 定模已确认(2026-11-01):范围 = **三合一**(移植·宿主能力适配 + 落装·skills 分发与入口文档 + 引导·使用指引);工具名单 = AI 先调研公开工具(快照已入 [W00 出题依据](harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w00.md):codex 机制较全,dsh / pi / hermes 未确认项显式标注);层数 = L0+L1 默认 + L2 五信号拍板,多文件;slug = host-bootstrap(对齐 project-state「宿主」术语)。W00 处理毕(17/18 采纳;#3 触发词转 W01——补充声明:绿地/棕地双模式 + **主受众 = 新采纳本方法论的用户**)。
 
@@ -46,7 +46,7 @@
 - [x] **grill-Q 压测设计套毕**(2026-11-01 单波 10 题收口,[grill-host-bootstrap-w01](harness/questionnaires/archive/host-bootstrap/grill-host-bootstrap-w01.md):10/10 全采 ★推荐,0 逃生舱 0 跑偏;D1–D8 全覆盖;**D7 硬矛盾 2**——①sync-check 已双路径硬编码(F053/P0),L1 §2.3「单值→锚列表」前提失效 → 重定义「硬编码→矩阵驱动」 ②矩阵 capabilities 与 host 档案 schema 不同构 → 矩阵瘦身单源化;轻 2(五处计数实为十处 / TRANSLATABLE glob 自动覆盖)+ D8 术语零词条五补 + D1/D2/D4/D5 六条;**初版问卷格式违规被用户退回一次**(agent 未读 grill-Q FORMAT 原文,修正后交付,归因记 OD-26 provisional)) → 核验:✅ 处理报告在档 + D1–D8 覆盖矩阵在档
 - [x] **压测修订 9 条执行毕**(2026-11-01 用户授权「立即执行全部(⚠Q7 除外)」:Q1 重定义矩阵驱动化 / Q2 矩阵瘦身删 capabilities / Q3 grep 清单七处进 DoD / Q4 glob 表述 / Q6 project 可空 / Q8 容错三档 / Q9 三初态 / Q10 滞后容忍显式化 / Q5 落为 P2 义务登记) → 核验:✅ 五项 grep 全过(「单值→锚列表」清零 / capabilities 删净 / 七处在 DoD / 容错三档 L2+ADR / ADR 修正注记 ×2)
 - [x] **⚠Q7 逐条确认毕**(2026-11-01 AskUserQuestion:确认两分语义,落 L1 §一模块①) → 核验:✅ L1 模块表含两分语义 + 修正注记;**write→review 闭环全链完成(design-Q 三层 + grill-Q 单波 + 修订 10/10)**
-- [ ] **long-running 规划段**(压测毕接;从 L2 四阶段反推 feature_list:F 编号四条对应 P0–P3;不写实现代码;规划完停点四选项人裁决) → 核验:feature_list 落盘 + 停点裁决记录
+- [x] **long-running 规划段落盘**(2026-11-02:从 L2 四阶段反推 feature_list——F065 本体五件(矩阵三种子/首装 vs 升级两分/三初态分支)→ F066 sync-check 矩阵驱动 N 锚(容错三档 + 铁律 8「N 侧」)→ F067 双侧同步 + 家族 10→11 联动批(七处 grep 清单 + CONTEXT 五词条 + en 镜像)→ F068 双宿主 dogfood(ZCode 棕地 / Codex 绿地降级预案 + OD-2 回写 + 治理收口);单线程串行依赖链;F 编号顺延自 state-sqlite F060–F064;树节点 feature_list 映射 F065–F068 回填,断言④过;投影链路首用 = 手编 state.json → re-import → 三件套对齐) → 核验:✅ feature_list 总 68 条 + 实现停点四选项待人裁决(本会话/压缩后/新会话/暂不衔接)
 
 ### 🟣 project-state-machine:项目状态机(design-Q L0 进行中,2026-10-22)
 
