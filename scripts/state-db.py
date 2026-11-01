@@ -234,6 +234,16 @@ def infer_role(root: Path, path: str) -> str | None:
     return None
 
 
+def is_excluded(root: Path, path: str) -> bool:
+    """排除规则(F069):命中 = 永不登记(batch-scan 跳过 + register 拒绝)。
+    waste/ 前缀先例——退役区登记会使状态机自身只增(ADR-0031 分层语义的机械防线)。"""
+    rules = json.loads((root / "harness/state/role-rules.json").read_text(encoding="utf-8"))["rules"]
+    for r in rules:
+        if r.get("exclude") and r["match"] == "prefix" and path.startswith(r["path"]):
+            return True
+    return False
+
+
 # ---- 悬空引用校验(应用层,投影前;任何来源的悬空在下一次投影被抓) ----
 
 def _feature_ids_in(text: str) -> set:
@@ -574,6 +584,10 @@ def cmd_register(root: Path, conn: sqlite3.Connection, args) -> int:
         print(f"约束拒绝(2):{path} 文件不存在——登记幻觉文件被拒(机械断言:实体必须对应真实文件)",
               file=sys.stderr)
         return EXIT_CONSTRAINT
+    if is_excluded(root, path):
+        print(f"约束拒绝(2):{path} 命中 role-rules 排除规则——退役区永不登记(F069,ADR-0031)",
+              file=sys.stderr)
+        return EXIT_CONSTRAINT
     inferred = args.role is None
     role = args.role or infer_role(root, path)
     if role not in ROLE_ENUM:
@@ -638,6 +652,8 @@ def cmd_batch_scan(root: Path, conn: sqlite3.Connection, args) -> int:
     for p in candidates:
         if p in known:
             continue
+        if is_excluded(root, p):
+            continue  # 排除规则(F069):waste/ 退役区永不登记,防状态机自身只增
         if p.startswith(".claude/") and p not in (".claude/claude-progress.txt", ".claude/feature_list.json"):
             continue  # 会话本地文件不入档(.gitignore 反排除两件除外)
         if not (root / p).exists() or (root / p).is_dir():

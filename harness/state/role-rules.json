@@ -2,7 +2,7 @@
   "meta": {
     "description": "role 推断规则表(文件路径 → 实体角色)。顺序 = 优先级,先中先用(先 exact 后 prefix,归档前缀先于所属目录前缀)。人可改:改后影响新登记与批量回填,存量实体 role 以 state.json 为准(显式 update 才迁移)。",
     "source": "L2-build P1 第 3 条(规格 = L1 契约「状态 schema 三维最小集」)",
-    "updated": "2026-10-28(P3 补入口文档两条)"
+    "updated": "2026-11-02(F069:waste/ 前缀由「归档」改排除——永不登记,防状态机自身只增;ADR-0031/HARNESS-RULES 第十节③)"
   },
   "rules": [
     {
@@ -48,7 +48,7 @@
     {
       "match": "prefix",
       "path": "waste/",
-      "role": "归档"
+      "exclude": true
     },
     {
       "match": "prefix",
@@ -114,6 +114,7 @@
   "notes": [
     "L2 P1 第 3 条原文目录映射全量在列;P1 自举补充四条(harness/adr/、harness/state/、docs/CONTEXT.md、docs/OPEN-DECISIONS.md → 治理)——治理资产语义明确,防其落入「其他」默认;不认同可改",
     "L2 原文「*archive*」按实际目录形态实现为 harness/questionnaires/archive/ 前缀;出现其他归档区时在此追加前缀规则",
-    "根状态五件(TODO / CHANGELOG / STATUS-LOG / PROJECT-OVERVIEW / .claude/feature_list.json)exact 匹配 → 核心状态(L1 投影首期写入两处与三处读侧断言的锚点实体)"
+    "根状态五件(TODO / CHANGELOG / STATUS-LOG / PROJECT-OVERVIEW / .claude/feature_list.json)exact 匹配 → 核心状态(L1 投影首期写入两处与三处读侧断言的锚点实体)",
+    "exclude 规则(2026-11-02 F069):命中 = 永不登记(batch-scan 跳过 + register 拒绝),非「登记为某 role」——waste/ 是退役区,登记会使状态机自身只增(ADR-0031 分层语义的机械防线);存量 waste/ 实体(2026-08-19 grill 先例两条)保留不动,lifecycle 由断言⑥存量迁移条款处置"
   ]
 }

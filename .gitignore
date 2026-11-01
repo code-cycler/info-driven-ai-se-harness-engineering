@@ -13,3 +13,5 @@ scripts/desensitize_map.local.json
 harness/state/state.db
 harness/state/state.db-wal
 harness/state/state.db-shm
+# 退役台账反排除(F069):waste.log 是「决策与理由永不丢」的留底载体,必须进 git(*.log 通配误伤)
+!waste/waste.log

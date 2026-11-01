@@ -2,6 +2,13 @@
 
 > harness 组织变更(迁移/规则修订)记录于此,可回溯「harness 为什么长这样」。追加式,只增不改。
 
+## 2026-11-02 · 增第十节「退役治理」(destructive-update F069/P0)
+
+- **变更**:HARNESS-RULES 增第十节(①waste/ 布局与台账 ②断言⑥台账一致 ③状态机排除双防线 ④软遗忘折叠规范 ⑤归档索引同步义务「新归档子目录必须同步入 README 表」);语义引 [ADR-0031](../../harness/adr/0031-iron3-information-loss-layering.md)(铁律 3 分层),格值细节引 [destructive-update L1 契约](../../harness/design/destructive-update/L1-contract-destructive-update.md)——本节只做布局侧摘要,不重复格值(单点事实)。同步:role-rules.json waste/ 规则改 exclude 形态 + state-db.py is_excluded 双防线(batch-scan 跳过/register 拒绝)。
+- **原因**:破坏式更新/可遗忘能力 feature 落地——OD-29 实证「单向只增」缺口;grill 压测 W01-Q3 索引漂移教训规则化。
+- **影响**: skills/doctor-harness/HARNESS-RULES.md#十、退役治理(waste/ 与退役台账,2026-11-02 增补,ADR-0031) + harness/state/role-rules.json + scripts/state-db.py
+- **出处**: destructive-update L0/L1 + grill-destructive-update-w01(R1/R2)
+
 ## 2026-11-02 · 铁律 8 表述 N 锚化:双侧 → N 侧(host-bootstrap F066/P1)
 
 - **变更**:HARNESS-RULES 第九节载体表 FORK-NOTES 行「双侧逐字节一致」→「N 侧逐字节一致(锚点集 = CLAUDE 铁律 8)」;同批 CLAUDE.md 铁律 8 主体(标题/规则本体一致措辞/触发路径)与工具命令②「skill N 侧同步检查」N 化。**刻意保持不改**:第九节②「双侧常态性形态分工」(全局侧/项目侧形态二元,语义本就二)与④触发类名「双侧同步动作」(锚定 [gov-history-split L1](../../harness/design/governance-history-split/L1-contract-gov-history-split.md) 词汇)。

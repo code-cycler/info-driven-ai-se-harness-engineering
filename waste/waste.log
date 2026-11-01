@@ -1,0 +1,7 @@
+# waste.log · 全对象统一退役台账(追加式,只增不改;git 可 diff,与 delegation-log 同构)
+# 格式:JSON 行,六字段维度(7 键)——{"ts","path","dest","tier","reason","rollback","by"}
+#   ts=日期 / path=退役对象原路径 / dest=waste/ 内落位 / tier∈{soft,hard,purge} / reason=一句话(三分级判定依据+裁决出处) / rollback=回退路径(硬遗忘必写;purge 档固定哨值 "none(不可回退,脱敏级)") / by=裁决人
+# tier 语义:soft=软遗忘留痕(条目可选) / hard=硬遗忘(条目必填,断言⑥⇐ 输入) / purge=彻底遗忘(条目必填,仅脱敏/安全场景)
+# 格式权威:harness/design/destructive-update/L1-contract-destructive-update.md 契约三(本注释不展开格值细节)
+# 存量豁免:首条(2026-08-19 grill 退役)为五字段历史形态,原样保留、不回填不改写
+{"ts":"2026-08-19","path":"skills/grill/","dest":"waste/skills/grill/","reason":"grill skill 退役——生态位(通用×单点)由 grill-with-docs 通用模式承载;用户裁决移除(派生自 mattpocock grill-with-docs,适用场景少);OD-12 观察期终止转为正式退役","by":"user-decision"}

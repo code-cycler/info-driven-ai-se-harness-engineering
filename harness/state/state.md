@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **347** 个(时点 = 2026-11-02T01:00:20+08:00)
-- role 分布:归档 114 / 设计套 77 / 代码 63 / 治理 38 / 镜像 21 / 其他 14 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
+- 实体 **348** 个(时点 = 2026-11-02T01:25:25+08:00)
+- role 分布:归档 114 / 设计套 77 / 代码 63 / 治理 38 / 镜像 21 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
 - 状态树:节点 4,主线指针 = `destructive-update`(活跃);活跃:destructive-update/state-sqlite;前链 host-bootstrap/project-state-machine 已合并
 
 ## 实体状态表
@@ -295,6 +295,7 @@
 | scripts/i18n-check.py | 脚本 | 生效 |
 | scripts/skills-sync-check.py | 脚本 | 生效 |
 | scripts/state-check.py | 脚本 | 生效 |
+| scripts/state-db.py | 脚本 | 生效 |
 | skills/action-questionnaire/CHANGELOG.md | 代码 | 生效 |
 | skills/action-questionnaire/DESIGN.md | 代码 | 生效 |
 | skills/action-questionnaire/FORK-NOTES.md | 代码 | 生效 |

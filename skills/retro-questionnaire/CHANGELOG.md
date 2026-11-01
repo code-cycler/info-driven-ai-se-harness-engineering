@@ -2,6 +2,13 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移时间线)。追加式,只增不改;设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-11-02 · RETRO-SKELETONS 增「harness 体检节」(destructive-update F069/P0)
+
+- **变更**:① 骨架结构四节 + Action Items → 四节 + **harness 体检节**(新第 5 节,原 Action Items 顺延第 6):规模数字三件客观统计 + 阈值比对(参考默认 50/30/30,000,宿主自定可零采用)+ 衰减候选清单输出(对象类通称 + 软遗忘优先建议);② SKILL 联动四处:description 加体检节、主流程 2 补「数据 = 出题时客观统计,未建 harness 区整节跳过不伪造」、主流程 4 落盘结构行、supporting-info 行。体检节铁律 = 只记录列候选不决策(衰减处置走 action-Q/破坏式更新流程,硬遗忘人裁决)。
+- **原因**:OD-29 候选切片③落地——retro 作为衰减触发信号的固定载体(L1 矩阵「触发阈值」条款:任一命中 → 体检节触发分对象衰减评估);宿主通用性:参数自定 + 零采用合法。
+- **影响**: skills/retro-questionnaire/RETRO-SKELETONS.md#5. harness 体检(规模与衰减;宿主未建 harness 区时整节跳过,不伪造) + SKILL.md(主流程 2/4)
+- **出处**: destructive-update L1 契约(矩阵触发行 + 部署节奏②「试点 retro 即体检节首检载体」)
+
 ## 2026-09-27 · skill-audit 修复批(副本侧,confirm-skill-audit-fix 裁决 Q1/Q2/Q5③ + 中-8)
 
 - **变更**:① 归档规则同步为 D34「处理报告全文制」;② PROCESSING-RULES 新增「修订前置检查(OD-8 执行步骤)」节;③ FORMAT 命名行 LN 旧词清除(改 `retro-<主题>-w<NN>`);④ PR 落盘映射表 pre-LN 旧词三行(vision/hld/lld → VISION.md 等)按 RETRO-SKELETONS 契约替换为 retro 实际落盘(docs/retro/ + TODO.md);⑤ SKILL 归档表述「摘要→全文」;⑥ 主流程末尾补下游衔接(Action Items feature 级新需求 → design-Q/grill-Q,落地前可过 action-Q——补协作图 RETRO→DQ 边的协议缺位);⑦ SKILL 日期注记剥离(见 09-11 条);⑧ FORK-NOTES 登记 ×2。

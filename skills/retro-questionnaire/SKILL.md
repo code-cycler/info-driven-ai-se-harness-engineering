@@ -1,6 +1,6 @@
 ---
 name: retro-questionnaire
-description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(进展顺利/出问题与原因假设/架构偏离/学到什么)+ Action Items 生成 Markdown 复盘问卷,用户离线作答后落盘宿主项目 docs/retro/<主题>_vN.md 与 TODO.md,已用问卷归档。阶段 DoD 核验后主动提议,也可随时手动触发(及时记录,类似 memory)。触发:阶段复盘、项目复盘、"复盘一下"、"做个 retro"、retro、DoD 核验通过。Use when a development stage or project is done and a structured retrospective questionnaire should be generated, answered, and sedimented.
+description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(进展顺利/出问题与原因假设/架构偏离/学到什么)+ harness 体检节(规模与衰减候选)+ Action Items 生成 Markdown 复盘问卷,用户离线作答后落盘宿主项目 docs/retro/<主题>_vN.md 与 TODO.md,已用问卷归档。阶段 DoD 核验后主动提议,也可随时手动触发(及时记录,类似 memory)。触发:阶段复盘、项目复盘、"复盘一下"、"做个 retro"、retro、DoD 核验通过。Use when a development stage or project is done and a structured retrospective questionnaire should be generated, answered, and sedimented.
 ---
 
 > 治理历史见项目仓库本 skill 目录 CHANGELOG.md(仅项目侧持有);有意分叉见本目录 FORK-NOTES.md(无此文件 = 无规则本体级分叉)。
@@ -39,10 +39,10 @@ description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(�
   3. **多获取信息**:读取中发现的额外事实(未记录的问题、偏离、遗留)一并记入问卷出题依据;
   4. **及时保存信息**:证据与发现立即写入问卷 / retro 文档,不攒到处理时。
 
-2. **生成 retro 问卷**:按 [RETRO-SKELETONS.md](./RETRO-SKELETONS.md) 出题,格式按 [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md),写到宿主项目 `harness/questionnaires/retro-<主题>-w<NN>.md`。本波问题数 ≤ 3 时不生成文件,直接 AskUserQuestion 提问(小波阈值)。**harness 文件分层见 HARNESS-RULES.md**(doctor-harness 规范权威,不内联复制)。
+2. **生成 retro 问卷**:按 [RETRO-SKELETONS.md](./RETRO-SKELETONS.md) 出题,格式按 [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md),写到宿主项目 `harness/questionnaires/retro-<主题>-w<NN>.md`。本波问题数 ≤ 3 时不生成文件,直接 AskUserQuestion 提问(小波阈值)。**harness 文件分层见 HARNESS-RULES.md**(doctor-harness 规范权威,不内联复制)。harness 体检节数据 = 出题时客观统计(规模数字不凭记忆);宿主未建 harness 区时整节跳过,不伪造。
 3. **用户作答**:文件编辑为主;对话速答逐字转写进问卷文件。用户宣布「答完了」之前不解析。
 4. **处理落盘**(按 [PROCESSING-RULES.md](./PROCESSING-RULES.md)):
-   - retro 文档:宿主项目 `docs/retro/<主题>_vN.md`(_vN 递增,禁 final/new/copy),结构 = 四节 + Action Items
+   - retro 文档:宿主项目 `docs/retro/<主题>_vN.md`(_vN 递增,禁 final/new/copy),结构 = 四节 + harness 体检节(有 harness 区时)+ Action Items
    - 行动项 → 宿主项目 `TODO.md`(问题 → 行动 → 核验时机);启用 project-state 的项目同步 register 登记本波产物(retro 文档 + TODO 改动 + 问卷归档,2026-10-28 P4 集成)
    - 处理报告(对话内)
    - 问卷归档 `harness/questionnaires/archive/`,尾部附处理报告全文
@@ -53,7 +53,7 @@ description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(�
 
 <supporting-info>
 
-- retro 骨架模板(四节 + Action Items):[RETRO-SKELETONS.md](./RETRO-SKELETONS.md)
+- retro 骨架模板(四节 + harness 体检节 + Action Items):[RETRO-SKELETONS.md](./RETRO-SKELETONS.md)
 - 引擎副本(漂移需声明):[QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md)、[PROCESSING-RULES.md](./PROCESSING-RULES.md)
 - 本 skill 设计文档(仅项目侧):项目仓库 skills/retro-questionnaire/docs/(VISION / hld_v1)、决策索引 DESIGN.md
 

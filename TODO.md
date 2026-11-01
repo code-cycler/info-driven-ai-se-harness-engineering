@@ -4,7 +4,7 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T01:00:20+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-02T01:25:25+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap(host-bootstrap 已合并 2026-11-02:F065–F068 全链 + 双宿主 dogfood,OD-2 首实证,ADR-0030));前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:destructive-update:实现期 F069 起(停点已裁 = 压缩后继续;重建锚点 = .claude/feature_list.json F069–F074 + harness/design/destructive-update/L0+L1 + grill 归档 + TODO destructive-update 块);双活 host-bootstrap:实现期进行中;其余待办:state-sqlite F064 / hook 轨 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
@@ -20,16 +20,17 @@
 
 ## 待办(新会话 design-Q 起点)
 
-### 🟣 destructive-update:破坏式更新 / 可遗忘能力(design-Q L0+L1 两层全链收口 2026-11-02;grill-Q 压测待发起)
+### 🟣 destructive-update:破坏式更新 / 可遗忘能力(write→review 闭环收口 2026-11-02:design-Q 两层 + grill R1–R8 全执行;实现期 F069 毕,下一 F070)
 
 > 来源:用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合,多维度考量」。= [OD-29](docs/OPEN-DECISIONS.md) 触发⑤席位承接(语义已裁:三档遗忘 + 不可破坏清单 + AI 权限边界,注记在 OD-29)。定模:feature 模式 L0+L1 两层多文件,slug = destructive-update;L0-W00 21/21 全采零留空,无 W01 直接定稿 [L0-vision-destructive-update.md](harness/design/destructive-update/L0-vision-destructive-update.md)。**事实修正(W00#14 处理时核实)**:lifecycle 枚举在规格层(project-state-machine L1 契约)与脚本层(state-db.py CHECK)均已含「已退役」,仅数据层零使用——状态机侧工作 = 启用 `retire` 原语 + 补退役↔台账断言,非扩展枚举;state-sqlite DDL 无需改。
 
 - [x] **L1-contract 契约层定稿**(2026-11-02:W00 19/19 全采零留空→无 W01 直接定稿;六必含全——矩阵八类格值 / 断言⑥双向阻断 / waste.log 六字段 / 三档流程表 / 被否决×3 / 宿主三步指引;[ADR-0031](harness/adr/0031-iron3-information-loss-layering.md) 落盘 accepted——铁律 3 语义分层:决策与理由永不丢,载体可退役) → 核验:✅ [L1-contract-destructive-update.md](harness/design/destructive-update/L1-contract-destructive-update.md) + 两波问卷全归档 + L0 验收 1
 - [x] **L1 层闸门 + design-Q 收尾面板四裁决**(2026-11-02:无补充;**单线程串行** / **试点即 dogfood**(L1 部署节奏②内建,免单独 dogfood 轮) / **grill-Q 压测接受**(对象 = L0/L1 + ADR-0031,接 write→review 闭环) / **压测毕接 long-running 规划段**(从 L1 修改清单八件反推 feature_list,不写实现代码;规划完停点四选项人裁决)) → 核验:✅ 裁决记录在案(本行 + 树 note);**design-Q 两层全链收口**
 - [x] **long-running 规划段落盘**(2026-11-02:F069 机制文档批(HARNESS-RULES 十节+waste.log 六字段+retro-Q 体检节+waste/ 前缀排除)→ F070 断言⑥+存量迁移(state-check 双向阻断+哨值校验+grill 实体误标修正)→ F071 canonical 修订批(⚠ §二图+铁律 3+CONTEXT 成对+哲学句+en,前置重验台账③)→ F072 索引修补 → F073 试点即首检(retire 首用+验证性找回+体检节首验)→ F074 治理收口;单线程串行,总 74 条;树节点映射回填断言④) → 核验:✅ feature_list.json F069–F074 + 停点四选项待人裁决
+- [x] **F069 机制文档批毕**(P0,2026-11-02:HARNESS-RULES 增第十节「退役治理」(waste/ 布局 + 断言⑥台账一致 + 状态机排除双防线 + 软遗忘折叠规范 + 归档索引同步义务;引 ADR-0031 与 L1 契约,不重复格值)+ waste.log 头部六字段格式注释(存量 grill 条目五字段历史豁免)+ retro-Q RETRO-SKELETONS 增「harness 体检节」(规模三件 + 阈值比对 + 衰减候选清单,SKILL 联动四处)+ role-rules.json waste/ 规则改 exclude 形态 + state-db.py is_excluded 双防线(batch-scan 跳过 / register 拒绝);三宿主分发(~/.claude + ~/.codex + ~/.zcode 四侧哈希全等)+ doctor-harness/retro-Q 双 CHANGELOG 留痕;顺修 state-sqlite 会话登记漏项 scripts/state-db.py 补登记,348 实体) → 核验:✅ grep「退役治理」×1 +「体检」×2 + sync-check 0 违规 + 脱敏 0 + state-check exit 0 + is_excluded 六断言全过(含 wasteland 前缀边界)+ batch-scan 幂等 348/0 + register waste/ 双拒绝 exit 2 实测
 - [ ] **canonical 修订批**(⚠ canonical:方法论 §二生命周期图补「退役 / 衰减」环节 + 铁律 3 分层表述 + 哲学联动句;走 canonical 审查通道人审 + 用户批准) → 核验:L0 验收 2
 - [ ] **状态机启用 + 断言**(`retire` 首次真实使用 + 「退役实体↔退役台账一致」断言进 state-check 且绿) → 核验:L0 验收 3
-- [ ] **waste.log 泛化 + 试点 1–2 例含回退演练**(六字段格式 + 试点候选:OD-20 B3/C5/C7 双写收敛 / 110 份归档问卷体检压缩 / canonical 历史版本 v2–v6 处置;随收尾面板 dogfood 问衔接) → 核验:L0 验收 4/5
+- [ ] **waste.log 泛化 + 试点 1–2 例含回退演练**(六字段格式已随 F069 落盘(头注释),台账首条待试点;试点候选:OD-20 B3/C5/C7 双写收敛 / 110 份归档问卷体检压缩 / canonical 历史版本 v2–v6 处置;随收尾面板 dogfood 问衔接) → 核验:L0 验收 4/5
 - [ ] **archive/README 索引修补**(grill W01-Q3 裁决:补全量索引含漂移修复(现实 17+ 子目录 vs 表 16)→ 再年代折叠;「新归档子目录必须同步入 README 表」随 HARNESS-RULES 退役治理节规则化) → 核验:README 表子目录数 = 实际子目录数
 - [ ] **全仓联动 + OD-29 收口**(CLAUDE.md 铁律 3 重述 / CONTEXT 术语三条(**成对入表 + 首句互指消歧**,grill W01-Q9 裁决:「三档遗忘(处置维度)」vs「判定三级(诊断维度)」;en/CONTEXT.md 同批回译)/ 哲学相关句 / OD-29 重访触发更新 + 过渡语义句随修订批落地后清理) → 核验:L0 验收 6/7
 - [ ] **state-sqlite 联动**(断言集对接其 F060–F064 规划段 + retire 首次写路径启用告知;挂双方 TODO——本项目侧 = 本条,其会话侧待其恢复时同步) → 核验:L0 验收 8

@@ -149,3 +149,21 @@
 **⑤ 与 LN 命名规则的关系**:CHANGELOG.md / FORK-NOTES.md / DOGFOOD-LOG.md / STATUS-LOG.md 非 LN 层文件,**不受第七节 `L\d+-` 命名正则约束**,harness-check 不报违规。
 
 **「规则本体」判定词**(sync-check 与铁律 8 用词):= skill 文件中去除治理历史后的现行有效内容,含 frontmatter、机制条款、自检命令、索引导向行;FORK-NOTES.md 整体属规则本体(分叉是现行状态声明)。
+
+## 十、退役治理(waste/ 与退役台账,2026-11-02 增补,[ADR-0031](../../harness/adr/0031-iron3-information-loss-layering.md))
+
+> 破坏式更新 / 可遗忘能力的布局侧规则。语义权威 = ADR-0031(铁律 3 分层:**决策与理由永不丢,载体本体可退役**);契约细节(分对象矩阵八类格值 / 断言⑥条文 / 台账六字段 / 判定判据)见 [destructive-update L1 契约](../../harness/design/destructive-update/L1-contract-destructive-update.md)——本节为布局侧摘要,不重复格值(单点事实)。
+
+**① waste/ 布局**:
+
+- 退役对象移 `waste/<原路径>`(目录结构原样保持,如 `waste/skills/grill/`);只移不删,git 历史即版本;
+- `waste/waste.log` = 全对象统一退役台账(单文件 JSON 行,**追加式只增不改**,与 delegation-log 同构);六字段格式、tier 三档语义(soft/hard/purge)与 purge 回退哨值以 L1 契约三为权威,台账头部 `#` 注释行为格式说明(解析器跳过 `#` 行);
+- 不可破坏清单(永不硬遗忘):当前 canonical 正文 / ADR 决策与理由 / 用户作答原文(问卷)/ 脱敏映射表(ADR-0031 决策 3)。
+
+**② 台账一致(断言⑥,阻断级)**:退役实体 ↔ 台账一致由 `scripts/state-check.py` 断言⑥双向机械校验(违规 exit 2)——(⇒) lifecycle=已退役 ⇒ 台账有 path 匹配条目;(⇐) 台账 tier∈{hard,purge} 条目 ⇒ 双锚校验(条目 path 实体与 dest 路径实体若登记必为已退役)+ purge 条目 rollback 必为哨值。条文 = L1 契约二。
+
+**③ 状态机排除(防状态机自身只增)**:`waste/` 前缀下文件**永不登记**——双防线 = [role-rules.json](../../harness/state/role-rules.json) 排除规则(`"exclude": true`,人可改)+ state-db.py(batch-scan 跳过 / register 拒绝);存量 `waste/` 实体(除台账 waste.log 自身)lifecycle 恒为「已退役」(断言⑥存量迁移条款,一次性迁移)。
+
+**④ 软遗忘折叠规范**(零侵入文件本体):索引年代折叠(README 表内年代分组提示行,子目录本体不动)/ 明细折叠(概览行 + 明细分节,STATUS-LOG 与 OD 已收口条目适用)/ 归组折叠(历史版本一索引行一条)。禁止形态:文件 frontmatter 加 status 字段等侵入本体方案(存量回填成本 + 与「问卷唯一事实源、归档后不改」张力)。
+
+**⑤ 归档索引同步义务**:**新归档子目录必须同步入 `harness/questionnaires/archive/README.md` 子目录一览表**——建子目录与入表同一动作,不得事后补(2026-11-02 规则化;教训 = 索引曾漂移 3 个月,grill 压测 W01-Q3 实证)。
