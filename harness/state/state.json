@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-11-02T00:46:52+08:00",
+    "generated_at": "2026-11-02T00:57:23+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
     "next": "destructive-update:grill-Q 压测 L0/L1+ADR-0031(write→review 闭环)→压测毕接 long-running 规划段(从 L1 修改清单八件反推,规划完停点四选项);实现期 = canonical 修订批+断言⑥+retro-Q 体检节+试点含回退演练;双活 host-bootstrap:实现期进行中(F065/F066 毕);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案",
-    "status_line": "方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065/F066/F067 联动批毕——家族 10→11,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
+    "status_line": "方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap(host-bootstrap 已合并 2026-11-02:F065–F068 全链 + 双宿主 dogfood,OD-2 首实证,ADR-0030));前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
@@ -324,6 +324,22 @@
     },
     "harness/adr/0031-iron3-information-loss-layering.md": {
       "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/bootstrap/": {
+      "role": "其他",
+      "lifecycle": "生效"
+    },
+    "harness/bootstrap/使用指引.md": {
+      "role": "其他",
+      "lifecycle": "生效"
+    },
+    "harness/bootstrap/探测报告.md": {
+      "role": "其他",
+      "lifecycle": "生效"
+    },
+    "harness/bootstrap/落地清单.md": {
+      "role": "其他",
       "lifecycle": "生效"
     },
     "harness/design/VISION.md": {
@@ -1403,8 +1419,9 @@
         "id": "host-bootstrap",
         "type": "feature",
         "title": "类 Claude 工具适配·环境落地引导 skill(家族第 11 成员候选)",
-        "status": "活跃",
+        "status": "合并",
         "started": "2026-11-01",
+        "ended": "2026-11-02",
         "links": {
           "design": "harness/design/host-bootstrap/",
           "questionnaires": "harness/questionnaires/archive/host-bootstrap/",
@@ -1414,7 +1431,8 @@
           ],
           "feature_list": "F065–F068"
         },
-        "note": "fork 2026-11-01 自 state-sqlite(双活);design-Q 三层全链 + grill-Q 单波压测(10/10)+ 修订 10/10 全执行(含 ⚠Q7 逐条确认毕)——write→review 闭环完成;long-running 规划段落盘(2026-11-02,F065–F068 对应 P0–P3,单线程串行);实现停点待人裁决(本会话/压缩后/新会话/暂不衔接)"
+        "note": "fork 2026-11-01 自 state-sqlite(双活);design-Q 三层全链 + grill-Q 单波压测(10/10)+ 修订 10/10 全执行(含 ⚠Q7 逐条确认毕)——write→review 闭环完成;long-running 规划段落盘(2026-11-02,F065–F068 对应 P0–P3,单线程串行);实现停点待人裁决(本会话/压缩后/新会话/暂不衔接);实现期 F065–F068 单会话全链(2026-11-02,停点裁决 = 本会话继续):本体五件/矩阵驱动 N 锚(回归字节等价)/家族 10→11 联动批/双宿主 dogfood(Codex 路径实测修正 unverified 销项 + 补齐 8→11;绿地未获实证如实注记)——OD-2 触发②首命中;全轨迹见 STATUS-LOG",
+        "merged_into": "mainline"
       },
       {
         "id": "project-state-machine",

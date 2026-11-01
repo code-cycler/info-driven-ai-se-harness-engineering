@@ -4,6 +4,12 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## 第 11 个 skill 入库:host-bootstrap 环境落地引导 + sync-check 锚点 N 化(2026-11-02,host-bootstrap)
+
+- **新 skill(家族 11)**:`host-bootstrap`(横切工具型,[ADR-0030](harness/adr/0030-host-bootstrap-skill-family-eleventh.md))——把本方法论 skill 家族落装到目标宿主环境:移植(能力探测经 project-state,不重造)+ 落装(种子矩阵 `HOST-MATRIX.json` 驱动 skills 分发 + 入口文档 hb 围栏注入,绝不复用 psm 前缀)+ 引导(使用指引,双档按受众裁剪)三合一;绿地七步全链 / 棕地体检双模式;未知宿主走「探测 + 问人」协议当场入矩阵。首次双宿主 dogfood:ZCode 棕地体检 + Codex 路径实测修正(`~/.codex/skills/`,原 `~/.agents/skills/` 报道失实)与补齐——OD-2「方法论可迁移」获首个本机实证(绿地全链留待真实新环境)。
+- **工具行为变化**:`skills-sync-check.py` 双路径硬编码 → **矩阵驱动 N 锚**(默认读矩阵 verified 宿主,unverified 跳过并注记;`--anchors` 覆盖;容错三档:矩阵缺失回退双路径 / 损坏回退 + stderr 警告 / 合法矩阵驱动——与原双路径版输出字节等价)。
+- **家族计数 10→11 全仓联动**:README(卡片/速查/协作图/计数 ×7)/ CLAUDE / CONTEXT(家族节 + 新术语四条:宿主 / 落装 / 种子矩阵 / 绿地模式)/ 方法论 §3.3.1 路由行 / 哲学 §4.6.3 / practical;en 镜像六件随批回译盖章。
+
 ## project-state 新增 SQLite 写介质轨:机械断言对抗 AI 幻觉(2026-11-01,state-sqlite)
 
 - **可选双轨(skill 行为变化)**:`project-state` 新增 `state.db`(SQLite 写介质,[ADR-0029](harness/adr/0029-sqlite-write-medium-trust-anchor.md))——CRUD 实体组原语经 `scripts/state-db.py`(八子命令:init/register/update/retire/batch-scan/query/export/re-import)受约束写入口:schema CHECK 枚举/主键唯一/悬空引用校验**在写入口机械拒幻觉值**(非法 lifecycle、重复路径、幻觉文件路径、悬空 links 各有拒绝实证);state.json 由 db 机械导出(覆盖式,唯一主档与三重契约——git diff 可读/手编兜底/无锁合并——全部保持;手编经 `re-import` 回流,db 有未导出事务时拒绝升人)。命令恒在、无显式开关:小项目不用 = 天然不启用,大项目启用(`.gitignore` 承载,恢复源 = git 里 state.json)。

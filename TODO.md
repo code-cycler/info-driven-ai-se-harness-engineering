@@ -4,8 +4,8 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T00:46:52+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065/F066/F067 联动批毕——家族 10→11,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
+<!-- 自声明:生成于 2026-11-02T00:57:23+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap(host-bootstrap 已合并 2026-11-02:F065–F068 全链 + 双宿主 dogfood,OD-2 首实证,ADR-0030));前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:destructive-update:grill-Q 压测 L0/L1+ADR-0031(write→review 闭环)→压测毕接 long-running 规划段(从 L1 修改清单八件反推,规划完停点四选项);实现期 = canonical 修订批+断言⑥+retro-Q 体检节+试点含回退演练;双活 host-bootstrap:实现期进行中(F065/F066 毕);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
 
@@ -29,8 +29,10 @@
 - [ ] **canonical 修订批**(⚠ canonical:方法论 §二生命周期图补「退役 / 衰减」环节 + 铁律 3 分层表述 + 哲学联动句;走 canonical 审查通道人审 + 用户批准) → 核验:L0 验收 2
 - [ ] **状态机启用 + 断言**(`retire` 首次真实使用 + 「退役实体↔退役台账一致」断言进 state-check 且绿) → 核验:L0 验收 3
 - [ ] **waste.log 泛化 + 试点 1–2 例含回退演练**(六字段格式 + 试点候选:OD-20 B3/C5/C7 双写收敛 / 110 份归档问卷体检压缩 / canonical 历史版本 v2–v6 处置;随收尾面板 dogfood 问衔接) → 核验:L0 验收 4/5
-- [ ] **全仓联动 + OD-29 收口**(CLAUDE.md 铁律 3 重述 / CONTEXT 术语三条(三档遗忘 / 不可破坏清单 / 三分级判定)/ 哲学相关句 / OD-29 重访触发更新) → 核验:L0 验收 6/7
+- [ ] **archive/README 索引修补**(grill W01-Q3 裁决:补全量索引含漂移修复(现实 17+ 子目录 vs 表 16)→ 再年代折叠;「新归档子目录必须同步入 README 表」随 HARNESS-RULES 退役治理节规则化) → 核验:README 表子目录数 = 实际子目录数
+- [ ] **全仓联动 + OD-29 收口**(CLAUDE.md 铁律 3 重述 / CONTEXT 术语三条(**成对入表 + 首句互指消歧**,grill W01-Q9 裁决:「三档遗忘(处置维度)」vs「判定三级(诊断维度)」;en/CONTEXT.md 同批回译)/ 哲学相关句 / OD-29 重访触发更新 + 过渡语义句随修订批落地后清理) → 核验:L0 验收 6/7
 - [ ] **state-sqlite 联动**(断言集对接其 F060–F064 规划段 + retire 首次写路径启用告知;挂双方 TODO——本项目侧 = 本条,其会话侧待其恢复时同步) → 核验:L0 验收 8
+- [ ] **host-bootstrap 并行协调**(grill W01-Q7 裁决:重叠文件 CLAUDE/CONTEXT/skills 双侧单文件串行,非重叠文件并行,按「先同步再实验」OD-24;本项目侧 = 本条,其会话侧待其恢复时同步) → 核验:修订批执行时无同文件双批冲突
 
 ### 🟣 state-sqlite:状态机 SQLite 查询投影(design-Q L0 进行中,2026-11-01)
 
@@ -44,7 +46,7 @@
 - [x] **grill-Q 压测 L0/L1 设计套**(2026-11-01:前置实测四项抓三处 DDL vs 现实缺口 + 跨域事务缺陷 + 投影缺口;W01 10 题 10/10 全采 ★,0 跑偏 0 逃生舱;**R1–R9 修订全部执行**(用户授权):DDL 反推/键序模板/COMMIT→rename+分叉弱化/写后必投影三件套/last_export_hash/ADR 第五方否决项/同工作树并发警告/崩溃注入验收第 6 条/role 推断引擎;Q9 = 暂不进 CONTEXT(ADR-0029 单点权威)) → 核验:✅ 问卷归档 + 三工件修订在案 + 六门回归
 - [x] **long-running 规划段落盘**(2026-11-01:F060 骨架/bootstrap(DDL 反推)→ F061 写路径(CRUD+role 推断+导出三件套+re-import)→ F062 查询+断言⑤ → F063 规格修订面(SKILL+en/HARNESS-RULES/.gitignore)→ F064 验收六条 demo+治理收口;单线程串行依赖链;树节点 feature_list 映射 F060–F064 回填,断言④过) → 核验:✅ feature_list 总 64 条 + 实现停点四选项待人裁决
 
-### 🟣 host-bootstrap:类 Claude 工具适配·环境落地引导 skill(design-Q 三层全链 + 压测修订毕 2026-11-01;long-running 规划段落盘 2026-11-02,实现停点待裁决)
+### 🟣 host-bootstrap:类 Claude 工具适配·环境落地引导 skill(全链收口 2026-11-02:F065–F068 毕 + 双宿主 dogfood,树已 merge)
 
 > 来源:用户发起(基于 landscape-audit_v1 同类比对调研 + 下方适配实据条;点名工具 zcode / claude code / codex / dsh / pi / hermes)。入口闸门 + 定模已确认(2026-11-01):范围 = **三合一**(移植·宿主能力适配 + 落装·skills 分发与入口文档 + 引导·使用指引);工具名单 = AI 先调研公开工具(快照已入 [W00 出题依据](harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w00.md):codex 机制较全,dsh / pi / hermes 未确认项显式标注);层数 = L0+L1 默认 + L2 五信号拍板,多文件;slug = host-bootstrap(对齐 project-state「宿主」术语)。W00 处理毕(17/18 采纳;#3 触发词转 W01——补充声明:绿地/棕地双模式 + **主受众 = 新采纳本方法论的用户**)。
 
@@ -62,6 +64,7 @@
 - [x] **F065 本体编写毕**(P0,2026-11-02:[skills/host-bootstrap/](skills/host-bootstrap/) 五件入库——SKILL.md(双模式七步主流程 + 决策规则,正文零产品名)/ HOST-MATRIX.json(三种子:zcode·verified / claude-code·verified / codex·unverified[user 路径 2026-04 回归报道,F068 实测销项;project=null])/ ENTRY-TEMPLATES.md(hb 围栏 + 三行自声明 + 三初态分支)/ DESIGN.md(决策表 D1–D16)/ CHANGELOG.md(首条入库);实体登记 6 条(五件 + 目录);并行协调 = destructive-update 批先 re-import 回流再登记,F064 覆盖事故模式规避) → 核验:✅ DoD 全绿——五件齐 + json.load 过 + schema 枚举全过 + SKILL.md 零产品名 grep 0 命中 + 脱敏 0 + state-check exit 0(提醒② 11≠10 = F067 预期过渡态);**过渡态在案:skills-sync-check 报全局侧缺失 = F067 分发前预期**
 - [x] **F066 sync-check 多锚改造毕**(P1,2026-11-02:[scripts/skills-sync-check.py](scripts/skills-sync-check.py) 锚点解析三层——`--anchors` 显式覆盖 > 矩阵驱动(verified 宿主;unverified 跳过 + stderr 注记,codex 首例)> 回退双路径;容错三档(缺失→回退+提示 / json 损坏→回退+stderr 警告 / schema 非法→回退+stderr 警告);来源诊断一律 stderr,stdout 报告面保字节等价;铁律 8 N 化 = CLAUDE.md 两处 + HARNESS-RULES 载体表一行(双侧同步 `~/.claude` + `~/.zcode` 拷贝后 diff 一致;形态分工「双侧」与触发类名刻意保持);doctor-harness CHANGELOG 留痕) → 核验:✅ DoD 四项——默认矩阵驱动/`--anchors` 双锚/三档回退输出均与双路径基准 **stdout 字节一致**(diff 空 ×5)+ check-only 零写调用 + 矩阵还原完好
 - [x] **F067 双侧同步 + 家族 10→11 联动批毕**(P2,2026-11-02:全局侧两锚(~/.claude + ~/.zcode)分发三件 → sync-check 即转 **0 违规**;living 计数 10→11 全量落位(README ×7/CLAUDE ×2[围栏内随 meta]/CONTEXT/practical/philosophy §4.6.3/methodology §3.3.1 + 修订记录双 canonical 版本内修订留痕);结构增位 = 第 11 卡片 + 速查表行 + 协作图节点(README M→N / CLAUDE HB)+ §3.3.1 路由行(zh+en)+ CONTEXT 家族成员;**CONTEXT 五词条**(宿主/落装/种子矩阵/绿地模式 四新增 + 棕地销「待人确认」注,grill Q5 裁决);en 六镜像同步盖章含顺修存量 9 计数漂移;TODO 适配实据条收口(①入口→矩阵 entry_doc ②sync 锚→多锚改造 ③hooks→host 档案);顺修 CONTEXT 速查表 project-state 缺位行) → 核验:✅ 五门绿(sync 0/harness 0/state 0[342 实体]/脱敏 0/living 计数 grep 清零)+ i18n 剩 1 条 = destructive-update 会话 OD 回译义务(归其处理,非本批)
+- [x] **F068 双宿主 dogfood + 治理收口毕**(P3,2026-11-02:**ZCode 棕地体检**(判据 2/3 命中,差距 G1 全局围栏/G4 项目围栏补齐,G2 `~/.zcode/skills/grill` 退役残留记录归人)+ **Codex 现实棕地降级**(原计划绿地,8 skill 已在位——L2-P3 降级预案如实注记):真实路径实测修正 `~/.agents/skills/`→`~/.codex/skills/`(**unverified 标记价值实证**,人确认升 verified)+ 补齐三缺 8→11 + 入口注入;单向门 confirm 面板四问全 ★推荐;产物三件首产 [harness/bootstrap/](harness/bootstrap/);OD-2 触发②「有人尝试移植」首次命中补注入档(状态保持 open——绿地与外部宿主反馈仍缺);L0 验收五条核验表在[探测报告](harness/bootstrap/探测报告.md)(①部分达成如实注记,②③④⑤全过);治理收口四件全落(CHANGELOG 中英双落 + STATUS-LOG + 本块勾销 + 树 merge F065–F068)) → 核验:✅ 六门绿 + 矩阵三副本一致 + **host-bootstrap feature 全链完成(design-Q→grill-Q→规划→F065–F068,一次会话连续)**
 
 ### 🟣 project-state-machine:项目状态机(design-Q L0 进行中,2026-10-22)
 

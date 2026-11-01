@@ -1018,10 +1018,10 @@
         "治理收尾固定项:TODO host-bootstrap 块勾销 + 根 CHANGELOG 中英双落(对外可感知:第 11 skill 入库)+ STATUS-LOG 条目 + 状态机树节点 merge(F065–F068,feature_list 映射收口)",
         "DoD:两宿主各一份产物三件(探测报告/落地清单/使用指引,落目标环境 harness/bootstrap/)+ L0 验收五条逐项核验表 + OD-2 状态更新 diff 证据"
       ],
-      "passes": false,
-      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P3 节 + L0 验收五条;依赖 F067(装好才 dogfood;en 镜像滞后可并行);外部依赖 = Codex 环境就绪性(用户侧,未就绪走降级);dogfood 问免(design-Q 收尾面板裁决,P3 内建)",
+      "passes": true,
+      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P3 节 + L0 验收五条;依赖 F067(装好才 dogfood;en 镜像滞后可并行);外部依赖 = Codex 环境就绪性(用户侧,未就绪走降级);dogfood 问免(design-Q 收尾面板裁决,P3 内建) | 实测收口(2026-11-02):**ZCode 棕地体检**(判据 2/3 命中;差距 G1 全局围栏/G4 项目围栏已补齐,G2 grill 退役残留记录归人)+ **Codex 现实棕地**(原计划绿地,8 skill 已在位→降级预案如实注记):真实路径实测修正 ~/.agents/skills/→~/.codex/skills/(unverified 标记价值实证,人确认升 verified)+ 补齐三缺 8→11(分发洁净形态)+ 入口注入;**单向门 confirm 面板四问全 ★推荐**(两全局注入/矩阵修正/补齐/项目注入);产物三件首产 harness/bootstrap/(zh 随环境);L0 验收五条核验表在探测报告(①部分达成如实注记——绿地全链未实证,留待真实新环境;②③④⑤全过);OD-2 触发②首命中补注入档(状态保持 open);矩阵三副本字节一致;六门绿(i18n 剩 1 条 = en/OPEN-DECISIONS 全量重译归 destructive-update 批,含本批 OD-2 注);治理收口四件全落(CHANGELOG 中英双落/STATUS-LOG/TODO 勾销/树 merge)",
       "created_at": "2026-11-02T00:22:32+08:00",
-      "last_tested": null
+      "last_tested": "2026-11-02T01:05:00+08:00"
     }
   ]
 }

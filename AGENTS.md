@@ -18,3 +18,11 @@
 
 - 发布前脱敏门:`python3 scripts/desensitize.py .` 必须 0 命中(映射表在本地 gitignored,不提交;不要在 .md 中复述映射表真实名)
 - 本仓库无 build / test 工具链,验证以断链检查 + 脱敏为主
+
+<!-- hb:begin -->
+<!-- 生成于 2026-11-02T00:52:00+08:00 · 源版本 eddaa3c · 围栏外内容不属于本项目,更新只动围栏内 -->
+## 本项目已接入方法论 harness(落装路由)
+- 项目级 skills:无(仅全局档;本仓为方法论 source 仓库本身)
+- 方法论正文与家族路由:[docs/methodology/](docs/methodology/)(§3.3.1 路由表)
+- 落装产物:本目录 [harness/bootstrap/](harness/bootstrap/)(探测报告 / 落地清单 / 使用指引三件)
+<!-- hb:end -->

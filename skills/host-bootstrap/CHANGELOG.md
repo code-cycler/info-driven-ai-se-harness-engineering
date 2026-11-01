@@ -1,5 +1,11 @@
 # host-bootstrap · CHANGELOG(项目侧历史层)
 
+## 2026-11-02 · 双宿主 dogfood + 矩阵 Codex 条目实测修正(F068/P3)
+
+- **变更**:① Codex 矩阵条目修正——user 路径 `~/.agents/skills/`(2026-04 文档报道,unverified)→ `~/.codex/skills/`(本机实测,家族 8 skill 在位),status 升 verified(「探测+问人」协议,人确认);② 双宿主 dogfood:ZCode 棕地体检(判据 2/3 命中,差距 G1/G4 补齐,G2 grill 退役残留记录归人)+ Codex 棕地补齐(8→11,分发洁净形态)+ 三入口 hb 围栏注入(两全局 = 单向门 confirm,项目级随面板);③ 产物三件首产(目标项目 `harness/bootstrap/`);④ OD-2 触发②首次命中补注入档。
+- **原因**:host-bootstrap feature 实现期 P3([L2 §二 P3](../../harness/design/host-bootstrap/L2-build-host-bootstrap.md));L0 验收①⑤(绿地未获实证,按降级预案如实注记——两宿主均棕地,绿地留待真实新环境)。
+- **背景**:unverified 标记价值实证——防住基于过期文档报道的错误落装;矩阵三副本(repo + 双全局侧)字节一致同步。
+
 ## 2026-11-02 · 入库(家族第 11 个 skill;host-bootstrap F065/P0)
 
 - **变更**:skill 本体入库五件——SKILL.md(双模式七步主流程 + 决策规则)/ HOST-MATRIX.json(种子矩阵三宿主条目)/ ENTRY-TEMPLATES.md(入口文档模板 + hb 围栏 + 三初态分支)双侧一致;DESIGN.md / CHANGELOG.md 仅项目侧(ADR-0024 分工)。全局侧分发与家族 10→11 联动批 = F067(P2)单批,本阶段后 skills-sync-check 报全局侧缺失为预期过渡态。

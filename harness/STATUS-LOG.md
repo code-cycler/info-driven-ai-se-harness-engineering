@@ -1,5 +1,9 @@
 # STATUS-LOG · 仓库内部工作状态史
 
+## host-bootstrap 实现期 F065–F068 全链收口(2026-11-02,单会话,停点裁决 = 本会话继续)
+
+规划段(6c5aa35:F065–F068 反推 + 树映射,投影链路首用 = 手编→re-import→三件套)→ F065 本体五件(7be32ff:零产品名 grep/json schema/实体 ×6;先回流 destructive-update 并行批再登记,F064 覆盖事故模式规避)→ F066 sync-check 矩阵驱动 N 锚(d80f2a0:容错三档 + 回归字节等价 diff×5 + 铁律 8 N 化,CLAUDE+HARNESS-RULES 双侧同步;形态分工「双侧」与触发类名刻意保持)→ F067 联动批(eddaa3c:16 文件——计数 10→11 living 清零/第 11 卡片/§3.3.1 路由行/CONTEXT 五词条/en 六镜像盖章含顺修存量 9 漂移/两锚分发即转 sync 0)→ F068 双宿主 dogfood(本批):**Codex 真实路径实测修正**(~/.codex/skills/,原 ~/.agents/skills/ 报道失实——unverified 标记价值实证)+ 补齐 8→11 + 三入口 hb 围栏注入(单向门 confirm 面板四问全 ★)+ 产物三件首产 + OD-2 触发②首命中补注(绿地未获实证,降级预案如实注记)。**并行协调**:三会话同日双活(destructive-update L0→L1 进行中)——五笔提交精确点名文件、并行批先 re-import 回流再写、OPEN-DECISIONS 混编改动随批注明;遗留 = G2 grill 全局侧退役残留(处置归人/退役台账机制)+ en/OPEN-DECISIONS 全量重译(归 destructive-update 批,含本批 OD-2 注)。
+
 > 承接原 CLAUDE.md「仓库状态」节的历史条目(ADR-0024 P3 迁移,2026-08-20,原文逐字保留)。**只记内部工作状态时间线**;对外可感知变更见仓库根 [CHANGELOG.md](../CHANGELOG.md)(其记录规则明确排除内部治理);当前状态快照见 [CLAUDE.md](../CLAUDE.md)。追加式,只增不改。
 
 ## state-sqlite 实现期 F060–F063 全链 + F064 验收六条达成(2026-11-01,压缩后恢复单会话)

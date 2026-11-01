@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: e70234b75a9e
+zh-hash: 68090f6b9ea1
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,12 @@ zh-hash: e70234b75a9e
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## The 11th skill joins: host-bootstrap environment bootstrap guidance + sync-check anchors go N-way (2026-11-02, host-bootstrap)
+
+- **New skill (family of 11)**: `host-bootstrap` (cross-cutting tool type, [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md)) — installs this methodology's skill family onto a target host environment: a trinity of porting (capability probing via project-state, nothing rebuilt), installation (seed-matrix `HOST-MATRIX.json`-driven skills distribution + entry-doc hb-fence injection, never reusing the psm prefix), and guidance (usage guide, two tiers tailored by audience); dual mode — greenfield seven-step full chain / brownfield health-check; unknown hosts go through a probe-and-ask protocol and enter the matrix on the spot. First dual-host dogfood: ZCode brownfield health-check + Codex path correction by live probing (`~/.codex/skills/`; the earlier `~/.agents/skills/` report was inaccurate) and patch-up — OD-2 "the methodology is portable" gains its first on-machine evidence (the greenfield full chain awaits a genuinely fresh environment).
+- **Tool behavior change**: `skills-sync-check.py` dual-path hardcoding → **matrix-driven N anchors** (by default reads the matrix's verified hosts, skipping and noting unverified ones; `--anchors` override; three fault-tolerance tiers: matrix missing → fall back to the dual paths / corrupt → fall back + stderr warning / valid → matrix-driven — byte-identical output to the legacy dual-path version).
+- **Family count 10→11, repository-wide sync**: README (card / quick-reference / collaboration graph / counts ×7) / CLAUDE / CONTEXT (family section + four new terms: host / host bootstrap / seed matrix / greenfield mode) / methodology §3.3.1 routing row / philosophy §4.6.3 / practical; six en mirrors translated and stamped in the same batch.
 
 ## project-state gains a SQLite write-medium track: mechanical assertions against AI hallucination (2026-11-01, state-sqlite)
 
