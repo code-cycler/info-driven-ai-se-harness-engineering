@@ -135,7 +135,7 @@
 | 域 | 载体 | 存在侧 |
 |---|---|---|
 | skill 域 | `skills/<skill>/CHANGELOG.md`(每 skill 一份,追加式条目:日期+五类枚举[裁决/修订/dogfood/同步/升格]+反向指针`影响:<文件>#<节标题锚点>`+出处) | **仅项目侧** |
-| skill 域 | `skills/<skill>/FORK-NOTES.md`(有意分叉声明,条目级精简一行一条,不设数字上限) | 双侧逐字节一致 |
+| skill 域 | `skills/<skill>/FORK-NOTES.md`(有意分叉声明,条目级精简一行一条,不设数字上限) | N 侧逐字节一致(2026-11-02 F066 锚点 N 化;锚点集 = CLAUDE 铁律 8) |
 | skill 域(特例) | `~/.claude/skills/doctor-harness/DOGFOOD-LOG.md`(外部项目实操明细,含真实名,禁入公开仓库) | **仅全局侧** |
 | design 域 | `design/<feature>/CHANGELOG.md`(feature 目录内);裸放全局档内嵌历史 → `design/CHANGELOG.md`(仅有可迁内容时建) | 项目侧 |
 | 仓库内部状态史 | `harness/STATUS-LOG.md`(承 CLAUDE.md 状态节历史;根 CHANGELOG.md 保持纯对外语义) | 项目侧 |

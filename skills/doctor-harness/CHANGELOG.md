@@ -2,6 +2,13 @@
 
 > harness 组织变更(迁移/规则修订)记录于此,可回溯「harness 为什么长这样」。追加式,只增不改。
 
+## 2026-11-02 · 铁律 8 表述 N 锚化:双侧 → N 侧(host-bootstrap F066/P1)
+
+- **变更**:HARNESS-RULES 第九节载体表 FORK-NOTES 行「双侧逐字节一致」→「N 侧逐字节一致(锚点集 = CLAUDE 铁律 8)」;同批 CLAUDE.md 铁律 8 主体(标题/规则本体一致措辞/触发路径)与工具命令②「skill N 侧同步检查」N 化。**刻意保持不改**:第九节②「双侧常态性形态分工」(全局侧/项目侧形态二元,语义本就二)与④触发类名「双侧同步动作」(锚定 [gov-history-split L1](../../harness/design/governance-history-split/L1-contract-gov-history-split.md) 词汇)。
+- **理由**:scripts/skills-sync-check.py 矩阵驱动 N 锚改造(F066;[ADR-0030](../../harness/adr/0030-host-bootstrap-skill-family-eleventh.md) 决策 4;[L1 §2.3](../../harness/design/host-bootstrap/L1-contract-host-bootstrap.md))——锚点集 = HOST-MATRIX.json verified 宿主或 `--anchors` 覆盖,铁律表述随实现 N 化。
+- **影响**:HARNESS-RULES.md 1 处(已双侧同步);容错三档与回归等价(默认输出与双路径版字节一致)实测见 F066 DoD。
+- **出处**:[ADR-0030](../../harness/adr/0030-host-bootstrap-skill-family-eleventh.md) + host-bootstrap [L2 P1](../../harness/design/host-bootstrap/L2-build-host-bootstrap.md)。
+
 ## 2026-11-01 · §六「项目状态机主档」类目改述:state.db 双轨(state-sqlite F063)
 
 - **变更**:第六节「项目状态机主档」类目内容清单补第四件 `state.db`(SQLite 写介质,ADR-0029)——**db 是写介质非派生物**(CRUD 唯一写入口;state.json 由其机械导出,主档地位不变);gitignore 理由 = 二进制不进 git + 可从 git 里 state.json `init` 重建(恢复源恒在)。

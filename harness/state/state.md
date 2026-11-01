@@ -4,7 +4,7 @@
 
 ## 概览
 
-- 实体 **337** 个(时点 = 2026-11-02T00:31:55+08:00)
+- 实体 **337** 个(时点 = 2026-11-02T00:37:33+08:00)
 - role 分布:归档 112 / 设计套 76 / 代码 63 / 治理 37 / 镜像 19 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
 - 状态树:节点 4,主线指针 = `destructive-update`(活跃);活跃:destructive-update/host-bootstrap/state-sqlite;前链 project-state-machine 已合并
 

@@ -2,7 +2,7 @@
 """skill 双侧同步校验脚本(2026-08-19 机制化,confirm-skills-sync-mechanism-w00 全确认;
 2026-08-20 ADR-0024 升级类规则)。
 
-对比 repo skills/ 下每个 skill 与全局侧 ~/.claude/skills/<同名>/ 及 ~/.zcode/skills/<同名>/ :
+对比 repo skills/ 下每个 skill 与各全局侧锚点 <锚>/<同名>/ :
   ① 双向存在性(仅项目有 / 仅全局有的文件)——**历史层类规则豁免**(见下)
   ② 两侧共有文件的逐字节内容一致
 
@@ -10,6 +10,16 @@
 (Claude Code)与 ~/.zcode/skills(ZCode 实际加载路径),存在即逐侧独立校验,输出行
 带侧标签;任一侧违规 exit 1。修正前脚本仅锚定 ~/.claude/skills,ZCode 侧漂移不在
 校验范围(依赖用户手工保持两侧一致这一未声明假设)。
+
+矩阵驱动 N 锚(2026-11-02,host-bootstrap F066,ADR-0030 决策 4;L1 §2.3):锚点解析
+三层优先级——① --anchors 显式覆盖(逗号分隔路径);② 种子矩阵
+skills/host-bootstrap/HOST-MATRIX.json 驱动:取全部 status=verified 宿主的
+skills_paths.user(unverified 宿主跳过并在 stderr 注记——防未实测路径静默进校验面);
+③ 回退双路径现状(上方 F053 双路径)。**容错三档**(grill W01-Q8):矩阵文件缺失 →
+回退双路径 + stderr 提示;json 解析失败/schema 校验失败 → 回退双路径 + stderr 显式
+警告(防静默误读);矩阵合法 → 矩阵驱动。锚点按标签排序去重(输出序稳定,与双路径
+版输出字节等价——回归基准见 F066 DoD);来源/诊断信息一律走 stderr,stdout 只承载
+校验报告。check-only 不选边语义不变。
 
 双侧常态性形态分工(ADR-0024,2026-08-20):规则本体(SKILL.md/引擎文件/FORK-NOTES)
 双侧逐字节一致;历史层(CHANGELOG)仅项目侧存在。两类类规则:
@@ -32,11 +42,14 @@ check-only:只报告差异,绝不修改文件、不做自动选边——哪侧�
 未登记 → 违规(新增例外同样必须改代码注明裁决出处)。
 
 用法:
-  python3 scripts/skills-sync-check.py                 # repo 根 = 脚本上级目录
-  python3 scripts/skills-sync-check.py /path/to/repo   # 显式指定 repo 根
+  python3 scripts/skills-sync-check.py                            # repo 根 = 脚本上级目录;锚点 = 矩阵驱动(缺则回退双路径)
+  python3 scripts/skills-sync-check.py /path/to/repo              # 显式指定 repo 根
+  python3 scripts/skills-sync-check.py --anchors p1,p2            # 显式覆盖锚点(逗号分隔,支持 ~)
 
 EXIT 码:0 = 无违规;1 = 有违规(供提交前例行检查/钩子使用)。
 """
+import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -138,26 +151,93 @@ def check_side(repo_skills: Path, global_skills: Path, side: str):
     return violations, exempted, stale_exceptions, layer_notes
 
 
+def resolve_anchors(repo_root: Path, anchors_arg: str | None) -> list[tuple[str, Path]]:
+    """锚点解析三层(2026-11-02,F066,ADR-0030 决策 4 / L1 §2.3):
+
+    ① --anchors 显式覆盖(逗号分隔,expanduser);
+    ② 种子矩阵驱动:status=verified 宿主的 skills_paths.user(unverified 跳过 + stderr 注记);
+    ③ 回退双路径现状(F053)。
+    容错三档(grill W01-Q8):矩阵缺失 → 回退 + stderr 提示;解析/schema 失败 → 回退 +
+    stderr 显式警告;合法 → 矩阵驱动。返回 [(label, Path)],按标签排序去重(输出序稳定)。
+    """
+    def legacy() -> list[tuple[str, Path]]:
+        return [
+            ("~/.claude/skills", Path.home() / ".claude" / "skills"),
+            ("~/.zcode/skills", Path.home() / ".zcode" / "skills"),
+        ]
+
+    def normalize(pairs: list[tuple[str, Path]]) -> list[tuple[str, Path]]:
+        seen: dict[str, Path] = {}
+        for label, path in pairs:
+            seen.setdefault(label.rstrip("/"), path)
+        return sorted(seen.items())
+
+    if anchors_arg:
+        pairs = [
+            (raw.strip(), Path(raw.strip()).expanduser())
+            for raw in anchors_arg.split(",")
+            if raw.strip()
+        ]
+        if not pairs:
+            print("错误: --anchors 未解析出任何路径", file=sys.stderr)
+            sys.exit(1)
+        return normalize(pairs)
+
+    matrix_path = repo_root / "skills" / "host-bootstrap" / "HOST-MATRIX.json"
+    if not matrix_path.is_file():
+        print(f"提示: 种子矩阵不存在({matrix_path})——回退双路径现状(容错档①,ADR-0030 决策 4)", file=sys.stderr)
+        return normalize(legacy())
+
+    try:
+        data = json.loads(matrix_path.read_text(encoding="utf-8"))
+        hosts = data["hosts"]
+        if not isinstance(hosts, list) or not hosts:
+            raise ValueError("hosts 须为非空列表")
+        pairs: list[tuple[str, Path]] = []
+        skipped: list[str] = []
+        for h in hosts:
+            if not isinstance(h, dict):
+                raise ValueError("宿主条目须为对象")
+            user = h["skills_paths"]["user"]
+            status = h["status"]
+            if not isinstance(user, str) or not user:
+                raise ValueError(f"宿主 {h.get('host', '?')} skills_paths.user 须为非空字符串")
+            if status not in ("verified", "unverified"):
+                raise ValueError(f"宿主 {h.get('host', '?')} status 非法: {status!r}")
+            if status == "verified":
+                pairs.append((user, Path(user).expanduser()))
+            else:
+                skipped.append(f"{h['host']}(unverified)")
+        if not pairs:
+            raise ValueError("矩阵无 status=verified 宿主条目")
+    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as e:
+        print(f"警告: 种子矩阵解析/校验失败({matrix_path}: {e})——回退双路径现状,锚点集可能过期(容错档②,防静默误读,grill W01-Q8)", file=sys.stderr)
+        return normalize(legacy())
+
+    note = f"矩阵驱动 N 锚: {len(pairs)} 个 verified 宿主"
+    if skipped:
+        note += f";跳过 unverified: {', '.join(skipped)}(探测销项后自动纳入)"
+    print(note, file=sys.stderr)
+    return normalize(pairs)
+
+
 def main() -> int:
-    repo_root = (
-        Path(sys.argv[1]).resolve()
-        if len(sys.argv) > 1
-        else Path(__file__).resolve().parent.parent
-    )
+    parser = argparse.ArgumentParser(description="skill 双侧同步校验(矩阵驱动 N 锚,check-only 不选边)")
+    parser.add_argument("repo_root", nargs="?", default=None, help="repo 根(默认 = 脚本上级目录)")
+    parser.add_argument("--anchors", default=None, help="显式覆盖锚点,逗号分隔(默认: 矩阵驱动,缺则回退双路径)")
+    args = parser.parse_args()
+
+    repo_root = Path(args.repo_root).resolve() if args.repo_root else Path(__file__).resolve().parent.parent
     repo_skills = repo_root / "skills"
 
     if not repo_skills.is_dir():
         print(f"错误: 未找到 repo skills/ 目录({repo_skills})", file=sys.stderr)
         return 1
 
-    # 双路径兼容(2026-10-28,F053/P0 step3):候选全局侧存在即逐侧校验
-    candidate_sides = [
-        ("~/.claude/skills", Path.home() / ".claude" / "skills"),
-        ("~/.zcode/skills", Path.home() / ".zcode" / "skills"),
-    ]
-    sides = [(label, path) for label, path in candidate_sides if path.is_dir()]
+    # 锚点解析(F066):--anchors > 矩阵驱动(verified)> 回退双路径;存在即逐侧校验
+    sides = [(label, path) for label, path in resolve_anchors(repo_root, args.anchors) if path.is_dir()]
     if not sides:
-        print("错误: 未找到任何全局 skill 目录(~/.claude/skills 与 ~/.zcode/skills 均不存在)", file=sys.stderr)
+        print("错误: 未找到任何全局 skill 目录(候选锚点均不存在;--anchors 可显式指定)", file=sys.stderr)
         return 1
 
     violations: list[str] = []
@@ -171,7 +251,9 @@ def main() -> int:
         stale_exceptions += s
         layer_notes += n
     if len(sides) > 1:
-        layer_notes.insert(0, f"双全局侧在位,逐侧校验: {', '.join(label for label, _ in sides)}")
+        # 双锚措辞保留原字面(F066 回归等价基准);N>2 时泛化
+        word = "双" if len(sides) == 2 else f"{len(sides)} "
+        layer_notes.insert(0, f"{word}全局侧在位,逐侧校验: {', '.join(label for label, _ in sides)}")
 
     for line in violations:
         print(line)

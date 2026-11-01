@@ -25,7 +25,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - [docs/OPEN-DECISIONS.md](docs/OPEN-DECISIONS.md) —— 待决事项 + 重访触发。改"已决"事项前先查这里与 `harness/adr/`。
 - [harness/adr/](harness/adr/) —— ADR-0001 source of truth / 0002 License / 0003 发布形态 / 0007 三块拆分 / 0008–0010 v4 落地 / 0011 硬编码 harness / 0012–0013 doctor-harness 分层 / **0014 学科挂接分层策略 / 0015 去黑盒第四学科视角独立锚点(v5)**。
 - [harness/design/](harness/design/) 与 [harness/questionnaires/](harness/questionnaires/) —— **AI 流程产物**(设计文档套 / 归档问卷),与项目文件 docs/ 物理分离(三区模型)。
-- 工具命令(三条):① 脱敏检查 `python3 scripts/desensitize.py .`(发布前 DoD 要求 0 命中;映射表本地 gitignored;push 前三道门 = 脚本 0 命中 + 语义人审 + 脱敏报告,见 [OD-1](docs/OPEN-DECISIONS.md);**不要在 .md 中复述映射表里的真实名**);② skill 双侧同步检查 `python3 scripts/skills-sync-check.py`(改任一侧 skill 后提交前跑,0 违规才提交;check-only 不选边,见铁律 8);③ i18n 英文镜像漂移检查 `python3 scripts/i18n-check.py`(涉 `en/` 或可翻中文文件的提交前跑,0 违规才提交;白名单随阶段扩容、en 文件头三字段与 `--stamp` 语义见 [ADR-0025](harness/adr/0025-english-mirror-drift-governance-integration.md),设计套 [harness/design/i18n-support/](harness/design/i18n-support/))。
+- 工具命令(三条):① 脱敏检查 `python3 scripts/desensitize.py .`(发布前 DoD 要求 0 命中;映射表本地 gitignored;push 前三道门 = 脚本 0 命中 + 语义人审 + 脱敏报告,见 [OD-1](docs/OPEN-DECISIONS.md);**不要在 .md 中复述映射表里的真实名**);② skill N 侧同步检查 `python3 scripts/skills-sync-check.py`(改任一侧 skill 后提交前跑,0 违规才提交;check-only 不选边,见铁律 8);③ i18n 英文镜像漂移检查 `python3 scripts/i18n-check.py`(涉 `en/` 或可翻中文文件的提交前跑,0 违规才提交;白名单随阶段扩容、en 文件头三字段与 `--stamp` 语义见 [ADR-0025](harness/adr/0025-english-mirror-drift-governance-integration.md),设计套 [harness/design/i18n-support/](harness/design/i18n-support/))。
 
 ## 双 License(编辑前必须知道分区)
 
@@ -85,15 +85,15 @@ flowchart LR
 5. **文件版本命名** —— `_v1` / `_v2` 递增,禁 `final` / `new` / `copy`。
 6. **不一致的设计文档比没有更危险** —— 实现与文档脱节时先更新文档。
 7. **流程图统一用 mermaid**(2026-08-14 用户裁决)—— 全仓库流程 / 架构 / 协作关系图一律 mermaid 代码块,禁 ASCII 字符画图(Git 可 diff、渲染器直出);存量 ASCII 图随所在文件下次修订时替换,skills/ 双副本文件随同步窗口统一处理。
-8. **skill 双侧同步**(2026-08-19 机制化;**2026-08-20 ADR-0024 语义升级:双侧常态性形态分工**)—— **规则本体**(SKILL.md/引擎文件/FORK-NOTES.md)双侧逐字节一致;**历史层**(CHANGELOG.md,治理历史)仅项目侧存在;**全局侧私有类**(DOGFOOD-LOG.md)仅全局侧存在。改 `skills/` 或 `~/.claude/skills/` 任一侧后,提交前跑 `python3 scripts/skills-sync-check.py`(0 违规才提交;类规则 HISTORY_LAYER/GLOBAL_ONLY + 裁决例外白名单内置脚本,新增例外须改代码注明出处);脚本 check-only 只报漂移不选边,哪侧为准是语义判断、永远由人定。全局侧无版本控制(非 git)——**删除全局侧文件前必跑 diff 前置检查**(双侧一致才可删,不一致先抢救)。布局权威 = [HARNESS-RULES.md 第九节](skills/doctor-harness/HARNESS-RULES.md)。
+8. **skill N 侧同步**(2026-08-19 机制化;**2026-08-20 ADR-0024 语义升级:双侧常态性形态分工**;**2026-11-02 host-bootstrap F066/ADR-0030:锚点 N 化**——sync-check 矩阵驱动,锚点集 = HOST-MATRIX.json verified 宿主或 `--anchors` 覆盖)—— **规则本体**(SKILL.md/引擎文件/FORK-NOTES.md)N 侧(全部锚点)逐字节一致;**历史层**(CHANGELOG.md,治理历史)仅项目侧存在;**全局侧私有类**(DOGFOOD-LOG.md)仅全局侧存在。改 `skills/` 或任一全局锚侧后,提交前跑 `python3 scripts/skills-sync-check.py`(0 违规才提交;类规则 HISTORY_LAYER/GLOBAL_ONLY + 裁决例外白名单内置脚本,新增例外须改代码注明出处);脚本 check-only 只报漂移不选边,哪侧为准是语义判断、永远由人定。全局侧无版本控制(非 git)——**删除全局侧文件前必跑 diff 前置检查**(各锚侧一致才可删,不一致先抢救)。布局权威 = [HARNESS-RULES.md 第九节](skills/doctor-harness/HARNESS-RULES.md)。
 
 ## 仓库状态
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T00:31:55+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0 定稿 2026-11-02:L0-W00 21/21 全采无 W01;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065 本体五件入库毕,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:destructive-update L1-contract W00(分对象矩阵八类格值/触发阈值量化/state-check 断言条文/waste.log 六字段样例/宿主项目实例化指引;L0 层闸门通过后启动);双活 host-bootstrap:实现期 F065 毕→F066 sync-check 多锚(停点裁决 = 本会话继续,单线程串行);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案
+<!-- 自声明:生成于 2026-11-02T00:37:33+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0 定稿 2026-11-02:L0-W00 21/21 全采无 W01;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap 双活——host-bootstrap 实现期进行中(F065 本体 + F066 sync-check 多锚毕,停点裁决 = 本会话继续),其会话恢复时可切回主线指针);前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:destructive-update L1-contract W00(分对象矩阵八类格值/触发阈值量化/state-check 断言条文/waste.log 六字段样例/宿主项目实例化指引;L0 层闸门通过后启动);双活 host-bootstrap:实现期 F065/F066 毕→F067 双侧同步+家族 10→11 联动批(停点裁决 = 本会话继续,单线程串行);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。

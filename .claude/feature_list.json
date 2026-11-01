@@ -986,10 +986,10 @@
         "铁律 8 表述「双侧」→「N 侧」:CLAUDE.md + skills/doctor-harness/HARNESS-RULES.md(双侧同步)",
         "DoD:--anchors 生效(双锚实测 ~/.claude/skills/ + ~/.zcode/skills/)+ 默认矩阵驱动输出与现双路径版等价(回归基准 = 现版输出,两锚等价,grill Q1 基准修正)+ 容错三档实测(缺失/损坏/合法三态各跑一次)+ check-only 不选边语义不变"
       ],
-      "passes": false,
-      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P1 节 + L1 §2.3;依赖 F065(矩阵可读);改造不是新建(无新脚本原则,L2 §三)",
+      "passes": true,
+      "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P1 节 + L1 §2.3;依赖 F065(矩阵可读);改造不是新建(无新脚本原则,L2 §三) | 实测收口(2026-11-02):resolve_anchors 三层(--anchors 显式覆盖 > 矩阵 verified 宿主[unverified 跳过+stderr 注记] > 回退双路径);DoD 四项——①默认矩阵驱动 stdout 与双路径基准字节一致(diff 空)②--anchors 双锚(~/.claude/skills/ + ~/.zcode/skills/)同基准 ③容错三档实测(缺失→回退+stderr 提示 / json 损坏→回退+stderr 警告 / schema 非法 status→回退+stderr 警告,三态回退输出均=基准)④check-only 零写文件调用(grep 无 write 路径);来源/诊断一律 stderr 保 stdout 报告面等价;铁律 8 N 化 = CLAUDE.md 两处(主体+工具命令②)+ HARNESS-RULES 载体表一行,双侧同步(~/.claude + ~/.zcode 拷贝后 diff 一致);刻意保持 = 形态分工「双侧」与触发类名「双侧同步动作」(二元语义/gov-history-split L1 词汇);doctor-harness CHANGELOG 留痕;矩阵还原完好(json.load 复验)",
       "created_at": "2026-11-02T00:22:32+08:00",
-      "last_tested": null
+      "last_tested": "2026-11-02T00:45:00+08:00"
     },
     {
       "id": "F067",
