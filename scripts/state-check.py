@@ -14,6 +14,10 @@
      未登记清单 = batch-scan 输入(分级拦截:核心状态文件漏记在 P4 后升阻断,现提醒)
   ④ feature_list ↔ 状态树映射【阻断】:节点引用的 feature id 必须存在(阻断);
      状态机启用(树最早节点 started)后创建的 feature 未被任何节点覆盖 = 提醒
+  ⑤ db ↔ state.json 一致性【阻断】(state-sqlite F062,ADR-0029 写介质信任锚):
+     db 全表语义(经导出器重建)vs 主档 state.json 逐层比对——分叉(手编未回流 / db 未投影 /
+     崩溃窗口)即阻断;db 缺失 = 提醒引导 init,.gitignore 已声明 state.db(= 项目采用 db 轨)
+     后缺失升阻断;db 损坏/user_version 不匹配 = 阻断(恢复:init 重建)
 
 EXIT 码:0 = 全过;1 = 仅提醒级发现;2 = 有阻断级发现。
 check-only:只报告,绝不修改文件。
@@ -227,13 +231,86 @@ def assert4(repo: Path, state: dict) -> tuple:
     return blocking, remind
 
 
+# ── 断言⑤ db ↔ state.json 一致性(state-sqlite;语义比对复用导出器,免格式化误报) ──
+
+def _load_state_db_module(repo: Path):
+    import importlib.util
+    # 用与本脚本同批部署的 state-db.py(而非被测仓库副本):断言⑤的导出器版本 = state-check 自身版本
+    src = Path(__file__).resolve().parent / "state-db.py"
+    spec = importlib.util.spec_from_file_location("state_db_mod", src)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _diff_entities(db_ents: dict, json_ents: dict) -> list:
+    diffs = []
+    only_db = sorted(set(db_ents) - set(json_ents))[:5]
+    only_json = sorted(set(json_ents) - set(db_ents))[:5]
+    if only_db:
+        diffs.append(f"db 独有实体 {len(set(db_ents) - set(json_ents))} 个:{only_db}")
+    if only_json:
+        diffs.append(f"json 独有实体 {len(set(json_ents) - set(db_ents))} 个:{only_json}")
+    for p in sorted(set(db_ents) & set(json_ents)):
+        if db_ents[p] != json_ents[p]:
+            diffs.append(f"实体 {p}:db={db_ents[p]} vs json={json_ents[p]}")
+        if len(diffs) >= 8:
+            break
+    return diffs
+
+
+def assert5(repo: Path, state: dict) -> tuple:
+    blocking, remind = [], []
+    db_path = repo / "harness" / "state" / "state.db"
+    if not db_path.exists():
+        gitignore = (repo / ".gitignore")
+        adopted = gitignore.is_file() and "state.db" in gitignore.read_text(encoding="utf-8")
+        if adopted:
+            blocking.append("[⑤] state.db 缺失但 .gitignore 已声明 db 轨(采用后缺失 = 异常)——"
+                            "恢复:python3 scripts/state-db.py init(从 git 里 state.json 重建)")
+        else:
+            remind.append("[⑤] state.db 不存在(db 轨未启用或未 init)——启用:python3 scripts/state-db.py init")
+        return blocking, remind
+    try:
+        mod = _load_state_db_module(repo)
+        import sqlite3
+        conn = sqlite3.connect(db_path)
+        try:
+            db_state = json.loads(mod.build_export_text(conn))
+        finally:
+            conn.close()
+    except Exception as exc:
+        blocking.append(f"[⑤] db 读取/导出失败({exc})——疑似损坏或版本不匹配,恢复:init 重建(升人)")
+        return blocking, remind
+    if db_state == state:
+        return blocking, remind
+    diffs = []
+    if db_state.get("meta") != state.get("meta"):
+        dm, jm = db_state.get("meta") or {}, state.get("meta") or {}
+        bad = [f"{k}: db={dm.get(k)!r} vs json={jm.get(k)!r}"
+               for k in sorted(set(dm) | set(jm)) if dm.get(k) != jm.get(k)]
+        diffs.append("meta " + ";".join(bad[:3]))
+    if db_state.get("entities") != state.get("entities"):
+        diffs.extend(_diff_entities(db_state.get("entities") or {}, state.get("entities") or {}))
+    if db_state.get("tree") != state.get("tree"):
+        dt, jt = db_state.get("tree") or {}, state.get("tree") or {}
+        diffs.append(f"树不一致(mainline db={dt.get('mainline')!r} vs json={jt.get('mainline')!r};"
+                     f"节点数 {len(dt.get('nodes') or [])} vs {len(jt.get('nodes') or [])})")
+    if db_state.get("host") != state.get("host"):
+        diffs.append("host 档案不一致")
+    blocking.append("[⑤] db ↔ state.json 语义分叉:" + " | ".join(diffs[:8]) + ("…" if len(diffs) > 8 else "")
+                    + "——恢复路径:db 侧新 = export 投影 / json 侧新 = re-import 回流 / 无法判断 = 升人")
+    return blocking, remind
+
+
 def run_all(repo: Path, changes=None, verbose=False, quiet=False) -> int:
     state = load_state(repo)
     b1, r1 = assert1(repo, state)
     r2 = assert2(repo, state)
     r3, n3 = assert3(repo, state, changes)
     b4, r4 = assert4(repo, state)
-    blocking, remind, notes = b1 + b4, r1 + r2 + r3 + r4, n3
+    b5, r5 = assert5(repo, state)
+    blocking, remind, notes = b1 + b4 + b5, r1 + r2 + r3 + r4 + r5, n3
     if not quiet:
         print(f"状态机断言:实体 {len(state['entities'])} / 树节点 {len(state['tree']['nodes'])} / 主线 {state['tree']['mainline']}")
         for line in blocking:
@@ -257,18 +334,18 @@ def selftest() -> int:
     results = []
 
     def mk_fixture(entities_extra=None, tree_node=None, fl_features=None, todo_fence=None, claude_fence=None,
-                   count_texts=None):
+                   count_texts=None, init_db=False, diverge_db=False, gitignore_db=False):
         root = Path(tempfile.mkdtemp(prefix="psm-selftest-"))
         st = root / "harness" / "state"
         st.mkdir(parents=True)
         node = tree_node or {"id": "t-feature", "type": "feature", "title": "T", "status": "活跃",
-                             "started": "2026-10-22", "ended": None,
+                             "started": "2026-10-22",
                              "links": {"feature_list": "F001–F002"}, "note": ""}
         state = {
-            "meta": {"schema_version": 1, "generated_at": "2026-10-28T19:35:00+08:00", "status_line": "T 当前状态", "next": "T 下一步"},
+            "meta": {"schema_version": 1, "generated_at": "2026-10-28T19:35:00+08:00", "next": "T 下一步", "status_line": "T 当前状态"},
             "entities": dict(entities_extra or {}),
             "tree": {"mainline": node["id"], "nodes": [node]},
-            "host": {"current": "zcode", "profiles": {}},
+            "host": {"detected_at": "2026-10-28", "current": "zcode", "profiles": {}},
         }
         (st / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
         for rel, text in (count_texts or {"README.md": "本仓有 3 个 skill。"}).items():
@@ -287,6 +364,20 @@ def selftest() -> int:
             + "\n".join(expected_projection(state)) + f"\n{FENCE_END}\n")
         (root / "TODO.md").write_text(todo_fence if todo_fence is not None else good_fence, encoding="utf-8")
         (root / "CLAUDE.md").write_text(claude_fence if claude_fence is not None else good_fence, encoding="utf-8")
+        if gitignore_db:
+            (root / ".gitignore").write_text("state.db\nstate.db-wal\nstate.db-shm\n", encoding="utf-8")
+        if init_db or diverge_db:
+            import subprocess
+            r = subprocess.run([sys.executable, str(Path(__file__).parent / "state-db.py"),
+                                "--repo-root", str(root), "init"], capture_output=True, text=True)
+            if r.returncode != 0:
+                raise RuntimeError(f"fixture init 失败:{r.stderr}")
+            if diverge_db:  # init 后直改 db 造语义分叉(绕过导出器 = 模拟「db 有未投影写」)
+                import sqlite3
+                c = sqlite3.connect(st / "state.db")
+                c.execute("UPDATE entities SET lifecycle='已收口' WHERE rowid=1")
+                c.commit()
+                c.close()
         return root, state
 
     def run_case(name, expect_code, **kw):
@@ -299,22 +390,26 @@ def selftest() -> int:
 
     ents = {f"skills/s{i}/SKILL.md": {"role": "代码", "lifecycle": "生效"} for i in (1, 2, 3)}
     base = dict(entities_extra=ents)
-
-    run_case("①正:围栏内容与主档一致", 0, **base)
+    # 注:⑤「db 缺失且未采用」恒叠加一条提醒——不含 init_db 的用例期望值已计入(+1 档,契约字面:F062 steps)
+    run_case("①正:围栏一致(db 未 init,⑤叠加提醒)", 1, **base)
     run_case("①反:围栏内容漂移 → 阻断", 2, **{**base, "todo_fence": f"{FENCE_BEGIN}\n<!-- 自声明:生成于 2026-10-28 · x -->\n- 主线:被手改了\n{FENCE_END}"})
     run_case("①反:无围栏(过渡态)→ 提醒", 1, **{**base, "todo_fence": "头部无围栏", "claude_fence": "亦无"})
     run_case("②反:登记数 ≠ 表述(未全量)→ 提醒", 1,
              **{**base, "count_texts": {"README.md": "共 9 个 skill"}})
-    run_case("②正:登记数 = 表述", 0, **{**base, "entities_extra": {f"skills/s{i}/SKILL.md": {"role": "代码", "lifecycle": "生效"} for i in (1, 2, 3)},
+    run_case("②正:登记数 = 表述(⑤叠加提醒)", 1, **{**base, "entities_extra": {f"skills/s{i}/SKILL.md": {"role": "代码", "lifecycle": "生效"} for i in (1, 2, 3)},
              "count_texts": {"README.md": "共 3 个 skill", "CLAUDE.md": "共 3 个 skill"}})
     run_case("③反:改动未登记 → 提醒", 1, changes=["untracked/new.md"], **base)
-    run_case("③正:改动全登记", 0, changes=["skills/s1/SKILL.md"], **base)
-    run_case("④正:节点引用 feature 均存在", 0, **base)
+    run_case("③正:改动全登记(⑤叠加提醒)", 1, changes=["skills/s1/SKILL.md"], **base)
+    run_case("④正:节点引用 feature 均存在(⑤叠加提醒)", 1, **base)
     run_case("④反:节点引用不存在 feature → 阻断", 2, **{**base, "fl_features": [{"id": "F001", "created_at": "2026-10-01T00:00:00+08:00", "passes": True}]})
     run_case("④反:新 feature 未被节点覆盖 → 提醒", 1, **{**base, "fl_features": [
         {"id": "F001", "created_at": "2026-10-22T00:00:00+08:00", "passes": False},
         {"id": "F002", "created_at": "2026-10-22T00:00:00+08:00", "passes": False},
         {"id": "F050", "created_at": "2026-10-25T00:00:00+08:00", "passes": False}]})
+    run_case("⑤正:db 与 json 语义一致(init 后)——全绿代表", 0, **{**base, "init_db": True})
+    run_case("⑤反:db 直改未投影 → 阻断", 2, **{**base, "init_db": True, "diverge_db": True})
+    run_case("⑤反:db 缺失但 .gitignore 已声明 → 阻断", 2, **{**base, "gitignore_db": True})
+    run_case("⑤基线:db 缺失且未采用 → 提醒", 1, **base)
 
     ok = all(r[3] for r in results)
     print(f"\n自测 {len(results)} 用例: {'全绿 ✓' if ok else '存在失败 ✗'}")

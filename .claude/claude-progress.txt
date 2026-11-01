@@ -27,8 +27,32 @@ SESSION: state-sqlite 实现期会话 02(F060+F061 / P0 骨架与 P1 写路径�
 - L1 八子命令无树组(fork/merge/suspend/kill)与 meta(status_line/next)写承载——dogfood 时实锤,按 ADR-0021 治理性偏差路径补(小 ADR 注记或 L1 修订+子命令扩展)
 - exit5 语义 = 写已提交但投影失败(非写失败)——F063 SKILL 修订面写明
 
+### Git 提交(F061)
+- 7fcfc40: feat(harness) state-sqlite F061 写路径(CRUD+推断引擎+三件套+re-import,DoD D1–D6 绿)
+
+---
+
+## F062 段(查询与断言⑤,2026-11-01 16:40)
+
+### 完成的任务
+- state-db.py 增 query 子命令:PRAGMA query_only=ON 只读连接 + 仅 SELECT 前缀 + exit4(非 SELECT/语法错);单列/多列表格输出
+- state-check.py 增断言⑤(db↔state.json 一致性,阻断):语义比对 = 导出器重建文本 loads 后 deep compare(复用 state-db.py 导出器,与其同批部署而非被测仓库副本);db 缺失判据 = .gitignore 的 state.db 行(采用后缺失升阻断/未采用提醒引导 init,与 F063 落位顺序自洽);db 损坏/user_version 不匹配 = 阻断引导 init
+- selftest 扩至 14 用例:⑤正(init 后一致,全绿代表)/⑤反(db 直改分叉)/⑤反(缺失但已采用)/⑤基线(未采用提醒);原①–④正用例期望值 +1 档(⑤未 init 提醒恒叠加,契约字面);fixture 修 meta 键序(next 在 status_line 前,合 R2 模板)与节点 ended 缺键惯例(真实主档 None=缺键非 null)
+
+### DoD(/tmp 副本)
+- 三类查询与 JSON 直读一致(验收③✓):role+lifecycle 过滤 37=37 / GROUP BY 聚合 Counter 全等 / 全量扫描 331=331 字典序
+- query 拒绝四条:DELETE/UPDATE/ATTACH(非 SELECT)与语法错全 exit4
+- 断言⑤分叉双方向检出:json 手编 → meta status_line 键值级差异明细;db 直改 → 「db 独有实体 ghost/unprojected.md」路径级明细;均 exit2,恢复(export/re-import)后复绿 exit0
+- 真仓过渡态预期:db 未 init(F063)前 state-check 多一条⑤提醒(exit 1)——并行会话若跑 state-check 见此提醒为预期
+
+### 修改的文件
+- scripts/state-db.py(query 子命令+CLI)/scripts/state-check.py(断言⑤+selftest 14 用例)/.claude/feature_list.json(F062 passes:true)/.claude/claude-progress.txt(本段)
+
+### Git 提交(F062)
+- (本批)feat(harness) state-sqlite F062 query --sql + 断言⑤
+
 ### 下一步
-- F062/P2:query --sql(query_only 只读连接,exit4=非 SELECT)+ state-check 断言⑤(db↔json 语义比对,阻断;db 缺失首次提醒/既存后阻断)
+- F063/P3 规格修订面:SKILL.md+en 回译(双轨存储/CRUD 改述/query --sql/re-import/断言⑤/投影注记)+HARNESS-RULES §六+.gitignore 三行(断言⑤升阻断判据落位)+L1 尾换行文字修正+真仓 init(等并行会话状态机区落定)
 
 ---
 
@@ -43,20 +67,20 @@ SESSION: state-sqlite 实现期会话 02(F060+F061 / P0 骨架与 P1 写路径�
   ④ init:建库导入+首导出逐字节比对(不一致不覆盖主档,exit 5)+ last_export_hash(sha256 前 12 位)+ 二跑 no-op + 未导出事务拒绝 exit 1 + 主档 JSON 损坏干净拒绝(T4b 实测抓出 traceback 裸崩后补的防御)
 - DoD 五用例全绿(/tmp):T1 往返幂等(字节一致+主档零改动)/ T2 no-op / T3 未导出事务拒绝 / T4 合法手编拒绝且不覆盖 + T4b 损坏干净拒绝 / T5 WAL+版本+CHECK 四枚举(非法 role/lifecycle/type/status)+PK 全部机械拒绝+meta 11 键
 
-## 修改的文件
+### 修改的文件
 - scripts/state-db.py: 新建(DDL 反推+导出器+init;F061 增写路径,F062 增 query/断言⑤)
 - .claude/feature_list.json: F060 passes:true + 反推两差异与实测结论入 notes
 - .claude/claude-progress.txt: 本条
 
-## Git 提交
-- 本批:feat(state-sqlite): F060 骨架与 bootstrap——DDL 反推+state-db.py init,DoD 五用例绿
+### Git 提交
+- 1e0f585: feat(harness) state-sqlite F060 骨架与 bootstrap(DoD 五用例绿)
 
-## 遇到的问题
+### 遇到的问题
 - 首版导出器按 L1 字面 "+ '\n'" 尾换行 → T1 首跑即字节不一致(StopIteration 暴露差异在尾部:长度不同)——实测主档 0 尾换行,「与现手工格式逐字节同构」优先于 L1 文字,修导出器;留痕 F063 规格修订面同步修 L1 文字
 - T4b:破坏性手编(非法 JSON)令 init traceback 裸崩——补 try/except 干净拒绝+git checkout 恢复指引
 - scripts/state-db.py 尚未登记 entities(断言③过渡态提醒):并行会话占状态机区未提交,F061 开工时对齐+登记,不在他方未提交窗口抢写
 
-## 下一步计划
+### 下一步计划
 - F061/P1 写路径:register/update/retire/batch-scan(exit 2/3 语义+悬空引用应用层校验)+ role 推断引擎(role-rules.json exact 前置+prefix 首条命中)+ 导出三件套(state.json+state.md 重生成+两处 psm 围栏,时间戳=generated_at 单源)+ re-import(hash 拒绝窗口 exit 6);DoD=幻觉注入三条拒绝+写后三重派生物一致;开工先查并行会话 state.json 是否已提交,再对齐+登记 scripts/state-db.py
 
 ================================================================================

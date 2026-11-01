@@ -69,7 +69,7 @@ LIFECYCLE_ENUM = ('草稿', '生效', '已收口', '已退役')
 TYPE_ENUM = ('feature', 'stage', 'branch')
 STATUS_ENUM = ('活跃', '合并', '挂起', '废弃')
 
-EXIT_OK, EXIT_CONSTRAINT, EXIT_NOT_FOUND, EXIT_INIT_REFUSED, EXIT_EXPORT_FAILED, EXIT_REIMPORT_REFUSED = 0, 2, 3, 1, 5, 6
+EXIT_OK, EXIT_CONSTRAINT, EXIT_NOT_FOUND, EXIT_INIT_REFUSED, EXIT_EXPORT_FAILED, EXIT_REIMPORT_REFUSED, EXIT_QUERY_REJECTED = 0, 2, 3, 1, 5, 6, 4
 
 PROJECTION_CARRIERS = ("TODO.md", "CLAUDE.md")  # psm 围栏两处载体(与 state-check 断言①同口径)
 FENCE_RE = re.compile(r"<!-- psm:begin -->.*?<!-- psm:end -->", re.S)
@@ -468,6 +468,35 @@ def cmd_init(args: argparse.Namespace) -> int:
         conn.close()
 
 
+def cmd_query(root: Path, conn: sqlite3.Connection, args) -> int:
+    sql = args.sql.strip().rstrip(";").strip()
+    if not sql.lower().startswith("select"):
+        print("查询拒绝(4):仅接受 SELECT 语句(只读连接,写操作由 register/update/retire/batch-scan 承载)",
+              file=sys.stderr)
+        return EXIT_QUERY_REJECTED
+    conn.execute("PRAGMA query_only=ON")  # 连接级只读:任何写被 SQLite 机械拒绝(双保险)
+    try:
+        cur = conn.execute(sql)
+    except sqlite3.Error as exc:
+        print(f"查询失败(4):{exc}", file=sys.stderr)
+        return EXIT_QUERY_REJECTED
+    cols = [d[0] for d in cur.description] if cur.description else []
+    rows = cur.fetchall()
+    widths = [len(str(c)) for c in cols]
+    for r in rows:
+        for i, v in enumerate(r):
+            widths[i] = max(widths[i], len(str(v)))
+    def fmt(vals):
+        return " | ".join(str(v).ljust(widths[i]) for i, v in enumerate(vals))
+    if cols:
+        print(fmt(cols))
+        print("-+-".join("-" * w for w in widths))
+    for r in rows:
+        print(fmt(r))
+    print(f"({len(rows)} 行)")
+    return EXIT_OK
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="项目状态机 SQLite 写介质(ADR-0029)")
     ap.add_argument("--repo-root", default=str(REPO_ROOT),
@@ -485,6 +514,8 @@ def main(argv=None) -> int:
     p.add_argument("path")
     p = sub.add_parser("batch-scan", help="批量登记(缺省 = git 跟踪文件全仓扫描)")
     p.add_argument("paths", nargs="*", metavar="path")
+    p = sub.add_parser("query", help="只读 SQL 查询(query_only;仅 SELECT)")
+    p.add_argument("--sql", required=True)
     sub.add_parser("export", help="手动触发投影三件套(state.json/state.md/围栏)")
     sub.add_parser("re-import", help="state.json 全量覆盖 db(手编兜底回流;db 脏则拒绝)")
     args = ap.parse_args(argv)
@@ -502,6 +533,7 @@ def main(argv=None) -> int:
             "update": lambda: cmd_update(root, conn, args),
             "retire": lambda: cmd_retire(root, conn, args),
             "batch-scan": lambda: cmd_batch_scan(root, conn, args),
+            "query": lambda: cmd_query(root, conn, args),
             "export": lambda: cmd_export(root, conn),
             "re-import": lambda: cmd_reimport(root, conn),
         }[args.command]()

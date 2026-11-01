@@ -925,10 +925,10 @@
         "state-check.py 断言⑤:db 全表 vs state.json 语义比对(阻断);db 缺失=提醒引导 init(首次)/既存后缺失升阻断",
         "DoD:三类查询场景(role+lifecycle 过滤/GROUP BY 聚合/大库扫描)与 JSON 直读一致性比对同结果(验收③);手造 db/json 分叉被断言⑤检出"
       ],
-      "passes": false,
-      "notes": "依赖 F061",
+      "passes": true,
+      "notes": "实测收口:query(query_only=ON 只读连接+仅 SELECT 前缀+exit4=非 SELECT/语法错,三重拒;单列/多列表格输出)/断言⑤(db↔json 语义比对=导出器重建 loads 后 deep compare,免格式化误报;db 缺失:.gitignore 含 state.db 行=采用后缺失升阻断,否则提醒引导 init——判据与 F063 落位顺序自洽;db 损坏/user_version 不匹配=阻断引导 init)。DoD:三类查询与 JSON 直读一致(过滤 37=37/聚合 Counter 全等/全量 331=331 字典序,验收③✓);分叉双方向检出(json 手编→meta 键值级明细/db 直改→实体路径级明细,均阻断 exit2;恢复后复绿);selftest 14 用例全绿(⑤正=全绿代表/直改分叉/缺失升阻断/未采用提醒);断言⑤导出器=与 state-check 同批部署的 state-db.py(非被测仓库副本)。过渡态预期:真仓 db 未 init(F063)前 state-check 多一条⑤提醒(exit 1)",
       "created_at": "2026-11-01T12:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-11-01T16:40:00+08:00"
     },
     {
       "id": "F063",
