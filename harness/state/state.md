@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **346** 个(时点 = 2026-11-02T00:57:23+08:00)
-- role 分布:归档 113 / 设计套 77 / 代码 63 / 治理 38 / 镜像 21 / 其他 14 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
+- 实体 **347** 个(时点 = 2026-11-02T01:00:20+08:00)
+- role 分布:归档 114 / 设计套 77 / 代码 63 / 治理 38 / 镜像 21 / 其他 14 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
 - 状态树:节点 4,主线指针 = `destructive-update`(活跃);活跃:destructive-update/state-sqlite;前链 host-bootstrap/project-state-machine 已合并
 
 ## 实体状态表
@@ -201,6 +201,7 @@
 | harness/questionnaires/archive/designq-digital-levels/retro-designq-digital-levels-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/destructive-update/feature-destructive-update-L0-vision-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/destructive-update/feature-destructive-update-L1-contract-w00.md | 归档 | 生效 |
+| harness/questionnaires/archive/destructive-update/grill-destructive-update-w01.md | 归档 | 生效 |
 | harness/questionnaires/archive/doctor-harness/feature-doctor-harness-hld-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/doctor-harness/feature-doctor-harness-lld-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/doctor-harness/feature-doctor-harness-vision-w00.md | 归档 | 已收口 |

@@ -1022,6 +1022,96 @@
       "notes": "规划段产物(2026-11-02,从 L2-build 反推);source of truth = L2-build P3 节 + L0 验收五条;依赖 F067(装好才 dogfood;en 镜像滞后可并行);外部依赖 = Codex 环境就绪性(用户侧,未就绪走降级);dogfood 问免(design-Q 收尾面板裁决,P3 内建) | 实测收口(2026-11-02):**ZCode 棕地体检**(判据 2/3 命中;差距 G1 全局围栏/G4 项目围栏已补齐,G2 grill 退役残留记录归人)+ **Codex 现实棕地**(原计划绿地,8 skill 已在位→降级预案如实注记):真实路径实测修正 ~/.agents/skills/→~/.codex/skills/(unverified 标记价值实证,人确认升 verified)+ 补齐三缺 8→11(分发洁净形态)+ 入口注入;**单向门 confirm 面板四问全 ★推荐**(两全局注入/矩阵修正/补齐/项目注入);产物三件首产 harness/bootstrap/(zh 随环境);L0 验收五条核验表在探测报告(①部分达成如实注记——绿地全链未实证,留待真实新环境;②③④⑤全过);OD-2 触发②首命中补注入档(状态保持 open);矩阵三副本字节一致;六门绿(i18n 剩 1 条 = en/OPEN-DECISIONS 全量重译归 destructive-update 批,含本批 OD-2 注);治理收口四件全落(CHANGELOG 中英双落/STATUS-LOG/TODO 勾销/树 merge)",
       "created_at": "2026-11-02T00:22:32+08:00",
       "last_tested": "2026-11-02T01:05:00+08:00"
+    },
+    {
+      "id": "F069",
+      "name": "P0 机制文档批——HARNESS-RULES 退役治理节(第十节) + waste.log 六字段泛化 + retro-Q 骨架 harness 体检节 + waste/ 前缀登记排除(L1 修改清单 2/3/4 + 压测 R1/R2/R4/Q11)",
+      "steps": [
+        "HARNESS-RULES.md 增「十、退役治理」节:waste/ 布局 + 台账一致规则(断言⑥语义引 L1 契约二) + 折叠规范 + 「waste/ 前缀实体 lifecycle 恒为已退役(batch-scan 默认)」 + 「新归档子目录必须同步入 archive/README 表」(grill Q3 规则化)",
+        "waste.log 头部注释补六字段格式说明(tier∈soft/hard/purge + purge rollback 哨值 none;追加式只增不改)——存量 grill 条目原样保留(历史豁免,不改写)",
+        "retro-Q RETRO-SKELETONS.md 增「harness 体检节」(OD-29 候选切片③:规模数字 + 阈值比对 50/30/30000 + 衰减候选清单输出) + SKILL.md 联动句;双侧同步(skills/ 与全局侧规则本体一致)",
+        "role-rules.json 增 waste/ 前缀排除规则(batch-scan 不登记 waste/ 下新文件;存量已登记实体由 F070 迁移)",
+        "验证:grep「退役治理」HARNESS-RULES 命中 + grep「体检节」RETRO-SKELETONS 命中 + skills-sync-check.py 0 违规 + 脱敏 0"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "created_at": "2026-11-02T00:00:00+08:00",
+      "notes": "依赖链头;canonical 不涉(纯规则文档);与 host-bootstrap 重叠文件(skills 双侧)按并行协调单文件串行(grill Q7)"
+    },
+    {
+      "id": "F070",
+      "name": "P1 断言⑥ + 存量迁移——state-check.py 增「退役实体↔台账一致」双向阻断断言 + waste/ 存量实体一次性迁「已退役」(L1 契约二 + 压测 R1)",
+      "steps": [
+        "state-check.py 增断言⑥(阻断,exit 2):(⇒) lifecycle=已退役 ⇒ waste.log 有 path 匹配条目(锚=实体旧路径);(⇐) waste.log tier∈{hard,purge} 条目 ⇒ 双锚:条目 path 实体(若存在)必已退役 + dest 路径实体(若登记)必已退役;purge 条目 rollback 必为 none 哨值",
+        "存量迁移:state-db.py update waste/skills/grill/SKILL.md lifecycle=已退役(现误标已收口,grill Q1 实测)——waste/ 前缀共 2 实体(waste.log + waste/skills/grill/SKILL.md),waste.log 本身非退役对象不迁",
+        "内建自测:负例注入(伪造缺台账的已退役实体 → exit 2;伪造 purge 条目 rollback 非 none → exit 2)——自测用例入脚本 T 系列",
+        "验证:python3 scripts/state-check.py --verbose 显示断言⑥过 + 存量实体 state.json 核对已退役 + 全体断言回归 exit≤1 + state-sqlite 会话联动注记(断言集涉其 F062 规划段,挂其 TODO)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "created_at": "2026-11-02T00:00:00+08:00",
+      "notes": "依赖 F069(六字段格式先落);实脚本功能,可全脚本化验证;state-sqlite 联动 = 告知其会话断言⑥已进 state-check(其 F062 断言⑤对接)"
+    },
+    {
+      "id": "F071",
+      "name": "P2 canonical 修订批(⚠ canonical 审查)——methodology §二生命周期图补「退役/衰减」+ CLAUDE 铁律 3 分层重述 + CONTEXT 术语三条成对 + 哲学联动句 + en 回译(L1 修改清单 5/6/8 + L0 验收 2/6 + 压测 R3/Q9)",
+      "steps": [
+        "前置重验(台账③):哲学 v7 现行文本定位联动句位置与措辞(候选:§4.6.3 计数同步式表述附近或 §五 skill 节)——AI 起草,人确认锚点",
+        "methodology_v5 §二:生命周期 mermaid 图「回溯」后增「♻ 退役/衰减(软遗忘折叠/硬遗忘退役/台账留痕)」节点 + 图下要点补一条分层表述句(与 ADR-0031 一致;「归档只移不删,信息永不丢失」句改写为分层版);文件头修订记录行",
+        "CLAUDE.md 铁律 3:绝对表述 → 分层表述(「决策与理由永不丢(每处破坏留最小可回溯记录);载体本体可按分对象矩阵(L1)降级/折叠/退役——waste/ 台账留痕」,引 ADR-0031)",
+        "CONTEXT.md 术语三条成对入表:「三档遗忘(处置维度:软/硬/彻底——怎么处理)」与「判定三级(诊断维度:a 双写/b 功能重叠/c 生态位——是什么问题)」首句互指 + 「不可破坏清单」词条(压测 Q9 措辞);en/docs/CONTEXT.md 同批回译",
+        "canonical 审查通道:修订草案人审 + 用户批准(记录留档——批处理报告或 TODO 核验行);版本内修订不升版(CONTEXT 升版判据,默认)",
+        "验证:grep「退役/衰减」methodology_v5 §二 + grep「决策与理由永不丢」CLAUDE.md + CONTEXT 成对词条互指在位 + i18n-check.py 0 违规(en 四镜像)+ 脱敏 0 + 与 host-bootstrap 重叠文件(CLAUDE/CONTEXT)单文件串行协调记录在案"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "created_at": "2026-11-02T00:00:00+08:00",
+      "notes": "⚠ canonical 审查通道必走(人审+用户批准);独立于 F069/F070 但试点(F073)依赖本条;en 同批防 i18n 漂移"
+    },
+    {
+      "id": "F072",
+      "name": "P3 索引修补——archive/README 补全量索引(漂移修复 2026-08-08 后 6+ 子目录)+ 规则化防再漂移落地核对(L1 矩阵格值 1 前置 + 压测 Q3/R3)",
+      "steps": [
+        "补表:archive/ 实际子目录(含 human-project-view/proj-overview-v2/i18n-support/state-sqlite/host-bootstrap/destructive-update 等 2026-08-08 后新增)全量入 README 子目录一览表,份数核对",
+        "脚本核对:python3 一行比对「子目录数 = 表行数」(或 harness-check report 模式输出)——差 0 过",
+        "规则核对:「新归档子目录必须同步入 README 表」已由 F069 写入 HARNESS-RULES 退役治理节(grep 命中)",
+        "年代折叠标注:表内按年代分组提示行(软遗忘形态,不动子目录本体)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "created_at": "2026-11-02T00:00:00+08:00",
+      "notes": "独立功能(不依赖 F070/F071);软遗忘格值 1 的前置修补;试点若选「110 问卷体检压缩」则本条为其第一步"
+    },
+    {
+      "id": "F073",
+      "name": "P4 试点即首检(1–2 例)——retire 首用 + waste.log 六字段首条 + 验证性找回回退演练 + 试点 retro = 体检节首检载体(L0 验收 3/4/5 + L1 部署节奏② + 压测 R7/R8/Q10)",
+      "steps": [
+        "试点对象选择(收尾面板已定 dogfood 即试点):候选 = OD-20 B3/C5/C7 双写收敛 / 110 问卷体检压缩(依赖 F072)/ canonical 历史版本 v2–v6 处置——压缩收益重验(台账②)后由人定 1–2 例",
+        "判定:试点对象逐条引用 L1 接口契约五节判据三条件(b 级三条件核对新;若不中 → 降级 a/c 处置并记录,试点改选)",
+        "执行(硬遗忘全流程):人显式裁决 + 移 waste/(或软遗忘折叠) + state-db.py retire 首用(lifecycle=已退役) + waste.log 六字段首条(tier/reason/rollback 齐全,by=user-decision)",
+        "回退演练(验证性找回,R7):对象 copy 至临时位 → 与退役前基线 hash/diff 比对相等 → 证据落处理文件;退役状态维持不变",
+        "首检:试点 retro 环节运行体检节首次版(阈值比对 112 份/31 ADR/20k+ 行 + 衰减候选清单输出)——一次过「试点走通 + 体检节首验」两验收",
+        "验证:断言⑥ exit 含试点条目全绿 + waste.log 首条六字段核对 + 演练证据文件在档 + 体检节输出在档 + 试点数据回填 OD-29 注记"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "created_at": "2026-11-02T00:00:00+08:00",
+      "notes": "依赖 F069(格式)/F070(断言)/F071(原则表述)/F072(若选问卷压缩);AI 永不自主执行硬遗忘(L0 三原则,人显式裁决)"
+    },
+    {
+      "id": "F074",
+      "name": "P5 治理收口——OD-29 收口 + 过渡句清理 + TODO/CHANGELOG/STATUS-LOG + 状态机树 merge(L0 验收 7/8 + long-running 治理收尾固定项)",
+      "steps": [
+        "OD-29 处置:试点数据齐 → 收口(状态改已收口,语义承接记录 + 阈值校准备注);F071 落地后清理过渡语义句(「修订批执行后本句自然过时」触发)",
+        "state-sqlite 联动收口:其会话确认断言⑥对接(F062 断言⑤侧)+ retire 首次写路径启用告知记录(L0 验收 8)",
+        "TODO destructive-update 块全勾销 + 根 CHANGELOG(涉对外可感知变更:铁律 3 语义/§二环节)中英双落 + STATUS-LOG 追加",
+        "状态机:树节点 destructive-update 状态 → 合并(merge 语义,ended 日期)+ 本批产物实体登记 + feature_list↔树断言④过",
+        "终验:python3 scripts/state-check.py exit 0/1 + 脱敏 0 + skills-sync-check 0(若 F069 动了双侧)+ i18n-check 0(若动了可翻文件)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "created_at": "2026-11-02T00:00:00+08:00",
+      "notes": "依赖链尾(全部前置完成后执行);long-running 治理收尾固定项四件不可裁剪"
     }
   ]
 }

@@ -92,9 +92,9 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T00:57:23+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-02T01:00:20+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill(host-bootstrap 入库,ADR-0030;project-state 入库,ADR-0028);主线 = destructive-update 破坏式更新/可遗忘能力(feature,design-Q L0+L1 两层定稿 2026-11-02:W00 两波 21+19 全采无 W01;ADR-0031 accepted;OD-29 触发⑤席位承接——三档遗忘+不可破坏清单+AI 权限边界已裁;fork 自 host-bootstrap(host-bootstrap 已合并 2026-11-02:F065–F068 全链 + 双宿主 dogfood,OD-2 首实证,ADR-0030));前链 host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:destructive-update:grill-Q 压测 L0/L1+ADR-0031(write→review 闭环)→压测毕接 long-running 规划段(从 L1 修改清单八件反推,规划完停点四选项);实现期 = canonical 修订批+断言⑥+retro-Q 体检节+试点含回退演练;双活 host-bootstrap:实现期进行中(F065/F066 毕);并行 state-sqlite:F064 治理收口待续;其余待办:hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
+- 下一步:destructive-update:实现期 F069 起(停点已裁 = 压缩后继续;重建锚点 = .claude/feature_list.json F069–F074 + harness/design/destructive-update/L0+L1 + grill 归档 + TODO destructive-update 块);双活 host-bootstrap:实现期进行中;其余待办:state-sqlite F064 / hook 轨 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。
