@@ -182,8 +182,8 @@ SESSION: state-sqlite 实现期会话 02(F060+F061 / P0 骨架与 P1 写路径�
 ### Git 提交(F064 收口)
 - (本批)feat(harness): state-sqlite F064 治理收口——F060–F064 全 passes,feature 全链终态
 
-### 下一步(会话收尾)
-- 六门终验+提交;long-running 会话结束检查清单(治理收尾固定项四件全落:TODO 勾销/CHANGELOG 双落/STATUS-LOG/状态机同步[树 merge+登记在案])
+### 会话收尾补充(2026-11-02)
+- 用户裁决:feature_list 并发写防线挂 TODO hook 轨候选③(三会话并行复盘:后写覆盖=追加静默丢失风险,F053–F074 零损失靠纪律非机制;①的自然扩展,可与①同批);本会话上下文将压缩,恢复锚点 = 本文件 + feature_list(全 passes)+ git log(b4fc251 起)
 
 ### 下一步(收口续)
 - 并行会话状态机区落定后:手编 state.json(state-sqlite 树节点→合并+note 追加+meta status_line/next 更新)→ re-import 回流(树/meta 写通道 dogfood)→ 投影三件套自动对齐 → TODO state-sqlite 块勾销 → scripts/state-db.py register 登记 → F064 passes:true → 状态机提交(提交即锚点)
