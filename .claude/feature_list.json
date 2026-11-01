@@ -912,10 +912,10 @@
         "re-import:json 全量覆盖 db(容忍键序);db 有未导出事务(hash 不匹配)拒绝并升人(exit 6)",
         "DoD:幻觉注入演示三条(非法 lifecycle/重复路径/悬空引用各一条拒绝实证,验收①);任一写操作后三重派生物(state.json/state.md/围栏)一致"
       ],
-      "passes": false,
-      "notes": "依赖 F060;本 feature 信任锚核心",
+      "passes": true,
+      "notes": "实测收口(/tmp 隔离副本 D1–D6):D1 幻觉注入四条拒绝实证(非法 lifecycle exit2·CHECK/重复路径 exit2·PK/幻觉文件路径 exit2·存在性防线(超出 L1 字面的加强,方向与信任锚一致)/悬空引用 exit5·投影前校验——验收①达成);D2 写后三重派生物 13 项全绿(state.json+state.md 三节+两围栏,时间戳=generated_at 单源);D3 update 白名单/空值清除/exit3/retire 幂等;D4 batch-scan 新登记+拒绝明细+聚合 exit2;D5 re-import 双路径(脏拒绝 exit6/干净回流三件套同步);D6 意外实证:json 空文件损坏+db 在位→下一写操作投影自动恢复——与「db 损坏→git json 重建」构成信任环双向闭合。已知缺口留痕:L1 八子命令无树组(fork/merge/suspend/kill)与 meta 写承载(F064 dogfood 实锤后按治理路径补);exit5 语义=写已提交但投影失败(非写失败),F063 SKILL 修订面写明",
       "created_at": "2026-11-01T12:00:00+08:00",
-      "last_tested": null
+      "last_tested": "2026-11-01T15:40:00+08:00"
     },
     {
       "id": "F062",

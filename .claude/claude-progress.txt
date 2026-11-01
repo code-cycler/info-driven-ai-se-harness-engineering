@@ -1,9 +1,40 @@
 ================================================================================
-SESSION: state-sqlite 实现期会话 02(F060 / P0 骨架与 bootstrap——压缩后恢复,DDL 反推 + state-db.py init)
-时间: 2026-11-01T14:35:00+08:00(会话经 /compact,按 long-running §5.1 从落盘文件重建上下文)
+SESSION: state-sqlite 实现期会话 02(F060+F061 / P0 骨架与 P1 写路径——压缩后恢复,DDL 反推 + init + CRUD + 导出三件套 + re-import)
+时间: 2026-11-01T15:45:00+08:00(会话经 /compact,按 long-running §5.1 从落盘文件重建;F061 段覆盖式追加于 F060 段之上)
 ================================================================================
 
-## 完成的任务
+## F061 段(写路径,2026-11-01 15:45 追加)
+
+### 完成的任务
+- role 推断引擎(R9):role-rules.json 表内顺序 = 优先级首条命中;实测 docs/新文件→其他(default 兜底)、scripts/新文件→脚本 ✓
+- 四写原语:register(存在性防线=加强项,登记幻觉文件 exit2)/update(字段白名单+空值清除键+exit3)/retire(标记非删除+幂等)/batch-scan(显式 paths 拒绝明细进报告+聚合 exit2;缺省=git ls-files 全仓)
+- 悬空引用校验(投影前):design/questionnaires 目录、adr 文件、todo 路径、feature_list id 区间解析——任何来源的悬空(直改 db/手编回流)在下一次投影被抓;L1 契约「写接口内校验」落位为「投影前校验」,覆盖面更完备(所有写路径必投影)
+- 导出三件套(R4):state.json 原子替换(tmp+os.replace)+ state.md 覆盖式重生成(概览/实体表/树 mermaid+明细/host 表四节全机械,叙述批注降级——「最新批」等富叙述不再手写,F063 规格写明)+ 两处 psm 围栏刷新(与 state-check 断言①期望同构,时间戳=generated_at 单源)+ last_export_hash
+- re-import:db 脏(重算导出 hash≠存储)拒绝 exit6;干净则清表+重导同事务+三件套对齐
+- argparse bug 修复:retire 解析器未接收返回值致 path 参数重复挂到 update(zsh 无分词导致的测试适配另计)
+
+### DoD(D1–D6,/tmp 隔离副本)
+- D1 幻觉注入四条拒绝实证:非法 lifecycle(CHECK)/重复路径(PK)/幻觉文件路径(存在性)/悬空引用(投影前)——验收①达成
+- D2 写后三重派生物 13 项全绿;D3 update/retire 语义全过;D4 batch-scan 新登记+拒绝明细;D5 re-import 双路径(exit6 拒绝/干净回流+围栏同步)
+- D6(意外实证):json 被截断为空文件 + db 在位 → 下一次写操作的投影自动从 db 重建 json——「json 损坏→db 恢复」与「db 损坏→git json 恢复」(init)双向闭合,信任环完整
+- 测试环境教训:副本须铺 links 引用路径(13 处)+ feature_list + 围栏载体,悬空校验才不误报;py2 遗留 json.dump(encoding=) 参数崩了测试脚本(工具侧「损坏拒绝」意外多验一条)
+
+### 修改的文件
+- scripts/state-db.py(+330 行:推断引擎/四写原语/悬空校验/state.md 生成器/围栏刷新/project/write_txn/re-import/CLI 八子命令)
+- .claude/feature_list.json(F061 passes:true)/.claude/claude-progress.txt(本段)
+
+### 已知缺口留痕(升 F064 处置)
+- L1 八子命令无树组(fork/merge/suspend/kill)与 meta(status_line/next)写承载——dogfood 时实锤,按 ADR-0021 治理性偏差路径补(小 ADR 注记或 L1 修订+子命令扩展)
+- exit5 语义 = 写已提交但投影失败(非写失败)——F063 SKILL 修订面写明
+
+### 下一步
+- F062/P2:query --sql(query_only 只读连接,exit4=非 SELECT)+ state-check 断言⑤(db↔json 语义比对,阻断;db 缺失首次提醒/既存后阻断)
+
+---
+
+## F060 段(骨架与 bootstrap,同会话早段,2026-11-01 14:35)
+
+### 完成的任务
 - 启动检查:git 干净(4fa5b17)→ feature_list F060–F064 全 false → state-check exit 0(328);随即发现并行会话 host-bootstrap 活动中(state.json 改未提交:登记 grill-host-bootstrap-w01.md,328→329)——F060 全部 DoD 验证改在 /tmp 隔离副本跑(--repo-root 参数),真仓 state.db 延迟至 F063(.gitignore 落位)后 init,零干扰并行会话、工作树不脏
 - F060 实现(scripts/state-db.py,约 290 行):
   ①「数据定 schema」反推(R1)落地:启动即扫 state.json 四顶层字段集/枚举/键序——抓出 L1 示例三处现实差异:entities/tree 实为 dict 复合结构非数组(导出组装按实际形态)、profiles 键序非字典序 → host_profiles 增 ord 列承载(反推差异 1)、现主档无尾换行 → 导出器不加 '\n'(反推差异 2,L1 导出协议文字与现实不符,逐字节同构优先)

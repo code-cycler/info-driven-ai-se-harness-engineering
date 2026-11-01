@@ -12,8 +12,12 @@ F060 范围:DDL(实际数据反推)+ 导出器 + init 子命令(建库导入 + �
 import argparse
 import hashlib
 import json
+import os
+import re
 import sqlite3
 import sys
+import tempfile
+from datetime import datetime
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -65,7 +69,14 @@ LIFECYCLE_ENUM = ('草稿', '生效', '已收口', '已退役')
 TYPE_ENUM = ('feature', 'stage', 'branch')
 STATUS_ENUM = ('活跃', '合并', '挂起', '废弃')
 
-EXIT_OK, EXIT_INIT_REFUSED, EXIT_EXPORT_FAILED = 0, 1, 5
+EXIT_OK, EXIT_CONSTRAINT, EXIT_NOT_FOUND, EXIT_INIT_REFUSED, EXIT_EXPORT_FAILED, EXIT_REIMPORT_REFUSED = 0, 2, 3, 1, 5, 6
+
+PROJECTION_CARRIERS = ("TODO.md", "CLAUDE.md")  # psm 围栏两处载体(与 state-check 断言①同口径)
+FENCE_RE = re.compile(r"<!-- psm:begin -->.*?<!-- psm:end -->", re.S)
+
+
+class ExportAborted(Exception):
+    """投影前悬空校验失败——写事务已 COMMIT,投影未发生(恢复:修复数据后 export)。"""
 
 
 # ---- 反推校验(「数据定 schema」:扫描实际字段集/枚举,与 DDL 对比;差异以数据为准并留痕) ----
@@ -186,28 +197,222 @@ def open_db(db_path: Path, *, create: bool) -> sqlite3.Connection:
 
 
 def import_state(conn: sqlite3.Connection, state: dict) -> None:
-    with conn:
-        for k, v in state["meta"].items():
-            conn.execute("INSERT INTO meta VALUES(?, ?)", (k, str(v)))
-        conn.execute("INSERT INTO meta VALUES('mainline', ?)", (state["tree"]["mainline"],))
-        conn.execute("INSERT INTO meta VALUES('host_detected_at', ?)", (state["host"]["detected_at"],))
-        conn.execute("INSERT INTO meta VALUES('host_current', ?)", (state["host"]["current"],))
-        for path in sorted(state["entities"]):  # Python 码点序 = SQLite BINARY 序,导出 ORDER BY 同构
-            e = state["entities"][path]
-            conn.execute("INSERT INTO entities VALUES(?, ?, ?, ?)",
-                         (path, e["role"], e["lifecycle"], e.get("freshness_note")))
-        for n in state["tree"]["nodes"]:
-            conn.execute("INSERT INTO tree_nodes VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                         (n["id"], n["type"], n["title"], n["status"], n["started"],
-                          n.get("ended"),
-                          json.dumps(n["links"], ensure_ascii=False) if "links" in n else None,
-                          n.get("note"), n.get("merged_into")))
-        for i, (name, prof) in enumerate(state["host"]["profiles"].items()):
-            conn.execute("INSERT INTO host_profiles VALUES(?, ?, ?)",
-                         (name, json.dumps(prof, ensure_ascii=False), i))
+    """全量导入(调用方负责事务边界:BEGIN ... import_state ... COMMIT)。"""
+    for k, v in state["meta"].items():
+        conn.execute("INSERT INTO meta VALUES(?, ?)", (k, str(v)))
+    conn.execute("INSERT INTO meta VALUES('mainline', ?)", (state["tree"]["mainline"],))
+    conn.execute("INSERT INTO meta VALUES('host_detected_at', ?)", (state["host"]["detected_at"],))
+    conn.execute("INSERT INTO meta VALUES('host_current', ?)", (state["host"]["current"],))
+    for path in sorted(state["entities"]):  # Python 码点序 = SQLite BINARY 序,导出 ORDER BY 同构
+        e = state["entities"][path]
+        conn.execute("INSERT INTO entities VALUES(?, ?, ?, ?)",
+                     (path, e["role"], e["lifecycle"], e.get("freshness_note")))
+    for n in state["tree"]["nodes"]:
+        conn.execute("INSERT INTO tree_nodes VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                     (n["id"], n["type"], n["title"], n["status"], n["started"],
+                      n.get("ended"),
+                      json.dumps(n["links"], ensure_ascii=False) if "links" in n else None,
+                      n.get("note"), n.get("merged_into")))
+    for i, (name, prof) in enumerate(state["host"]["profiles"].items()):
+        conn.execute("INSERT INTO host_profiles VALUES(?, ?, ?)",
+                     (name, json.dumps(prof, ensure_ascii=False), i))
 
 
-# ---- init 子命令 ----
+# ---- role 推断引擎(R9:读 role-rules.json,表内顺序 = 优先级,首条命中) ----
+
+def infer_role(root: Path, path: str) -> str | None:
+    rules = json.loads((root / "harness/state/role-rules.json").read_text(encoding="utf-8"))["rules"]
+    for r in rules:  # 表已自排:exact 组在前、归档前缀先于所属目录前缀;default 兜底在表尾
+        if r["match"] == "exact":
+            if r["path"] == path:
+                return r["role"]
+        elif r["match"] == "prefix":
+            if path.startswith(r["path"]):
+                return r["role"]
+        elif r["match"] == "default":
+            return r["role"]
+    return None
+
+
+# ---- 悬空引用校验(应用层,投影前;任何来源的悬空在下一次投影被抓) ----
+
+def _feature_ids_in(text: str) -> set:
+    """解析 'F060–F064' / 'F061' 形态的 feature id 集(en dash 区间;单枚与区间混排)。"""
+    ids: set = set()
+    consumed = []
+    for m in re.finditer(r"F(\d{3})\s*[–-]\s*F(\d{3})", text):
+        a, b = int(m.group(1)), int(m.group(2))
+        if a < b and b - a < 60:
+            ids.update(f"F{n:03d}" for n in range(a, b + 1))
+            consumed.append(m.span())
+    for m in re.finditer(r"F(\d{3})", text):
+        if any(s <= m.start() < e for s, e in consumed):
+            continue
+        ids.add(f"F{int(m.group(1)):03d}")
+    return ids
+
+
+def validate_dangling(root: Path, conn: sqlite3.Connection) -> None:
+    problems = []
+    known_features = None
+    for nid, links in conn.execute("SELECT id, links FROM tree_nodes WHERE links IS NOT NULL"):
+        L = json.loads(links)
+        for key in ("design", "questionnaires"):
+            if key in L and not (root / L[key]).is_dir():
+                problems.append(f"树节点 {nid} links.{key} → {L[key]} 目录不存在")
+        for a in L.get("adr", []):
+            if not (root / a).is_file():
+                problems.append(f"树节点 {nid} links.adr → {a} 文件不存在")
+        if "todo" in L:
+            todo_path = L["todo"].split("(")[0]
+            if not (root / todo_path).is_file():
+                problems.append(f"树节点 {nid} links.todo → {todo_path} 文件不存在")
+        if "feature_list" in L:
+            if known_features is None:
+                fl = root / ".claude/feature_list.json"
+                known_features = ({f["id"] for f in json.loads(fl.read_text(encoding="utf-8"))["features"]}
+                                  if fl.is_file() else set())
+            missing = _feature_ids_in(L["feature_list"]) - known_features
+            if missing:
+                problems.append(f"树节点 {nid} links.feature_list 引用不存在的 id:{sorted(missing)}")
+    if problems:
+        raise ExportAborted("悬空引用(" + ";".join(problems) + ")")
+
+
+# ---- 投影机械:state.md 覆盖式生成 + 两处 psm 围栏刷新(R4 三件套) ----
+
+def _rel_links(value: str) -> str:
+    """仓库相对路径 → state.md(harness/state/)相对链接。"""
+    return os.path.relpath(value, "harness/state")
+
+
+def build_state_md(conn: sqlite3.Connection) -> str:
+    meta = dict(conn.execute("SELECT key, value FROM meta"))
+    rows = list(conn.execute("SELECT path, role, lifecycle, freshness_note FROM entities ORDER BY path"))
+    nodes = list(conn.execute("SELECT id, type, title, status, started, ended, links, note, merged_into "
+                              "FROM tree_nodes ORDER BY id"))
+    mainline = meta["mainline"]
+    role_dist: dict = {}
+    for _, role, _, _ in rows:
+        role_dist[role] = role_dist.get(role, 0) + 1
+    parts = [
+        "# 项目状态机 · 人读派生视图(state.md)",
+        "",
+        "> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成(生成器 = scripts/state-db.py export,"
+        "写后投影),以 state.json 为准;批间时序以 git 提交序为准。机械状态(最后提交距今)不入档,"
+        "查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/"
+        "L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。",
+        "",
+        "## 概览",
+        "",
+        f"- 实体 **{len(rows)}** 个(时点 = {meta['generated_at']})",
+        "- role 分布:" + " / ".join(f"{r} {n}" for r, n in
+                                    sorted(role_dist.items(), key=lambda kv: -kv[1])),
+    ]
+    merged = [n for n in nodes if n[3] == "合并"]
+    active = [n for n in nodes if n[3] == "活跃"]
+    main_status = next((n[3] for n in nodes if n[0] == mainline), "主线指针悬空!")
+    parts.append(f"- 状态树:节点 {len(nodes)},主线指针 = `{mainline}`({main_status})"
+                 + (f";活跃:{'/'.join(n[0] for n in active)}" if active else "")
+                 + (f";前链 {'/'.join(n[0] for n in merged)} 已合并" if merged else ""))
+    parts += ["", "## 实体状态表", "", "| 路径 | role | lifecycle |", "|---|---|---|"]
+    for path, role, lc, fn in rows:
+        parts.append(f"| {path} | {role} | {lc}({fn}) |" if fn is not None
+                     else f"| {path} | {role} | {lc} |")
+    parts += ["", "## 演进状态树", "", "```mermaid", "flowchart TD"]
+    for nid, ntype, title, status, started, ended, links, note, merged_into in nodes:
+        gid = re.sub(r"[^A-Za-z0-9]", "_", nid).upper()
+        parts.append(f'    MAIN["主线 mainline"] --> {gid}["{nid}<br/>{ntype} · {status}'
+                     f'<br/>{started} 至 {ended if ended else "…"}"]')
+    parts += ["```", "", "| id | 类型 | 标题 | 状态 | 起止 | 链接 |", "|---|---|---|---|---|---|"]
+    for nid, ntype, title, status, started, ended, links, note, merged_into in nodes:
+        L = json.loads(links) if links else {}
+        cells = []
+        if "design" in L:
+            cells.append(f"[设计套]({_rel_links(L['design'])})")
+        if "questionnaires" in L:
+            cells.append(f"[问卷]({_rel_links(L['questionnaires'])})")
+        for a in L.get("adr", []):
+            m = re.match(r"(\d{4})-", Path(a).name)
+            cells.append(f"[ADR-{m.group(1) if m else Path(a).stem}]({_rel_links(a)})")
+        if "todo" in L:
+            cells.append(f"[TODO 块]({_rel_links(L['todo'].split('(')[0])})")
+        parts.append(f"| {nid} | {ntype} | {title} | {status}{'(主线)' if nid == mainline else ''} "
+                     f"| {started} 至 {ended if ended else '—'} | {' · '.join(cells)} |")
+    parts += ["", "注:各节点全轨迹与死亡快照说明见 state.json 树节点 note。", "",
+              "## 宿主能力档案(host)", "", "| 宿主 | hooks | subagent | skill | 证据 |", "|---|---|---|---|---|"]
+    for name, pj in conn.execute("SELECT name, profile_json FROM host_profiles ORDER BY ord"):
+        p = json.loads(pj)
+        if "degrade" in p:
+            parts.append(f"| {name} | {p['degrade']} | — | — | — |")
+        else:
+            parts.append(f"| {name} | {p.get('hooks', '—')} | {p.get('subagent', '—')} "
+                         f"| {p.get('skill', '—')} | {p.get('evidence', '—')} |")
+    parts.append("")
+    return "\n".join(parts)
+
+
+def fence_text(meta: dict) -> str:
+    return ("<!-- psm:begin -->\n"
+            "<!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->\n"
+            f"<!-- 自声明:生成于 {meta['generated_at']} · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->\n"
+            f"- 当前状态:{meta['status_line']}\n- 下一步:{meta['next']}\n"
+            "<!-- psm:end -->")
+
+
+def refresh_fences(root: Path, conn: sqlite3.Connection) -> list:
+    meta = dict(conn.execute("SELECT key, value FROM meta"))
+    fence = fence_text(meta)
+    touched = []
+    for rel in PROJECTION_CARRIERS:
+        f = root / rel
+        text = f.read_text(encoding="utf-8")
+        new, n = FENCE_RE.subn(lambda _: fence, text, count=1)
+        if n == 0:
+            raise ExportAborted(f"{rel} 缺 psm 围栏(投影载体被破坏,升人)")
+        if new != text:
+            f.write_text(new, encoding="utf-8")
+            touched.append(rel)
+    return touched
+
+
+def project(root: Path, conn: sqlite3.Connection, trigger: str) -> bool:
+    """写后必投影三件套:state.json 原子替换 + state.md 重生成 + 两处围栏刷新 + last_export_hash。"""
+    validate_dangling(root, conn)
+    text = build_export_text(conn)
+    json_path = root / "harness/state/state.json"
+    changed_json = (not json_path.exists()) or json_path.read_text(encoding="utf-8") != text
+    if changed_json:
+        tmp = json_path.with_suffix(".json.tmp")
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, json_path)
+    (root / "harness/state/state.md").write_text(build_state_md(conn), encoding="utf-8")
+    refresh_fences(root, conn)
+    conn.execute("INSERT OR REPLACE INTO meta VALUES('last_export_hash', ?)", (sha12(text),))
+    conn.commit()
+    print(f"投影 ✓({trigger}):state.json {'已更新' if changed_json else '无差异'} · state.md 重生成 · 围栏已刷")
+    return changed_json
+
+
+def now_iso() -> str:
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def write_txn(root: Path, conn: sqlite3.Connection, writes, desc: str):
+    """写事务(BEGIN IMMEDIATE → 写 → generated_at=now → COMMIT)后必投影。writes 抛 IntegrityError 转约束拒绝。"""
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        writes()
+        conn.execute("UPDATE meta SET value=? WHERE key='generated_at'", (now_iso(),))
+        conn.commit()
+    except sqlite3.IntegrityError as exc:
+        conn.rollback()
+        print(f"约束拒绝(2):{exc}", file=sys.stderr)
+        sys.exit(EXIT_CONSTRAINT)
+    project(root, conn, trigger=desc)
+
+
+
 
 def cmd_init(args: argparse.Namespace) -> int:
     root = Path(args.repo_root).resolve()
@@ -243,7 +448,8 @@ def cmd_init(args: argparse.Namespace) -> int:
 
     conn = open_db(db_path, create=True)
     try:
-        import_state(conn, state)
+        with conn:
+            import_state(conn, state)
         text = build_export_text(conn)
         if text != json_text:
             m = min(len(text), len(json_text))
@@ -268,10 +474,163 @@ def main(argv=None) -> int:
                     help="仓库根(默认:脚本所在仓库);隔离测试时指向副本")
     sub = ap.add_subparsers(dest="command", required=True)
     sub.add_parser("init", help="建库 + 全量导入 + 首导出验证(幂等;未导出事务拒绝)")
+    p = sub.add_parser("register", help="登记实体(文件);role 缺省按 role-rules 推断")
+    p.add_argument("path")
+    p.add_argument("--role")
+    p.add_argument("--freshness-note")
+    p = sub.add_parser("update", help="更新实体字段(role/lifecycle/freshness_note)")
+    p.add_argument("path")
+    p.add_argument("fields", nargs="+", metavar="field=value")
+    p = sub.add_parser("retire", help="lifecycle → 已退役(标记非删除)")
+    p.add_argument("path")
+    p = sub.add_parser("batch-scan", help="批量登记(缺省 = git 跟踪文件全仓扫描)")
+    p.add_argument("paths", nargs="*", metavar="path")
+    sub.add_parser("export", help="手动触发投影三件套(state.json/state.md/围栏)")
+    sub.add_parser("re-import", help="state.json 全量覆盖 db(手编兜底回流;db 脏则拒绝)")
     args = ap.parse_args(argv)
+    root = Path(args.repo_root).resolve()
     if args.command == "init":
         return cmd_init(args)
-    ap.error(f"未知子命令:{args.command}")
+    db_path = root / "harness/state/state.db"
+    if not db_path.exists():
+        print(f"错误: db 不存在({db_path})——先运行 init", file=sys.stderr)
+        return EXIT_INIT_REFUSED
+    conn = open_db(db_path, create=False)
+    try:
+        return {
+            "register": lambda: cmd_register(root, conn, args),
+            "update": lambda: cmd_update(root, conn, args),
+            "retire": lambda: cmd_retire(root, conn, args),
+            "batch-scan": lambda: cmd_batch_scan(root, conn, args),
+            "export": lambda: cmd_export(root, conn),
+            "re-import": lambda: cmd_reimport(root, conn),
+        }[args.command]()
+    except ExportAborted as exc:
+        print(f"导出异常(5):{exc}——写事务已提交但投影未发生;"
+              f"修复后 export 重投影,或升人裁决", file=sys.stderr)
+        return EXIT_EXPORT_FAILED
+    finally:
+        conn.close()
+
+
+def cmd_register(root: Path, conn: sqlite3.Connection, args) -> int:
+    path = args.path
+    if not (root / path).exists():
+        print(f"约束拒绝(2):{path} 文件不存在——登记幻觉文件被拒(机械断言:实体必须对应真实文件)",
+              file=sys.stderr)
+        return EXIT_CONSTRAINT
+    inferred = args.role is None
+    role = args.role or infer_role(root, path)
+    if role not in ROLE_ENUM:
+        print(f"约束拒绝(2):role「{role}」不在枚举 {ROLE_ENUM}", file=sys.stderr)
+        return EXIT_CONSTRAINT
+
+    def writes():
+        conn.execute("INSERT INTO entities VALUES(?, ?, ?, ?)",
+                     (path, role, "生效", args.freshness_note))
+    write_txn(root, conn, writes, f"register {path}")
+    print(f"register ✓ {path}(role={role}{',推断' if inferred else ',显式'},lifecycle=生效)")
+    return EXIT_OK
+
+
+def cmd_update(root: Path, conn: sqlite3.Connection, args) -> int:
+    if not conn.execute("SELECT 1 FROM entities WHERE path=?", (args.path,)).fetchone():
+        print(f"未找到(3):实体 {args.path} 不存在", file=sys.stderr)
+        return EXIT_NOT_FOUND
+    sets, vals = [], []
+    for fv in args.fields:
+        field, _, value = fv.partition("=")
+        if field not in ("role", "lifecycle", "freshness_note"):
+            print(f"约束拒绝(2):字段「{field}」不在白名单(role/lifecycle/freshness_note)", file=sys.stderr)
+            return EXIT_CONSTRAINT
+        sets.append(f"{field}=?")
+        vals.append(None if (field == "freshness_note" and value == "") else value)
+    vals.append(args.path)
+
+    def writes():
+        conn.execute(f"UPDATE entities SET {', '.join(sets)} WHERE path=?", vals)
+    write_txn(root, conn, writes, f"update {args.path}")
+    print(f"update ✓ {args.path}({', '.join(args.fields)})")
+    return EXIT_OK
+
+
+def cmd_retire(root: Path, conn: sqlite3.Connection, args) -> int:
+    row = conn.execute("SELECT lifecycle FROM entities WHERE path=?", (args.path,)).fetchone()
+    if not row:
+        print(f"未找到(3):实体 {args.path} 不存在", file=sys.stderr)
+        return EXIT_NOT_FOUND
+    if row[0] == "已退役":
+        print(f"retire no-op:{args.path} 已是已退役")
+        return EXIT_OK
+
+    def writes():
+        conn.execute("UPDATE entities SET lifecycle='已退役' WHERE path=?", (args.path,))
+    write_txn(root, conn, writes, f"retire {args.path}")
+    print(f"retire ✓ {args.path}(lifecycle → 已退役,标记非删除)")
+    return EXIT_OK
+
+
+def cmd_batch_scan(root: Path, conn: sqlite3.Connection, args) -> int:
+    if args.paths:
+        candidates = list(args.paths)
+    else:
+        import subprocess
+        candidates = subprocess.run(
+            ["git", "-c", "core.quotepath=false", "ls-files"], cwd=root,
+            capture_output=True, text=True, check=True).stdout.splitlines()
+    known = {p for (p,) in conn.execute("SELECT path FROM entities")}
+    todo, rejected = [], []
+    for p in candidates:
+        if p in known:
+            continue
+        if p.startswith(".claude/") and p not in (".claude/claude-progress.txt", ".claude/feature_list.json"):
+            continue  # 会话本地文件不入档(.gitignore 反排除两件除外)
+        if not (root / p).exists() or (root / p).is_dir():
+            rejected.append(f"{p}(文件不存在——幻觉路径被拒)" if not (root / p).exists()
+                            else f"{p}(是目录,非文件)")
+            continue
+        role = infer_role(root, p)
+        if role not in ROLE_ENUM:
+            rejected.append(f"{p}(role 推断失败:{role})")
+            continue
+        todo.append((p, role))
+    if todo:
+        def writes():
+            conn.executemany("INSERT INTO entities VALUES(?, ?, ?, ?)",
+                             [(p, r, "生效", None) for p, r in todo])
+        write_txn(root, conn, writes, f"batch-scan +{len(todo)}")
+    else:
+        print("batch-scan:无新登记")
+    print(f"batch-scan 报告:已登记 {len(known)} / 新登记 {len(todo)}"
+          + (f"({', '.join(p for p, _ in todo[:5])}{'…' if len(todo) > 5 else ''})" if todo else "")
+          + (f" / 拒绝 {len(rejected)}:{'; '.join(rejected)}" if rejected else ""))
+    return EXIT_CONSTRAINT if rejected else EXIT_OK
+
+
+def cmd_export(root: Path, conn: sqlite3.Connection) -> int:
+    project(root, conn, trigger="export")
+    return EXIT_OK
+
+
+def cmd_reimport(root: Path, conn: sqlite3.Connection) -> int:
+    json_path = root / "harness/state/state.json"
+    try:
+        state = json.loads(json_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"拒绝:主档 JSON 解析失败({exc})——先修复或 git checkout 恢复", file=sys.stderr)
+        return EXIT_INIT_REFUSED
+    stored = dict(conn.execute("SELECT key, value FROM meta")).get("last_export_hash")
+    if stored is None or stored != sha12(build_export_text(conn)):
+        print(f"拒绝(6):db 有未导出事务(hash {stored} ≠ 当前重算)——覆盖将丢失 db 侧写入,升人裁决"
+              f"(恢复路径:先 export 把 db 落到 json,再手编,再 re-import)", file=sys.stderr)
+        return EXIT_REIMPORT_REFUSED
+    with conn:  # 清表 + 重导同一事务(中途崩溃不留空库)
+        for t in ("entities", "tree_nodes", "meta", "host_profiles"):
+            conn.execute(f"DELETE FROM {t}")
+        import_state(conn, state)
+    print(f"re-import ✓:json 全量覆盖 db(实体 {len(state['entities'])});三件套对齐 ↓")
+    project(root, conn, trigger="re-import")
+    return EXIT_OK
 
 
 if __name__ == "__main__":
