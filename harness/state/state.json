@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-11-01T11:00:00+08:00",
+    "generated_at": "2026-11-01T11:20:00+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "state-sqlite 设计期收口在即:L1 定稿(六必含 + 四表自洽性修正)+ ADR-0029 落盘(accepted),待过 L1 层闸门(含四表修正人复核)→ design-Q 收尾面板(四问:多线程 / dogfood / grill-Q 压测 / long-running 规划段衔接);实现期 DoD 基底 = L0 验收五条 + L1 契约;候选主线挂起:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选,SessionStart 三方比对) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
-    "status_line": "方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = state-sqlite 查询投影设计期(feature,design-Q L0,2026-11-01 fork);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md"
+    "next": "state-sqlite design-Q 收口(收尾面板四裁决:单线程/dogfood 随实现内建(回 OD-34)/grill-Q 压测接受/压测后接 long-running 规划段)→ 当前:grill-Q 压测 L0/L1(8 维)→ 压测毕接 long-running 规划段(从 L1 反推 feature_list,不写代码);候选主线挂起:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片",
+    "status_line": "方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill 设计期(feature,design-Q L0,2026-11-01 fork 自 state-sqlite,双活——state-sqlite L1 层闸门已过待收尾面板,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
@@ -1020,7 +1020,7 @@
       "lifecycle": "生效"
     },
     "harness/questionnaires/feature-host-bootstrap-L0-vision-w01.md": {
-      "role": "问卷",
+      "role": "设计套",
       "lifecycle": "生效"
     },
     "harness/state/role-rules.json": {
@@ -1297,8 +1297,21 @@
     }
   },
   "tree": {
-    "mainline": "state-sqlite",
+    "mainline": "host-bootstrap",
     "nodes": [
+      {
+        "id": "host-bootstrap",
+        "type": "feature",
+        "title": "类 Claude 工具适配·环境落地引导 skill(家族第 11 成员候选)",
+        "status": "活跃",
+        "started": "2026-11-01",
+        "links": {
+          "design": "harness/design/host-bootstrap/",
+          "questionnaires": "harness/questionnaires/",
+          "todo": "TODO.md(host-bootstrap 块)"
+        },
+        "note": "fork 2026-11-01 自 state-sqlite(未合并,双活并存);主线指针切至 host-bootstrap(语义判断 = 用户本会话发起为当前焦点,state-sqlite 会话恢复时可切回);来源 = TODO 适配条立项位 + landscape-audit_v1 同类比对;design-Q L0 进行中(W00 毕,W01 待作答)"
+      },
       {
         "id": "project-state-machine",
         "type": "feature",
@@ -1333,7 +1346,7 @@
             "harness/adr/0029-sqlite-write-medium-trust-anchor.md"
           ]
         },
-        "note": "fork 2026-11-01(design-Q 启动;用户发起「升级项目状态机为基于 sqlite 的数据库,可选功能」;入口闸门确认:定位 = 只读查询投影(ADR-0027 单向化延伸)、「可选」= 按项目规模分级、L0+L1 两层多文件;环境实测毕 python 3.12.9 + sqlite3 3.54.0);W00 处理毕(11/16 采纳,5 转 W01;补充声明引出信任架构方向重定向——用机械断言对抗 AI 幻觉);W01 全 C 定案(写介质信任锚/全原语经 db+re-import/断言⑤/验收五条/中等增量/风险四条/ADR-0029 四方+回退预案);L0 定稿+OD-34 挂观察;L0 层闸门通过(2026-11-01:无补充 + 维持 L0+L1 不加 L2)→ L1-contract 启动;L1-W00 15/15 采纳单波收口;四表自洽性修正(三表丢 host 违 L0 验收②,上层契约优先);L1 定稿 + ADR-0029 accepted;待 L1 层闸门 + 收尾面板"
+        "note": "fork 2026-11-01(design-Q 启动;用户发起「升级项目状态机为基于 sqlite 的数据库,可选功能」;入口闸门确认:定位 = 只读查询投影(ADR-0027 单向化延伸)、「可选」= 按项目规模分级、L0+L1 两层多文件;环境实测毕 python 3.12.9 + sqlite3 3.54.0);W00 处理毕(11/16 采纳,5 转 W01;补充声明引出信任架构方向重定向——用机械断言对抗 AI 幻觉);W01 全 C 定案(写介质信任锚/全原语经 db+re-import/断言⑤/验收五条/中等增量/风险四条/ADR-0029 四方+回退预案);L0 定稿+OD-34 挂观察;L0 层闸门通过(2026-11-01:无补充 + 维持 L0+L1 不加 L2)→ L1-contract 启动;L1-W00 15/15 采纳单波收口;四表自洽性修正(三表丢 host 违 L0 验收②,上层契约优先);L1 定稿 + ADR-0029 accepted;待 L1 层闸门 + 收尾面板;L1 层闸门通过 + 四表修正人追认(2026-11-01 11:15,协议 2 层间裁决复核闭环);design-Q 收口(收尾面板四裁决:单线程/dogfood 内建/grill-Q 压测/压测后规划段)"
       }
     ]
   },

@@ -91,9 +91,9 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-01T11:00:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = state-sqlite 查询投影设计期(feature,design-Q L0,2026-11-01 fork);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:state-sqlite 设计期收口在即:L1 定稿(六必含 + 四表自洽性修正)+ ADR-0029 落盘(accepted),待过 L1 层闸门(含四表修正人复核)→ design-Q 收尾面板(四问:多线程 / dogfood / grill-Q 压测 / long-running 规划段衔接);实现期 DoD 基底 = L0 验收五条 + L1 契约;候选主线挂起:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选,SessionStart 三方比对) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
+<!-- 自声明:生成于 2026-11-01T11:20:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 10 skill(project-state 入库,ADR-0028);主线 = host-bootstrap 环境落地引导 skill 设计期(feature,design-Q L0,2026-11-01 fork 自 state-sqlite,双活——state-sqlite L1 层闸门已过待收尾面板,其会话恢复时可切回主线指针);前链 project-state-machine 全链收口(F053–F059,P0–P6,312 实体全量登记)——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:state-sqlite design-Q 收口(收尾面板四裁决:单线程/dogfood 随实现内建(回 OD-34)/grill-Q 压测接受/压测后接 long-running 规划段)→ 当前:grill-Q 压测 L0/L1(8 维)→ 压测毕接 long-running 规划段(从 L1 反推 feature_list,不写代码);候选主线挂起:类 Claude 工具适配 feature / 失忆测试人判 / howtospeak W02 执行包 / W02-Q9 立项评估;其余待办:hook 轨立项(正式候选) / CONTRIBUTING / git author / 术语审计 B 方案 / OD-29 信息衰减轻量切片
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。

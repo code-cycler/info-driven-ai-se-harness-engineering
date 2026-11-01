@@ -1,12 +1,12 @@
 # 项目状态机 · 人读派生视图(state.md)
 
-> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成,以 state.json 为准;生成时间 2026-11-01 11:00(+08:00);生成触发 = state-sqlite L1 定稿 + ADR-0029 落盘 + L1-W00 归档(design-Q 同批沉淀)。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
+> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成,以 state.json 为准;生成触发 = host-bootstrap design-Q W00 处理批(fork 登记 + 实体 +2 + 主线指针切换;批间时序以 git 提交序为准)。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
 
 ## 概览
 
-- 实体 **319** 个(全量 batch-scan 毕 2026-10-28;2026-11-01 增量登记 +8:L0/L1 问卷归档 ×3 / L0·L1 层文件 / ADR-0029 / landscape-audit_v1 / L1-W00)
-- role 分布:归档 105 / 设计套 72 / 代码 57 / 治理 36 / 镜像 19 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
-- 状态树:节点 2,主线指针 = `state-sqlite`(**活跃**,2026-11-01 fork;前节点 project-state-machine 已合并)
+- 实体 **321** 个(全量 batch-scan 毕 2026-10-28;2026-11-01 双批增量:state-sqlite 批 +8 / host-bootstrap 批 +2——W00 归档 + W01 活跃)
+- role 分布:归档 106 / 设计套 73 / 代码 57 / 治理 36 / 镜像 19 / 其他 10 / 方法论 canonical 9 / 脚本 6 / 核心状态 5
+- 状态树:节点 3,主线指针 = `host-bootstrap`(**活跃**,2026-11-01 fork 自 state-sqlite,双活;state-sqlite 活跃待 L1 层闸门,其会话恢复时可切回——指针语义判断记树节点 note)
 
 ## 实体状态表
 
@@ -196,6 +196,7 @@
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L1-contract-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/grill-gov-history-split-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/harness-file-mgmt/grill-harness-file-mgmt-w01.md | 归档 | 已收口 |
+| harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/howtospeak/grill-howtospeak-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/howtospeak/grill-howtospeak-w02.md | 归档 | 已收口 |
 | harness/questionnaires/archive/human-project-view/feature-human-project-view-L0-vision-w00.md | 归档 | 已收口 |
@@ -263,6 +264,7 @@
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w01.md | 归档 | 生效 |
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L1-contract-w00.md | 归档 | 生效 |
+| harness/questionnaires/feature-host-bootstrap-L0-vision-w01.md | 设计套 | 生效 |
 | harness/state/role-rules.json | 治理 | 生效 |
 | harness/state/state.json | 治理 | 生效 |
 | harness/state/state.md | 治理 | 生效 |
@@ -338,10 +340,12 @@
 flowchart TD
     MAIN["主线 mainline"] --> PROJECT_STATE_MACHINE["project-state-machine<br/>feature · 合并<br/>2026-10-22 至 2026-10-28"]
     MAIN["主线 mainline"] --> STATE_SQLITE["state-sqlite<br/>feature · 活跃<br/>2026-11-01 至 …"]
+    STATE_SQLITE -->|"fork(双活,指针随当前焦点)"| HOST_BOOTSTRAP["host-bootstrap<br/>feature · 活跃 · 主线<br/>2026-11-01 至 …"]
 ```
 
 | id | 类型 | 标题 | 状态 | 起止 | 链接 |
 |---|---|---|---|---|---|
+| host-bootstrap | feature | 类 Claude 工具适配·环境落地引导 skill(家族第 11 成员候选) | 活跃(主线) | 2026-11-01 至 — | [设计套](../design/host-bootstrap/)(待建,L0 定稿时落) · [问卷](../../questionnaires/) · [TODO 块](../../../TODO.md) |
 | project-state-machine | feature | 项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028) | 合并 | 2026-10-22 至 2026-10-28 | [设计套](../design/project-state-machine/) · [问卷](harness/questionnaires/archive/project-state-machine/) · [ADR-0027](../adr/0027-unified-state-model-projection-oneway.md)、[ADR-0028](../adr/0028-project-state-skill-family-tenth.md) |
 | state-sqlite | feature | 状态机 SQLite 查询投影(只读派生·按项目规模可选采用) | 活跃 | 2026-11-01 至 — | [设计套](../design/state-sqlite/) · [问卷](harness/questionnaires/) · [ADR-0029](../adr/0029-sqlite-write-medium-trust-anchor.md) |
 
