@@ -683,6 +683,14 @@
       "role": "归档",
       "lifecycle": "已收口"
     },
+    "harness/questionnaires/archive/_misc/confirm-skill-audit-fix-w00.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/_misc/confirm-skill-audit-fix-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
     "harness/questionnaires/archive/_misc/confirm-skill-harness-sink-w00.md": {
       "role": "归档",
       "lifecycle": "已收口"
@@ -728,14 +736,6 @@
       "lifecycle": "已收口"
     },
     "harness/questionnaires/archive/ai-autonomy/grill-ai-autonomy-w02.md": {
-      "role": "归档",
-      "lifecycle": "已收口"
-    },
-    "harness/questionnaires/archive/confirm-skill-audit-fix-w00.md": {
-      "role": "归档",
-      "lifecycle": "已收口"
-    },
-    "harness/questionnaires/archive/confirm-skill-audit-fix-w01.md": {
       "role": "归档",
       "lifecycle": "已收口"
     },

@@ -20,7 +20,7 @@
 | `preaction-confirm/` | action-Q 立项压测 | 1 |
 | `merge-grill-family/` | grill 家族合并压测(作废框架) | 1 |
 | `harness-file-mgmt/` | harness 文件管理规格压测 | 1 |
-| `_misc/` | confirm 散件(非单一 feature 归属的行动确认) | 17 |
+| `_misc/` | confirm 散件(非单一 feature 归属的行动确认;含 skill-audit 修复批 w00/w01,2026-11-02 散件归位) | 19 |
 | **—— 2026-08-10 至 2026-08-25 批 ——** | | |
 | `philosophy-v5/` | philosophy_v5 design-Q(feature,vision/hld/lld)+设计压测 | 9 |
 | `philosophy-v6/` | philosophy_v6 成稿压测 W01/W02(连续章节与双文件治理) | 2 |

@@ -180,6 +180,8 @@
 | harness/questionnaires/archive/_misc/confirm-grill-niche-distinguish-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-grill-niche-doc-revisions-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-pregou-switch-w00.md | 归档 | 已收口 |
+| harness/questionnaires/archive/_misc/confirm-skill-audit-fix-w00.md | 归档 | 已收口 |
+| harness/questionnaires/archive/_misc/confirm-skill-audit-fix-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-skill-harness-sink-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-skill-niche-overlap-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/_misc/confirm-skills-sync-mechanism-w00.md | 归档 | 已收口 |
@@ -192,8 +194,6 @@
 | harness/questionnaires/archive/_misc/retro-skill-family-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/ai-autonomy/grill-ai-autonomy-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/ai-autonomy/grill-ai-autonomy-w02.md | 归档 | 已收口 |
-| harness/questionnaires/archive/confirm-skill-audit-fix-w00.md | 归档 | 已收口 |
-| harness/questionnaires/archive/confirm-skill-audit-fix-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/designq-digital-levels/feature-designq-digital-levels-hld-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/designq-digital-levels/feature-designq-digital-levels-lld-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/designq-digital-levels/feature-designq-digital-levels-vision-w00.md | 归档 | 已收口 |
