@@ -1144,9 +1144,9 @@
         "双侧同步+en 回译(delegate SKILL,R7 清单内)",
         "DoD 终验:delegation.md schema 字段齐(frontmatter 三字段/条目五字段)+人审记录在案+grep 双轨/豁免/词表自查+sync 0+i18n 0+脱敏 0+state-check(两新文件登记)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F075(分级标签白名单条目引用);激活=人审后 enabled:true;OD-23 首实例注记随 F079",
+      "passes": true,
+      "last_tested": "2026-11-05T00:00:00+08:00",
+      "notes": "毕:delegation.md 人审四裁决定稿激活(D1-D3 全确认/禁区确认/定稿即激活,Changelog 首条);delegation-log.md 首建含 R8①② 注记+首条留痕(D1 本批 commit=OD-23 首实例);delegate SKILL 双轨修订(记账不打断+§3.5 放权面板+铁律 5 豁免+R8② 词表自查)+模板 defer_counters/待放权清单同步;en 回译 0806ee087a47;四门绿;state 363",
       "created_at": "2026-11-05T00:00:00+08:00"
     },
     {

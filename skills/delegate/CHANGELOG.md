@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史。本 skill 不复用问卷引擎,无规则本体级分叉,故无 FORK-NOTES。追加式,只增不改。
 
+## 2026-11-05 · 建议升级改记账 + 放权面板双轨 + defer_counters 豁免(decision-unburden F076)
+
+- **变更**:①§2 建议升级从「即时向人提议」改为**记账不打断**(delegation.md「待放权清单」节追加,自然停点处理);②新增 §3.5 放权面板双轨(≥4 项批量面板复用 W00 preview 形态三态:整包确认/逐条挑出/整包否决;≤3 项 AskUserQuestion 快问;触发点 = retro/任务结束/层闸门);③铁律 5 补 defer_counters 机器可写豁免(R4:事件计数语义非清单变更,人可手改归零);④§2 白名单自主执行补 commit 措辞类词表自查义务(R8②:命中即转人审,commit message 是脱敏扫描盲区);⑤文件约定表补 defer_counters 与待放权清单;⑥模板 frontmatter 补 `defer_counters: {}` + 新增「待放权清单」节(schema 同步);⑦本仓首实例落位:项目根 delegation.md(D1–D3 strict,人审四裁决定稿激活)+ delegation-log.md。
+- **原因**:decision-unburden 全链(L0 验收 5 + L1 §M2-1–§M2-4;OD-23 首实例;R4/R8/R10 压测修订)。
+- **出处**: [L1-contract](../../harness/design/decision-unburden/L1-contract-decision-unburden.md) / [ADR-0032](../../harness/adr/0032-decision-tiering-default-delegation.md) / feature F076
+
 ## 2026-09-27 · skill-audit 修复批(confirm-skill-audit-fix 裁决)
 
 - **变更**:① 反馈回路落点「『决策下放』OD 条目」悬空引用改显式「OD-23(delegate pilot 与可控性验证)」×6 处(SKILL ×2/DESIGN ×3/本文件 ×1)——核实结论:skill 本体出自宿主项目 grill-questionnaire 压测(2026-07-25),OD-23 出自 grill-philosophy-v7-w02 Q5/Q6,两条来源各自成立,OD-23 侧已补注;② delegation-template Changelog 示例「D1–D5」→「D1–D7」(与白名单实数一致);③ SKILL 引号错配修复。

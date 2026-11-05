@@ -4,24 +4,30 @@ SESSION: decision-unburden 实现期会话(F075–F080;停点裁决 = 压缩后�
 ================================================================================
 
 ## 完成的任务
-- F075 M1 引擎规格修订批(P0,毕):①FORMAT 新增「决策分级与置信度标注」节(四级文字标签+判据两条含单向门六项完整枚举+误判防线 R5 锚人显式行为)+ W00 模板「低风险批量区」节(整包勾+挑出语法)+ 规则 2/13/16;②预勾翻转 opt-in 默认关→默认开全线(三件+模板,opt-in 残留 grep 0;单向门与三设防原文保留,批量区挑出率并入取消率);③SKILL「delegate 白名单接口」→「前置放权询问」三分支+defer_counters 防打扰衰减+grill-Q 例外(替换「人当次会话明示」被动条件);④OD-8 四方 = grill 有意分叉/retro·action 待同步挂 OD-14(四 CHANGELOG+三 FORK-NOTES);⑤en 三件回译+TRANSLATABLE P6 扩容(FORMAT/PROCESSING 首入翻译义务);⑥三宿主分发(含 FORK-NOTES 三份——sync 首跑抓 9 处漂移即此遗漏,补发后 0)
-- 终验:grep 九项全中 + sync 0 + i18n 0(en 20 件)+ 脱敏 0 + state 361(两 en 新件 register,树 note 手编→re-import 回流,断言无提醒)
+- F075 M1 引擎规格修订批(P0,毕,f85dcc7):①FORMAT 新增「决策分级与置信度标注」节(四级文字标签+判据两条含单向门六项完整枚举+误判防线 R5 锚人显式行为)+ W00 模板「低风险批量区」节(整包勾+挑出语法)+ 规则 2/13/16;②预勾翻转 opt-in 默认关→默认开全线(三件+模板,opt-in 残留 grep 0;单向门与三设防原文保留,批量区挑出率并入取消率);③SKILL「delegate 白名单接口」→「前置放权询问」三分支+defer_counters 防打扰衰减+grill-Q 例外(替换「人当次会话明示」被动条件);④OD-8 四方 = grill 有意分叉/retro·action 待同步挂 OD-14(四 CHANGELOG+三 FORK-NOTES);⑤en 三件回译+TRANSLATABLE P6 扩容(FORMAT/PROCESSING 首入翻译义务);⑥三宿主分发(含 FORK-NOTES 三份——sync 首跑抓 9 处漂移即此遗漏,补发后 0);设计链产物先行入库(b93f50f)
+- F076 M2 delegation 破冰批(P1,毕):①delegation.md 起草落项目根(R10)——strict 三类白名单(D1 commit 措辞/D2 问卷归档/D3 TODO 条目化,L1 §M2-2 收回阈值)+禁区+待放权清单+R4 机器可写豁免;②delegation-log.md 首建(R8①② 注记);③人审定稿 AskUserQuestion 四裁决全确认(D1/D2/D3+禁区+定稿即激活)→ enabled:true+Changelog 首条;④delegate SKILL 双轨修订(§2 记账不打断+§3.5 放权面板+铁律 5 豁免+R8② 词表自查)+模板同步;⑤en 回译(0806ee087a47)+三宿主分发;⑥delegation-log 首条留痕(本批 commit=D1 首例=OD-23 首实例,词表自查零命中)
+- 终验(F075+F076):grep 九项+schema/三收回条件/记账面板/豁免/词表全中 + sync 0 + i18n 0 + 脱敏 0 + state 363(delegation 双件 role=治理;en 两新件+delegation 两新件 register;树 note 手编→re-import ×2)
 
 ## 修改的文件(本批)
-- skills/design-questionnaire/{SKILL,QUESTIONNAIRE-FORMAT,PROCESSING-RULES,CHANGELOG}.md(四件修订)
-- skills/{grill,retro,action}-questionnaire/{FORK-NOTES,CHANGELOG}.md(OD-8 六件)
-- en/skills/design-questionnaire/{SKILL,QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md(SKILL 更新+两件新建)/ scripts/i18n-check.py(TRANSLATABLE P6)
-- .claude/feature_list.json(F075 ✓)/ TODO.md(F075 行)/ harness/state/{state.json,state.md}/ .claude/claude-progress.txt
+- skills/design-questionnaire/{SKILL,QUESTIONNAIRE-FORMAT,PROCESSING-RULES,CHANGELOG}.md + skills/{grill,retro,action}-questionnaire/{FORK-NOTES,CHANGELOG}.md(OD-8 六件)
+- skills/delegate/{SKILL,CHANGELOG}.md + templates/delegation-template.md + delegation.md + delegation-log.md(项目根,新)
+- en/skills/design-questionnaire/ 三件(SKILL 更新+两新建)+ en/skills/delegate/SKILL.md + scripts/i18n-check.py(TRANSLATABLE P6)
+- .claude/feature_list.json(F075/F076 ✓)/ TODO.md(F075/F076 行)/ harness/state/{state.json,state.md}/ .claude/claude-progress.txt
 
 ## Git 提交
-- <本批>:feat(harness): decision-unburden F075 M1 引擎规格修订批——决策分级+预勾默认开+批量区+前置放权询问
+- b93f50f:feat(harness): decision-unburden 设计链入库(L0/L1+ADR-0032+四问卷+research-notes)
+- f85dcc7:feat(harness): decision-unburden F075 M1 引擎规格修订批
+- <本批>:feat(harness): decision-unburden F076 M2 delegation 破冰批(D1 白名单首例)
 
 ## 遇到的问题
 - sync-check 首跑 9 处漂移:FORK-NOTES 属分发件(非历史层),本批改三份后漏发——补发三宿主后清零;教训:FORK-NOTES 与 CHANGELOG/DESIGN 分发属性不同(前者分发件后者项目侧)
-- en SKILL.md 五段落更新用长 old_string 两次不匹配(zh「`[ ]` 人逐条作答」无逗号 vs 我臆加逗号)——改 grep 精确原文后成功;教训:长句 Edit 前先 grep 锚点原文
+- en SKILL.md 长段落 Edit 两次不匹配(臆加逗号 vs 原文无逗号)——改 grep 精确原文后成功;教训:长句 Edit 前先 grep 锚点原文
+- state-db update 参数是 field=value 形态(非 --role);register 推断 role=其他,治理文件按先例改「治理」
+- TODO.md Edit 与 state-db export 刷围栏两次竞态——每次 Edit 前重读目标区段
 
 ## 下一步计划
-- F076 M2 delegation 破冰批:delegation.md 起草(enabled:false 起步)+ delegation-log.md + AskUserQuestion 人审定稿 + delegate SKILL 双轨修订
+- F077 M3 主循环协议批:AGENTS.md 头部声明修订(「零内容」→「通用治理主锚+路由」,R2)+「决策点协议」节三句 + CLAUDE.md 引用 + HOST-MATRIX entry_doc 锚定(R9)+ i18n TRANSLATABLE 核查
+
 
 ================================================================================
 SESSION: destructive-update 实现期会话(F069–F072/F074 机制链收口;F073 试点延迟挂起——压缩后恢复,停点裁决 = 压缩后继续)

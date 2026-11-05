@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **361** 个(时点 = 2026-11-05T10:46:47+08:00)
-- role 分布:归档 119 / 设计套 81 / 代码 63 / 治理 40 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
+- 实体 **363** 个(时点 = 2026-11-05T10:56:08+08:00)
+- role 分布:归档 119 / 设计套 81 / 代码 63 / 治理 42 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
 - 状态树:节点 5,主线指针 = `decision-unburden`(活跃);活跃:decision-unburden;前链 destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -24,6 +24,8 @@
 | PROJECT-OVERVIEW.md | 核心状态 | 生效(以源文件为准(只读派生视图,L1 语义覆盖声明例)) |
 | README.md | 其他 | 生效 |
 | TODO.md | 核心状态 | 生效 |
+| delegation-log.md | 治理 | 生效(F076 delegation-log 首建,R8①② 义务注记) |
+| delegation.md | 治理 | 生效(F076 delegation 破冰:OD-23 首实例,D1-D3 strict 人审定稿激活) |
 | docs/CONTEXT.md | 治理 | 生效 |
 | docs/LICENSE | 其他 | 生效 |
 | docs/OPEN-DECISIONS.md | 治理 | 生效 |
