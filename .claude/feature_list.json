@@ -1159,9 +1159,9 @@
         "en 镜像:AGENTS/CLUADE 若在 TRANSLATABLE 则回译,不在则英文注释级",
         "DoD 终验:grep 协议节三句+AGENTS 声明双职能+entry_doc 锚定句+i18n-check 0+脱敏 0+state-check"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F076(schema 引用);入口结构完整分治=挂账候选 c 不混批",
+      "passes": true,
+      "last_tested": "2026-11-05T00:00:00+08:00",
+      "notes": "毕:AGENTS.md 头部声明双职能化(R2)+「决策点协议」节三句正文+HOST-MATRIX entry_doc 单源锚定(R9)+EN note 注释级;CLAUDE.md 引用节+协作图 DEL 节点注记+delegate 表行更新;TRANSLATABLE 核查=CLAUDE/AGENTS 不在清单→英文注释级收敛(R7 条款);grep 六项全中+i18n 0+脱敏 0+state 363",
       "created_at": "2026-11-05T00:00:00+08:00"
     },
     {

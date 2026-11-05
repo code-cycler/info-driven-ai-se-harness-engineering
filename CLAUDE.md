@@ -47,7 +47,7 @@ flowchart LR
     DOG -->|自验通过| LR["long-running<br/>跨会话实现"]
     LR --> RETRO["retro<br/>复盘"]
     RETRO -.->|新需求/经验| DQ
-    DEL["delegate(横切:任意环节下放纯执行决策)"] -.-> DQ
+    DEL["delegate(横切:任意环节下放纯执行决策<br/>决策点协议入口见 AGENTS.md 主锚)"] -.-> DQ
     AQ["action-Q(横切:任意环节前轻量前奏<br/>confirm-list 细节确认)"] -.-> DQ
     GW["grill-with-docs<br/>(实现期单点深钻,一问一答,正交可任意插入<br/>含通用模式承载原 grill 场景<br/>②未成形·需即时反馈)"] -.-> DQ
     DH["doctor-harness(harness 演进治理<br/>分层/迁移/校验/留痕,横切如 delegate)"] -.-> DQ
@@ -66,7 +66,7 @@ flowchart LR
 | grill-with-docs | 绑库模式:CONTEXT 词条即时更新 / `harness/adr/`(三条件)/ OPEN-DECISIONS(位置按 HARNESS-RULES 第六节);通用模式零留痕(人要求才写) |
 | retro-Q | `docs/retro/<主题>_vN.md` + `TODO.md`;问卷 `harness/questionnaires/retro-<主题>-w<NN>.md` |
 | long-running | `.claude/feature_list.json`(passes 只能端到端测试通过才 true)+ `.claude/claude-progress.txt`(写顶部) |
-| delegate | `<项目根>/delegation.md`(白名单·禁区·开关)+ `delegation-log.md`(追加式,只增不改) |
+| delegate | `<项目根>/delegation.md`(白名单·禁区·开关·defer_counters·待放权清单)+ `delegation-log.md`(追加式,只增不改) |
 | doctor-harness | 组织 harness/ 区(分层/迁移/校验/留痕)+ **治理历史载体维护**(CHANGELOG/FORK-NOTES/STATUS-LOG 布局与增量记录,ADR-0024);规则权威 `skills/doctor-harness/HARNESS-RULES.md`(第九节 = 治理历史布局);校验 `scripts/harness-check.py` |
 | proj-overview | 人读掌控视图(认读第一入口)→ 项目根 `PROJECT-OVERVIEW.md`(只读派生,八段式 + 治理文件 summary + 竖向 BFS/DFS 图,覆盖式重生成;以源文件为准,不新增权威源——[ADR-0026](harness/adr/0026-proj-overview-derived-view-route.md)) |
 | project-state | 状态机主档 `harness/state/`(state.json 机读 + state.md 人读 + role-rules.json);投影 → TODO 头部 + CLAUDE 状态节(psm 围栏);断言 `scripts/state-check.py`(四断言,exit 0/1/2);CRUD 两组原语(实体组 + 树组);只做状态模型 + CRUD + 断言 + 探测四件事——[ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md) |
@@ -74,6 +74,12 @@ flowchart LR
 两族分流判据锚 = **认知状态三态**(① 知道·可离线 → 批量;② 未成形·需即时反馈 → 单点;③ 不知道自己不知道 → 对抗维度逼出),详见 [CONTEXT](docs/CONTEXT.md)「Grill 家族」节(2026-08-19,复压 grill-boundary-canonical-w01 Q8)。
 
 **引擎副本漂移(OD-8,编辑 skill 时必读)**:`QUESTIONNAIRE-FORMAT.md` / `PROCESSING-RULES.md` 在 design-Q / grill-Q / retro-Q / **action-Q** 各持一份副本(已漂移)——改一方考量**四方**,在对应 `DESIGN.md` 声明漂移关系;**禁止擅自统一 / 抽取共享文件**(已决项)。
+
+## 决策点协议(通用治理,正文主锚 = AGENTS.md)
+
+执行层决策点的统一处理入口(**正文与按工具选默认文件的锚定见 [AGENTS.md](./AGENTS.md)「决策点协议」节**,decision-unburden F077;本文件为 Claude Code 入口侧引用):查 `delegation.md`(存在且 `enabled: true`)→ 白名单内且 active 自主执行 + 立即写 `delegation-log.md`,白名单外/触及禁区问人(建议升级 = 记账不打断);文件缺失或开关关 = 全部问人。与铁律 1「AI 不替人决策」的关系:白名单 = 人预先显式批准的决策类,自主执行仍在人授权框架内;判断权与单向门永不下放。
+
+> EN note: see the "决策点协议" section of AGENTS.md (canonical anchor) — check delegation.md at every execution-layer decision point; whitelist-and-active → autonomous + log; otherwise ask the human; missing/off → ask for everything.
 
 ## 编辑本仓库的铁律
 
@@ -92,7 +98,7 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-05T10:46:47+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-05T10:56:08+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;state-sqlite SQLite 写介质信任锚全链收口 2026-11-02(F060–F064:DDL 反推+CRUD 受约束写入口机械拒幻觉+导出三件套+query --sql+断言⑤+真仓 init,L0 验收六条全达成,ADR-0029;state.json 唯一主档与三重契约全程保持);前链 destructive-update / host-bootstrap / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:OD-34 观察 state.db dogfood 有效性(重访触发四条:约束误拒连续 2 次/导出器缺陷/≥30 天查询零使用/维护成本超预期;树/meta 写无 db 原语 = 已知缺口,手编+re-import 通道承载,体验入 OD-34);其余待办:F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)
 <!-- psm:end -->

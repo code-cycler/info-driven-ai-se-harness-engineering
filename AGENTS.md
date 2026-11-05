@@ -1,12 +1,26 @@
 # AGENTS.md
 
-本文件是 Codex / GitHub 的仓库入口(路由文件,零内容 = 零漂移)。Claude Code 会话请读 [CLAUDE.md](./CLAUDE.md)。
+本文件是**通用治理主锚 + 仓库入口路由**(双职能,decision-unburden R2 修订:本项目面向一切类 Claude Code 的 agent 工具,跨工具通用治理节落此文件;GitHub 亦读此入口)。Claude Code 会话请读 [CLAUDE.md](./CLAUDE.md)(其同步引用通用治理节)。
 
 ## 启动顺序
 
 1. 读 [CLAUDE.md](./CLAUDE.md)(仓库定位 / 规范优先级 / 关键文档导航)
 2. 按 CLAUDE.md「关键文档导航」选读本次改动相关文档
 3. 文档冲突时按 CLAUDE.md「规范优先级」节裁决(方法论主张 > ADR > CONTEXT > skill 规格 > 实操)
+
+## 决策点协议(通用治理,decision-unburden F077)
+
+会话中任意环节遇到**执行层决策点**时的统一处理入口:
+
+1. 先查 `<项目根>/delegation.md`(存在且 frontmatter `enabled: true` 才继续;否则见第 3 句);
+2. 决策类**在白名单内且状态 active** → AI 自主执行 + **立即写** `delegation-log.md`(只增不改);**白名单外或触及禁区** → 问人——AI 只有建议升级权(记账不打断,入 delegation.md「待放权清单」,自然停点经放权面板处理,见 delegate skill §3.5);
+3. `delegation.md` 缺失或开关关闭 = **全部问人**(开关关是人的显式意志)。
+
+配套:白名单/禁区/收回条件/deferred 计数器语义见 [delegation.md](./delegation.md) 与 delegate skill;判断权(产品/工程/安全/合并)与单向门清单永不下放。
+
+**按工具选默认文件(R9 锚定)**:本协议节数据源 = host-bootstrap [HOST-MATRIX.json](skills/host-bootstrap/HOST-MATRIX.json) 的 `entry_doc` 字段(**单源**:claude-code → CLAUDE.md,zcode / codex → AGENTS.md;本文件即通用主锚);新宿主走矩阵未知宿主协议(查无 → 探测 + 问人 → verified),**不新造映射**。
+
+> EN note: Decision-point protocol — at any execution-layer decision point, check the project-root `delegation.md` first; whitelist-and-active → autonomous execution with immediate logging to delegation-log.md; outside the whitelist or touching a forbidden zone → ask the human (escalation is recorded, never interrupting). Missing file or switch off → ask for everything. Per-tool default file: single source = HOST-MATRIX entry_doc.
 
 ## 指向 docs 的链接
 

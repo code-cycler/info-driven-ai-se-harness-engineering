@@ -26,7 +26,10 @@ SESSION: decision-unburden 实现期会话(F075–F080;停点裁决 = 压缩后�
 - TODO.md Edit 与 state-db export 刷围栏两次竞态——每次 Edit 前重读目标区段
 
 ## 下一步计划
-- F077 M3 主循环协议批:AGENTS.md 头部声明修订(「零内容」→「通用治理主锚+路由」,R2)+「决策点协议」节三句 + CLAUDE.md 引用 + HOST-MATRIX entry_doc 锚定(R9)+ i18n TRANSLATABLE 核查
+- F078 M4 影子机制批:FORMAT「影子卷」节(-shadow.md/双层定义 R6)+ PROCESSING diff 判定 + design-Q SKILL spawn 指令句 + 时序注记 + en 回译
+
+## F077 补记(同会话)
+- F077 M3 主循环协议批(P2,毕):AGENTS.md 头部双职能化(R2)+「决策点协议」三句正文+HOST-MATRIX entry_doc 单源锚定(R9)+EN note;CLAUDE.md 引用节+协作图 DEL 注记+表行+EN note;R7 核查=CLAUDE/AGENTS 不在 TRANSLATABLE→英文注释级收敛;grep 六项+i18n 0+脱敏 0+state 363;commit <F077>
 
 
 ================================================================================
