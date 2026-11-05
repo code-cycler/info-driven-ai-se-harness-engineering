@@ -6,7 +6,7 @@
 
 - 实体 **363** 个(时点 = 2026-11-05T10:56:08+08:00)
 - role 分布:归档 119 / 设计套 81 / 代码 63 / 治理 42 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
-- 状态树:节点 5,主线指针 = `decision-unburden`(活跃);活跃:decision-unburden;前链 destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
+- 状态树:节点 5,主线指针 = `decision-unburden`(合并);前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
 
@@ -380,7 +380,7 @@
 
 ```mermaid
 flowchart TD
-    MAIN["主线 mainline"] --> DECISION_UNBURDEN["decision-unburden<br/>feature · 活跃<br/>2026-11-04 至 …"]
+    MAIN["主线 mainline"] --> DECISION_UNBURDEN["decision-unburden<br/>feature · 合并<br/>2026-11-04 至 2026-11-05"]
     MAIN["主线 mainline"] --> DESTRUCTIVE_UPDATE["destructive-update<br/>feature · 合并<br/>2026-11-02 至 2026-11-02"]
     MAIN["主线 mainline"] --> HOST_BOOTSTRAP["host-bootstrap<br/>feature · 合并<br/>2026-11-01 至 2026-11-02"]
     MAIN["主线 mainline"] --> PROJECT_STATE_MACHINE["project-state-machine<br/>feature · 合并<br/>2026-10-22 至 2026-10-28"]
@@ -389,7 +389,7 @@ flowchart TD
 
 | id | 类型 | 标题 | 状态 | 起止 | 链接 |
 |---|---|---|---|---|---|
-| decision-unburden | feature | 决策减负——分级出题+预勾默认开+delegate 破冰与深化(OD-13/14/23/27 四联承接) | 活跃(主线) | 2026-11-04 至 — | [设计套](../design/decision-unburden) · [问卷](../questionnaires/archive/decision-unburden) · [ADR-0032](../adr/0032-decision-tiering-default-delegation.md) · [TODO 块](../../TODO.md) |
+| decision-unburden | feature | 决策减负——分级出题+预勾默认开+delegate 破冰与深化(OD-13/14/23/27 四联承接) | 合并(主线) | 2026-11-04 至 2026-11-05 | [设计套](../design/decision-unburden) · [问卷](../questionnaires/archive/decision-unburden) · [ADR-0032](../adr/0032-decision-tiering-default-delegation.md) · [TODO 块](../../TODO.md) |
 | destructive-update | feature | 破坏式更新/可遗忘能力(OD-29 触发⑤席位承接:三档遗忘×分对象矩阵×触发判定×流程权限) | 合并 | 2026-11-02 至 2026-11-02 | [设计套](../design/destructive-update) · [问卷](../questionnaires/archive/destructive-update) · [ADR-0031](../adr/0031-iron3-information-loss-layering.md) · [TODO 块](../../TODO.md) |
 | host-bootstrap | feature | 类 Claude 工具适配·环境落地引导 skill(家族第 11 成员候选) | 合并 | 2026-11-01 至 2026-11-02 | [设计套](../design/host-bootstrap) · [问卷](../questionnaires/archive/host-bootstrap) · [ADR-0030](../adr/0030-host-bootstrap-skill-family-eleventh.md) · [TODO 块](../../TODO.md) |
 | project-state-machine | feature | 项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028) | 合并 | 2026-10-22 至 2026-10-28 | [设计套](../design/project-state-machine) · [问卷](../questionnaires/archive/project-state-machine) · [ADR-0027](../adr/0027-unified-state-model-projection-oneway.md) · [ADR-0028](../adr/0028-project-state-skill-family-tenth.md) · [TODO 块](../../TODO.md) |

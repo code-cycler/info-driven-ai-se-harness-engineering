@@ -1207,9 +1207,9 @@
         "终验六门:skills-sync-check 0/i18n-check 0/harness-check 0/脱敏 0/state-check 无提醒/audit-check 0",
         "en/OPEN-DECISIONS 回译 stamp(i18n 清零核对)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "六步收口;试点数据回评=后续 feature 问卷自然触发(OD-14 重访)",
+      "passes": true,
+      "last_tested": "2026-11-05T00:00:00+08:00",
+      "notes": "毕:TODO 块终态(标题收口+义务行勾销+F080 行);CHANGELOG 中英双落(7efec41cd39c)+STATUS-LOG;树节点合并(ended 2026-11-05)+meta status_line/next 更新;delegation-log 第二条;终验六门全绿(sync 0/i18n 0 en 22 件/harness 0/脱敏 0/state 363/audit 0 含挂账行编号误判断修);F075–F080 六批全 passes,L0 验收 10 条全达成",
       "created_at": "2026-11-05T00:00:00+08:00"
     }
   ]

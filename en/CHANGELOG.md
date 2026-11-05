@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: d99f2e326ab3
+zh-hash: 7efec41cd39c
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,13 @@ zh-hash: d99f2e326ab3
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## Decision-unburden mechanism chain: decision tiering + pre-tick on by default + low-risk batch zone + whitelist delegation protocol + shadow second opinion (2026-11-05, decision-unburden)
+
+- **Skill behavior changes (design-Q engine, [ADR-0032](../harness/adr/0032-decision-tiering-default-delegation.md))**: ① W00 questions are **tiered first, then formatted** — four text labels (high-risk·one-way-door 🔴 / medium-risk·broad-impact 🟡 / low-risk·two-way-door 🟢 / pure-execution ⚪, text first, symbols as an aid; criteria anchored on the fully-enumerated six-item one-way-door list and cross-file linkage ≥5 places, never on AI subjectivity); ② new W00 "**low-risk batch zone**" — 🟢/⚪ points get one package-confirmation check per section + a `pick out: #BN` per-item channel; ③ **pre-ticking flipped to on by default** (OD-14 round three: opt-in off-by-default → on; say "no pre-tick" to disable; one-way doors never pre-ticked + the three safeguards all kept, with the batch-zone pick-out rate merged into the cancel-rate caliber); ④ confidence labels `〔confidence: high/medium/low〕` (mandatory on high-impact questions); ⑤ the **pre-delegation ask, three branches** (detect delegation.md at start: absent → propose drafting anchored at the L0 layer gate / enabled → ask about the whitelist package / disabled → silent; anti-nag decay counters defer_counters with a machine-writable exemption); ⑥ the **shadow second opinion** (two readers per wave: the human reads the main questionnaire, a subagent reads the de-biased `-shadow.md` version — ★, recommendation reasoning and recommendation-last ordering removed, pros/cons notes and question basis kept; creative answering allowed; substantive-stance diff disagreement list read by the human first; iron rule 1 untouched).
+- **Skill behavior changes (delegate)**: escalation proposals move from "immediate asking" to **record-don't-interrupt** (the pending-delegation list); a new **delegation panel, dual track** (≥4 items batch panel with three states / ≤3 items quick ask; triggers = retro · task end · layer gate); the template gains the defer_counters field and the pending-delegation list section.
+- **Repository governance-structure changes**: the AGENTS.md header declaration changes from "routing file, zero content" to a "**universal governance anchor + routing**" dual role (facing all Claude-Code-like agent tools), with a new "**decision-point protocol**" section (at execution-layer decision points, check delegation.md → in-whitelist autonomous + immediate logging / outside → ask the human / missing or off → ask for everything); the per-tool default-file data source = HOST-MATRIX entry_doc (single source); this repository's first delegation.md instance lands activated (strict three classes: commit wording / questionnaire archiving / TODO itemization, finalized by four human-review rulings).
+- **Terminology and decision records**: CONTEXT gains a "Decision-unburden terms" section with five entries (decision-tiering four labels / automation bias·rubber-stamping with the Felt 2012 extrapolation-boundary note / the LOA L4–L5 boundary / the delegation ask / one-way-door list ↔ never-delegate list paired disambiguation); OD-27 closed, OD-14 round-three revision, OD-23 first-instance note; OD-1's release DoD gains two items (delegation-log enters pre-push semantic human review + the AI self-checks the word list before commits). en mirrors back-translated in the same batch (design-Q three files + delegate + CONTEXT + OPEN-DECISIONS; FORMAT/PROCESSING enter the TRANSLATABLE whitelist for the first time).
 
 ## Destructive-update / forgettability mechanism chain: iron rule 3 layered semantics + retirement governance rules (2026-11-02, destructive-update)
 

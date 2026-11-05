@@ -26,7 +26,12 @@ SESSION: decision-unburden 实现期会话(F075–F080;停点裁决 = 压缩后�
 - TODO.md Edit 与 state-db export 刷围栏两次竞态——每次 Edit 前重读目标区段
 
 ## 下一步计划
-- F078 M4 影子机制批:FORMAT「影子卷」节(-shadow.md/双层定义 R6)+ PROCESSING diff 判定 + design-Q SKILL spawn 指令句 + 时序注记 + en 回译
+- decision-unburden 全链收口(F075–F080 六批毕,L0 验收 10 条全达成,树已合并);后续自然路径:①下次 design-Q 问卷即 dogfood 新规格(决策分级/批量区/预勾默认开/影子卷首用,数据回 OD-14);②OD-23 首批三次运行窗口(2026-11-05 起)retro 汇总;③挂账 abc 留 retro
+
+## F080 补记(同会话,终批)
+- F080 治理收口(P5,毕):CHANGELOG 中英双落 + STATUS-LOG 全批状态史 + 树节点合并(ended 2026-11-05,mainline 保留指向最近合并主线)+ meta status_line/next 更新 + delegation-log 第二条(F080 commit,D1)+ TODO 块终态;**顺修**:挂账行「F079 注记」字样触发 audit-check 误判(audit 的 feature_ids_in 只认 F\d{3} 模式,1/1 全 true 但行未勾)——改无编号表述「治理回写批注记」清零;教训:**非追踪行的 TODO 文字避免出现 F 编号**
+- 终验六门全绿:sync 0 / i18n 0(en 22 件)/ harness 0 / 脱敏 0 / state 363 无提醒 / audit 0;F075–F080 六批全 passes:true
+- 本会话提交链:b93f50f(设计链)→ f85dcc7(F075)→ cff6a9a(F076,D1 首例)→ f8a97b1(F077)→ ca6690e(F078)→ 476cc0e(F079)→ <F080 本批>
 
 ## F077 补记(同会话)
 - F077 M3 主循环协议批(P2,毕):AGENTS.md 头部双职能化(R2)+「决策点协议」三句正文+HOST-MATRIX entry_doc 单源锚定(R9)+EN note;CLAUDE.md 引用节+协作图 DEL 注记+表行+EN note;R7 核查=CLAUDE/AGENTS 不在 TRANSLATABLE→英文注释级收敛;grep 六项+i18n 0+脱敏 0+state 363;commit f8a97b1
