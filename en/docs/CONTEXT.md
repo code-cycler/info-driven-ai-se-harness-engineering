@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/CONTEXT.md
-zh-hash: c077e84e4cfc
+zh-hash: ebbc85b5347d
 ---
 [中文](../../docs/CONTEXT.md) · **English**
 
@@ -68,6 +68,14 @@ The layer membership of pillar-one terms (details in the methodology file [§1.1
 | Cannot tell whether it changes any of the above? | Doubtful | treat as judgment-type; ask the human first | AI claims "just an optimization" but impact scope is unclear |
 
 This table is a terminology discrimination contract, not delegate's complete whitelist or runtime implementation spec.
+
+## Decision-unburden terms (decision-unburden, 2026-11-05)
+
+- **Decision tiering, four labels** = the decision-layering system on design-Q's question-posing side, **text first, symbols as an aid**: high-risk·one-way-door (🔴) / medium-risk·broad-impact (🟡) / low-risk·two-way-door (🟢) / pure-execution (⚪); criteria anchor on objective signals (the one-way-door list / cross-file linkage ≥5 places), never on AI subjectivity; misjudgments accumulating ≥2 times force a raise to medium risk with no demotion. Single source of the criteria and defenses = design-Q QUESTIONNAIRE-FORMAT's "decision tiering and confidence labeling" section.
+- **Automation bias · rubber-stamping** = the empirically documented phenomenon of humans over-complying with automated output; this project anchors Felt et al. 2012 (ACM CCS — at install-time permission popups only 17% of users paid attention, 3% could answer correctly what they had granted) — **extrapolation-boundary note**: Felt evidenced the "attention decay under high-frequency low-stakes confirmation" mechanism (applicable at the mechanism level); their scenario (passive popups / one-shot / zero investment) differs in kind from this project's active questionnaires — the in-domain evidence = the 100% full-adoption rate + guardrail observations; the mechanisms preventing its recurrence = the three safeguards (cancel rate / pre-landing confirmation point / 3-wave warning) + the batch-zone pick-out rate + the shadow second opinion.
+- **LOA L4–L5 boundary** = in Parasuraman / Sheridan / Wickens (2000)'s levels-of-automation model, the theoretical boundary "decision-recommendation generation may be delegated (L4), decision execution requires human approval (L5)" — the theoretical source of both this delegate whitelist semantics (the AI proposes escalation, the human approves list changes) and the ★recommendation mechanism.
+- **Delegation ask** = the pre-flight three-branch ask at the start of the questionnaire family (design-Q / action-Q / retro-Q): no delegation.md → propose drafting (anchored at the L0 layer gate); present and enabled → ask "enable the whitelist package confirmation this time?"; present but disabled → silent, ask for everything; paired with anti-nag decay counters (defer_counters, machine-writable exemption) so the meta-decision does not degrade into a new popup (Felt's lesson). Never enabled in grill-Q (adversarial scenario). Single source of the spec = design-Q SKILL's "Pre-delegation ask" section.
+- **One-way-door list ↔ never-delegate list (paired disambiguation)** = same-origin enumeration, two layers of use — do not conflate: the **one-way-door list** (release / deletion / spending / desensitization / canonical revision / skill-family add-remove) is for **question-side tiering criteria** (design-Q decision tiering: hitting the list = high-risk·one-way-door, never pre-ticked, never in the batch zone); the **never-delegate list** (the delegation.md forbidden zones) is for **delegation-side forbidden-zone determination** (judgment rights / security / merge-release / product intent / deletion / self-classification — never delegated to AI). The two lists overlap on items like "deletion / release / desensitization" but sit at different semantic layers — the former governs "how this question is posed", the latter "who makes this class of decisions"; delegation.md's forbidden zones keep consistency with the tiering criteria via the one-way-door full enumeration + the judgment-rights clause (preventing a §4.5-vs-FORMAT enumeration clash, grill decision-unburden R3).
 
 ## Terminology governance (2026-08-05 audit)
 

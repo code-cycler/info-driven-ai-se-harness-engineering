@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/OPEN-DECISIONS.md
-zh-hash: 9b0f2b8d83e4
+zh-hash: 7166ddcdc78c
 ---
 [中文](../../docs/OPEN-DECISIONS.md) · **English**
 
@@ -24,6 +24,8 @@ zh-hash: 9b0f2b8d83e4
   1. the desensitization script ([scripts/desensitize.py](../../scripts/desensitize.py)) reports **0 hits** repository-wide;
   2. **line-by-line human re-review** of the semantic information the script cannot scan (**including git commit messages** — the script scans only .md; commit messages are a blind spot; 2026-08-01 incident: an OD-4 copy-annotation commit's message restated a real project name, intercepted and fixed before push);
   3. a **desensitization report** (what changed).
+  4. **delegation-log.md's full text enters the pre-push semantic human-review scope** (decision-unburden R8①, 2026-11-05) — the log, like commit messages, is a blind-spot surface at/beyond the edge of the .md scan, and the whitelist autonomous path is by default unseen by the human; its semantics must be human-reviewed before release;
+  5. **the AI self-checks the desensitization mapping word list before writing any commit** (`scripts/desensitize_map.local.json`, locally gitignored) — on any hit, do not take the whitelist path; route to the human (R8②; linked with delegation.md's D1 class scope constraint).
 - **Current status**: mechanical desensitization done (39 hits in skills + 3 in methodology, script at 0 hits); **semantic human review pending** — see the repository-creation desensitization report. (2026-08-13: incremental push of 2 commits (4cc7c4b / f93cc8b) passed all three — script 0 hits + the semantic-review material seen by the user, who directed the push + desensitization report: 0 items needing mechanical desensitization in that batch)
 - **Reversibility**: fully reversible before push; a one-way door after push.
 - **Revisit trigger**: re-run the script + redo the human review before every release / major update; the sensitive-word list grows as discoveries are made.
@@ -206,6 +208,7 @@ zh-hash: 9b0f2b8d83e4
   - The vision W00 predates the pre-tick change (2026-08-01) — not pilot data.
 - **Reversibility**: two-way door (pilot revertible; ordering/parameters are editable numbers and wording).
 - **Revisit triggers**: ① pilot comparison data lands (processing time / default-cancel rate / write-then-rework rate / subjective fatigue) — round 1 out (2026-08-03), decide keep or revert; if the "taken-for-granted" signal recurs (cancel rate = 0 with rework) → tighten (add "no pre-tick on high-risk items" beyond the one-way-door exemption); ② evaluate four-copy sync at OD-8's revisit.
+- **Third-round revision (2026-11-05, decision-unburden, swing history carried by ADR-0032)**: pre-ticking **flipped** — opt-in off-by-default → **on by default** (say "no pre-tick" at skill start to disable); motivation = three features' 100% full-adoption rate evidencing low information gain + Felt 2012's repeated-confirmation rubber-stamp mechanism; boundary ① (one-way doors never pre-ticked) and the three safeguards all kept. **New safeguard metrics**: the batch-zone pick-out rate merges into the cancel-rate caliber (rubber-stamp defense extended from per-question to whole-package level) + shadow agreement rate (second-opinion diff, F078). **Revisit-trigger addition**: re-evaluate after the design-Q two-feature pilot — four metrics (cancel rate / pick-out rate / shadow agreement rate / fatigue comparison) + shadow token cost-benefit (evaluate de-frequency if agreement stays ≈100% with zero new arguments); retro-Q/action-Q copy sync is adjudicated together at this re-evaluation (F075 already left pending-sync notes).
 
 ---
 
@@ -306,7 +309,8 @@ zh-hash: 9b0f2b8d83e4
 - **Current placeholder**: delegate defaults off, explicitly enabled; pilot with 1–2 low-risk, reversible, countable execution-decision classes. Record per-class usage, revocations, human corrections, and log completeness; keep per-class revocation conditions, the global kill switch, and the append-only per-case log; complete one failure-injection / revocation drill. No scope or default-path expansion before the pilot and retro complete.
 - **Reversibility**: two-way door. Closing the pilot or revoking a class is immediate; expansion needs re-evaluation.
 - **Revisit triggers**: the first three runs or the 30-day window expires; missing logs, ineffective revocation, wrong classification, or concentrated human corrections appear; 30 consecutive days unused; or expansion beyond low-risk classes is needed. Any one → retro decides keep, adjust, or revoke.
-- **Related**: [ADR-0019](../../harness/adr/0019-methodology-nonnegotiable-guardrails.md) (the non-negotiable core), OD-13.
+- **First-instance note (2026-11-05, decision-unburden F076)**: this repository's delegation.md is in place and **finalized-activated** — project root, strict three-class whitelist (D1 commit wording / D2 questionnaire archiving / D3 TODO itemization, human review confirmed class-by-class in four rulings); delegation-log.md created at the same time; **first logged entry = the F076 commit (cff6a9a, class D1)**. The "first three runs" clock starts 2026-11-05; the pilot's data write-back path = retro summary (escalation-ask rate / post-hoc veto rate / misjudgment revocations / fatigue comparison), reclaiming this entry. §4.5's other three classes (naming / layout / CHANGELOG appends) are escalation candidates (pending-delegation list bookkeeping, delegation-panel processing).
+- **Related**: [ADR-0019](../../harness/adr/0019-methodology-nonnegotiable-guardrails.md) (the non-negotiable core), OD-13, [ADR-0032](../../harness/adr/0032-decision-tiering-default-delegation.md), [delegation.md](../../delegation.md).
 
 ## OD-24 Skill dual-copy experimentation strategy — global experiments / project backup / DOGFOOD field-testing (two-way door)
 
@@ -343,7 +347,7 @@ zh-hash: 9b0f2b8d83e4
 
 ## OD-27 design-Q questionnaire granularity vs methodology §4.5 decision tiering — residual tension in init / no-whitelist scenarios (two-way door)
 
-- **Status**: watching
+- **Status**: closed (2026-11-05, decision-unburden)
 - **Problem**: methodology v5 §4.5 (canonical) states explicitly "🟢 low-stakes two-way door → take the recommendation directly, spend no energy; ⚪ pure execution → delegable to AI"; design-Q's W00, with opt-in off (default), asks the human item-by-item for every decision point "with a clear AI lean" (mostly 🟢/⚪ tier) — the tension with canonical sits on paper. After the 2026-08-20 grill-design-q-w01 Q5 ruling C (delegate whitelist interface), the tension narrows to: **init mode and projects without delegation.md still ask the human for everything** — that boundary is unwritten in canonical; option B's claim that "§4.5's table intends implementation-phase tiering, not design-phase" is advocacy, not conclusion.
 - **Source**: [grill-design-q-w01](../../harness/questionnaires/archive/_misc/grill-design-q-w01.md) Q5 (user chose C; neither the split-section scheme A nor "keep + CONTEXT disambiguation" B).
 - **Deferral reason**: whether to give design-phase decisions their own tiering semantics (every design decision, however small, is eyeballed vs aligning with §4.5 to save energy) depends on the user's value trade-off on their own design-phase judgment energy — an experience gap; and the delegate interface's (Q5-C) actual whitelist coverage is unknown — judge the residual surface after seeing the interface's real effect.
@@ -351,6 +355,7 @@ zh-hash: 9b0f2b8d83e4
 - **Reversibility**: two-way door (questionnaire-structure-level change, git-revertible).
 - **Revisit triggers**: ① after the delegate interface lands and runs through 1 real feature project, re-evaluate whether init / no-whitelist scenarios still need full asking; ② the user experiences "W00 fatigue rubber-stamping" in a real project (linked with Q4-A quality signals); ③ the methodology's next revision touching §4.5 writes the "design-phase vs implementation-phase" tiering boundary en passant. Any one → adjudicate A (sectioning) / B (CONTEXT disambiguation) / keep.
 - **Related**: [methodology_v5 §4.5](../../docs/methodology/methodology_v5.md), OD-23 (delegate pilot), design-Q DESIGN.md (a decision row when the interface lands).
+- **✅ Closed (2026-11-05, decision-unburden full chain)**: closure carrier = [ADR-0032](../../harness/adr/0032-decision-tiering-default-delegation.md) + the F075/F076 implementation batches — the residual tension (init / no-whitelist scenarios asking the human for everything) is **dissolved by the tiering mechanism**: ① decision tiering's four labels + the W00 "low-risk batch zone" collapse 🟢/⚪ points from "ask item-by-item" to "one package check + pick-out channel", applying equally in init mode (the W00 template has no mode split); ② pre-ticking flipped to on-by-default (OD-14 round three); ③ the pre-delegation ask's three branches cover the no-delegation.md scenario (propose drafting at start, anchored at the L0 layer gate). The three original revisit triggers' substantive concerns (fatigue ticking / interface effectiveness / the §4.5 boundary) are carried respectively by the pick-out-rate safeguard, OD-23 pilot data, and the CONTEXT paired-disambiguation entry.
 
 ## OD-28 design-Q spec-revision self-check list — await a second spec-contradiction instance before promoting (two-way door · watch item)
 

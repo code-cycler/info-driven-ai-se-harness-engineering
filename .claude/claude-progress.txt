@@ -32,7 +32,10 @@ SESSION: decision-unburden 实现期会话(F075–F080;停点裁决 = 压缩后�
 - F077 M3 主循环协议批(P2,毕):AGENTS.md 头部双职能化(R2)+「决策点协议」三句正文+HOST-MATRIX entry_doc 单源锚定(R9)+EN note;CLAUDE.md 引用节+协作图 DEL 注记+表行+EN note;R7 核查=CLAUDE/AGENTS 不在 TRANSLATABLE→英文注释级收敛;grep 六项+i18n 0+脱敏 0+state 363;commit f8a97b1
 
 ## F078 补记(同会话)
-- F078 M4 影子机制批(P3,毕):FORMAT 影子卷节(-shadow.md+双层定义 R6+两波形态+随主问卷归档);PROCESSING diff 判定(实质立场比对+新论点=分歧)+分歧节四列格式+一致率回 OD-14/13;SKILL spawn 节(时序人先看后答+R6 指令句锚文+全波次);en 三件回译(e204e59d2d35/cd258cf80e15/906bc3a8c7de)+三宿主分发+CHANGELOG;grep 六组+sync 0+i18n 0+脱敏 0+state 363;commit <F078>
+- F078 M4 影子机制批(P3,毕):FORMAT 影子卷节(-shadow.md+双层定义 R6+两波形态+随主问卷归档);PROCESSING diff 判定(实质立场比对+新论点=分歧)+分歧节四列格式+一致率回 OD-14/13;SKILL spawn 节(时序人先看后答+R6 指令句锚文+全波次);en 三件回译(e204e59d2d35/cd258cf80e15/906bc3a8c7de)+三宿主分发+CHANGELOG;grep 六组+sync 0+i18n 0+脱敏 0+state 363;commit ca6690e
+
+## F079 补记(同会话)
+- F079 治理回写八件批(P4,毕):OD-27 已收口(ADR-0032 载体+分级消解)/OD-14 第三轮(翻转+挑出率·影子一致率+两 feature 回评)/OD-23 首实例注记(计时起点 2026-11-05+retro 路径)/OD-1 DoD 增补 R8①②/ADR-0032 复核毕/CONTEXT 五词条含成对消歧 R3/log 首批随 F076/retro 挂账 a 注记;en 回译 CONTEXT(ebbc85b5347d)+OD(7166ddcdc78c);三门绿+grep 全中;commit <F079>
 
 
 ================================================================================

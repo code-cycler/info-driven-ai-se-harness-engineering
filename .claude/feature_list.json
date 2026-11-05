@@ -1193,9 +1193,9 @@
         "retro-Q 体检节挂钩账候选 a(long-running 治理收尾固定项进白名单候选)注记",
         "en 回译(CONTEXT,R7 清单内)+四门绿(sync/i18n/脱敏/state)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F075–F078 落位",
+      "passes": true,
+      "last_tested": "2026-11-05T00:00:00+08:00",
+      "notes": "毕:OD-27→已收口(载体 ADR-0032+分级机制消解注记);OD-14 第三轮修订(翻转+挑出率/影子一致率新设防+两 feature 回评触发);OD-23 首实例注记(计时起点 2026-11-05+retro 数据路径);OD-1 发布 DoD 增补两条(R8①②);ADR-0032 复核毕(accepted+链接全在位);CONTEXT 五词条(四级标签/automation bias+外推边界 R1/LOA L4-L5/放权询问/成对消歧 R3);log 首批=F076 已落;retro 挂账候选 a 注记;en 回译 CONTEXT(ebbc85b5347d)+OD(7166ddcdc78c);三门绿+grep 全中;research-notes 已随设计链入库(b93f50f)",
       "created_at": "2026-11-05T00:00:00+08:00"
     },
     {
