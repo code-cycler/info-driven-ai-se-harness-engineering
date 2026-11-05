@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/dogfood 案例/引擎同步时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-11-05 · design-Q 预勾翻转暂不随动(待同步注记,decision-unburden F075)
+
+- **变更**:FORK-NOTES 登记【待同步·暂态差异】——design-Q 预勾翻转为默认开 + 新增决策分级/置信度标注,本副本预勾规则 15 暂维持 opt-in 默认关。
+- **原因**:OD-8 修订前置检查命中;差异属「应同步但延迟」——decision-unburden L0 裁决:待 design-Q 试点两 feature 数据后走 OD-8 重访同步(挂 OD-14),并在 OD-11 永久分叉边界内评估。
+- **出处**: decision-unburden L0 范围「明确不做」/ feature F075 step 7
+
 ## 2026-09-27 · skill-audit 修复批(副本侧,confirm-skill-audit-fix 裁决 Q1/Q5③ + 中-9)
 
 - **变更**:① 归档规则同步为 D34「处理报告全文制」(保留「行动完成后追加执行结果摘要」附加句);② PROCESSING-RULES 新增「修订前置检查(OD-8 执行步骤)」节;③ FORMAT 规则 4 编号引用修正(「按规则 13」→14);④ 「preview」废弃称谓清除 ×3 处(SKILL 主流程 1 + FORMAT 1 + description 1,含 en 镜像)——裁决 Q15 更名 confirm-list 的残留。

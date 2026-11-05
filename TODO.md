@@ -4,7 +4,7 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T02:02:10+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-05T10:46:47+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;state-sqlite SQLite 写介质信任锚全链收口 2026-11-02(F060–F064:DDL 反推+CRUD 受约束写入口机械拒幻觉+导出三件套+query --sql+断言⑤+真仓 init,L0 验收六条全达成,ADR-0029;state.json 唯一主档与三重契约全程保持);前链 destructive-update / host-bootstrap / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:OD-34 观察 state.db dogfood 有效性(重访触发四条:约束误拒连续 2 次/导出器缺陷/≥30 天查询零使用/维护成本超预期;树/meta 写无 db 原语 = 已知缺口,手编+re-import 通道承载,体验入 OD-34);其余待办:F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)
 <!-- psm:end -->
@@ -19,6 +19,19 @@
 - ✅ ADR-0001/0002/0003 + OD-1～9 + CONTEXT 迁移(脱敏重写、重编号)
 
 ## 待办(新会话 design-Q 起点)
+
+### 🟣 decision-unburden:决策减负——分级出题 + 预勾默认开 + delegate 破冰与深化(design-Q 两层设计毕,待收尾面板,2026-11-04)
+
+> 来源:用户发起「本项目人决策负担太重」→ 谱系讨论后裁决采用方案①(问卷决策分级,文字标签)②(预勾 opt-in → 默认开,限双向门)③(本仓 delegation.md 破冰,OD-23)+ 指示调研外部先例完善 delegate(插入主循环 + 问卷家族循环开始前放权询问)。外部调研 37 条已留档 [research-notes.md](harness/design/decision-unburden/research-notes.md)。三层问卷全链:L0-W00 22/23 + L0-W01 六题 + L1-W00 **18/18 全采**;**W00 补充声明(L1)定位扩展**:本项目面向一切类 Claude Code 工具,通用治理主锚 = AGENTS.md,按工具选默认文件。
+
+- [x] **W01 作答 + 处理毕**(2026-11-04:Q1-D 检测三分支+防打扰衰减 / Q1.1-B 起草提议锚 L0 层闸门 / Q2-B 影子 diff / Q2.1-B 中立背景包 / Q2.2-B 全波次(非 ★,知情接受 token 翻倍,成本回评挂 OD-14) / Q3-B 放权双轨;补充声明三条全落 S6——subagent 版问卷去 ★ 去推荐理由去排序锚定,允许创造性回答(可多选/合成选项),定位 = 独立第二意见而非拟人模拟;双问卷归档 + state 355 实体全绿) → 核验:✅ L0 定稿 ⏳ 清零 + state-check 无提醒
+- [x] **L0 层闸门 + 树节点毕**(2026-11-04:无补充过闸;自检①③命中加 L1 与 W00#2 一致;decision-unburden 树节点建立 status=活跃,mainline 切换,note 含 L1 入口校准沿闸门第二问) → 核验:✅ state 355/树 5 全绿
+- [x] **L1-contract 契约层定稿**(2026-11-04:W00 **18/18 全采**→无 W01 直接定稿(全采先例);[L1-contract-decision-unburden.md](harness/design/decision-unburden/L1-contract-decision-unburden.md) 六必含全覆盖——模块四件 M1–M4/接口契约十条(🔒硬约束六:分级判据/批量区格式/delegation.md schema/收回条件参数/主循环协议节/双版问卷+diff 判定)/选型五组含被否决/部署三宿主+分发洁净/ADR-0032 识别/实现批六步;**补充声明修正要点 11**:协议节主锚 AGENTS.md(通用,类 CC 工具默认读)——CLAUDE.md 为 Claude Code 入口,入口结构完整分治为演进方向不混批) → 核验:✅ 六必含 + 补充声明两件全落 + state 357 无提醒
+- [x] **grill-Q 压测 + 修订执行毕**(2026-11-05:单波 10 题 10/10 全采★,零逃生舱零跑偏,D1–D8 全覆盖+关键声明 10/10 审视;压测修订 R1–R10 全执行(用户授权,R8 ⚠安全两条全采纳:delegation-log 纳入 push 前语义人审 + AI commit 前词表自查转人审);L0 四处/L1 六处修订在档,[归档问卷](harness/questionnaires/archive/decision-unburden/grill-decision-unburden-w01.md)处理报告含 R1–R10 清单) → 核验:✅ write→review 闭环毕 + state 359 全绿
+- [x] **long-running 规划段落盘**(2026-11-05:从 L1 六步反推 [feature_list](.claude/feature_list.json) **F075–F080**——F075 M1 引擎规格修订批 / F076 M2 delegation 破冰批(含人审定稿)/ F077 M3 主循环协议批(AGENTS.md 正文+声明修订 R2)/ F078 M4 影子机制批 / F079 治理回写八件批 / F080 收口+终验六门;单线程串行依赖链;树节点 links 回填断言④过;**实现停点裁决 = 压缩后继续**(/compact 后从落盘文件重建:F075 起 + L1 六步 + 本块)) → 核验:✅ feature_list 总 80 条 + state 359 全绿
+- [x] **F075 M1 引擎规格修订批毕**(2026-11-05 压缩后恢复会话,P0;①FORMAT 新增「决策分级与置信度标注」节——四级文字标签 🔴🟡🟢⚪ 文字在前+判据两条(单向门六项完整枚举/跨文件联动 ≥5 处)+误判 ≥2 次强制升中风险不回降(R5 判据锚人显式行为:批量区挑出经 W01 人改非默认 或 W00 留空人裁与默认相反)+W00 模板新增「低风险批量区」节(无勾选框+整包确认勾+`挑出:#BN` 语法)+规则 2/13/16 置信度引用与批量区;②预勾翻转 opt-in 默认关→**默认开**(OD-14 第三轮,ADR-0032;FORMAT 规则 13/16+两模板作答规则+PROCESSING 设防节+SKILL preview/作答/统计行全线,opt-in 残留 0;单向门原文保留+三设防保留);③批量区挑出率并入取消率统计(设防 1/3 扩展);④SKILL「delegate 白名单接口」重写为**前置放权询问三分支**(无→提议起草锚 L0 层闸门/有且 enabled→问白名单包确认/有但 disabled→静默)+defer_counters.proposal·enable 防打扰衰减(各 3 次静默第 4 次重置,文件缺位期退化每会话至多一次)+grill-Q 例外注记,替换「人当次会话明示」被动条件;⑤OD-8 四方——grill-Q 有意分叉(预勾维持 opt-in 关,防压测被默认值殖民)/retro-Q·action-Q 待同步注记挂 OD-14 试点回评,四份 CHANGELOG+三份 FORK-NOTES 留痕;⑥en 三件回译(SKILL 更新 df84d42eb571+FORMAT/PROCESSING 新建 c6c8efb0179d/ef9c52cb79a9)+TRANSLATABLE P6 扩容) → 核验:✅ grep 九项全中(四级标签 ×15/批量区/默认开三件/置信度/误判判据/六项枚举/放权询问/分叉/opt-in 残留 0)+ sync 0(三宿主分发含 FORK-NOTES 三份)+ i18n 0(en 20 件)+ 脱敏 0 + state 361 全绿
+- [ ] **实现批义务(验收 10 条,L0 已定;执行序 = L1 六步)**:①~~M1 引擎规格修订~~(F075 毕)→ ②delegation.md 起草+人审定稿(F076)→ ③AGENTS.md(协议正文+头部声明同批修订,R2)/CLAUDE.md/en 协议节(F077)→ ④影子机制(去倾向化双层定义+指令句,R6)(F078)→ ⑤治理回写八件(OD-27 收口 / OD-14 修订轮 / OD-23 首实例 / ADR-0032 / CONTEXT 词条 ≥5 含成对消歧,R3 / research-notes / log 首批+发布 DoD 两条,R8 / retro 路径)(F079)→ ⑥终验六门(F080)→ 核验:逐条 grep 可验 + 六门
+- [ ] **挂账候选(本 feature 不做,留 retro 评估)**:a. long-running 治理收尾固定项(TODO 勾销/CHANGELOG·STATUS-LOG 追加)进白名单候选(W00#7/#17);b. **long-running-agent 默认文件位置改为 `./harness/` + 后续拓展治理**(L1-W00 补充声明用户指示);c. 仓库入口结构完整分治(CLAUDE.md 主文档/AGENTS.md 路由 → 按工具分治,本 feature 只落协议节主从) → 核验:retro 触及
 
 ### 🟣 destructive-update:破坏式更新 / 可遗忘能力(机制链全收口 2026-11-02:design-Q 两层 + grill + F069–F072/F074;F073 试点延迟挂起待 b 级实锤)
 

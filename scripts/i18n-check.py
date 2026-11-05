@@ -54,6 +54,10 @@ TRANSLATABLE = [
     "skills/*/SKILL.md",
     # P5 扩容(2026-08-26,F048 交付,出处 L1 §2.3 + L2 §2 P5;首期收官 = 全集 15 件):
     "CHANGELOG.md",
+    # P6 扩容(2026-11-05,decision-unburden F075 交付,出处 L1 §部署运维 en 镜像清单(R7 文件级 DoD):
+    # design-Q 引擎两件随决策分级/预勾翻转/批量区修订入翻译义务;随交付扩容模式):
+    "skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md",
+    "skills/design-questionnaire/PROCESSING-RULES.md",
 ]
 
 # EN_NATIVE:en/ 下原生声明件(相对 en/ 的路径),无 zh 源,豁免孤儿/缺标记/过期。

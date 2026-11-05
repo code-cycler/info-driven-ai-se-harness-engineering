@@ -92,7 +92,7 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-02T02:02:10+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-05T10:46:47+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;state-sqlite SQLite 写介质信任锚全链收口 2026-11-02(F060–F064:DDL 反推+CRUD 受约束写入口机械拒幻觉+导出三件套+query --sql+断言⑤+真仓 init,L0 验收六条全达成,ADR-0029;state.json 唯一主档与三重契约全程保持);前链 destructive-update / host-bootstrap / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:OD-34 观察 state.db dogfood 有效性(重访触发四条:约束误拒连续 2 次/导出器缺陷/≥30 天查询零使用/维护成本超预期;树/meta 写无 db 原语 = 已知缺口,手编+re-import 通道承载,体验入 OD-34);其余待办:F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案 / OD-8 等已决项显式重访(候选清单在 L0)
 <!-- psm:end -->

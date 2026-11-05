@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移时间线)。追加式,只增不改;设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-11-05 · design-Q 预勾翻转暂不随动(待同步注记,decision-unburden F075)
+
+- **变更**:FORK-NOTES 登记【待同步·暂态差异】——design-Q 预勾翻转为默认开 + 新增决策分级/置信度标注,本副本预勾规则 14 暂维持 opt-in 默认关。
+- **原因**:OD-8 修订前置检查命中;差异属「应同步但延迟」(非有意分叉)——decision-unburden L0 裁决:retro-Q/action-Q 待 design-Q 试点两 feature 数据后走 OD-8 重访同步,挂 OD-14。
+- **出处**: decision-unburden L0 范围「明确不做」/ feature F075 step 7
+
 ## 2026-11-02 · RETRO-SKELETONS 增「harness 体检节」(destructive-update F069/P0)
 
 - **变更**:① 骨架结构四节 + Action Items → 四节 + **harness 体检节**(新第 5 节,原 Action Items 顺延第 6):规模数字三件客观统计 + 阈值比对(参考默认 50/30/30,000,宿主自定可零采用)+ 衰减候选清单输出(对象类通称 + 软遗忘优先建议);② SKILL 联动四处:description 加体检节、主流程 2 补「数据 = 出题时客观统计,未建 harness 区整节跳过不伪造」、主流程 4 落盘结构行、supporting-info 行。体检节铁律 = 只记录列候选不决策(衰减处置走 action-Q/破坏式更新流程,硬遗忘人裁决)。

@@ -1112,6 +1112,105 @@
       "last_tested": "2026-11-02T04:10:00+08:00",
       "created_at": "2026-11-02T00:00:00+08:00",
       "notes": "治理收口(试点延迟形态):OD-29 挂起注记+过渡句已执行注;TODO 终态+挂起行;CHANGELOG 中英双落+STATUS-LOG;树节点收口+meta 更新;en/OPEN-DECISIONS OD-2/OD-29 段回译 stamp(i18n 清零);终验六门"
+    },
+    {
+      "id": "F075",
+      "name": "P0 M1 引擎规格修订批——决策分级节+低风险批量区+预勾翻转+置信度+前置放权询问(L0 验收 1/2/3/4/7)",
+      "steps": [
+        "QUESTIONNAIRE-FORMAT.md 新增「决策分级」节:四级文字标签表(高风险·单向门🔴/中风险·广影响🟡/低风险·双向门🟢/纯执行⚪,文字在前)+判据两条(单向门清单完整枚举六项/跨文件联动≥5 处升中风险)+误判防线含判据(批量区挑出经 W01 人改非默认 或 W00 留空人裁与默认相反,记 1 次,retro 质量信号聚合;≥2 次强制升中风险不回降)——R5",
+        "QUESTIONNAIRE-FORMAT.md W00 模板增「低风险批量区」节格式:批量要点无勾选框+节尾整包确认勾+挑出语法「挑出:#N(理由)」可多行",
+        "预勾翻转措辞:FORMAT 规则 13/16+W00/W01 模板作答规则段+PROCESSING 设防节,opt-in 默认关→默认开(人可说不预勾),单向门永不预扣原文保留,三设防保留+批量区挑出率并入取消率统计",
+        "置信度标注:〔置信:高/中/低〕格式+定义(高=既有裁决/中=推理充分无反例/低=推测未验证)+高影响题必标低风险区可省",
+        "design-Q SKILL.md:delegate 接口节改前置放权询问三分支(无→提议起草锚 L0 层闸门/有且 enabled→问白名单包/有但 disabled→静默)+防打扰衰减(defer_counters.proposal/.enable 各 3 次静默第 4 次重置)+grill-Q 例外注记",
+        "PROCESSING-RULES.md preview 解析节:批量区整包采纳/挑出转 W01 规则+挑出率统计口径",
+        "OD-8 四方副本同步评估:grill-Q 副本声明有意分叉(FORK-NOTES.md:预勾维持 opt-in 关);retro-Q/action-Q 注记待 design-Q 试点数据后同步",
+        "双侧同步:项目侧落稿→三宿主分发(~/.claude+~/.codex+~/.zcode)+en 回译三件规格(R7 清单内)+skills-sync-check 0 违规",
+        "DoD 终验:grep 四级标签/批量区/默认开措辞/置信度/误判判据全命中+grill-Q FORK-NOTES 存在+sync 0+i18n 0+脱敏 0"
+      ],
+      "passes": true,
+      "last_tested": "2026-11-05T00:00:00+08:00",
+      "notes": "毕:FORMAT 分级节+W00 批量区+规则 2/13/16 翻转/PROCESSING 批量区解析+挑出率+设防/SKILL 前置放权询问三分支+衰减+grill 例外;OD-8 四方(grill 分叉/retro·action 待同步);en 三件(df84d42eb571/c6c8efb0179d/ef9c52cb79a9)+TRANSLATABLE P6 扩容;四门绿 sync0/i18n0/脱敏0/grep 九项全中;三宿主分发含 FORK-NOTES 三份",
+      "created_at": "2026-11-05T00:00:00+08:00"
+    },
+    {
+      "id": "F076",
+      "name": "P1 M2 delegation 破冰批——delegation.md/log 起草+人审定稿+delegate SKILL 双轨修订(L0 验收 5)",
+      "steps": [
+        "delegation.md 起草(项目根,R10 落位):frontmatter 三字段(enabled:false 起步待激活/mode:strict/defer_counters 空对象)+白名单三类(commit 措辞:人改写 1 次即停/问卷归档:错位 1 次即停/TODO 条目化:人撤销改写累计 2 次即停)+禁区清单+待放权清单节+Changelog",
+        "机器可写豁免条款入文件头注记:defer_counters 为机器可写字段,铁律 5 与 Changelog 义务豁免,人可手改归零——R4",
+        "delegation-log.md 创建(项目根,含五字段表头:日期/决策类/决定/依据/可逆性)+条目义务注记:AI 写 commit 前自查脱敏映射词表命中即转人审——R8②",
+        "人审定稿:AskUserQuestion 逐类审查(三类范围/收回条件/禁区)+enabled 置 true 激活+Changelog 首条(发起=人)",
+        "delegate SKILL.md 修订:§2 建议升级改记账不打断(待放权清单追加)+§新增放权面板双轨(≥4 项批量面板复用 W00 preview 形态三态/≤3 项 AskUserQuestion 快问,触发点=retro/任务结束/层闸门)+defer_counters 豁免与 R8② 义务同步",
+        "双侧同步+en 回译(delegate SKILL,R7 清单内)",
+        "DoD 终验:delegation.md schema 字段齐(frontmatter 三字段/条目五字段)+人审记录在案+grep 双轨/豁免/词表自查+sync 0+i18n 0+脱敏 0+state-check(两新文件登记)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F075(分级标签白名单条目引用);激活=人审后 enabled:true;OD-23 首实例注记随 F079",
+      "created_at": "2026-11-05T00:00:00+08:00"
+    },
+    {
+      "id": "F077",
+      "name": "P2 M3 主循环协议批——AGENTS.md 协议正文+头部声明修订+CLAUDE 引用+HOST-MATRIX 锚定(L0 验收 6)",
+      "steps": [
+        "AGENTS.md:头部声明修订(「路由文件,零内容」→「通用治理主锚+路由」双职能,R2)+新增「决策点协议」节三句(遇决策点查 delegation.md/白名单内自主+log/外问人+建议升级记账)",
+        "CLAUDE.md:同步引用协议节(决策分层引用附近非铁律区,协作图 delegate 节点注记协议入口)",
+        "HOST-MATRIX entry_doc 锚定:协议节数据源注记(按工具选默认文件=HOST-MATRIX entry_doc 单源,新宿主走未知宿主协议)——R9;核 TRANSLATABLE 含否决定 CLAUDE/AGENTS 翻译义务(R7)",
+        "en 镜像:AGENTS/CLUADE 若在 TRANSLATABLE 则回译,不在则英文注释级",
+        "DoD 终验:grep 协议节三句+AGENTS 声明双职能+entry_doc 锚定句+i18n-check 0+脱敏 0+state-check"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F076(schema 引用);入口结构完整分治=挂账候选 c 不混批",
+      "created_at": "2026-11-05T00:00:00+08:00"
+    },
+    {
+      "id": "F078",
+      "name": "P3 M4 影子机制批——双版问卷规格+去倾向化双层定义+diff 判定+分歧清单格式(L0 验收 9)",
+      "steps": [
+        "QUESTIONNAIRE-FORMAT.md 新增「影子卷」节:-shadow.md 命名同波编号/去 ★去推荐理由选项自然序/保留题干选项出题依据/去倾向化双层定义(结构性倾向必去,信息性材料保留,绝对中立不可实现)——R6/影子卷随主问卷归档",
+        "PROCESSING-RULES.md:diff 判定规则(实质立场比对:影子立场与主 agent 默认/推荐不同或新论点=分歧)+「影子分歧」节附录格式(题号/影子立场/人默认/一句差异)+全波次覆盖注记",
+        "design-Q SKILL.md:影子 spawn 指令文本入规格(独立评审/零主会话上下文/中立背景包=去倾向问卷+CONTEXT+已定稿层文件/不强制单选可多选可合成可自由书/每题立场+一句理由/选项注释与出题依据为出题方陈述含框架可质疑可不理会——R6)",
+        "时序注记:每波人作答前生成影子卷,diff 清单人先看后答",
+        "双侧同步+en 回译(规格件,R7 清单内)",
+        "DoD 终验:grep -shadow/双层定义/diff 判定/指令句+sync 0+i18n 0+脱敏 0;试点两 feature 实证=后续自然使用(验收 9 后半,非本批 DoD)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规格落地批;实证数据(一致率/分歧率)回 OD-14/OD-13 路径随 F079 注记",
+      "created_at": "2026-11-05T00:00:00+08:00"
+    },
+    {
+      "id": "F079",
+      "name": "P4 治理回写八件批——OD×3+ADR 复核+CONTEXT 词条≥5+log 首批+发布 DoD+retro 路径(L0 验收 8+R8①)",
+      "steps": [
+        "OD-27 → 已收口(收口载体 ADR-0032,残余张力由分级机制消解注记)",
+        "OD-14 修订轮注记:翻转裁决+新设防指标(批量区挑出率/影子一致率并入)+重访触发(design-Q 试点两 feature 后回评)",
+        "OD-23 首实例注记:本仓 delegation.md 首实例+pilot 数据回写路径(retro 汇总:升级问人率/事后否决率/误判收回/疲劳对比)",
+        "ADR-0032 状态复核(accepted 已落,关联链接核验)",
+        "CONTEXT.md 新词条≥5:决策分级四标签/automation bias·橡皮图章/LOA·L4-L5 分界/放权询问/单向门清单↔永不下放清单成对消歧——R3",
+        "delegation-log 首批留痕(F076 激活后首个白名单自主决策)+发布 DoD 两条挂 OD-1 增补注记(delegation-log 纳入 push 前语义人审)——R8①",
+        "retro-Q 体检节挂钩账候选 a(long-running 治理收尾固定项进白名单候选)注记",
+        "en 回译(CONTEXT,R7 清单内)+四门绿(sync/i18n/脱敏/state)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F075–F078 落位",
+      "created_at": "2026-11-05T00:00:00+08:00"
+    },
+    {
+      "id": "F080",
+      "name": "P5 治理收口——TODO/CHANGELOG/STATUS-LOG+树 merge+终验六门(L0 验收 10 条全链+long-running 治理收尾固定项)",
+      "steps": [
+        "TODO decision-unburden 块全勾销+根 CHANGELOG 中英双落(涉对外可感知:预勾默认开/批量区/白名单协议)+STATUS-LOG 追加",
+        "状态机:树节点 decision-unburden → 合并(merge 语义,ended)+本批产物实体登记+feature_list↔树断言④过",
+        "终验六门:skills-sync-check 0/i18n-check 0/harness-check 0/脱敏 0/state-check 无提醒/audit-check 0",
+        "en/OPEN-DECISIONS 回译 stamp(i18n 清零核对)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "六步收口;试点数据回评=后续 feature 问卷自然触发(OD-14 重访)",
+      "created_at": "2026-11-05T00:00:00+08:00"
     }
   ]
 }

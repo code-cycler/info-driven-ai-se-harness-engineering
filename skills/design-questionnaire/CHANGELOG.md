@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/裁决时间线/引擎同步/压测修订)。追加式,只增不改;规则现值见 SKILL.md 与各引擎文件,设计决策见 [DESIGN.md](./DESIGN.md)。
 
+## 2026-11-05 · 决策分级 + 预勾默认开 + 低风险批量区 + 置信度 + 前置放权询问(decision-unburden F075)
+
+- **变更**:① FORMAT 新增「决策分级与置信度标注」节(四级文字标签 🔴🟡🟢⚪ 文字在前 + 判据两条:单向门清单完整枚举六项/跨文件联动 ≥5 处 + 误判 ≥2 次强制升中风险不回降,误判判据锚人显式行为)+ W00 模板新增「低风险批量区」节(无勾选框 + 整包确认勾 + `挑出:#BN` 挑出语法);② 预勾翻转:opt-in 默认关 → **默认开**(用户说「不预勾」可关;OD-14 第三轮,ADR-0032),FORMAT 规则 2/13/16 + W00/W01 模板 + PROCESSING 设防节 + SKILL preview 节全线同批;③ 置信度标注 `〔置信:高/中/低〕`(高影响题必标);④ PROCESSING 新增批量区解析节 + 批量区挑出率并入取消率统计口径(设防 1/3 扩展);⑤ SKILL「delegate 白名单接口」节重写为「前置放权询问」三分支(无文件→提议起草锚 L0 层闸门/有且 enabled→问白名单包/有但 disabled→静默)+ 防打扰衰减(defer_counters.proposal/.enable 各 3 次静默,机器可写豁免)+ grill-Q 例外注记,替换「人当次会话明示」被动条件。OD-8 四方:grill-Q 有意分叉(预勾维持 opt-in 关)、retro-Q/action-Q 待同步注记(挂 OD-14 试点回评),各 FORK-NOTES + CHANGELOG 留痕。en 镜像三件同批回译(SKILL 更新 + FORMAT/PROCESSING 新建入 TRANSLATABLE)。
+- **原因**:decision-unburden 全链(L0 验收 1/2/3/4/7 + L1 §M1-1–§M1-4/§M3-2 + grill 压测修订 R5/R6 语义);人决策负担诊断 = 全采率 100% 低信息增量 + Felt 2012 逐次确认盖章实证。
+- **出处**: [L0-vision](../../harness/design/decision-unburden/L0-vision-decision-unburden.md) / [L1-contract](../../harness/design/decision-unburden/L1-contract-decision-unburden.md) / [ADR-0032](../../harness/adr/0032-decision-tiering-default-delegation.md) / feature F075
+
 ## 2026-10-29 · 收尾第 4 问改规划段先行(action-Q 轻量确认)
 
 - **变更**:收尾面板第 4 问重写——design-Q→long-running 衔接从「进入长期实现」改为「只衔**规划段**」(反推 feature_list 落盘,不动代码);规划完成后由 long-running **实现停点提问**(四选项:本会话继续 / 压缩后继续 / 新会话实现★ / 暂不衔接)决定是否与在哪个上下文进实现;提议时机语义(压测拒→紧接 / 接受→压测后再提议)不变。对侧 long-running SKILL.md(description/§5.4/§5.5/§7)同批修订,见其 CHANGELOG;en 镜像随批回译(stamp e292f0876bad)。

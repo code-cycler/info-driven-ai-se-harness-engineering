@@ -1,4 +1,29 @@
 ================================================================================
+SESSION: decision-unburden 实现期会话(F075–F080;停点裁决 = 压缩后继续,/compact 后从落盘文件重建)
+时间: 2026-11-05(按 long-running §5.1/§5.3 从落盘文件重建:L1 契约 + feature_list + TODO 块)
+================================================================================
+
+## 完成的任务
+- F075 M1 引擎规格修订批(P0,毕):①FORMAT 新增「决策分级与置信度标注」节(四级文字标签+判据两条含单向门六项完整枚举+误判防线 R5 锚人显式行为)+ W00 模板「低风险批量区」节(整包勾+挑出语法)+ 规则 2/13/16;②预勾翻转 opt-in 默认关→默认开全线(三件+模板,opt-in 残留 grep 0;单向门与三设防原文保留,批量区挑出率并入取消率);③SKILL「delegate 白名单接口」→「前置放权询问」三分支+defer_counters 防打扰衰减+grill-Q 例外(替换「人当次会话明示」被动条件);④OD-8 四方 = grill 有意分叉/retro·action 待同步挂 OD-14(四 CHANGELOG+三 FORK-NOTES);⑤en 三件回译+TRANSLATABLE P6 扩容(FORMAT/PROCESSING 首入翻译义务);⑥三宿主分发(含 FORK-NOTES 三份——sync 首跑抓 9 处漂移即此遗漏,补发后 0)
+- 终验:grep 九项全中 + sync 0 + i18n 0(en 20 件)+ 脱敏 0 + state 361(两 en 新件 register,树 note 手编→re-import 回流,断言无提醒)
+
+## 修改的文件(本批)
+- skills/design-questionnaire/{SKILL,QUESTIONNAIRE-FORMAT,PROCESSING-RULES,CHANGELOG}.md(四件修订)
+- skills/{grill,retro,action}-questionnaire/{FORK-NOTES,CHANGELOG}.md(OD-8 六件)
+- en/skills/design-questionnaire/{SKILL,QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md(SKILL 更新+两件新建)/ scripts/i18n-check.py(TRANSLATABLE P6)
+- .claude/feature_list.json(F075 ✓)/ TODO.md(F075 行)/ harness/state/{state.json,state.md}/ .claude/claude-progress.txt
+
+## Git 提交
+- <本批>:feat(harness): decision-unburden F075 M1 引擎规格修订批——决策分级+预勾默认开+批量区+前置放权询问
+
+## 遇到的问题
+- sync-check 首跑 9 处漂移:FORK-NOTES 属分发件(非历史层),本批改三份后漏发——补发三宿主后清零;教训:FORK-NOTES 与 CHANGELOG/DESIGN 分发属性不同(前者分发件后者项目侧)
+- en SKILL.md 五段落更新用长 old_string 两次不匹配(zh「`[ ]` 人逐条作答」无逗号 vs 我臆加逗号)——改 grep 精确原文后成功;教训:长句 Edit 前先 grep 锚点原文
+
+## 下一步计划
+- F076 M2 delegation 破冰批:delegation.md 起草(enabled:false 起步)+ delegation-log.md + AskUserQuestion 人审定稿 + delegate SKILL 双轨修订
+
+================================================================================
 SESSION: destructive-update 实现期会话(F069–F072/F074 机制链收口;F073 试点延迟挂起——压缩后恢复,停点裁决 = 压缩后继续)
 时间: 2026-11-02(按 long-running §5.1 从落盘文件重建)
 ================================================================================

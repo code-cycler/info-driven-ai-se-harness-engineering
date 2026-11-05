@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移/分叉裁决时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-11-05 · 预勾翻转与决策分级不随动(有意分叉声明,decision-unburden F075)
+
+- **变更**:FORK-NOTES 登记分叉——design-Q 引擎翻转为预勾默认开并新增决策分级四级标签/低风险批量区/置信度标注(decision-unburden F075),本副本预勾规则 14 维持 opt-in 默认关,新增三规格均不适用(对抗性压测场景)。
+- **原因**:OD-8 修订前置检查命中——差异属有意分叉非应同步修订;OD-14 首轮裁决理由(防「压测被默认值殖民」)仍成立。
+- **出处**: decision-unburden L0 范围「明确不做」/ [L1-contract](../../harness/design/decision-unburden/L1-contract-decision-unburden.md) 边界节 / feature F075
+
 ## 2026-09-27 · skill-audit 修复批(副本侧,confirm-skill-audit-fix 裁决 Q1/Q2/Q5③)
 
 - **变更**:① 归档规则同步为 D34「处理报告全文制」(与 canonical 一致);② PROCESSING-RULES 新增「修订前置检查(OD-8 执行步骤)」节;③ FORMAT 命名行 LN 枚举清除(L4/L12 同文件矛盾修复:改 `grill-<slug>-w<NN>`);④ SKILL 归档表述「摘要→全文」;⑤ 分工表 design-Q 列旧三件命名 LN 化 ×2(含骨架行);⑥ FORK-NOTES 登记 ×3(全文制收口/命名本地化/结构分叉声明补全)。
