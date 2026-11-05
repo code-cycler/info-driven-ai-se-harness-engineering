@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/裁决时间线/引擎同步/压测修订)。追加式,只增不改;规则现值见 SKILL.md 与各引擎文件,设计决策见 [DESIGN.md](./DESIGN.md)。
 
+## 2026-11-05 · 影子卷机制(双版问卷+spawn 指令+diff 判定,decision-unburden F078)
+
+- **变更**:①FORMAT 新增「影子卷」节——`-shadow.md` 命名同波编号/去倾向化双层定义(R6:结构性倾向必去=★·推荐理由·推荐后置排序,信息性材料保留=利弊注释·出题依据;绝对中立不可实现 → 去结构锚定+影子被告知材料性质)/两波形态(W01+ 去逃生舱留自由书;W00 隐去默认倾向列)/随主问卷归档;命名行与归档行同步;②PROCESSING 新增影子 diff 判定节——实质立场比对(立场不同或新论点=分歧,表述差异不算)+「影子分歧」节四列格式+一致率回 OD-14/OD-13;③SKILL 新增「影子卷生成与 spawn」节——时序(主问卷→影子卷→spawn→diff 附录→才交付人,人先看后答)+ R6 指令句锚文(独立评审/零主会话上下文/中立背景包/不强制单选/材料可质疑可不理会)+全波次+token 成本回评注记。en 三件同批回译(hash e204e59d2d35/cd258cf80e15/906bc3a8c7de)+三宿主分发。
+- **原因**:decision-unburden L0 验收 9 + L1 §M4-1/§M4-2(铁律 1 不动,影子 = 独立第二意见人裁分歧;全代答形态被否 W01 Q2-A)。
+- **出处**: [L1-contract](../../harness/design/decision-unburden/L1-contract-decision-unburden.md) §M4 / feature F078;试点实证 = 后续两 feature 自然使用(非本批 DoD)
+
 ## 2026-11-05 · 决策分级 + 预勾默认开 + 低风险批量区 + 置信度 + 前置放权询问(decision-unburden F075)
 
 - **变更**:① FORMAT 新增「决策分级与置信度标注」节(四级文字标签 🔴🟡🟢⚪ 文字在前 + 判据两条:单向门清单完整枚举六项/跨文件联动 ≥5 处 + 误判 ≥2 次强制升中风险不回降,误判判据锚人显式行为)+ W00 模板新增「低风险批量区」节(无勾选框 + 整包确认勾 + `挑出:#BN` 挑出语法);② 预勾翻转:opt-in 默认关 → **默认开**(用户说「不预勾」可关;OD-14 第三轮,ADR-0032),FORMAT 规则 2/13/16 + W00/W01 模板 + PROCESSING 设防节 + SKILL preview 节全线同批;③ 置信度标注 `〔置信:高/中/低〕`(高影响题必标);④ PROCESSING 新增批量区解析节 + 批量区挑出率并入取消率统计口径(设防 1/3 扩展);⑤ SKILL「delegate 白名单接口」节重写为「前置放权询问」三分支(无文件→提议起草锚 L0 层闸门/有且 enabled→问白名单包/有但 disabled→静默)+ 防打扰衰减(defer_counters.proposal/.enable 各 3 次静默,机器可写豁免)+ grill-Q 例外注记,替换「人当次会话明示」被动条件。OD-8 四方:grill-Q 有意分叉(预勾维持 opt-in 关)、retro-Q/action-Q 待同步注记(挂 OD-14 试点回评),各 FORK-NOTES + CHANGELOG 留痕。en 镜像三件同批回译(SKILL 更新 + FORMAT/PROCESSING 新建入 TRANSLATABLE)。

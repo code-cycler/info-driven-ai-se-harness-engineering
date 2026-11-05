@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md
-zh-hash: c6c8efb0179d
+zh-hash: cd258cf80e15
 ---
 
 [中文](../../../skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md) · **English**
@@ -19,7 +19,8 @@ zh-hash: c6c8efb0179d
   - init mode: `<stage>-w<NN>.md` (stage ∈ LN layer names (`L0-vision` | `L1-contract` | `L2-build` | self-declared; legacy vision/hld/lld are aliases); NN increments from 00, **w00 = the independent preview wave**, w01+ are formal-question waves)
   - feature mode: `feature-<slug>-<stage>-w<NN>.md` (slug is the feature short name, kebab-case; w00 likewise the preview)
   - Same-wave over-cap splits into sub-waves: `<stage>-w<NN>a.md`, `<stage>-w<NN>b.md`
-- Archiving: after processing, move into `harness/questionnaires/archive/`, filename unchanged; move only, never delete
+  - Shadow questionnaire (subagent second-opinion version, see the "Shadow questionnaire" section): `<main questionnaire filename minus .md>-shadow.md`, same wave number as the main questionnaire, archived with it
+- Archiving: after processing, move into `harness/questionnaires/archive/`, filename unchanged; move only, never delete; **the shadow questionnaire archives in the same batch as the main one** (no information loss, never delete scratch files)
 
 ## frontmatter (mandatory)
 
@@ -150,6 +151,20 @@ status: pending
 
 <anything you want to add: new requirements, format feedback, scope adjustments, risks thought up on the spot… leave blank if none. Read mandatorily at processing>
 ```
+
+## Shadow questionnaire (second-opinion answering, decision-unburden F078)
+
+Every wave has **two readers**: the human reads the main questionnaire (current format unchanged); a subagent reads the de-biased shadow version — the shadow's role = **independent second opinion** (not a human simulation); iron rule 1 is untouched, the final choice always stays with the human (the human adjudicates disagreements).
+
+- **Generation**: after the main questionnaire is generated and **before** delivery to the human; covers all waves (both W00 and W01+); filename `<main-name>-shadow.md`.
+- **De-biasing two-layer definition (stress-test R6)**:
+  - **Structural leaning must be removed**: ★ recommendation / recommendation reasoning / recommendation-last ordering (rule 14) — options ordered by **semantic natural order**;
+  - **Informational material is kept**: option pros/cons notes / question-basis facts — absolute neutrality is unachievable; the operable form = removing structural anchoring + explicitly informing the shadow of the material's nature (instruction text in SKILL).
+- **Two wave shapes**:
+  - W01+ shadow: keeps question text + options (natural order, with pros/cons notes) + question basis + ✍️ free-write line; drops the 🤔 escape hatch (de-risking is meaningless for the shadow — a stance is required);
+  - W00 shadow: the decision-default list's **main list and batch-zone points both hide the default-lean column**, keeping only decision point + source; the shadow independently gives a stance per point (lean value + one-line reasoning).
+- **Answering**: spawn an independent subagent (zero main-session context); instruction text in SKILL §2 "Shadow generation and spawn"; creative answers allowed (multi-select / synthesize the best of multiple options / free-write).
+- **Diff presentation**: shadow answers are compared with the main agent's stance; the disagreement list is appended to the **main questionnaire's tail** in a "shadow disagreements" section (format in PROCESSING-RULES.md); the human reads it **before** processing each wave.
 
 ## Rule details
 

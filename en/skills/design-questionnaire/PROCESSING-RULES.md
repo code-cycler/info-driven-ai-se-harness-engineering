@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: skills/design-questionnaire/PROCESSING-RULES.md
-zh-hash: ef9c52cb79a9
+zh-hash: 906bc3a8c7de
 ---
 
 [中文](../../../skills/design-questionnaire/PROCESSING-RULES.md) · **English**
@@ -38,6 +38,18 @@ After the user announces "done answering":
 **preview parsing (per-layer W00)**: pre-ticking **on by default**: keeping the pre-tick `[x]` = adopt the default → land per the AI's default lean, with the processing report noting per item "source = W00 pre-answer"; untick (blank) = not adopted → moves into W01 as formal questions probed one-by-one (into the next wave if this wave's W01 is short); **one-way-door points require explicit human ticks; non-default states are re-checked item-by-item at processing**; keeping all W00 pre-ticks (full adoption) is legal — the processing report still lists the pre-answer list (and counts into the untick rate, see "pre-tick safeguard"); when a W00 pre-answer conflicts with a W01 formal-question answer, W01 prevails and the conflict is recorded in the processing report. When the user says "no pre-tick" at skill start: all `[ ]`, answered item-by-item by the human; no untick-rate concept.
 
 **Low-risk batch-zone parsing (per-layer W00)**: package check "adopt all as a package" + no pick-out lines → the whole batch zone lands at the defaults, with the processing report noting per item "**source = batch zone**"; package check + pick-out lines → picked items (e.g. `pick out: #B2`) move to W01 for probing, the rest land at the defaults, and pick-out facts count into the batch-zone pick-out rate (see "pre-tick safeguard"); **package check left blank = the whole zone unadopted → the entire batch zone moves to W01** (consistent with the main list's blank semantics); a pick-out line referencing a nonexistent number = anomaly, recorded in the processing report, that item treated as unanswered. Batch-zone point admission = low-risk·two-way-door + pure-execution (criteria in FORMAT's "decision tiering" section); a high-risk·one-way-door point misplaced into the zone is reverted under one-way-door protection (moved to the main list, forced explicit tick) and counts as 1 misjudgment per the mis-tiering criterion.
+
+**Shadow questionnaire and diff determination (decision-unburden F078, all waves W00 and W01+)**: after each main questionnaire is generated and before delivery to the human, generate the shadow version and spawn an independent subagent to answer it (instructions and de-biasing spec in FORMAT's "Shadow questionnaire" section and SKILL §2); **diff determination = substantive-stance comparison** — the shadow's stance **differs** from the main agent's default/recommendation, or the shadow raises a **new argument not listed** in the main questionnaire = disagreement (wording differences are not disagreements); the disagreement list is appended to the main questionnaire's tail in a "shadow disagreements" section; the human reads it **before** processing each wave, and after adjudicating proceeds with normal answer parsing (the shadow's stance never overwrites the human's answers — it stays only as a second-opinion trace). "Shadow disagreements" section format:
+
+```markdown
+## Shadow disagreements (second-opinion diff, human reads first, answers after)
+
+| question/point | shadow stance | main agent default/recommendation | one-line difference note |
+|---|---|---|---|
+| Q1 | B + reasoning | C ★recommended | shadow questions C's cost assumption |
+```
+
+Agreement/disagreement rates are recorded per wave in the processing report's "quality signals" line, feeding the OD-14/OD-13 data path (re-evaluated after the two-feature pilot).
 
 ## Landing map
 

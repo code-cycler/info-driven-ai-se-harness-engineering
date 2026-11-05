@@ -1175,9 +1175,9 @@
         "双侧同步+en 回译(规格件,R7 清单内)",
         "DoD 终验:grep -shadow/双层定义/diff 判定/指令句+sync 0+i18n 0+脱敏 0;试点两 feature 实证=后续自然使用(验收 9 后半,非本批 DoD)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规格落地批;实证数据(一致率/分歧率)回 OD-14/OD-13 路径随 F079 注记",
+      "passes": true,
+      "last_tested": "2026-11-05T00:00:00+08:00",
+      "notes": "毕:FORMAT 影子卷节(-shadow.md/双层定义 R6/两波形态/随主问卷归档)+命名·归档行;PROCESSING diff 判定(实质立场比对+新论点=分歧)+影子分歧节四列格式+一致率回 OD-14/13;SKILL spawn 节(时序人先看后答+R6 指令句锚文+全波次);en 三件回译(e204e59d2d35/cd258cf80e15/906bc3a8c7de)+三宿主分发;grep 六组全中+sync 0+i18n 0+脱敏 0;试点实证=后续 feature 自然使用(非本批 DoD)",
       "created_at": "2026-11-05T00:00:00+08:00"
     },
     {
