@@ -98,7 +98,7 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-07T00:37:46+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-07T01:15:14+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;decision-unburden 决策减负机制链全收口 2026-11-05(F075–F080:决策分级四级标签+低风险批量区+预勾默认开(OD-14 第三轮,ADR-0032)+置信度+前置放权询问三分支+影子第二意见+delegation.md 首实例激活(OD-23)+AGENTS.md 决策点协议主锚+CONTEXT 五词条);前链 destructive-update / host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:OD-14 两 feature 试点回评(取消率/挑出率/影子一致率/疲劳+token 成本;retro-Q·action-Q 副本同步随评)/ OD-23 首批三次运行窗口(2026-11-05 起,retro 汇总:升级问人率/事后否决率/误判收回/疲劳)/ 挂账 abc(retro:long-running 收尾固定项白名单候选·long-running-agent 默认位置改 ./harness/·入口结构分治)/ OD-34 state.db 观察 / F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->

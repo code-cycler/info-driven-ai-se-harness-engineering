@@ -4,7 +4,7 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-07T00:37:46+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-07T01:15:14+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;decision-unburden 决策减负机制链全收口 2026-11-05(F075–F080:决策分级四级标签+低风险批量区+预勾默认开(OD-14 第三轮,ADR-0032)+置信度+前置放权询问三分支+影子第二意见+delegation.md 首实例激活(OD-23)+AGENTS.md 决策点协议主锚+CONTEXT 五词条);前链 destructive-update / host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:OD-14 两 feature 试点回评(取消率/挑出率/影子一致率/疲劳+token 成本;retro-Q·action-Q 副本同步随评)/ OD-23 首批三次运行窗口(2026-11-05 起,retro 汇总:升级问人率/事后否决率/误判收回/疲劳)/ 挂账 abc(retro:long-running 收尾固定项白名单候选·long-running-agent 默认位置改 ./harness/·入口结构分治)/ OD-34 state.db 观察 / F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
@@ -29,7 +29,9 @@
 - [ ] **EARS 试写(#B7)**:下次 L0 起草验收标准时按 WHEN/IF/THEN 句式试写一次,回评后再定是否进 FORMAT → 核验:下次 L0 问卷
 - [ ] **机械断言候选三评(#A3 采纳)**:①TODO 追踪行 F 编号格式 lint(F079 audit 误判实例——非追踪行避免出现 F 编号字样)②OD 状态字段枚举与日期完整性③ADR 相对链接存活——逐项评估进 harness-check/audit-check(断言失败消息带修复指引,OpenAI 先例;不引入 CI;「谁来 lint 检查脚本自身」记已知缺口注记) → 核验:断言批实现时
 - [ ] **awesome 收录行动(#B10)**:方法论稳定段后提交 awesome-spec-driven-development / awesome-claude-code 收录(OD-6 市场验证路径;脱敏门先行) → 核验:方法论稳定段
-- [ ] **delegate 文卷索引(用户新发起,2026-11-07 补充声明「太杂乱,不知道干啥,没有引索」)**:已记 OD-23 观察数据(可用性/疲劳维度首个负向数据点);**裁决毕(2026-11-07 层闸门面板)= d 留 retro**——届时在 a(delegation.md 头部一页速览)/b(delegate SKILL 索引节)/c(两者)中随 OD-23 窗口数据一并定 → 核验:retro 触及
+- [ ] **delegate 文卷索引(retro Q10 裁决 = c 两者都要,2026-11-07)**:①delegation.md 头部「一页速览」已随 retro 落盘 ✓ ②delegate SKILL 索引节(使用侧入口,涉三宿主分发+CHANGELOG)——独立小批 → 核验:下批
+- [ ] **long-running-agent 默认文件位置改 `./harness/`(挂账 b,retro Q9b 裁决立行)**:skill 规格层小改(decision-unburden L1 补充声明既有指示) → 核验:改批实现时
+- [ ] **问卷引擎可读性更新批·立项候选(retro Q3/Q4 范式裁决 + 补充声明三条,2026-11-07)**:范围七项——①大白话/短句/完整表述为人读文档范式(过度凝练 = 信息丢失,违项目初衷;CONTEXT 可读性基线增补)②自包含问卷原则(引用 ADR/OD/挂账时头部术语速查;一次交互只读一个文件)③PROCESSING 增补:✍️ 有内容 = 勾选 + 勾选与声明冲突按声明优先 ④出题前自核「默认与已决冲突」(retro Q6①)⑤影子 spawn 与人阅卷并行时序(用户补充提议,与 F078 时序规格冲突待裁)⑥retro/action 引擎副本同步(OD-14 议程,用户主动问句提前触及)⑦出题形态 A/B test dogfood(长段落决策卡 vs 表格,retro Q5✍️)——**待用户确认转 design-Q 立项** → 核验:用户立项确认
 
 
 

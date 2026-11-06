@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **366** 个(时点 = 2026-11-07T00:37:46+08:00)
-- role 分布:归档 119 / 设计套 82 / 代码 63 / 治理 42 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
+- 实体 **368** 个(时点 = 2026-11-07T01:15:14+08:00)
+- role 分布:归档 122 / 设计套 82 / 代码 63 / 治理 42 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
 - 状态树:节点 5,主线指针 = `decision-unburden`(合并);前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -39,6 +39,7 @@
 | docs/methodology/philosophy_v7.md | 方法论 canonical | 生效 |
 | docs/methodology/practical_v1.md | 方法论 canonical | 生效 |
 | docs/retro/designq-digital-levels_v1.md | 其他 | 生效 |
+| docs/retro/external-benchmark-dogfood_v1.md | 其他 | 生效 |
 | docs/retro/skill-family-experience_v1.md | 其他 | 生效 |
 | en/CHANGELOG.md | 镜像 | 生效 |
 | en/README.md | 镜像 | 生效 |
@@ -222,6 +223,9 @@
 | harness/questionnaires/archive/doctor-harness/feature-doctor-harness-vision-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/doctor-harness/feature-doctor-harness-vision-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/doctor-harness/grill-doctor-harness-w01.md | 归档 | 已收口 |
+| harness/questionnaires/archive/external-benchmark/feature-external-benchmark-L0-vision-w00-shadow.md | 归档 | 已收口(影子卷+影子答卷(一致率8/13,抓出与OD-29裁决冲突1例=影子机制有效性首证)) |
+| harness/questionnaires/archive/external-benchmark/feature-external-benchmark-L0-vision-w00.md | 归档 | 已收口(external-benchmark W00(轻量单层,预勾默认开+影子首跑;status: pending→作答毕,主清单待重呈现决策)) |
+| harness/questionnaires/archive/external-benchmark/retro-external-benchmark-dogfood-w01.md | 归档 | 生效 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L0-vision-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L0-vision-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L1-contract-w00.md | 归档 | 已收口 |
@@ -300,8 +304,6 @@
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w01.md | 归档 | 生效 |
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L1-contract-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/state-sqlite/grill-state-sqlite-w01.md | 归档 | 生效 |
-| harness/questionnaires/feature-external-benchmark-L0-vision-w00-shadow.md | 问卷 | 已收口(影子卷+影子答卷(一致率8/13,抓出与OD-29裁决冲突1例=影子机制有效性首证)) |
-| harness/questionnaires/feature-external-benchmark-L0-vision-w00.md | 问卷 | 已收口(external-benchmark W00(轻量单层,预勾默认开+影子首跑;status: pending→作答毕,主清单待重呈现决策)) |
 | harness/state/role-rules.json | 治理 | 生效 |
 | harness/state/state.json | 治理 | 生效 |
 | harness/state/state.md | 治理 | 生效 |

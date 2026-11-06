@@ -38,6 +38,9 @@
 | `host-bootstrap/` | host-bootstrap feature design-Q 三层全链(L0 W00/W01 双模式 + L1 契约/矩阵三初态 + L2 四阶段 DoD)+ grill W01 压测(R1–R10) | 5 |
 | `state-sqlite/` | state-sqlite feature design-Q L0(W00/W01 信任架构升格)+ L1 契约 + grill W01 压测(R1–R9) | 4 |
 | `destructive-update/` | destructive-update feature design-Q 两层(L0 W00 三原则硬约束 + L1 W00 矩阵八类/断言⑥/六字段)+ grill W01 压测(R1–R8) | 3 |
+| **—— 2026-11-04 至 2026-11-07 批 ——** | | |
+| `decision-unburden/` | decision-unburden feature design-Q 两层(L0 W00/W01 + L1 W00 18/18 全采)+ grill W01 压测(R1–R10)(2026-11-07 顺补登记,此前漏登) | 4 |
+| `external-benchmark/` | external-benchmark 调研改进批(轻量单层 delegate dogfood 首跑):L0 W00 + 影子卷(-shadow)+ retro W01(体检节首跑) | 3 |
 
 ## 检索说明
 
