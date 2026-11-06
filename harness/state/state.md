@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **363** 个(时点 = 2026-11-05T10:56:08+08:00)
-- role 分布:归档 119 / 设计套 81 / 代码 63 / 治理 42 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
+- 实体 **366** 个(时点 = 2026-11-07T00:37:46+08:00)
+- role 分布:归档 119 / 设计套 82 / 代码 63 / 治理 42 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
 - 状态树:节点 5,主线指针 = `decision-unburden`(合并);前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -134,6 +134,7 @@
 | harness/design/doctor-harness/HLD.md | 设计套 | 生效 |
 | harness/design/doctor-harness/LLD.md | 设计套 | 生效 |
 | harness/design/doctor-harness/VISION.md | 设计套 | 生效 |
+| harness/design/external-benchmark/research-notes.md | 设计套 | 生效(external-benchmark 调研档案:三线47条+6源核实;同构互证/反方边界两节(B8/B9 采纳编排)) |
 | harness/design/feature-skills-harness-consistency/HLD.md | 设计套 | 生效 |
 | harness/design/feature-skills-harness-consistency/LLD.md | 设计套 | 生效 |
 | harness/design/governance-history-split/CHANGELOG.md | 设计套 | 生效 |
@@ -299,6 +300,8 @@
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w01.md | 归档 | 生效 |
 | harness/questionnaires/archive/state-sqlite/feature-state-sqlite-L1-contract-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/state-sqlite/grill-state-sqlite-w01.md | 归档 | 生效 |
+| harness/questionnaires/feature-external-benchmark-L0-vision-w00-shadow.md | 问卷 | 已收口(影子卷+影子答卷(一致率8/13,抓出与OD-29裁决冲突1例=影子机制有效性首证)) |
+| harness/questionnaires/feature-external-benchmark-L0-vision-w00.md | 问卷 | 已收口(external-benchmark W00(轻量单层,预勾默认开+影子首跑;status: pending→作答毕,主清单待重呈现决策)) |
 | harness/state/role-rules.json | 治理 | 生效 |
 | harness/state/state.json | 治理 | 生效 |
 | harness/state/state.md | 治理 | 生效 |

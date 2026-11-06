@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-11-05T10:56:08+08:00",
+    "generated_at": "2026-11-07T00:37:46+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
@@ -501,6 +501,11 @@
     "harness/design/doctor-harness/VISION.md": {
       "role": "设计套",
       "lifecycle": "生效"
+    },
+    "harness/design/external-benchmark/research-notes.md": {
+      "role": "设计套",
+      "lifecycle": "生效",
+      "freshness_note": "external-benchmark 调研档案:三线47条+6源核实;同构互证/反方边界两节(B8/B9 采纳编排)"
     },
     "harness/design/feature-skills-harness-consistency/HLD.md": {
       "role": "设计套",
@@ -1162,6 +1167,16 @@
     "harness/questionnaires/archive/state-sqlite/grill-state-sqlite-w01.md": {
       "role": "归档",
       "lifecycle": "生效"
+    },
+    "harness/questionnaires/feature-external-benchmark-L0-vision-w00-shadow.md": {
+      "role": "问卷",
+      "lifecycle": "已收口",
+      "freshness_note": "影子卷+影子答卷(一致率8/13,抓出与OD-29裁决冲突1例=影子机制有效性首证)"
+    },
+    "harness/questionnaires/feature-external-benchmark-L0-vision-w00.md": {
+      "role": "问卷",
+      "lifecycle": "已收口",
+      "freshness_note": "external-benchmark W00(轻量单层,预勾默认开+影子首跑;status: pending→作答毕,主清单待重呈现决策)"
     },
     "harness/state/role-rules.json": {
       "role": "治理",

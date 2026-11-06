@@ -4,7 +4,7 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-05T10:56:08+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-07T00:37:46+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;decision-unburden 决策减负机制链全收口 2026-11-05(F075–F080:决策分级四级标签+低风险批量区+预勾默认开(OD-14 第三轮,ADR-0032)+置信度+前置放权询问三分支+影子第二意见+delegation.md 首实例激活(OD-23)+AGENTS.md 决策点协议主锚+CONTEXT 五词条);前链 destructive-update / host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:OD-14 两 feature 试点回评(取消率/挑出率/影子一致率/疲劳+token 成本;retro-Q·action-Q 副本同步随评)/ OD-23 首批三次运行窗口(2026-11-05 起,retro 汇总:升级问人率/事后否决率/误判收回/疲劳)/ 挂账 abc(retro:long-running 收尾固定项白名单候选·long-running-agent 默认位置改 ./harness/·入口结构分治)/ OD-34 state.db 观察 / F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
@@ -20,7 +20,18 @@
 
 ## 待办(新会话 design-Q 起点)
 
-### 🟣 decision-unburden:决策减负——分级出题 + 预勾默认开 + delegate 破冰与深化(机制链全收口 2026-11-05:design-Q 两层 + grill 压测 R1–R10 + F075–F080 六批,L0 验收 10 条全达成,树已合并)
+### 🟣 external-benchmark:外部基准调研改进批(2026-11-07 W00 批量区整包采纳落盘;主清单 A1–A4 按补充声明「暂不决策」待人重呈现)
+
+> 来源:design-Q 轻量管道 dogfood(delegate 白名单包整包启用首跑)。三线调研 47 条 + 6 源核实,[research-notes](harness/design/external-benchmark/research-notes.md);影子卷首跑:一致率 8/13≈62%,抓出出题方与已决事项冲突 1 例(OD-29)——影子机制(F078)有效性首证。**可读性事件**:主清单被反馈「不知道在讲什么,描述太模糊」(OD-32 触发②命中注记;批量区表格形态可读——同文件内形态差 = 可读性归因线索)。
+
+- [x] **主清单 A1–A4 决策毕**(2026-11-07 大白话重呈现面板四裁决:#A1 采纳(纯记录,已落 OD-29 备料注记+候选切片)/#A2 采纳(体量判据行,已落用户级全局路由表)/#A3 采纳(断言候选三评,已落本块行动行)/#A4 **案一**(回评观察,不立即加门槛——抽样式门槛留待回评数据触发,记 OD-14 试点段);首次呈现因描述可读性不足按补充声明「暂不决策」转重呈现(OD-32 触发②命中注记在档)) → 核验:✅ 四项裁决全落盘
+- [ ] **沉淀草稿区实践先行(#B2)**:下次问卷处理报告直接附 ADR/OD/CONTEXT diff 草稿(含目标文件与插入位置),试一次再定是否进规格 → 核验:下次 design-Q/retro-Q 处理报告
+- [ ] **EARS 试写(#B7)**:下次 L0 起草验收标准时按 WHEN/IF/THEN 句式试写一次,回评后再定是否进 FORMAT → 核验:下次 L0 问卷
+- [ ] **机械断言候选三评(#A3 采纳)**:①TODO 追踪行 F 编号格式 lint(F079 audit 误判实例——非追踪行避免出现 F 编号字样)②OD 状态字段枚举与日期完整性③ADR 相对链接存活——逐项评估进 harness-check/audit-check(断言失败消息带修复指引,OpenAI 先例;不引入 CI;「谁来 lint 检查脚本自身」记已知缺口注记) → 核验:断言批实现时
+- [ ] **awesome 收录行动(#B10)**:方法论稳定段后提交 awesome-spec-driven-development / awesome-claude-code 收录(OD-6 市场验证路径;脱敏门先行) → 核验:方法论稳定段
+- [ ] **delegate 文卷索引(用户新发起,2026-11-07 补充声明「太杂乱,不知道干啥,没有引索」)**:已记 OD-23 观察数据(可用性/疲劳维度首个负向数据点);**裁决毕(2026-11-07 层闸门面板)= d 留 retro**——届时在 a(delegation.md 头部一页速览)/b(delegate SKILL 索引节)/c(两者)中随 OD-23 窗口数据一并定 → 核验:retro 触及
+
+
 
 > 来源:用户发起「本项目人决策负担太重」→ 谱系讨论后裁决采用方案①(问卷决策分级,文字标签)②(预勾 opt-in → 默认开,限双向门)③(本仓 delegation.md 破冰,OD-23)+ 指示调研外部先例完善 delegate(插入主循环 + 问卷家族循环开始前放权询问)。外部调研 37 条已留档 [research-notes.md](harness/design/decision-unburden/research-notes.md)。三层问卷全链:L0-W00 22/23 + L0-W01 六题 + L1-W00 **18/18 全采**;**W00 补充声明(L1)定位扩展**:本项目面向一切类 Claude Code 工具,通用治理主锚 = AGENTS.md,按工具选默认文件。
 
@@ -36,7 +47,7 @@
 - [x] **F079 治理回写八件批毕**(2026-11-05,P4;①**OD-27 → 已收口**(状态改定+✅收口段:载体 = ADR-0032 + F075/F076;残余张力由分级机制消解——批量区使 init 场景从逐条问收敛整包勾+前置放权询问覆盖无文件场景;原三触发关切由挑出率设防/OD-23 pilot/CONTEXT 成对消歧承接);②**OD-14 第三轮修订**(预勾翻转记录+ADR-0032 承载摇摆史+新设防指标:批量区挑出率并入取消率+影子一致率+重访触发增补:design-Q 试点两 feature 回评四指标+token 成本收益,retro-Q/action-Q 同步随评);③**OD-23 首实例注记**(观察中保持——本仓 delegation.md 定稿激活+log 首条 cff6a9a;「首批三次运行」计时起点 2026-11-05;retro 数据路径:升级问人率/事后否决率/误判收回/疲劳对比;关联补 ADR-0032+delegation.md 链接);④**OD-1 发布 DoD 增补两条**(R8①:delegation-log 全文纳入 push 前语义人审;R8②:AI 写 commit 前自查脱敏映射词表命中即转人审);⑤ADR-0032 状态复核毕(accepted+相对链接全在位);⑥**CONTEXT 新增「决策减负术语」节五词条**(决策分级四级标签/automation bias·橡皮图章含 Felt 外推边界注记 R1/LOA·L4-L5 分界/放权询问/**单向门清单↔永不下放清单成对消歧** R3:同源枚举两层用途——前者出题分级判据后者下放禁区判定);⑦log 首批=F076 已落+research-notes 已随设计链入库(b93f50f);⑧retro-Q 挂账候选 a 注记(经待放权清单记账);en 回译 CONTEXT(ebbc85b5347d)+OPEN-DECISIONS(7166ddcdc78c)四条增补段) → 核验:✅ grep 五词条+成对消歧 ×3+OD 三修订+DoD 增补全中 + i18n 0 + 脱敏 0 + state 363
 - [x] **F080 治理收口毕**(2026-11-05,P5;CHANGELOG 中英双落(决策减负机制链四段条目:design-Q 六变化/delegate 双轨/治理结构 AGENTS 双职能+决策点协议+delegation 首实例/术语与决策记录)+STATUS-LOG 追加全批状态史;树节点 decision-unburden → **合并**(ended 2026-11-05,note 全链记录;mainline 保留指向最近合并主线);meta status_line/next 更新(OD-14 两 feature 回评/OD-23 三次运行窗口/挂账 abc);delegation-log 第二条留痕(F080 commit,D1);终验六门复跑全绿) → 核验:✅ sync 0 / i18n 0(en 22 件)/ harness 0 / 脱敏 0 / state 363 无提醒 / audit 0(顺修:挂账行「F079 注记」字样触发 audit 误判,改无编号表述清零)
 - [x] **实现批义务(验收 10 条,L0 已定;执行序 = L1 六步)**:①~~M1 引擎规格修订~~(F075 毕)→ ②~~delegation.md 起草+人审定稿~~(F076 毕,log 首条已随批兑现)→ ③~~AGENTS.md/CLAUDE.md/en 协议节~~(F077 毕)→ ④~~影子机制~~(F078 毕)→ ⑤~~治理回写八件~~(F079 毕)→ ⑥~~终验六门~~(F080 毕) → 核验:✅ 验收 10 条全达成(1 分级判据/2 批量区/3 预勾翻转+grill 分叉/4 置信度/5 delegation 双件+发布 DoD 两增补/6 协议节+AGENTS 声明/7 前置放权询问/8 治理八件/9 影子规格(试点实证=后续自然使用)/10 放权双轨)+ 六门
-- [ ] **挂账候选(本 feature 不做,留 retro 评估;治理回写批注记:retro-Q 体检节衰减候选清单输出时逐项触及)**:a. long-running 治理收尾固定项(TODO 勾销/CHANGELOG·STATUS-LOG 追加)进白名单候选(W00#7/#17;经 delegation.md「待放权清单」记账 → 放权面板处理);b. **long-running-agent 默认文件位置改为 `./harness/` + 后续拓展治理**(L1-W00 补充声明用户指示);c. 仓库入口结构完整分治(CLAUDE.md 主文档/AGENTS.md 路由 → 按工具分治,本 feature 只落协议节主从) → 核验:retro 触及
+- [ ] **挂账候选(本 feature 不做,留 retro 评估;治理回写批注记:retro-Q 体检节衰减候选清单输出时逐项触及)**:a. long-running 治理收尾固定项(TODO 勾销/CHANGELOG·STATUS-LOG 追加)进白名单候选(W00#7/#17;经 delegation.md「待放权清单」记账 → 放权面板处理);b. **long-running-agent 默认文件位置改为 `./harness/` + 后续拓展治理**(L1-W00 补充声明用户指示);c. 仓库入口结构完整分治(CLAUDE.md 主文档/AGENTS.md 路由 → 按工具分治,本 feature 只落协议节主从)(**外部证据备料 2026-11-07,external-benchmark #B3**:OpenAI AGENTS.md ~100 行地图制 / agents.md 开放标准生态定位「轻量地图」/ GitHub 2500 仓「专家论」——见 [research-notes](harness/design/external-benchmark/research-notes.md) B2/B1/A2 条;**优先级不变,仍留 retro**) → 核验:retro 触及
 
 ### 🟣 destructive-update:破坏式更新 / 可遗忘能力(机制链全收口 2026-11-02:design-Q 两层 + grill + F069–F072/F074;F073 试点延迟挂起待 b 级实锤)
 
