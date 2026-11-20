@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移/分叉裁决时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-11-20 · 预勾分叉回评确认维持 + 共享修订 + 影子观察项(questionnaire-readability,OD-14 回评)
+
+- **变更**:①规则 14 预勾维持 opt-in 默认关补注记(OD-14 回评确认,对抗性场景防「压测被默认值殖民」);②共享修订同步:FORMAT 规则 16 出题文风三规则 +「文件结构」自包含问卷原则(压测对象背景摘要就地给出)+ PROCESSING 解析异常表两行;③影子卷机制**不接入,挂 OD-14 观察项**(等 design-Q 影子数据再积累几波后一并裁)。
+- **原因**:OD-14 正式回评——对抗性压测场景边际价值低 + token 翻倍;用户裁决「4 + grill action 留观察项」。
+- **出处**: [L0-vision](../../harness/design/questionnaire-readability/L0-vision-questionnaire-readability.md) / OD-14 回评结论段(2026-11-20)。
+
 ## 2026-11-05 · 预勾翻转与决策分级不随动(有意分叉声明,decision-unburden F075)
 
 - **变更**:FORK-NOTES 登记分叉——design-Q 引擎翻转为预勾默认开并新增决策分级四级标签/低风险批量区/置信度标注(decision-unburden F075),本副本预勾规则 14 维持 opt-in 默认关,新增三规格均不适用(对抗性压测场景)。

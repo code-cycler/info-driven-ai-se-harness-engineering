@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **368** 个(时点 = 2026-11-07T01:15:14+08:00)
-- role 分布:归档 122 / 设计套 82 / 代码 63 / 治理 42 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5
+- 实体 **374** 个(时点 = 2026-11-20T20:25:13+08:00)
+- role 分布:归档 124 / 设计套 84 / 代码 63 / 治理 42 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
 - 状态树:节点 5,主线指针 = `decision-unburden`(合并);前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -138,6 +138,7 @@
 | harness/design/external-benchmark/research-notes.md | 设计套 | 生效(external-benchmark 调研档案:三线47条+6源核实;同构互证/反方边界两节(B8/B9 采纳编排)) |
 | harness/design/feature-skills-harness-consistency/HLD.md | 设计套 | 生效 |
 | harness/design/feature-skills-harness-consistency/LLD.md | 设计套 | 生效 |
+| harness/design/global-agents-language/L0-vision-global-agents-language.md | 设计套 | 生效 |
 | harness/design/governance-history-split/CHANGELOG.md | 设计套 | 生效 |
 | harness/design/governance-history-split/L0-vision-scope-acceptance.md | 设计套 | 生效 |
 | harness/design/governance-history-split/L1-contract-gov-history-split.md | 设计套 | 生效 |
@@ -169,6 +170,7 @@
 | harness/design/project-state-machine/L2-build-project-state-machine.md | 设计套 | 生效 |
 | harness/design/project-state-machine/p0-hooks-evidence.md | 设计套 | 生效 |
 | harness/design/project-state-machine/p3-projection-evidence.md | 设计套 | 生效 |
+| harness/design/questionnaire-readability/L0-vision-questionnaire-readability.md | 设计套 | 生效(问卷引擎可读性更新批 L0 定稿(2026-11-20 W00 全采+小波);含全部修订条文草稿(唯一措辞权威)+dogfood 形态数据 4 点) |
 | harness/design/readme-revamp/L0-vision-readme-first-impression.md | 设计套 | 生效 |
 | harness/design/repo/L0-vision-repo-design.md | 设计套 | 生效 |
 | harness/design/repo/L1-contract-repo-architecture.md | 设计套 | 生效 |
@@ -226,6 +228,8 @@
 | harness/questionnaires/archive/external-benchmark/feature-external-benchmark-L0-vision-w00-shadow.md | 归档 | 已收口(影子卷+影子答卷(一致率8/13,抓出与OD-29裁决冲突1例=影子机制有效性首证)) |
 | harness/questionnaires/archive/external-benchmark/feature-external-benchmark-L0-vision-w00.md | 归档 | 已收口(external-benchmark W00(轻量单层,预勾默认开+影子首跑;status: pending→作答毕,主清单待重呈现决策)) |
 | harness/questionnaires/archive/external-benchmark/retro-external-benchmark-dogfood-w01.md | 归档 | 生效 |
+| harness/questionnaires/archive/global-agents-language/feature-global-agents-language-L0-vision-w00-shadow.md | 归档 | 生效 |
+| harness/questionnaires/archive/global-agents-language/feature-global-agents-language-L0-vision-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L0-vision-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L0-vision-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L1-contract-w00.md | 归档 | 已收口 |
@@ -284,6 +288,8 @@
 | harness/questionnaires/archive/project-state-machine/feature-project-state-machine-L1-contract-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/project-state-machine/feature-project-state-machine-L2-build-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/project-state-machine/grill-project-state-machine-w01.md | 归档 | 已收口 |
+| harness/questionnaires/archive/questionnaire-readability/feature-questionnaire-readability-L0-vision-w00-shadow.md | 问卷 | 已收口(questionnaire-readability W00 影子卷+影子答卷(一致率 75%,3 分歧全吸收,时序第三方案胜出)) |
+| harness/questionnaires/archive/questionnaire-readability/feature-questionnaire-readability-L0-vision-w00.md | 问卷 | 已收口(questionnaire-readability W00(2026-11-20 答毕处理中);表格形态首测,补充声明格式反馈=B7 首个数据点) |
 | harness/questionnaires/archive/readme-revamp/feature-readme-revamp-L0-vision-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/readme-revamp/grill-readme-revamp-l0-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/repo-design/feature-repo-design-hld-w00.md | 归档 | 已收口 |

@@ -4,7 +4,7 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-07T01:15:14+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-11-20T20:25:13+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;decision-unburden 决策减负机制链全收口 2026-11-05(F075–F080:决策分级四级标签+低风险批量区+预勾默认开(OD-14 第三轮,ADR-0032)+置信度+前置放权询问三分支+影子第二意见+delegation.md 首实例激活(OD-23)+AGENTS.md 决策点协议主锚+CONTEXT 五词条);前链 destructive-update / host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:OD-14 两 feature 试点回评(取消率/挑出率/影子一致率/疲劳+token 成本;retro-Q·action-Q 副本同步随评)/ OD-23 首批三次运行窗口(2026-11-05 起,retro 汇总:升级问人率/事后否决率/误判收回/疲劳)/ 挂账 abc(retro:long-running 收尾固定项白名单候选·long-running-agent 默认位置改 ./harness/·入口结构分治)/ OD-34 state.db 观察 / F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
@@ -20,6 +20,13 @@
 
 ## 待办(新会话 design-Q 起点)
 
+### 🟣 global-agents-language:全局 AGENTS.md 写作语言规范(2026-11-07 design-Q L0 定稿,单层交付)
+
+> 来源:用户发起「全局 AGENTS.md 优化方向,痛点 = skill 生成文档 AI 不说人话,反馈看不懂后改大白话才好转」。= OD-32 触发②的正式立项(全局侧,闸门裁定「全局为主 + OD-32 联动注记」)。L0-W00 18/18 全采(主清单 11 + 批量区 7 整包;影子一致率 8/13≈62%,3 条框架新论点采纳并入);层闸门无补充,单层定稿。[L0 层文件](harness/design/global-agents-language/L0-vision-global-agents-language.md) 含新节全文草稿(唯一措辞权威)。**与 external-benchmark 块「问卷引擎可读性更新批·立项候选」的关系 = 互补不重复**:本批落全局底线(读者用途制分档 + skill 输出同受约束),该候选①(CONTEXT 可读性基线增补)立项时引用本批结论对齐,勿另立冲突表述。
+
+- [ ] **实施批(顺序执行)**:①备份 `~/.zcode/AGENTS.md` → `AGENTS.md.bak-2026-11-07` ②按 L0 草稿写入新节(位置 = 紧跟首行「使用中文回答用户」)③顺改两处滞后(归档路径 ×2 → `harness/questionnaires/archive/`;「VISION → HLD → LLD」→ LN 制表述) → 核验:L0 验收 6 条(1–5 可 grep/文件核对,6 = dogfood)
+- [ ] **dogfood 验证(验收 6)**:下次任一 skill 产出问卷/层文件/处理报告按新规范自检后交付 → 核验:工件过三条规则 + 用户未再喊「说人话」;若触发失效信号(用户再看不懂)→ 复审并记 OD-32
+
 ### 🟣 external-benchmark:外部基准调研改进批(2026-11-07 W00 批量区整包采纳落盘;主清单 A1–A4 按补充声明「暂不决策」待人重呈现)
 
 > 来源:design-Q 轻量管道 dogfood(delegate 白名单包整包启用首跑)。三线调研 47 条 + 6 源核实,[research-notes](harness/design/external-benchmark/research-notes.md);影子卷首跑:一致率 8/13≈62%,抓出出题方与已决事项冲突 1 例(OD-29)——影子机制(F078)有效性首证。**可读性事件**:主清单被反馈「不知道在讲什么,描述太模糊」(OD-32 触发②命中注记;批量区表格形态可读——同文件内形态差 = 可读性归因线索)。
@@ -27,11 +34,17 @@
 - [x] **主清单 A1–A4 决策毕**(2026-11-07 大白话重呈现面板四裁决:#A1 采纳(纯记录,已落 OD-29 备料注记+候选切片)/#A2 采纳(体量判据行,已落用户级全局路由表)/#A3 采纳(断言候选三评,已落本块行动行)/#A4 **案一**(回评观察,不立即加门槛——抽样式门槛留待回评数据触发,记 OD-14 试点段);首次呈现因描述可读性不足按补充声明「暂不决策」转重呈现(OD-32 触发②命中注记在档)) → 核验:✅ 四项裁决全落盘
 - [ ] **沉淀草稿区实践先行(#B2)**:下次问卷处理报告直接附 ADR/OD/CONTEXT diff 草稿(含目标文件与插入位置),试一次再定是否进规格 → 核验:下次 design-Q/retro-Q 处理报告
 - [ ] **EARS 试写(#B7)**:下次 L0 起草验收标准时按 WHEN/IF/THEN 句式试写一次,回评后再定是否进 FORMAT → 核验:下次 L0 问卷
-- [ ] **机械断言候选三评(#A3 采纳)**:①TODO 追踪行 F 编号格式 lint(F079 audit 误判实例——非追踪行避免出现 F 编号字样)②OD 状态字段枚举与日期完整性③ADR 相对链接存活——逐项评估进 harness-check/audit-check(断言失败消息带修复指引,OpenAI 先例;不引入 CI;「谁来 lint 检查脚本自身」记已知缺口注记) → 核验:断言批实现时
+- [ ] **机械断言候选三评(#A3 采纳)**:①TODO 追踪行 F 编号格式 lint(decision-unburden 治理回写批 audit 误判实例——非追踪行避免出现 F 编号字样)②OD 状态字段枚举与日期完整性③ADR 相对链接存活——逐项评估进 harness-check/audit-check(断言失败消息带修复指引,OpenAI 先例;不引入 CI;「谁来 lint 检查脚本自身」记已知缺口注记) → 核验:断言批实现时
 - [ ] **awesome 收录行动(#B10)**:方法论稳定段后提交 awesome-spec-driven-development / awesome-claude-code 收录(OD-6 市场验证路径;脱敏门先行) → 核验:方法论稳定段
 - [ ] **delegate 文卷索引(retro Q10 裁决 = c 两者都要,2026-11-07)**:①delegation.md 头部「一页速览」已随 retro 落盘 ✓ ②delegate SKILL 索引节(使用侧入口,涉三宿主分发+CHANGELOG)——独立小批 → 核验:下批
 - [ ] **long-running-agent 默认文件位置改 `./harness/`(挂账 b,retro Q9b 裁决立行)**:skill 规格层小改(decision-unburden L1 补充声明既有指示) → 核验:改批实现时
-- [ ] **问卷引擎可读性更新批·立项候选(retro Q3/Q4 范式裁决 + 补充声明三条,2026-11-07)**:范围七项——①大白话/短句/完整表述为人读文档范式(过度凝练 = 信息丢失,违项目初衷;CONTEXT 可读性基线增补)②自包含问卷原则(引用 ADR/OD/挂账时头部术语速查;一次交互只读一个文件)③PROCESSING 增补:✍️ 有内容 = 勾选 + 勾选与声明冲突按声明优先 ④出题前自核「默认与已决冲突」(retro Q6①)⑤影子 spawn 与人阅卷并行时序(用户补充提议,与 F078 时序规格冲突待裁)⑥retro/action 引擎副本同步(OD-14 议程,用户主动问句提前触及)⑦出题形态 A/B test dogfood(长段落决策卡 vs 表格,retro Q5✍️)——**待用户确认转 design-Q 立项** → 核验:用户立项确认
+### 🟣 questionnaire-readability:问卷引擎可读性更新批(2026-11-20 W00 主清单 5/5+批量区 7/7 全采+小波一裁,L0 单层定稿)
+
+> 来源:external-benchmark retro 范式级裁决(Q3/Q4 大白话范式 + 补充声明三条)+ 影子整体批评(影子三家缺位)。[L0 层文件](harness/design/questionnaire-readability/L0-vision-questionnaire-readability.md) 含全部修订条文草稿(唯一措辞权威)。影子一致率 9/12=75%,3 条分歧全吸收(影子时序第三方案胜出);补充声明格式反馈 = dogfood 首个形态数据点(长文本表格观感不佳 → 后续主清单改分段)。
+
+- [ ] **实施批(照 L0 实施清单 1–8 执行)**:CONTEXT 分档制 / design-Q 三件(文风三规则+自包含+解析两条+出题自核+影子时序并行版) / retro-Q 预勾翻转+影子接入 / action+grill 共享修订+观察项 / 四家 CHANGELOG / OD-32·OD-14 注记(已随处理落 ✓) / state / 三宿主分发 / 归档 → 核验:L0 验收标准 9 条
+- [ ] **dogfood 形态验证(#B7,持续采集)**:「并列信息优先表格」暂不写死 FORMAT;采集「看不懂/太绕」反馈按形态计数——已录 4 数据点(L0「dogfood 形态数据」节:短条目表格正反馈 ×2 / 长段落决策卡失败 / 长文本塞表格观感差);下次 design-Q 问卷主清单改**分段形态**采集 → 核验:数据够人裁决时
+- [ ] **预勾设防观察(连续 3 波零取消警告已发,记 OD-14)**:下波起若再零取消 → 建议关闭预勾一轮对照 → 核验:下波处理报告
 
 
 

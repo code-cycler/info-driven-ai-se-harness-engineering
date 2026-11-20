@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/CONTEXT.md
-zh-hash: ebbc85b5347d
+zh-hash: 611343f99af1
 ---
 [中文](../../docs/CONTEXT.md) · **English**
 
@@ -112,7 +112,7 @@ Repo-level design P2 terminology compromise audit (2026-08-05): each word was ad
 > Source: [grill-howtospeak-w02](../../harness/questionnaires/archive/howtospeak/grill-howtospeak-w02.md) (Q1-C / Q2-B / Q4-D + custom / Q6-B + supplementary statement). The three criteria are an **expository borrowing from ISO 24495-1:2023 (Plain Language), not a certification, not a verified method** (consistent with the discipline-attachment honesty-note precedent).
 
 - **Three criteria**: the reader can **find** (navigation / anchors / tiered guides), **understand** (definition-first terms / sentence constraints), and **use** (minimal adoption slice / operating norms) the information they need.
-- **Two-tier applicability** (Q1-C, exemption boundary fixed): **external files** (README / methodology_v5 / philosophy_v7 / practical_v1 / skill SKILL.md / CHANGELOG / en mirrors) get all readability rules; **internal files** (TODO / ODs / CONTEXT entries / STATUS-LOG / archived questionnaires) are exempt from enforcement and bound only by "no unregistered new metaphors land on disk".
+- **Two-tier applicability** (Q1-C fixed the exemption boundary; 2026-11-20 questionnaire-readability batch switched the tiering): **tiered by reader and purpose, not by file type** — **mandatory tier** = outputs a human must decide on or must understand: questionnaires, layer files, design docs, reports, conversational replies, and TODO/OD/CONTEXT items a human must adjudicate; all readability rules apply from the moment of delivery for human reading/answering; **non-mandatory tier** = purely-record, machine-read outputs (state files, logs, ledgers, archived questionnaires). Tier judged at "the moment of delivery"; archived items shift to the record tier. The original external-file list (README / methodology_v5 / philosophy_v7 / practical_v1 / skill SKILL.md / CHANGELOG / en mirrors) is mandatory by nature; kept as a quick-reference list. The tiering aligns with the global `~/.zcode/AGENTS.md` "AI writing language standard" section (wording authority = the global-agents-language batch's L0 file); where skill specs conflict with the style requirements, reader-purpose tiering prevails.
 - **Variation clause** (supplementary statement + Q4 custom): "one assertion per sentence / short sentences first" allows and encourages **clarifying short-sentence restatement at critical, obscure, misreading-prone points** ("in other words…" style, the written counterpart of spoken just to confirm / does that mean); **the root purpose = accurate communication; preventing misunderstanding takes priority over preventing redundancy** — local cycling in written media at critical points, complementary to the "media awareness" entry.
 - **Overlong-sentence signal** (Q4-D): audit-check reports >120-character continuous sentences for the external-file set (excluding structural sentences containing semicolons / parentheticals), as a hint, not a gate.
 - The three style principles and the definition-first hard rule are in the "Terminology governance" section; the skill output style anchor is in proj-overview (piloting).

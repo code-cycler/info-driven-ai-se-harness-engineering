@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/dogfood 案例/引擎同步时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-11-20 · 预勾维持不随动(回评毕)+ 共享修订 + 影子观察项(questionnaire-readability,OD-14 回评)
+
+- **变更**:①FORK-NOTES 待同步行处置——预勾**维持 opt-in 默认关、不随 design-Q 翻转**(confirm-list「AI 汇报理解、人核对」语义下预勾 = AI 自我盖章;OD-11 永久分叉边界内,W01+ 兜底正式题一并维持从简不动);②共享修订同步:FORMAT 规则 16 出题文风三规则 +「文件结构」自包含问卷原则(confirm-list 行动背景同受约束)+ PROCESSING 解析异常表两行;③影子卷机制**不接入,挂 OD-14 观察项**。
+- **原因**:OD-14 正式回评——action-Q 小波直问为主、影子无载体;confirm-list 语义与预勾不相容。
+- **出处**: [L0-vision](../../harness/design/questionnaire-readability/L0-vision-questionnaire-readability.md) / OD-14 回评结论段(2026-11-20)。
+
 ## 2026-11-05 · design-Q 预勾翻转暂不随动(待同步注记,decision-unburden F075)
 
 - **变更**:FORK-NOTES 登记【待同步·暂态差异】——design-Q 预勾翻转为默认开 + 新增决策分级/置信度标注,本副本预勾规则 15 暂维持 opt-in 默认关。

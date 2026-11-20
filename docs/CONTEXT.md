@@ -103,7 +103,7 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 > 来源:[grill-howtospeak-w02](../harness/questionnaires/archive/howtospeak/grill-howtospeak-w02.md)(Q1-C / Q2-B / Q4-D+自定义 / Q6-B + 补充声明)。三判据为 ISO 24495-1:2023(Plain Language)的**阐述性借用,非认证、非经验证方法**(与学科挂接诚实标注先例一致)。
 
 - **三判据**:读者能**找到**(导航 / 锚点 / 导读分层)、**理解**(术语定义前置 / 句式约束)、**使用**(最小采用切片 / 操作规范)所需信息。
-- **两档适用面**(Q1-C,豁免边界写死):**对外件**(README / methodology_v5 / philosophy_v7 / practical_v1 / skill SKILL.md / CHANGELOG / en 镜像)适用全部可读性规则;**内部件**(TODO / OD / CONTEXT 词条 / STATUS-LOG / 归档问卷)豁免强制,仅受「未登记术语化的新隐喻不落盘」一条约束。
+- **两档适用面**(Q1-C 定豁免边界;2026-11-20 questionnaire-readability 批改分档制):**按读者与用途分档,不按文件类型**——**强制档** = 人要据此做决策、或必须读懂的产出:问卷、层文件、设计文档、汇报、对话报告,以及 TODO/OD/CONTEXT 中「人要据此裁决」的条目,交付给人阅读/作答的那一刻起适用全部可读性规则;**不强制档** = 纯记录、给机器读的产出(状态文件、日志、台账、已归档问卷)。档位按「交付那一刻」判定,归档后转记录档。原对外件清单(README / methodology_v5 / philosophy_v7 / practical_v1 / skill SKILL.md / CHANGELOG / en 镜像)天然属强制档,清单保留作速查。分档口径对齐全局 `~/.zcode/AGENTS.md`「AI 写作语言规范」节(措辞权威 = global-agents-language 批 L0 文件);skill 规格与文风要求冲突时,以读者用途制为准。
 - **变通条款**(补充声明 + Q4 自定义):「一句一义 / 短句优先」在**关键、晦涩、易误解处**允许并鼓励**补充确认式短句重述**(「也就是说……」「换句话说……」式,对应英语口语 just to confirm / does that mean);**根本目的 = 准确传达,防误解优先于防冗余**——书面介质在关键处的局部 cycling,与「介质自觉」词条互补。
 - **超长句信号**(Q4-D):audit-check 对对外件集报告 >120 字连续句(排除含分号 / 括注的结构句),提示非门禁。
 - 文风三原则与定义前置硬规则见「术语治理」节;skill 输出文风锚见 proj-overview(试点中)。

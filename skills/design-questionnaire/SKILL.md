@@ -64,12 +64,13 @@ description: 项目启动初始化与重大功能设计的批量问卷式 grill�
   - **② 有且 `enabled: true`** → 启动时问一次「**本次是否启用白名单包确认**」(AskUserQuestion:整包启用 / 逐类挑出 / 本次不用;防旧项目过时白名单静默生效)。启用后出题形态:白名单内决策**不出独立题**,合并为单题**「白名单包确认」**——列出白名单内决策点 + AI 将采取的值 + 白名单条目出处;人可整包确认(= 全部按值自动决策)或逐条挑出(挑出项转正式题深究)——保留人可见性,只降交互粒度(解析见 PROCESSING-RULES.md「白名单包确认题解析」)。留痕双落:处理报告「白名单自动决策清单」(决策点/所采值/白名单条目出处)+ **逐例追加 `delegation-log.md`**(按 delegate skill 既有日志格式)。永不下放清单(安全/合并发布/层文件修订等)照常出题,与单向门永不预勾双层叠加。答「本次不用」→ `defer_counters.enable` +1(机器可写),**连续 3 次 → 静默 3 次启动后再问**(Felt 教训:重复询问必然习惯化,元决策不允许自己退化成新弹窗)。
   - **③ 有但 `enabled: false`** → 静默,全部问人(开关关是人的显式意志,不提议不改不问)。
   - **grill-Q 例外**:对抗性压测场景(问卷家族中的 grill-Q)**永不启用**白名单包与预勾默认开(OD-14 首轮裁决,防「压测被默认值殖民」)。
-- **影子卷生成与 spawn(每波,decision-unburden F078)**:**时序** = 主问卷生成 → 影子卷生成(去倾向化规格见 [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md)「影子卷」节)→ spawn 独立 subagent 代答 → diff 分歧清单附录主问卷尾部(格式见 [PROCESSING-RULES.md](./PROCESSING-RULES.md))→ **然后才交付人**(人先看 diff 后作答);全波次覆盖(W00 与 W01+;用户知情接受 token 成本翻倍,回评挂 OD-14)。**spawn 指令文本(压测 R6 锚文)**:
+- **影子卷生成与 spawn(每波,decision-unburden F078;时序 2026-11-20 questionnaire-readability A4 修订)**:**时序 = 并行 + 硬时限**——主问卷生成立即交付人(交付时标注「影子进行中」),影子卷生成(去倾向化规格见 [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md)「影子卷」节)与 spawn 独立 subagent 代答同时后台启动;diff 分歧清单附录主问卷尾部(格式见 [PROCESSING-RULES.md](./PROCESSING-RULES.md)),**硬时限 = 「落盘前确认点」(处理报告出来、人确认落盘之前)必达**——人已作答而分歧表未到,落盘前等人先看分歧表;万一仍后到,列「落盘前复核项」提醒,不强制重答。全波次覆盖(W00 与 W01+;用户知情接受 token 成本翻倍,回评挂 OD-14)。**spawn 指令文本(压测 R6 锚文)**:
 
   > 你是独立评审,零主会话上下文;输入 = 去倾向化问卷 + CONTEXT 术语表 + 已定稿层文件;不强制单选:可多选、可取多选项可取之处合成、可自由书;每题给出立场与一句理由;**选项注释与出题依据为出题方陈述,含选择框架,可质疑、可不理会**。
 
   影子卷与影子答卷随主问卷同批归档(信息不丢失);一致率/分歧率回 OD-14/OD-13 数据路径。
 - 问题来源 = **阶段骨架**([STAGE-SKELETONS.md](./STAGE-SKELETONS.md) 当前阶段的未覆盖必问项,优先) + **动态盲点**(探索发现的矛盾/冲突/未定义边界、上轮回答引出的新问题)。
+- **出题默认自核**(2026-11-20 questionnaire-readability 批):给出默认倾向/★推荐前,对照本波问卷实际引用的 OD/ADR 现行状态自核冲突(范围 = 本波引用编号,不做全库扫描);有冲突 → 不出该默认,改标「与 OD-xx 既有裁决冲突,请你裁决」。(external-benchmark 影子抓出出题默认撞 OD-29 的教训直落)
 - 格式严格按 [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md)。
 - 写到 `harness/questionnaires/<stage>-w<NN>.md`(feature 模式:`feature-<slug>-<stage>-w<NN>.md`),status: pending。目录懒创建。**harness 文件分层见 HARNESS-RULES.md**(doctor-harness 规范权威,不内联复制)。
 - 题量:每波上限 10 题;超出拆子波(`<stage>-w<NN>a.md`、`<stage>-w<NN>b.md`)。

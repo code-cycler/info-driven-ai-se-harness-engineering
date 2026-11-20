@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md
-zh-hash: cd258cf80e15
+zh-hash: 308e04c7b203
 ---
 
 [中文](../../../skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md) · **English**
@@ -54,6 +54,8 @@ Every question/point is **tiered first, then formatted**; tier labels put **text
 - **Confidence labeling**: inline `〔confidence: high/medium/low〕` after a default lean / ★recommendation — **high** = directly supported by an existing ruling/precedent; **medium** = well-reasoned with no counterexample; **low** = speculative elements / unverified assumptions. **High-impact points (high-risk·one-way-door / medium-risk·broad-impact) must be labeled**; the low-risk batch zone may omit. Tiering and confidence are mutually independent: tiering = the consequence dimension, confidence = the judgment-grip dimension.
 
 ## File structure
+
+**Self-contained questionnaire principle** (2026-11-20 questionnaire-readability batch): when a questionnaire cites any in-repo identifier — OD / ADR / pending item / dimension — its header must carry a "glossary quick-reference" section: one plain-language sentence per identifier, saying what it is and how it relates to this question; the table collects only the identifiers actually cited in this questionnaire, preventing bloat into a glossary copy. Question-setter's obligation: whatever background is needed to answer goes into the quick-reference table or the question stem itself — never require the reader to open other files — **one interaction, one file**.
 
 Each stage = **W00 (preview, an independent questionnaire) + W01+ (formal-question waves)**, two file kinds, **delivered separately and strictly sequenced**: formal-question waves from W01 on are generated **only after W00 is delivered → answered → processed** (the old "post-W00 append-zone placeholder" mechanism is abolished — deep-probe questions are directly numbered as Q items).
 
@@ -156,7 +158,7 @@ status: pending
 
 Every wave has **two readers**: the human reads the main questionnaire (current format unchanged); a subagent reads the de-biased shadow version — the shadow's role = **independent second opinion** (not a human simulation); iron rule 1 is untouched, the final choice always stays with the human (the human adjudicates disagreements).
 
-- **Generation**: after the main questionnaire is generated and **before** delivery to the human; covers all waves (both W00 and W01+); filename `<main-name>-shadow.md`.
+- **Generation**: **parallel + hard deadline** with main-questionnaire delivery (2026-11-20 questionnaire-readability A4 sequencing revision: the main questionnaire is delivered to the human immediately, marked "shadow in progress"; shadow generation and the spawn start in the background; the diff's hard deadline = it must arrive before the pre-landing confirmation point — see PROCESSING's "diff determination" section); covers all waves (both W00 and W01+); filename `<main-name>-shadow.md`.
 - **De-biasing two-layer definition (stress-test R6)**:
   - **Structural leaning must be removed**: ★ recommendation / recommendation reasoning / recommendation-last ordering (rule 14) — options ordered by **semantic natural order**;
   - **Informational material is kept**: option pros/cons notes / question-basis facts — absolute neutrality is unachievable; the operable form = removing structural anchoring + explicitly informing the shadow of the material's nature (instruction text in SKILL).
@@ -184,3 +186,4 @@ Every wave has **two readers**: the human reads the main questionnaire (current 
 14. **Option-level ordering (default behavior)**: each question's option order = **non-recommended options first → 🤔 escape hatch second-to-last → ★recommended option last** (exploiting linear reading: the recommendation is the "answer" the user reaches only at the end). ★recommendation still marked exactly one, with reasoning; ordering independent of the pre-tick switch.
 15. **Question-level ordering (OD-14 pilot)**: "missing information / cannot field-test" questions go to the **very front** of the questionnaire — exposing information gaps earliest, handled while the user is freshest. "Cannot field-test" criteria (user-defined): ① the agent's capability (tools / scripts / bash commands) yields no results when field-tested; ② field-testing yields no valid conclusion. Whether the criteria hold is judged **at generation time** and labeled (not runtime classification); while the question goes first, its basis must note "not field-tested / no conclusion" and the field-test attempts already made.
 16. **One-way-door question exemption**: questions involving **release / deletion / spending / desensitization** and other irreversible consequences (full enumeration in the one-way-door list of the "decision tiering" section) are **never pre-ticked** (pre-tick switch on or off alike), forcing per-item explicit human answers; at processing, non-default states are re-checked item-by-item (safeguards in PROCESSING-RULES.md "pre-tick safeguard").
+17. **Three question-writing style rules** (2026-11-20 questionnaire-readability batch, aligned with the global-agents-language batch's new section): ① human-facing sentences carry a soft cap of 60 characters, one assertion per sentence; ② project terms / abbreviations must get a plain-language parenthetical on first appearance, or enter the header glossary quick-reference; ③ internal identifiers (OD-xx / F0xx class) at most 2 per sentence, limited to question stems and option prose, exempt in structural annotation lines. The numbers are calibration starting points — roll back on collateral damage. **Companion execution clause: after setting questions, the AI self-checks against the three rules once and fixes anything failing before delivery** (joining rule 4's grep self-check as the post-questioning self-check tradition).

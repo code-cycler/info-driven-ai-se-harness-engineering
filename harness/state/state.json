@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-11-07T01:15:14+08:00",
+    "generated_at": "2026-11-20T20:25:13+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
@@ -519,6 +519,10 @@
       "role": "设计套",
       "lifecycle": "生效"
     },
+    "harness/design/global-agents-language/L0-vision-global-agents-language.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
     "harness/design/governance-history-split/CHANGELOG.md": {
       "role": "设计套",
       "lifecycle": "生效"
@@ -643,6 +647,11 @@
     "harness/design/project-state-machine/p3-projection-evidence.md": {
       "role": "设计套",
       "lifecycle": "生效"
+    },
+    "harness/design/questionnaire-readability/L0-vision-questionnaire-readability.md": {
+      "role": "设计套",
+      "lifecycle": "生效",
+      "freshness_note": "问卷引擎可读性更新批 L0 定稿(2026-11-20 W00 全采+小波);含全部修订条文草稿(唯一措辞权威)+dogfood 形态数据 4 点"
     },
     "harness/design/readme-revamp/L0-vision-readme-first-impression.md": {
       "role": "设计套",
@@ -871,6 +880,14 @@
       "freshness_note": "external-benchmark W00(轻量单层,预勾默认开+影子首跑;status: pending→作答毕,主清单待重呈现决策)"
     },
     "harness/questionnaires/archive/external-benchmark/retro-external-benchmark-dogfood-w01.md": {
+      "role": "归档",
+      "lifecycle": "生效"
+    },
+    "harness/questionnaires/archive/global-agents-language/feature-global-agents-language-L0-vision-w00-shadow.md": {
+      "role": "归档",
+      "lifecycle": "生效"
+    },
+    "harness/questionnaires/archive/global-agents-language/feature-global-agents-language-L0-vision-w00.md": {
       "role": "归档",
       "lifecycle": "生效"
     },
@@ -1105,6 +1122,16 @@
     "harness/questionnaires/archive/project-state-machine/grill-project-state-machine-w01.md": {
       "role": "归档",
       "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/questionnaire-readability/feature-questionnaire-readability-L0-vision-w00-shadow.md": {
+      "role": "问卷",
+      "lifecycle": "已收口",
+      "freshness_note": "questionnaire-readability W00 影子卷+影子答卷(一致率 75%,3 分歧全吸收,时序第三方案胜出)"
+    },
+    "harness/questionnaires/archive/questionnaire-readability/feature-questionnaire-readability-L0-vision-w00.md": {
+      "role": "问卷",
+      "lifecycle": "已收口",
+      "freshness_note": "questionnaire-readability W00(2026-11-20 答毕处理中);表格形态首测,补充声明格式反馈=B7 首个数据点"
     },
     "harness/questionnaires/archive/readme-revamp/feature-readme-revamp-L0-vision-w00.md": {
       "role": "归档",

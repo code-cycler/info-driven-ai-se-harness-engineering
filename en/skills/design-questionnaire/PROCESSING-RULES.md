@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: skills/design-questionnaire/PROCESSING-RULES.md
-zh-hash: 906bc3a8c7de
+zh-hash: d77bf149a6e3
 ---
 
 [中文](../../../skills/design-questionnaire/PROCESSING-RULES.md) · **English**
@@ -32,6 +32,8 @@ After the user announces "done answering":
 | Conditional sub-question answered though condition unmet | Ignore that answer; recorded in the processing report |
 | Custom text ambiguous or opening a new branch | Follow up in the next wave (source noted) |
 | "Don't know / not sure / you decide / defer / up to you" in verbal quick-answers | Counts as ticking the 🤔 escape hatch; run the de-risking protocol |
+| ✍️ custom line with textual content | The text prevails (having content = tick semantics; tick state is auxiliary); no text = unanswered, handled as unanswered (2026-11-20 questionnaire-readability batch) |
+| Tick state conflicting with the supplementary statement / custom text | The statement / text prevails; a "can't understand" statement → re-present in plain language (adjusting the question form if needed, e.g. tables to paragraphs) before landing — never land directly (2026-11-20 questionnaire-readability batch) |
 
 **Whitelist-package confirmation parsing (when the delegate interface triggers)**: whole-package confirmation → in-whitelist decisions land at the listed values (landing target = the corresponding layer document / the regular map; additionally list a "whitelist auto-decision list" in the processing report + append per-case to `delegation-log.md`); per-item pick-outs → picked items become formal questions for probing, the rest land at the values; whole-package rejection → all become formal questions, no auto-decisions this wave. Pick-out / rejection facts go into delegation-log (leaving a "human retraction" trace).
 
@@ -39,7 +41,7 @@ After the user announces "done answering":
 
 **Low-risk batch-zone parsing (per-layer W00)**: package check "adopt all as a package" + no pick-out lines → the whole batch zone lands at the defaults, with the processing report noting per item "**source = batch zone**"; package check + pick-out lines → picked items (e.g. `pick out: #B2`) move to W01 for probing, the rest land at the defaults, and pick-out facts count into the batch-zone pick-out rate (see "pre-tick safeguard"); **package check left blank = the whole zone unadopted → the entire batch zone moves to W01** (consistent with the main list's blank semantics); a pick-out line referencing a nonexistent number = anomaly, recorded in the processing report, that item treated as unanswered. Batch-zone point admission = low-risk·two-way-door + pure-execution (criteria in FORMAT's "decision tiering" section); a high-risk·one-way-door point misplaced into the zone is reverted under one-way-door protection (moved to the main list, forced explicit tick) and counts as 1 misjudgment per the mis-tiering criterion.
 
-**Shadow questionnaire and diff determination (decision-unburden F078, all waves W00 and W01+)**: after each main questionnaire is generated and before delivery to the human, generate the shadow version and spawn an independent subagent to answer it (instructions and de-biasing spec in FORMAT's "Shadow questionnaire" section and SKILL §2); **diff determination = substantive-stance comparison** — the shadow's stance **differs** from the main agent's default/recommendation, or the shadow raises a **new argument not listed** in the main questionnaire = disagreement (wording differences are not disagreements); the disagreement list is appended to the main questionnaire's tail in a "shadow disagreements" section; the human reads it **before** processing each wave, and after adjudicating proceeds with normal answer parsing (the shadow's stance never overwrites the human's answers — it stays only as a second-opinion trace). "Shadow disagreements" section format:
+**Shadow questionnaire and diff determination (decision-unburden F078, all waves W00 and W01+; sequencing revised 2026-11-20 by questionnaire-readability A4 to parallel + hard deadline)**: the main questionnaire is delivered to the human immediately upon generation (marked "shadow in progress"); shadow-version generation and the spawn of an independent subagent to answer start in the background at the same time (instructions and de-biasing spec in FORMAT's "Shadow questionnaire" section and SKILL §2); **diff determination = substantive-stance comparison** — the shadow's stance **differs** from the main agent's default/recommendation, or the shadow raises a **new argument not listed** in the main questionnaire = disagreement (wording differences are not disagreements); the disagreement list is appended to the main questionnaire's tail in a "shadow disagreements" section, with a **hard deadline = it must arrive before the pre-landing confirmation point (after the processing report is out, before the human confirms landing)** — if the human has answered but the diff hasn't arrived, wait for the human to read it before landing; if still late, list it as a "pre-landing review item" without forcing re-answers (the shadow's stance never overwrites the human's answers — it stays only as a second-opinion trace). "Shadow disagreements" section format:
 
 ```markdown
 ## Shadow disagreements (second-opinion diff, human reads first, answers after)

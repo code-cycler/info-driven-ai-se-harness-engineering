@@ -41,6 +41,8 @@
 | **—— 2026-11-04 至 2026-11-07 批 ——** | | |
 | `decision-unburden/` | decision-unburden feature design-Q 两层(L0 W00/W01 + L1 W00 18/18 全采)+ grill W01 压测(R1–R10)(2026-11-07 顺补登记,此前漏登) | 4 |
 | `external-benchmark/` | external-benchmark 调研改进批(轻量单层 delegate dogfood 首跑):L0 W00 + 影子卷(-shadow)+ retro W01(体检节首跑) | 3 |
+| `global-agents-language/` | 全局 AGENTS.md 写作语言规范 feature(OD-32 触发②正式立项·全局侧,单层交付):L0 W00 18/18 全采 + 影子卷(一致率 8/13≈62%,3 条框架新论点采纳) | 2 |
+| `questionnaire-readability/` | questionnaire-readability 问卷引擎可读性更新批(范式裁决落地·影子时序改并行硬时限·OD-14 正式回评·四方同步):L0 W00 5/5+7/7 全采 + 影子卷(一致率 75%,3 分歧全吸收,第三方案胜出) | 2 |
 
 ## 检索说明
 
