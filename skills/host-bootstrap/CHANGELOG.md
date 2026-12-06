@@ -1,5 +1,11 @@
 # host-bootstrap · CHANGELOG(项目侧历史层)
 
+## 2026-12-06 · 新增 Antigravity 宿主矩阵条目并纳入 4 锚同步校验
+
+- **变更**:① `HOST-MATRIX.json` 新增 `antigravity` 条目(`user = ~/.agents/skills/`、`project = .agents/skills/`、`entry_doc = GEMINI.md / AGENTS.md`、`status = verified`);② 本机 `~/.agents/skills/` 落装全家族 11 个 skill(软链指向 `~/.claude/skills/`,替换并备份原 2 个 2026-08-20 旧版目录),`~/.zcode/skills/host-bootstrap` 同步统一为软链;③ `HOST-MATRIX.json` 同步分发至 `~/.claude/skills/host-bootstrap/` 与 `~/.codex/skills/host-bootstrap/`(Antigravity 与 ZCode 通过软链共享),`skills-sync-check.py` 扩展至 4 锚校验。
+- **原因**:用户确认在 Antigravity 全局安装本仓 skill 并与 ZCode 保持双端共链同步;按未知宿主协议实测探测后入矩阵。
+- **背景**:`~/.gemini/GEMINI.md` 与 `~/.zcode/AGENTS.md` 均已软链至 `~/.claude/CLAUDE.md`,项目根共用 `AGENTS.md`。
+
 ## 2026-11-02 · 双宿主 dogfood + 矩阵 Codex 条目实测修正(F068/P3)
 
 - **变更**:① Codex 矩阵条目修正——user 路径 `~/.agents/skills/`(2026-04 文档报道,unverified)→ `~/.codex/skills/`(本机实测,家族 8 skill 在位),status 升 verified(「探测+问人」协议,人确认);② 双宿主 dogfood:ZCode 棕地体检(判据 2/3 命中,差距 G1/G4 补齐,G2 grill 退役残留记录归人)+ Codex 棕地补齐(8→11,分发洁净形态)+ 三入口 hb 围栏注入(两全局 = 单向门 confirm,项目级随面板);③ 产物三件首产(目标项目 `harness/bootstrap/`);④ OD-2 触发②首次命中补注入档。

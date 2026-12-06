@@ -42,6 +42,20 @@
       "status": "verified",
       "evidence": "本机实测(2026-11-02 F068 dogfood):~/.codex/skills/ 为真实装载路径(家族 8 skill 在位,补齐后 11);原记 ~/.agents/skills/(2026-04 文档报道)与本机现实不符,人确认修正;entry_doc = ~/.codex/AGENTS.md 在位(已注入 hb 围栏);project = null(未验证项目级机制)",
       "last_probed": "2026-11-02"
+    },
+    {
+      "host": "antigravity",
+      "entry_doc": {
+        "name": "GEMINI.md / AGENTS.md",
+        "level": "layered"
+      },
+      "skills_paths": {
+        "user": "~/.agents/skills/",
+        "project": ".agents/skills/"
+      },
+      "status": "verified",
+      "evidence": "本机实测(2026-12-06):user 路径 ~/.agents/skills/ 为 Antigravity 实际全局加载路径(11 skill 软链至 ~/.claude/skills/,与 ZCode 共链同步);entry_doc 全局 ~/.gemini/GEMINI.md 软链至 ~/.claude/CLAUDE.md,项目根读取 AGENTS.md;project 级 .agents/skills/ 见内置 agy-customizations 规格(未在本仓实例化)",
+      "last_probed": "2026-12-06"
     }
   ]
 }
