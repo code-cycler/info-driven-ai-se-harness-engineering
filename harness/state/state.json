@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-11-20T20:25:13+08:00",
+    "generated_at": "2026-12-06T16:28:24+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
@@ -351,6 +351,10 @@
       "lifecycle": "生效"
     },
     "harness/adr/0032-decision-tiering-default-delegation.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/adr/0033-cross-host-meta-methodology-architecture.md": {
       "role": "治理",
       "lifecycle": "生效"
     },

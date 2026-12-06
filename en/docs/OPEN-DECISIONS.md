@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: docs/OPEN-DECISIONS.md
-zh-hash: 3cf67e50f26b
+zh-hash: 1f531c564e00
 ---
 [中文](../../docs/OPEN-DECISIONS.md) · **English**
 
@@ -43,6 +43,7 @@ zh-hash: 3cf67e50f26b
 - **Reversibility**: two-way door (README wording).
 - **Revisit trigger**: ① a user reports success / failure adapting to another tool; ② someone attempts a port; ③ a "can't install" issue appears.
 - **2026-11-02 note (host-bootstrap F068 dual-host dogfood, first hit of trigger ② "someone attempts a port")**: the porting claim gains its first on-machine evidence — dual-host brownfield installs succeeded (ZCode full 11-skill sync + global/project entry-doc hb-fence injection; Codex real-path field correction to `~/.codex/skills/` + backfill 8→11 + entry injection). **Boundary recorded as-is**: the greenfield full chain from zero did not happen (neither host started from zero), and external hosts (Cursor / Cline, etc.) have zero feedback — status stays open; closing condition = a real greenfield landing or external adaptation feedback. Evidence: [harness/bootstrap/ probe report](../../harness/bootstrap/探测报告.md).
+- **2026-12-06 note (Antigravity verified in matrix + full-repo coupling re-audit + ADR-0033 architectural adjudication)**: `antigravity` was verified and added to [HOST-MATRIX.json](../../skills/host-bootstrap/HOST-MATRIX.json) (`~/.agents/skills/` + `GEMINI.md / AGENTS.md`), yet a code-level re-audit confirmed earlier dogfood only proved "static installation succeeds", while runtime still hardcodes Claude Code — distributable files contain 31 `AskUserQuestion` references (9 skills, including 1 in proj-overview), 24 `CLAUDE.md`, 11 `claude-progress`, 10 out-of-package `scripts/*.py` calls, hardcoded `CLAUDE.md` projection carriers, and 5,577 chars of combined frontmatter descriptions. A 9-question `/grill-with-docs` deep dive locked the architectural direction in [ADR-0033](../../harness/adr/0033-cross-host-meta-methodology-architecture.md): abstract intent + thin global `hb`-fence adapter + self-contained skill packages + dual-layer deterministic gates (`git hooks` baseline) + four phased batches in [TODO.md](../../TODO.md). Status remains open; **updated closing condition**: after core decoupling lands, run a full closed loop on a real business-code repo across ≥2 distinct hosts (e.g., Claude Code + Antigravity / Codex).
 
 ---
 

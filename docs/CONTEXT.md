@@ -250,7 +250,15 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 
 ## Claude Code(在本仓库的定位)
 
-定语,指方法论的首个实践载体;非仓库品牌、非「专属」。方法论理念(双支柱 / 5 环节 / Grill)工具无关、可迁移;skill 直接运行依赖 Claude Code 的 AskUserQuestion / subagent / SKILL.md([OD-2](OPEN-DECISIONS.md))。
+定语,指方法论的首个实践载体;非仓库品牌、非「专属」。方法论理念(双支柱 / 5 环节 / Grill)工具无关、可迁移;执行体演进路线已确立为**跨宿主抽象意图 + 薄适配层**([ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md)),存量 skill 逐步剥离对单一宿主工具名的硬编码依赖([OD-2](OPEN-DECISIONS.md))。
+
+## 跨工具元方法术语(2026-12-06,grill-with-docs 深钻结晶,ADR-0033)
+
+- **抽象意图与宿主薄适配层**:skill 规则正文只表达宿主无关的能力意图与无该能力时的降级路径,不硬写具体工具名;各宿主的工具原语映射以数据承载于种子矩阵,落装时注入对应宿主的全局入口 `hb` 围栏,保持所有宿主侧 `SKILL.md` 逐字节一致与零编译。
+- **静态原语映射 ↔ 动态实效探测(成对消歧)**:宿主信息的动静二分(局部修订 [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md))——工具固有的**静态原语映射**(交互提问工具 / 子代理与并行原语 / 入口文档名 / skills 路径)归 `host-bootstrap` 的种子矩阵;依赖本机当前版本实测的**动态实效探测**(如本机 hooks runner 是否真生效)仍归 `project-state` 的宿主档案。
+- **项目治理档位**:下游项目在入口文档(如 `AGENTS.md` 的项目级 `hb` 围栏)用一行声明的治理轻重级别——**轻量 / 标准 / 严格**三档(未声明时按文件存在性兜底),供全家族 skill 自动伸缩裁剪,避免全局安装全量 skill 时对小项目强塞重治理。
+- **双层确定性门禁**:面向多工具的确定性护栏分工——**底线层**依托全工具共享的 `git hooks` + 独立 CLI(提交/推送前强跑脱敏、断言与测试);**可选增强层**由各宿主原生 Agent Hooks 承担(会话中途拦截违规写入或收口提醒)。
+- **棕地源码反提**:面向存量老项目的接入前置动作——先扫描源码抽取现状架构、构建/测试命令、已有惯例与最小术语表,经人确认后再进入正常迭代。
 
 ## 脱敏
 
@@ -362,9 +370,9 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 项目状态机 | project state machine(译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)——统一状态模型层:文件级实体状态 + 演进状态树 + CRUD 集成;现有状态文件(TODO / CHANGELOG / STATUS-LOG / PROJECT-OVERVIEW / feature_list)为其载体 / 投影,不新增记录文件;机械状态从 git 派生,状态机只记语义状态(2026-10-22 design-Q L0 立项,W00#1;schema 细节 L1 落定后回填)。**消歧(2026-10-22 grill-project-state-machine W01 Q10)**:与 [ADR-0016](../harness/adr/0016-method-claim-assurance-contract.md)「方法级最小状态协议」(方法**主张**的状态:疑似失效 → 暂停采用 → …)不同词族——本词指文件 / 演进状态;漂移修复路径借用其状态语义 |
 | 棕地 | brownfield(SE 标准词) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——与绿地(greenfield)对举:一切存量项目,下分「已治理 / 未治理」两个采用度子级(2026-10-22 W01-Q4 裁决「两态 + 采用度子级」,不发明第三态词)。2026-11-02 host-bootstrap 复用为体检模式入口(判据三源任一命中即棕地:宿主 skills 目录命中 / 入口文档 hb 围栏 / host 档案),译名销「待人确认」(经 en 首译实际使用,grill W01-Q5) |
 | 绿地模式 | greenfield mode | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md)——目标环境无本家族任何痕迹(判据三源皆无)时的全链落装模式(七步);与棕地对举(2026-11-02 F067 入表) |
-| 宿主 | host | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md) / [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md)——运行本方法论 skill 家族的 AI 编码工具环境(入口文档 / skills 路径 / 能力位因宿主而异);能力位唯一权威 = 状态机 host 档案(project-state 探测),种子矩阵只存落装静态信息(2026-11-02 F067 入表) |
+| 宿主 | host | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md) / [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md) / [ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md)——运行本方法论 skill 家族的 AI 编码工具环境(入口文档 / skills 路径 / 工具原语因宿主而异);2026-12-06 ADR-0033 动静二分:静态工具原语映射归种子矩阵,本机动态实效探测仍归状态机 host 档案(2026-11-02 F067 入表,2026-12-06 修订) |
 | 落装 | host bootstrap | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md)——把 skill 家族装入目标宿主环境的动作总称(skills 分发 + 入口文档 hb 围栏注入 + 使用引导,三合一);与裸「拷贝安装」的区别:含入口文档注入与体检语义(ADR-0030)(2026-11-02 F067 入表) |
-| 种子矩阵 | seed matrix(HOST-MATRIX.json) | [host-bootstrap L1 §2.1](../harness/design/host-bootstrap/L1-contract-host-bootstrap.md)——HOST-MATRIX.json:宿主差异的数据载体(入口文档 / skills 路径 / 验证状态),数据非逻辑;未知宿主经探测 + 问人当场入矩阵(unverified 起步)(ADR-0030 决策 3)(2026-11-02 F067 入表) |
+| 种子矩阵 | seed matrix(HOST-MATRIX.json) | [host-bootstrap L1 §2.1](../harness/design/host-bootstrap/L1-contract-host-bootstrap.md) / [ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md)——HOST-MATRIX.json:宿主静态差异的数据载体(入口文档 / skills 路径 / 静态工具原语映射 / 验证状态),数据非逻辑;未知宿主经探测 + 问人当场入矩阵(unverified 起步)(ADR-0030 决策 3;2026-12-06 ADR-0033 扩展纳入静态原语映射) |
 | 采用度 | adoption level(借 SE adoption 语义,译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——项目对本方法论的接入深浅(已治理 / 未治理),与绿地 / 棕地形态维度正交;同一项目从未治理变已治理 = 采用度跃迁,不换形态词(2026-10-22 W01-Q4) |
 | 三档遗忘 | three-tier forgetting(处置维度) | [ADR-0031](../harness/adr/0031-iron3-information-loss-layering.md)——信息载体的**处置**分级:软遗忘(标记过期 / 降权 / 折叠,可逆)/ 硬遗忘(移出活文档区,waste/ + 台账留痕,人显式裁决)/ 彻底遗忘(连 git 历史也清,仅脱敏 / 安全场景)。与「判定三级」(诊断维度)首句互指:先判定是什么问题,再选处置档(2026-11-02 destructive-update 入表) |
 | 判定三级 | three-level triage(诊断维度) | destructive-update [L1 契约五](../harness/design/destructive-update/L1-contract-destructive-update.md)——重复功能的**诊断**分级:a 双写单源化(措辞一致非功能重叠)/ b 功能重叠(同类对象 + 修改须同步 + 可独立承担全部场景,三条件全中方判破坏式)/ c 生态位路由消歧。与「三档遗忘」(处置维度)首句互指:判定给结论,三档给手段(2026-11-02 入表;grill W01-Q9 裁决成对消歧) |

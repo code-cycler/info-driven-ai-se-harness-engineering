@@ -12,7 +12,7 @@ created: 2026-11-05
 
 这个文件管一件事:**哪些决策 AI 可以自己拿主意,哪些必须问你**。
 
-- **目前放行三类**:①写 commit 时的措辞怎么组织(D1);②把处理完的问卷移进归档目录(D2);③把已经定下的事写成 TODO 条目(D3)。AI 每自己做一次,都会在 [delegation-log.md](./delegation-log.md) 里记一笔,你随时可查。
+- **目前放行三类**:①单批收口时的常规本地 git commit 与 commit message 措辞(D1,含暂存本批改动与写日志;陌生/跨批文件仍必问,push 永不下放);②把处理完的问卷移进归档目录(D2);③把已经定下的事写成 TODO 条目(D3)。AI 每自己做一次,都会在 [delegation-log.md](./delegation-log.md) 里记一笔,你随时可查。
 - **除这三类外,其他决策都先问你**。尤其永远不放行:发布 / 删除 / 花钱 / 脱敏 / 改方法论正典 / 增减 skill,以及所有「该不该做」的判断本身(见下方禁区清单)。
 - **想收回**:直接说,或把 frontmatter `enabled` 改为 `false`(全部收回)。白名单增减类目只能由你发起。
 
@@ -30,7 +30,7 @@ created: 2026-11-05
 
 | # | 决策类 | 范围/约束 | 收回触发条件 | 状态 |
 |---|--------|-----------|--------------|------|
-| D1 | commit message 措辞 | Conventional Commits 格式(项目既有提交约定优先);**提交粒度/是否提交/提交什么仍问人**;push 前脱敏门(`scripts/desensitize.py .` 0 命中)不因白名单而跳过;**AI 写 commit 前自查脱敏映射词表(`scripts/desensitize_map.local.json`,本地 gitignored),命中即不上白名单路径、转人审(R8②;commit message 是脱敏扫描盲区,OD-1)** | **人改写 1 次即 suspended**(单次即信号) | active |
+| D1 | 常规本地 commit 与 message 措辞 | 单批收口且前置检查全绿时,可自主暂存**仅限本批改动的文件**、按 Conventional Commits 拟定措辞并执行本地 `git commit`(同时逐例写 delegation-log);**工作区存在陌生/跨批未提交文件时的归属与拆分粒度仍必问人**;**`git push` / rebase / reset / amend 历史提交仍在永不下放禁区**;脱敏门(`scripts/desensitize.py .` 0 命中)不跳过;**AI 写 commit 前自查脱敏映射词表(`scripts/desensitize_map.local.json`,本地 gitignored),命中即不上白名单路径、转人审(R8②;commit message 是脱敏扫描盲区,OD-1)** | **人改写措辞或撤销提交 1 次即 suspended**(单次即信号) | active |
 | D2 | 问卷归档操作 | 已处理问卷移入 `harness/questionnaires/archive/`(含既有子目录惯例,archive/README 表同步义务);只移不删;**归档时机判断(何时算处理毕)仍问人** | **归档错位 1 次(移错目录/链接断)即 suspended**(错位代价即时可见) | active |
 | D3 | TODO 条目化 | 把已决事项条目化进 TODO.md(问题 → 行动 → 核验时机格式,写入对应 feature 块);**条目的增删/优先级/跨块移动决策仍问人** | **人撤销或改写 AI 条目累计 2 次即 suspended**(条目化质量主观,单次不改判,两次成势) | active |
 
@@ -69,4 +69,5 @@ created: 2026-11-05
 |------|------|------|------|
 | 2026-11-05 | 初始枚举定稿并激活(D1–D3 三类,strict;禁区清单确认;enabled → true) | 人 | decision-unburden F076 破冰批,OD-23 首实例;人审四裁决 = D1/D2/D3 逐类确认 + 禁区确认 + 定稿即激活 |
 | 2026-11-07 | 头部增「一页速览」(呈现层,不动白名单/禁区);待放权清单记账一行(long-running 收尾固定项) | 人(retro Q10/Q9a 裁决,AI 执行) | retro external-benchmark:用户反馈文卷杂乱无索引;速览 = 大白话范式(retro Q3/Q4 裁决)首次应用 |
+| 2026-12-06 | 扩大 D1 范围:从「仅 commit message 措辞」扩为「单批收口常规本地 commit(含暂存本批改动)+ message 措辞」;陌生/跨批文件仍必问,push/改写历史仍在禁区;收回条件扩为「人改写或撤销 1 次即停」 | 人(`/delegate` 权限面板裁决,AI 执行) | 降低单批收口重复确认摩擦,同时保留陌生文件与 push 单向门红线 |
 

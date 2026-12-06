@@ -4,7 +4,7 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-11-20T20:25:13+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-12-06T16:28:24+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;decision-unburden 决策减负机制链全收口 2026-11-05(F075–F080:决策分级四级标签+低风险批量区+预勾默认开(OD-14 第三轮,ADR-0032)+置信度+前置放权询问三分支+影子第二意见+delegation.md 首实例激活(OD-23)+AGENTS.md 决策点协议主锚+CONTEXT 五词条);前链 destructive-update / host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
 - 下一步:OD-14 两 feature 试点回评(取消率/挑出率/影子一致率/疲劳+token 成本;retro-Q·action-Q 副本同步随评)/ OD-23 首批三次运行窗口(2026-11-05 起,retro 汇总:升级问人率/事后否决率/误判收回/疲劳)/ 挂账 abc(retro:long-running 收尾固定项白名单候选·long-running-agent 默认位置改 ./harness/·入口结构分治)/ OD-34 state.db 观察 / F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
 <!-- psm:end -->
@@ -19,6 +19,15 @@
 - ✅ ADR-0001/0002/0003 + OD-1～9 + CONTEXT 迁移(脱敏重写、重编号)
 
 ## 待办(新会话 design-Q 起点)
+
+### 🟣 cross-host-meta-methodology:跨工具元方法架构升级路线图(2026-12-06 grill-with-docs 九题深钻定调,ADR-0033)
+
+> 来源:2026-12-06 `/grill-with-docs` 跨工具与元方法全面诊断 + Q1–Q9 决策树人审裁决,架构锚点已落 [ADR-0033](harness/adr/0033-cross-host-meta-methodology-architecture.md)、[CONTEXT.md](docs/CONTEXT.md) 与 [OD-2](docs/OPEN-DECISIONS.md)。目标:把本项目从「Claude Code 绑定的文档治理仓」升级为兼容 Claude Code / ZCode / Codex / Antigravity 等多工具、可独立分发到各类业务项目的通用元方法。建议按以下四批顺序另起 feature(走 design-Q / 实现闭环)推进:
+
+- [ ] **批次 1 · 跨工具原语解耦与自包含打包(底座)**:① [HOST-MATRIX.json](skills/host-bootstrap/HOST-MATRIX.json) 按动静二分扩展静态工具原语字段(提问工具 / 子代理与并行原语 / 入口文档),`host-bootstrap` 全局 `hb` 围栏模板增 3–5 行本宿主原语速查(局部修订 ADR-0030 与其 L1 契约) ② 11 个分发版 `SKILL.md` 去除工具专有名词(`AskUserQuestion` / `SendMessage` / `/compact` / 写死的 `CLAUDE.md`),改写为抽象能力意图 + 降级路径 ③ 跨项目通用脚本(`state-db.py`、`state-check.py` 通用版、`harness-check.py`)迁入对应 skill 的 `scripts/` 并剥离本仓私货(动态探测入口文档、`role` 枚举读项目 `role-rules.json`、本仓家族计数留在仓根脚本) ④ 清理 `skills/` 下的 `../../../harness/` 断链与 `grill-Q`/`retro-Q` 残留 `docs/`;[skills-sync-check.py](scripts/skills-sync-check.py) 排除 `__pycache__` → 核验:跨仓独立调用脚本通过 + 全部宿主 N 侧同步 0 违规 + 分发文件硬编码工具名 grep 清零
+- [ ] **批次 2 · SKILL.md 机械预算门禁 + 项目三档治理声明(瘦身与伸缩)**:① 强化落地 ADR-0023/0024:为 `frontmatter description` 设字数上限(目标单条 ≤250 字,全家族压至 ≤2,500 字),分发版 `SKILL.md` 禁写日期、历史事故叙事与仓库父路径链接,出处全迁仅项目侧 `CHANGELOG.md`/`DESIGN.md`,并将预算与纯度检查写进校验脚本防止回弹 ② 在项目级 `hb` 围栏模板新增一行「治理档位:轻量 / 标准 / 严格」(未声明按存在性兜底),同步改造各 skill(重点解绑 `long-running-agent` 强制 `STATUS-LOG`/skill CHANGELOG)按档位自动裁剪 → 核验:新预算门禁 0 违规 + 轻量/标准小项目实测不强塞重治理文件
+- [ ] **批次 3 · 双层确定性门禁落地(承接「hook 轨立项」)**:① 底线层 = 全工具通用的 `git hooks`(`pre-commit` / `pre-push`)+ 独立 CLI 校验器(强跑脱敏、断言与项目测试),提供一键安装指引并入 `host-bootstrap` ② 可选增强层 = 为支持原生 Agent Hooks 的宿主(Claude Code / ZCode / Antigravity 等)提供可选模板,专注会话中途拦截(`--no-verify` / 禁区写入 / Stop 收口提醒) → 核验:至少在 2 个不同宿主下实测 git hooks 拦截生效 + 无原生 hooks 宿主平滑降级
+- [ ] **批次 4 · 对象层补位与真实代码仓跨宿主实战(关闭 OD-2 路径)**:① 补「棕地源码反提」前置步骤并入既有接入流程(不增第 12 个 skill、不建 `current/` 活文档层) ② feature 合并收口加入刷新 `PROJECT-OVERVIEW.md` 与 `CONTEXT.md` 的触发/提醒机制(解决派生视图长期滞后) ③ 合并挂账 b:将 `long-running-agent` 默认产物从 `.claude/` 迁至 `./harness/` 并补最小客观验证条款(真实构建/测试命令与退出码证据、禁改断言凑通过) ④ 选一个真实业务代码仓在 ≥2 个宿主(如 Claude Code + Antigravity / Codex)跑通完整闭环 → 核验:真实代码仓多宿主实战报告落盘 + 回评并推进 OD-2 收口
 
 ### 🟣 global-agents-language:全局 AGENTS.md 写作语言规范(2026-11-07 design-Q L0 定稿,单层交付)
 

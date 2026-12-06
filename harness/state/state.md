@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **374** 个(时点 = 2026-11-20T20:25:13+08:00)
-- role 分布:归档 124 / 设计套 84 / 代码 63 / 治理 42 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
+- 实体 **375** 个(时点 = 2026-12-06T16:28:24+08:00)
+- role 分布:归档 124 / 设计套 84 / 代码 63 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
 - 状态树:节点 5,主线指针 = `decision-unburden`(合并);前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -97,6 +97,7 @@
 | harness/adr/0030-host-bootstrap-skill-family-eleventh.md | 治理 | 生效 |
 | harness/adr/0031-iron3-information-loss-layering.md | 治理 | 生效 |
 | harness/adr/0032-decision-tiering-default-delegation.md | 治理 | 生效 |
+| harness/adr/0033-cross-host-meta-methodology-architecture.md | 治理 | 生效 |
 | harness/bootstrap/ | 其他 | 生效 |
 | harness/bootstrap/使用指引.md | 其他 | 生效 |
 | harness/bootstrap/探测报告.md | 其他 | 生效 |

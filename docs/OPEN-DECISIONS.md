@@ -34,6 +34,7 @@
 - **可逆性**:双向门(README 措辞)。
 - **重访触发条件**:① 有用户在其他工具适配成功 / 失败反馈;② 有人尝试移植;③ 出现「装不上」issue。
 - **2026-11-02 补注(host-bootstrap F068 双宿主 dogfood,触发②「有人尝试移植」首次命中)**:迁移假设获首个本机实证——双宿主棕地落装成功(ZCode 全量 11 同步 + 全局/项目入口 hb 围栏注入;Codex 真实路径实测修正 `~/.codex/skills/` + 补齐 8→11 + 入口注入)。**边界如实记**:绿地从零全链未发生(两宿主均非零起点)、外部宿主(Cursor / Cline 等)零反馈——状态保持 open,关闭条件 = 真实绿地落地或外部适配反馈。证据:[harness/bootstrap/ 探测报告](../harness/bootstrap/探测报告.md)。
+- **2026-12-06 补注(Antigravity 入矩阵 + 全仓硬耦合重测 + ADR-0033 路线裁决)**:`antigravity` 已实测补入 [HOST-MATRIX.json](../skills/host-bootstrap/HOST-MATRIX.json)(`~/.agents/skills/` + `GEMINI.md / AGENTS.md`),但代码级重测显示此前验证仅覆盖「静态分发装得上」,运行时仍深度绑定 Claude Code——分发文件含 `AskUserQuestion` 31 处(9 个 skill,含 proj-overview 1 处)、`CLAUDE.md` 24 处、`claude-progress` 11 处、`scripts/*.py` 跨仓调用 10 处(脚本未随 skill 自包含)、状态投影载体写死 `CLAUDE.md`、11 skill 描述合计 5,577 字符。经 2026-12-06 `/grill-with-docs` 九题深钻已定架构路线([ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md)):抽象意图 + 全局 `hb` 围栏薄适配 + 自包含打包 + 双层确定性门禁(git hooks 底线)+ 分四批改造(见 [TODO.md](../TODO.md))。状态保持 open,**新关闭条件**:完成核心解耦后,在一个真实业务代码仓里用 ≥2 个不同宿主(如 Claude Code + Antigravity / Codex)跑通完整闭环。
 
 ---
 
