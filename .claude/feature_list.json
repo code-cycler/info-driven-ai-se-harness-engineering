@@ -1237,9 +1237,9 @@
         "grep 验证两份文件均含「AI 写作语言规范」,且两份文件 <!-- hb:begin/end --> 围栏区字节 0 改动",
         "勾销 TODO.md global-agents-language 实施项"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F081;纯仓外单向门操作,须改前备份 + 独立 diff confirm(grill-W01 R5)",
+      "passes": true,
+      "last_tested": "2026-12-08T19:24:00+08:00",
+      "notes": "毕(feat/cross-host-batch1-2):已备份 ~/.claude/CLAUDE.md.bak-2026-12-08 与 ~/.codex/AGENTS.md.bak-2026-12-08,经人 diff confirm 后写入新节并按实态条件顺改 CLAUDE.md 两处;grep 验证新节在位、Codex 未越权搬入 # skill 触发边界、ZCode/Gemini 软链完好、两份 hb 围栏字节 0 改动;TODO.md 实施项已勾销",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {

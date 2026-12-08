@@ -4,6 +4,10 @@ SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cr
 ================================================================================
 
 ## 完成的任务
+- F082 / P0-2(毕):
+  1. 改前备份 `~/.claude/CLAUDE.md.bak-2026-12-08` 与 `~/.codex/AGENTS.md.bak-2026-12-08`;生成两份独立 diff 预览并获人 confirm
+  2. 写入「AI 写作语言规范(说人话)」新节至上述两物理文件首行之后;仅对实际存在 `# skill 触发边界` 节的 `~/.claude/CLAUDE.md` 条件顺改两处滞后(`harness/questionnaires/archive/` ×2 + `L0-vision → L1-contract → L2-build`),未越权搬运至 `~/.codex/AGENTS.md`;ZCode/Gemini 软链保持完好,两文件 `<!-- hb:begin/end -->` 围栏字节 0 改动
+  3. 勾销 TODO.md `global-agents-language` 实施项(验收 1–5 grep/文件复验全中)
 - B2 改造前基线留存(scratch/b2-baseline/):① 6 脚本基准输出与退出码(sync 0 / state 1[仅既有一条未跟踪提醒] / harness 0[count=8] / audit 0 / i18n 0[20 件] / desensitize 0) ② state.json SHA-256(9aa1622b...ffb95)与 state.db 备份 ③ 11 个 SKILL.md 基线(description 总 5,575 字;5 份 >10 KiB:design-Q 20.52 / long-running 14.38 / grill-Q 14.29 / grill-with-docs 13.11 / action-Q 11.45 KiB) ④ 4 宿主全局入口拓扑与 ~/.claude/skills、~/.codex/skills 物理备份 + 6 历史文件 SHA-256 记录
 - F081 / P0-1(毕,3565d4d + 本批):
   1. scripts/skills-sync-check.py: collect_files() 与双向扫描统一过滤 __pycache__/.pytest_cache/*.pyc/*.pyo/.DS_Store/*.swp,/tmp 六类产物实测 exit 0

@@ -40,7 +40,7 @@
 
 > 来源:用户发起「全局 AGENTS.md 优化方向,痛点 = skill 生成文档 AI 不说人话,反馈看不懂后改大白话才好转」。= OD-32 触发②的正式立项(全局侧,闸门裁定「全局为主 + OD-32 联动注记」)。L0-W00 18/18 全采(主清单 11 + 批量区 7 整包;影子一致率 8/13≈62%,3 条框架新论点采纳并入);层闸门无补充,单层定稿。[L0 层文件](harness/design/global-agents-language/L0-vision-global-agents-language.md) 含新节全文草稿(唯一措辞权威)。**与 external-benchmark 块「问卷引擎可读性更新批·立项候选」的关系 = 互补不重复**:本批落全局底线(读者用途制分档 + skill 输出同受约束),该候选①(CONTEXT 可读性基线增补)立项时引用本批结论对齐,勿另立冲突表述。
 
-- [ ] **实施批(顺序执行)**:①备份 `~/.zcode/AGENTS.md` → `AGENTS.md.bak-2026-11-07` ②按 L0 草稿写入新节(位置 = 紧跟首行「使用中文回答用户」)③顺改两处滞后(归档路径 ×2 → `harness/questionnaires/archive/`;「VISION → HLD → LLD」→ LN 制表述) → 核验:L0 验收 6 条(1–5 可 grep/文件核对,6 = dogfood)
+- [x] **实施批(顺序执行毕,2026-12-08 P0-2 / grill R5 按 realpath 独立落地)**:①备份 `` `~/.claude/CLAUDE.md` ``（`~/.zcode/AGENTS.md` 与 `~/.gemini/GEMINI.md` 软链共用）与 `` `~/.codex/AGENTS.md` `` → `.bak-2026-12-08` ②两文件均于首行后写入「AI 写作语言规范」新节全文 ③按实态条件顺改仅存在 `# skill 触发边界` 的 `` `~/.claude/CLAUDE.md` `` 两处滞后（`harness/questionnaires/archive/` ×2 + `L0-vision → L1-contract → L2-build` LN 制，不越权搬运至 Codex） → 核验:✅ L0 验收 1–5 全绿（hb 围栏字节 0 改动）;待下方 dogfood 验收 6
 - [ ] **dogfood 验证(验收 6)**:下次任一 skill 产出问卷/层文件/处理报告按新规范自检后交付 → 核验:工件过三条规则 + 用户未再喊「说人话」;若触发失效信号(用户再看不懂)→ 复审并记 OD-32
 
 ### 🟣 external-benchmark:外部基准调研改进批(2026-11-07 W00 批量区整包采纳落盘;主清单 A1–A4 按补充声明「暂不决策」待人重呈现)
