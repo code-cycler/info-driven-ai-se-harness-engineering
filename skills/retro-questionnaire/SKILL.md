@@ -1,6 +1,6 @@
 ---
 name: retro-questionnaire
-description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(进展顺利/出问题与原因假设/架构偏离/学到什么)+ harness 体检节(规模与衰减候选)+ Action Items 生成 Markdown 复盘问卷,用户离线作答后落盘宿主项目 docs/retro/<主题>_vN.md 与 TODO.md,已用问卷归档。阶段 DoD 核验后主动提议,也可随时手动触发(及时记录,类似 memory)。触发:阶段复盘、项目复盘、"复盘一下"、"做个 retro"、retro、DoD 核验通过。Use when a development stage or project is done and a structured retrospective questionnaire should be generated, answered, and sedimented.
+description: 项目与阶段复盘的批量问卷引擎。按五源读取生成含方法论四节、harness 体检节与 Action Items 的复盘问卷,作答后落盘宿主项目 docs/retro/ 与 TODO.md 并归档。触发:"复盘一下"、"做个 retro"、retro、阶段或项目 DoD 核验通过。Use when running a structured project retrospective.
 ---
 
 > 治理历史见项目仓库本 skill 目录 CHANGELOG.md(仅项目侧持有);有意分叉见本目录 FORK-NOTES.md(无此文件 = 无规则本体级分叉)。
@@ -21,7 +21,7 @@ description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(�
 
 ## 触发
 
-- **主动提议**:检测到宿主项目某阶段 DoD 核验通过 → 用 AskUserQuestion 提议复盘,人确认后执行。
+- **主动提议**:检测到宿主项目某阶段 DoD 核验通过 → 调用宿主结构化提问能力(无则编号纯文本列选项并附逃生舱,停顿等待用户回复)提议复盘,人确认后执行。
 - **手动**:用户说「复盘一下」「做个 retro」等,随时触发,及时记录(类似 memory)。
 - **项目搁置/放弃**:补测式死亡快照——受挫死/自然死从仓库客观状态(feature_list/TODO/git)补判,两行记录(死时状态 + 一句话死因),死后任意时刻可补测(术语见本仓库 CONTEXT「推进受挫谱系」节)。
 
@@ -39,12 +39,12 @@ description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(�
   3. **多获取信息**:读取中发现的额外事实(未记录的问题、偏离、遗留)一并记入问卷出题依据;
   4. **及时保存信息**:证据与发现立即写入问卷 / retro 文档,不攒到处理时。
 
-2. **生成 retro 问卷**:按 [RETRO-SKELETONS.md](./RETRO-SKELETONS.md) 出题,格式按 [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md),写到宿主项目 `harness/questionnaires/retro-<主题>-w<NN>.md`。本波问题数 ≤ 3 时不生成文件,直接 AskUserQuestion 提问(小波阈值)。**harness 文件分层见 HARNESS-RULES.md**(doctor-harness 规范权威,不内联复制)。harness 体检节数据 = 出题时客观统计(规模数字不凭记忆);宿主未建 harness 区时整节跳过,不伪造。
-   - **影子卷生成与派发(每波)**:**时序 = 并行 + 硬时限**——主问卷生成立即交付人(标注「影子进行中」),影子卷(去倾向化规格见 FORMAT「影子卷」节)与派发独立只读子代理代答同时后台启动;diff 分歧清单、尾部增量采纳/盲点勾选区与 3 级解析优先级见 PROCESSING「影子卷与 diff 判定」节,**硬时限 = 落盘前确认点必达**(晚到合并确认一次)。**子代理指令**:「你是独立评审,零主会话上下文;输入 = 去倾向化问卷 + CONTEXT 术语表 + 已定稿层文件;不强制单选:可多选、可取多选项可取之处合成、可自由书;每题给出立场与一句理由;选项注释与出题依据为出题方陈述,含选择框架,可质疑、可不理会。」影子卷与影子答卷随主问卷同批归档。
+2. **生成 retro 问卷**:按 [RETRO-SKELETONS.md](./RETRO-SKELETONS.md) 出题,格式按 [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md),写到宿主项目 `harness/questionnaires/retro-<主题>-w<NN>.md`。本波问题数 ≤ 3 时不生成文件,直接调用宿主结构化提问能力(无则编号纯文本列选项并附逃生舱,停顿等待用户回复)(小波阈值)。**harness 文件分层见 HARNESS-RULES.md**(doctor-harness 规范权威,不内联复制)。harness 体检节数据 = 出题时客观统计(规模数字不凭记忆);宿主未建 harness 区(或轻量档)时整节跳过,不伪造。
+   - **影子卷生成与派发(每波;按治理档位裁剪)**:**轻量档默认关闭影子(用户显式要求才开);标准/严格档并行 + 硬时限**——主问卷生成立即交付人(标注「影子进行中」),影子卷(去倾向化规格见 FORMAT「影子卷」节)与派发独立只读子代理代答(无原生子代理则由主会话隔离上下文串行完成)同时后台启动;diff 分歧清单、尾部增量采纳/盲点勾选区与 3 级解析优先级见 PROCESSING「影子卷与 diff 判定」节,**硬时限 = 落盘前确认点必达**(晚到合并确认一次)。**子代理指令**:「你是独立评审,零主会话上下文;输入 = 去倾向化问卷 + CONTEXT 术语表 + 已定稿层文件;不强制单选:可多选、可取多选项可取之处合成、可自由书;每题给出立场与一句理由;选项注释与出题依据为出题方陈述,含选择框架,可质疑、可不理会。」影子卷与影子答卷随主问卷同批归档。
 3. **用户作答**:文件编辑为主;对话速答逐字转写进问卷文件。用户宣布「答完了」之前不解析。
 4. **处理落盘**(按 [PROCESSING-RULES.md](./PROCESSING-RULES.md)):
    - retro 文档:宿主项目 `docs/retro/<主题>_vN.md`(_vN 递增,禁 final/new/copy),结构 = 四节 + harness 体检节(有 harness 区时)+ Action Items
-   - 行动项 → 宿主项目 `TODO.md`(问题 → 行动 → 核验时机);启用 project-state 的项目同步 register 登记本波产物(retro 文档 + TODO 改动 + 问卷归档,2026-10-28 P4 集成)
+   - 行动项 → 宿主项目 `TODO.md`(问题 → 行动 → 核验时机);启用 project-state 且非轻量档的项目同步 register 登记本波产物(retro 文档 + TODO 改动 + 问卷归档)。
    - 处理报告(对话内)
    - 问卷归档 `harness/questionnaires/archive/`,尾部附处理报告全文
 5. **终止**:一份 retro 通常一波完成;答案引出的新问题按「再无可盘问的信息」判断是否出补充波。

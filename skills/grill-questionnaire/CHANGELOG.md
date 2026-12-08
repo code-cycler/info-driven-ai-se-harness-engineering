@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移/分叉裁决时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-08 · P4b 瘦身拆 GRILL-DETAILS.md 与全文件纯度清理(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:① 将 `SKILL.md`、引擎两件与 `FORK-NOTES.md` 中的历史日期(`2026-09-27`/`11-05`/`11-20`)、`F075` 编号、`../../` 仓外链接与工具硬编码(`AskUserQuestion`/`CLAUDE.md`)迁存本 CHANGELOG 既往条目及 DESIGN.md 后从分发文档移除;② `SKILL.md` 压缩 `description` 并外拆 [GRILL-DETAILS.md](./GRILL-DETAILS.md)(实测前置/分块校准/阻塞分流/分层授权详情),主文件完整保留铁律、五步主流程与入口校准闸门/人审停点，并接入 4 组抽象能力短句与三档提醒。
+- **出处**:[L1 §2.7–§2.8](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-11-20 · 预勾分叉回评确认维持 + 共享修订 + 影子观察项(questionnaire-readability,OD-14 回评)
 
 - **变更**:①规则 14 预勾维持 opt-in 默认关补注记(OD-14 回评确认,对抗性场景防「压测被默认值殖民」);②共享修订同步:FORMAT 规则 16 出题文风三规则 +「文件结构」自包含问卷原则(压测对象背景摘要就地给出)+ PROCESSING 解析异常表两行;③影子卷机制**不接入,挂 OD-14 观察项**(等 design-Q 影子数据再积累几波后一并裁)。

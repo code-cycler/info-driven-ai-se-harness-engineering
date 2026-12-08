@@ -1,5 +1,10 @@
 # host-bootstrap · CHANGELOG(项目侧历史层)
 
+## 2026-12-08 · P4b description 压缩、去仓外链接与三档写入接入(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:[SKILL.md](SKILL.md) 压缩 `description` 至 ≤220 字（去除 `ADR-0030` 与仓外相对链接）、将 `ENTRY-TEMPLATES` 契约中的 `realpath` 归组写全局 `hb` 围栏与项目级 `- 治理档位: 轻量 | 标准 | 严格` 写入/保留逻辑同步至主流程第 5 步，保持 0 违规。
+- **出处**:[L1 §2.3/§2.7–§2.8](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-12-08 · P3 四宿主静态原语实测、矩阵/模板升级与 realpath 归组 hb 围栏(cross-host P3)
 
 - **变更**:① 本机逐宿主实测 `zcode`/`claude-code`/`codex`/`antigravity` 静态原语(`ask_user`/`subagent`/`agent_messaging`/`context_compact`/`hooks_config_dir`),未实证的 Codex `hooks_config_dir` 诚实置 `null`；② 升级 [HOST-MATRIX.json](HOST-MATRIX.json) 将 `entry_doc` 拆为 `global_path` + `project_name` + `level`(消除 `"GEMINI.md / AGENTS.md"` 拼接串)并新增静态 5 键 `primitives`；③ 升级 [ENTRY-TEMPLATES.md](ENTRY-TEMPLATES.md) 收纳 4 组抽象能力短句单源、跨宿主脚本双锚定位、`realpath` 归组单/多宿主全局 `hb` 围栏模板及项目级 `- 治理档位:` 行；④ 在 [ADR-0030](../../harness/adr/0030-host-bootstrap-skill-family-eleventh.md) 与 [host-bootstrap L1](../../harness/design/host-bootstrap/L1-contract-host-bootstrap.md) 头部补演进指针；⑤ 按 `realpath` 归组更新全局与本仓项目级 `hb` 围栏并同步 4 宿主。

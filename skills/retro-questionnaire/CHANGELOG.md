@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移时间线)。追加式,只增不改;设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-08 · 跨宿主纯度迁移与抽象短句适配(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:自 [SKILL.md](SKILL.md)、[QUESTIONNAIRE-FORMAT.md](QUESTIONNAIRE-FORMAT.md)、[PROCESSING-RULES.md](PROCESSING-RULES.md)、[RETRO-SKELETONS.md](RETRO-SKELETONS.md) 与 [FORK-NOTES.md](FORK-NOTES.md) 剥离历史日期(`2026-09-27`/`10-28`/`11-02`/`11-05`/`11-20`)与 `F075` 编号(历史证据均保留在本 CHANGELOG 既往条目与 DESIGN.md);同步压缩 `SKILL.md` `description` 至 ≤220 字并将 `AskUserQuestion` 改写为跨宿主抽象提问能力短句,接入三档治理提示。
+- **出处**:[L1 §2.7–§2.8](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-12-08 · 影子双入口增量交互同步(cross-host P4c / F088)
 
 - **变更**:逐节 diff 同步 design-Q canonical 影子双入口增量交互——[QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) 增尾部 `增量采纳区` + `整体遗漏盲点`(全部默认 `[ ]` 不预勾);[PROCESSING-RULES.md](./PROCESSING-RULES.md) 同步 3 级解析优先级(不可逆/单向门必复核)+ 晚到抽象结构化提问合并确认一次;[SKILL.md](./SKILL.md) 同步入口引用,[FORK-NOTES.md](./FORK-NOTES.md) 记录已同步边界(仍无 W00)。

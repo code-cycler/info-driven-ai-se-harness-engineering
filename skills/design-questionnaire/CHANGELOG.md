@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/裁决时间线/引擎同步/压测修订)。追加式,只增不改;规则现值见 SKILL.md 与各引擎文件,设计决策见 [DESIGN.md](./DESIGN.md)。
 
+## 2026-12-08 · P4b 正文瘦身拆 WORKFLOW-DETAILS.md 与引擎纯度清理(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:① 剥离 `SKILL.md`、`QUESTIONNAIRE-FORMAT.md`、`PROCESSING-RULES.md` 中的历史日期(`2026-10-28`/`2026-11-20`)、`F078` 编号、`../../` 仓外链接与硬编码工具词(`AskUserQuestion`/`CLAUDE.md`)，既往裁决时间线均留存于本 CHANGELOG 既有条目与 [DESIGN.md](./DESIGN.md)；② `SKILL.md` 压缩 `description` 并外拆 [WORKFLOW-DETAILS.md](./WORKFLOW-DETAILS.md)(前置放权详规/实测前置与未验证假设台账细则/影子生成详规/收尾面板详解)，主文件完整保留铁律节、主流程骨架、全部硬停点/单向门条款与按需加载条件，接入三档治理裁剪(轻量档影子默认关)与 4 组抽象能力短句。
+- **原因**:`cross-host-meta-methodology` L2 P4b 预算与纯度门禁(主文件 ≤9.5 KiB、0 阻断 0 警戒)。
+- **出处**:[L1 §2.7–§2.8](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-12-08 · 影子双入口增量交互与 3 级解析优先级(cross-host P4c / F088)
 
 - **变更**:① [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) 尾部「影子分歧」表下方新增「增量采纳区」(`- [ ] 改采影子 #<N>` / `- [ ] 转下波 #<N>`)与「整体遗漏盲点」(`- [ ] 盲点 <N> 纳入处理`),全部默认 `[ ]` 不预勾(留空 = 维持主区答案);② [PROCESSING-RULES.md](./PROCESSING-RULES.md) 写入 3 级解析优先级(自定义文字 > 主区默认+尾部采影子无冲突直接覆写 > 显式冲突问人,且单向门 🔴 必高亮复核一次)与晚到兜底抽象提问一次确认协议;③ 逐节 diff 同步至 `retro-questionnaire` 并仅更新实际存在的 3 家 `FORK-NOTES.md`(不给 canonical `design-questionnaire` 建 `FORK-NOTES.md`)。

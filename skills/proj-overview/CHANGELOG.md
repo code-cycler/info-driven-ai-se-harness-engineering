@@ -2,6 +2,11 @@
 
 > 治理历史（仅项目侧持有，ADR-0024 历史层）；全局侧为分发洁净形态（仅 SKILL.md）。
 
+## 2026-12-08 · 跨宿主纯度迁移与三档治理提示(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:自 [SKILL.md](SKILL.md) 剥离历史日期(`2026-09-26`/`2026-10-28`)与 `CLAUDE.md`/`AskUserQuestion` 硬编码（历史时间线均留存于本 CHANGELOG 既有条目），压缩 `description` 至 ≤220 字，接入三档治理裁剪提示（轻量跳过 / 标准按需 / 严格合并收口强制提醒刷新）。
+- **出处**:[L1 §2.7–§2.8](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-09-27 · skill-audit 修复批(仅历史条目笔误,无规则本体变更)
 
 - 历史条目笔误修正:「问卷五份归档」→「问卷 4 份」(实测归档 4 份)。规则本体本次未改;全局侧错位写入 DESIGN.md 的外部项目生成留痕已抢救迁移至全局侧 DOGFOOD-LOG.md 并删除该错位文件(详见 [归档问卷处理报告](../../harness/questionnaires/archive/))。

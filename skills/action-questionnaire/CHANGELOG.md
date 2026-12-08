@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/dogfood 案例/引擎同步时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-08 · P4b 瘦身拆 ACTION-DETAILS.md 与全文件纯度清理(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:① 将 `SKILL.md`、引擎两件与 `FORK-NOTES.md` 中的历史日期(`2026-11-05`/`11-20`)、`F075` 编号、`../../` 仓外链接与工具硬编码(`AskUserQuestion`/`CLAUDE.md`)保留在本 CHANGELOG 既往条目及 DESIGN.md 后从分发文档剥离;② `SKILL.md` 压缩 `description` 并外拆 [ACTION-DETAILS.md](./ACTION-DETAILS.md)(实测前置与复用重验细则/confirm-list 样例细节),主文件完整保留铁律节、三步主流程与小波阈值/升级提醒门禁,接入 4 组抽象能力短句。
+- **出处**:[L1 §2.7–§2.8](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-11-20 · 预勾维持不随动(回评毕)+ 共享修订 + 影子观察项(questionnaire-readability,OD-14 回评)
 
 - **变更**:①FORK-NOTES 待同步行处置——预勾**维持 opt-in 默认关、不随 design-Q 翻转**(confirm-list「AI 汇报理解、人核对」语义下预勾 = AI 自我盖章;OD-11 永久分叉边界内,W01+ 兜底正式题一并维持从简不动);②共享修订同步:FORMAT 规则 16 出题文风三规则 +「文件结构」自包含问卷原则(confirm-list 行动背景同受约束)+ PROCESSING 解析异常表两行;③影子卷机制**不接入,挂 OD-14 观察项**。

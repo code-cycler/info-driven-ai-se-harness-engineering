@@ -4,6 +4,10 @@ SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cr
 ================================================================================
 
 ## 完成的任务
+- F089 / P4b(毕):
+  1. 按 ADR-0024 先迁后删,将 11 个 skill 历史日期、F 编号与教训迁入仅项目侧 `skills/<name>/CHANGELOG.md`;清理 `HARNESS-RULES.md`、`MIGRATION-FLOW.md`、`delegation-template.md`、`RETRO-SKELETONS.md`、4 家引擎与 3 家 `FORK-NOTES.md` 等非 SKILL 分发文件纯度
+  2. 全员 11 个 `SKILL.md` 瘦身与重整(`description` 最长 213 字/合计 1,961 字 ≤ 2,400,正文 4.7–8.16 KiB 全 ≤ 9.5 KiB),统一 4 组抽象短句并接入三档裁剪;`project-state`/`doctor-harness` 改写 `<当前 skill 所在目录>/scripts/<脚本>.py` 双锚调用;`delegate` 顶部增 `## 文卷速查索引`;`long-running-agent` 默认落盘改为 `harness/{feature_list.json,progress.txt}` + 单行 `<!-- compat: ... -->`
+  3. 5 份超限 `SKILL.md` 拆出同目录参考件(`action-Q/ACTION-DETAILS.md`、`grill-Q/GRILL-DETAILS.md`、`design-Q/WORKFLOW-DETAILS.md`、`grill-with-docs/EXAMPLES.md`、`long-running-agent/MULTI-WORKTREE.md`),保留完整铁律、主流程骨架、硬停点/单向门与按需加载触发;`state-db.py register` 入库 5 个新文件(实体 396);同步 4 宿主 86 文件(22 物理 dir);`skill-budget-check.py --strict` 0 阻断 0 警戒、`skills-sync-check` 0、`desensitize` 0、`audit` 0、`state-check` 0 阻断
 - F088 / P4c(毕):
   1. 先改 canonical `skills/design-questionnaire/{QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md`:在「影子分歧」表下增「增量采纳区」(`- [ ] 改采影子 #<N>` / `- [ ] 转下波 #<N>`)与「整体遗漏盲点」(`- [ ] 盲点 <N> 纳入处理`),全部默认 `[ ]` 不预勾;写入 3 级解析优先级(自定义文字 > 主区默认+尾部采影子无冲突覆写 > 显式冲突问人,且单向门 🔴 必高亮复核一次)及晚到抽象能力一次确认协议
   2. 逐节 `diff` 同步 `skills/retro-questionnaire/{QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md` 与 `SKILL.md` 入口引用;仅更新实际存在的 3 家 `FORK-NOTES.md`(`retro-Q`/`grill-Q`/`action-Q`),未建 `design-Q/FORK-NOTES.md`,历史写入 `design-Q`/`retro-Q` `CHANGELOG.md`

@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **391** 个(时点 = 2026-12-08T20:46:10+08:00)
-- role 分布:归档 137 / 设计套 89 / 代码 60 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 8 / 核心状态 5 / 问卷 2
+- 实体 **396** 个(时点 = 2026-12-08T21:14:22+08:00)
+- role 分布:归档 137 / 设计套 89 / 代码 65 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 8 / 核心状态 5 / 问卷 2
 - 状态树:节点 6,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -341,6 +341,7 @@
 | scripts/skills-sync-check.py | 脚本 | 生效 |
 | scripts/state-check.py | 脚本 | 生效 |
 | scripts/state-db.py | 脚本 | 生效 |
+| skills/action-questionnaire/ACTION-DETAILS.md | 代码 | 生效 |
 | skills/action-questionnaire/CHANGELOG.md | 代码 | 生效 |
 | skills/action-questionnaire/DESIGN.md | 代码 | 生效 |
 | skills/action-questionnaire/FORK-NOTES.md | 代码 | 生效 |
@@ -358,6 +359,7 @@
 | skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md | 代码 | 生效 |
 | skills/design-questionnaire/SKILL.md | 代码 | 生效 |
 | skills/design-questionnaire/STAGE-SKELETONS.md | 代码 | 生效 |
+| skills/design-questionnaire/WORKFLOW-DETAILS.md | 代码 | 生效 |
 | skills/doctor-harness/CHANGELOG.md | 代码 | 生效 |
 | skills/doctor-harness/DESIGN.md | 代码 | 生效 |
 | skills/doctor-harness/HARNESS-RULES.md | 代码 | 生效 |
@@ -367,6 +369,7 @@
 | skills/grill-questionnaire/CHANGELOG.md | 代码 | 生效 |
 | skills/grill-questionnaire/DESIGN.md | 代码 | 生效 |
 | skills/grill-questionnaire/FORK-NOTES.md | 代码 | 生效 |
+| skills/grill-questionnaire/GRILL-DETAILS.md | 代码 | 生效 |
 | skills/grill-questionnaire/GRILL-SKELETON.md | 代码 | 生效 |
 | skills/grill-questionnaire/PROCESSING-RULES.md | 代码 | 生效 |
 | skills/grill-questionnaire/QUESTIONNAIRE-FORMAT.md | 代码 | 生效 |
@@ -374,6 +377,7 @@
 | skills/grill-with-docs/ADR-FORMAT.md | 代码 | 生效 |
 | skills/grill-with-docs/CHANGELOG.md | 代码 | 生效 |
 | skills/grill-with-docs/CONTEXT-FORMAT.md | 代码 | 生效 |
+| skills/grill-with-docs/EXAMPLES.md | 代码 | 生效 |
 | skills/grill-with-docs/OPEN-DECISIONS-FORMAT.md | 代码 | 生效 |
 | skills/grill-with-docs/SKILL.md | 代码 | 生效 |
 | skills/host-bootstrap/ | 代码 | 生效 |
@@ -383,6 +387,7 @@
 | skills/host-bootstrap/HOST-MATRIX.json | 代码 | 生效 |
 | skills/host-bootstrap/SKILL.md | 代码 | 生效 |
 | skills/long-running-agent/CHANGELOG.md | 代码 | 生效 |
+| skills/long-running-agent/MULTI-WORKTREE.md | 代码 | 生效 |
 | skills/long-running-agent/SKILL.md | 代码 | 生效 |
 | skills/proj-overview/CHANGELOG.md | 代码 | 生效 |
 | skills/proj-overview/DESIGN.md | 代码 | 生效 |

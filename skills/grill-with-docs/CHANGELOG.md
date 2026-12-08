@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史。本 skill 无 DESIGN.md(决策直接进 SKILL.md 规则本体与 CONTEXT/ADR/OD);无规则本体级双侧分叉(非引擎副本),故无 FORK-NOTES。追加式,只增不改。
 
+## 2026-12-08 · P4b 正文瘦身拆 EXAMPLES.md 与抽象短句适配(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:① 将 [SKILL.md](SKILL.md)（13.11 KiB → ≤9.5 KiB）与 `description`（842 字 → ≤220 字）压缩，把单点追问示例对话与长操作细节外拆至同目录 [EXAMPLES.md](./EXAMPLES.md)，主文件保留定位铁律、绑库/通用双模式规则、de-risk 四步与按需加载条件；② 将 `CLAUDE.md` 与 `AskUserQuestion` 改写为跨宿主抽象能力短句，保持 0 违规。
+- **出处**:[L1 §2.7](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-09-27 · skill-audit 修复批(confirm-skill-audit-fix 裁决 Q3)
 
 - **变更**:① SKILL.md File structure 双示例(单/多 context)由 `docs/adr/` + `docs/OPEN-DECISIONS.md` 统一为 harness 制(`harness/adr/` + OPEN-DECISIONS 位置按 HARNESS-RULES 第六节),消除与 ADR-FORMAT.md/L148 的双说(疑为 mattpocock 上游原文适配残留);② OPEN-DECISIONS-FORMAT 补「本仓例外见 OD-25」交叉引用。

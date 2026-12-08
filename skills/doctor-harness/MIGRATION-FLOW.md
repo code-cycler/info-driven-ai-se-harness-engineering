@@ -1,7 +1,7 @@
 # MIGRATION-FLOW · harness 目录迁移流程
 
 > harness 区(design/ + questionnaires/ + adr/)目录重组的**可跟随执行流程**。逐步手动执行 + 校验脚本验证,不自动化。
-> 依据:[ADR-0013](../../harness/adr/0013-harness-layering-migration.md)(迁移执行)+ [ADR-0012](../../harness/adr/0012-harness-layering-rule.md)(分层规则)+ 历次迁移先例(见下表与 CHANGELOG)。
+> 依据:ADR-0013(迁移执行)+ ADR-0012(分层规则)+ 历次迁移先例见项目侧 `CHANGELOG.md`。
 
 ## 何时用
 
@@ -29,9 +29,13 @@
 
 ### 3. 相对链接重算
 
-- 列出受影响文件(尤其**归档问卷的跨目录引用**——从 `questionnaires/` 移入 `archive/` 时,`../design/` 变 `../../design/`,层级加深一层);
+- 列出受影响文件(尤其**归档问卷的跨目录引用**——从 `questionnaires/` 移入 `archive/` 时,向 `design/` 的相对路径层级加深一层);
 - grep 修正:`grep -rn '\.\./' ` 受影响目录,核对每个链接目标;
-- 常见错误:归档问卷 `../design/` → 应为 `../../design/`(移入 archive/ 后多一层)。
+- 常见错误:归档问卷层级少算一层,示例变换:
+
+```text
+../design/xxx.md  -->  ../../design/xxx.md   (移入 archive/ 后多一层)
+```
 
 ### 4. 断链回归
 
@@ -42,7 +46,7 @@
 ### 5. 跑校验
 
 ```bash
-python3 scripts/harness-check.py ./harness
+python3 <当前 skill 所在目录>/scripts/harness-check.py --repo-root <项目根>
 ```
 
 - 0 违规(无输出)+ 0 断链 ✓;
@@ -58,12 +62,9 @@ python3 scripts/harness-check.py ./harness
 - 迁移记录追加到 doctor-harness [CHANGELOG.md](./CHANGELOG.md)(日期 + 变更 + 原因);
 - 若迁移发现规则缺口(未覆盖场景),更新 HARNESS-RULES.md。
 
-## 先例参考
+## 历史先例索引
 
-| 迁移 | 范围 | 结果 |
-|---|---|---|
-| 2026-08-05 harness 区物理分离 | docs/design + docs/questionnaires → harness/ | 96 断链 → 7 豁免 |
-| 2026-08-08 分层落地 | design/ 天然分层确认 + 归档链接修复 | 9 处层级链接修复,存量 3 豁免 |
+历次大规模迁移实测数据(区外分离 96 断链收口、LN 分层迁移链路修复等)留存于项目侧 [CHANGELOG.md](./CHANGELOG.md),此处仅保留操作流程与 DoD。
 
 ## DoD(迁移完成判据)
 

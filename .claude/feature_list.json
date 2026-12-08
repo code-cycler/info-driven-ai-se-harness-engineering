@@ -1342,9 +1342,9 @@
         "清理 HARNESS-RULES.md、MIGRATION-FLOW.md、4 家引擎与 3 家 FORK-NOTES.md 等非 SKILL.md 分发文档纯度",
         "同步 4 宿主(含新拆参考件),跑通 skill-budget-check.py --strict(0 阻断 0 警戒)与 skills-sync-check.py(0)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F088;en/ 内容译文按功能分支双轨留至 F090 集中一次回译(grill R3/R7)",
+      "passes": true,
+      "last_tested": "2026-12-08T21:16:00+08:00",
+      "notes": "11 CHANGELOG 先迁后删; 5 SKILL.md 拆同目录参考件全 ≤8.16 KiB(desc 合计 1961/2500); 非 SKILL 分发件纯度清洗; 5 新文件 state-db register(396 实体); 4 宿主 realpath 同步 86 文件; skill-budget-check --strict=0, skills-sync=0, desensitize=0, audit=0, state-check 0 阻断(1 历史未跟踪提醒); en/ 译文按 L1 §4.1 留 F090",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {

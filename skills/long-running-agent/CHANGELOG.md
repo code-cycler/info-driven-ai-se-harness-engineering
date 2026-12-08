@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史。本 skill 无 DESIGN.md;无规则本体级双侧分叉,故无 FORK-NOTES。追加式,只增不改。
 
+## 2026-12-08 · P4b 正文瘦身拆 MULTI-WORKTREE.md、progress 去前缀与三档裁剪接入(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:① 将原 `SKILL.md`（14.38 KiB → ≤9.5 KiB）中历史日期(`2026-10-28`)、`F001`/`F052` 事故编号与过往时间线保留在本 CHANGELOG 既有条目后从分发正文剥离，`description` 从 709 字压至 ≤220 字；② §5.5 多 worktree 准备/执行模式细则与恢复剧本外拆至 [MULTI-WORKTREE.md](./MULTI-WORKTREE.md)，主文件完整保留铁律（一次一个功能 / passes 门禁）、规划段先行与实现停点四选项、治理收尾固定项及按需加载条件；③ 按 L1 §2.8 接入项目三档治理裁剪（轻量跳过 `STATUS-LOG`/skill CHANGELOG/状态机；标准保留 `feature_list`+`progress` 并跳过 `STATUS-LOG`/强制状态机；严格全量）；④ 按 L1 §2.10 将 `.claude/claude-progress.txt` 与 `.claude/feature_list.json` 默认表述改写为 `harness/progress.txt` 与 `harness/feature_list.json` + `<!-- compat: 兼容读旧 .claude/feature_list.json 与 .claude/claude-progress.txt -->`（`verification` 字段与实仓 dogfood 留批次 4）；⑤ 全部 `AskUserQuestion`/`SendMessage`/`/compact`/`CLAUDE.md` 改写为 4 组抽象能力短句。
+- **出处**:[L1 §2.7–§2.10](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-10-29 · design-Q 衔接改规划段先行(新增实现停点提问)
 
 - **变更**:① §5.4 重写——单线程分支从「直接进入实现」改为「进入**规划段**:反推 feature_list.json 落盘,不动任何代码」;新增**实现停点提问**(AskUserQuestion 四选项:本会话继续 / 压缩上下文(`/compact`)后继续 / 新会话实现★(上下文已膨胀时的推荐) / 暂不衔接,选择永远由人做);② §5.5 定位语补与规划段关系(准备模式 = 规划段的多线程超集,自身语义不变);③ §7 触发契约第一条补规划段语义;④ description 改「规划段先行」。对侧 design-Q SKILL.md 收尾面板第 4 问同批修订,见其 CHANGELOG;en 镜像随批回译(stamp 9cd3f723c9bc)。

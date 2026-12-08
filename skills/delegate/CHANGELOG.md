@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史。本 skill 不复用问卷引擎,无规则本体级分叉,故无 FORK-NOTES。追加式,只增不改。
 
+## 2026-12-08 · 跨宿主抽象短句与顶部文卷索引接入(cross-host P4b / F089)
+
+- **变更(先迁后删 · ADR-0024)**:① [SKILL.md](SKILL.md) 压缩 `description` 至 ≤220 字、顶部新增 5 行「文卷速查索引」节(`delegation-template.md` / 禁区判据 / 放权面板 / 日志路径 / 按治理档位裁剪)、将 `CLAUDE.md` 与 `AskUserQuestion` 改写为跨宿主抽象能力短句;② [templates/delegation-template.md](templates/delegation-template.md) L40 的 `AskUserQuestion` 改写为抽象提问能力短句。
+- **原因**:`cross-host-meta-methodology` L2 P4b + 在途小批「delegate 文卷索引」落盘。
+- **出处**:[L1 §2.7/§四](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P4b](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F089。
+
 ## 2026-11-05 · 建议升级改记账 + 放权面板双轨 + defer_counters 豁免(decision-unburden F076)
 
 - **变更**:①§2 建议升级从「即时向人提议」改为**记账不打断**(delegation.md「待放权清单」节追加,自然停点处理);②新增 §3.5 放权面板双轨(≥4 项批量面板复用 W00 preview 形态三态:整包确认/逐条挑出/整包否决;≤3 项 AskUserQuestion 快问;触发点 = retro/任务结束/层闸门);③铁律 5 补 defer_counters 机器可写豁免(R4:事件计数语义非清单变更,人可手改归零);④§2 白名单自主执行补 commit 措辞类词表自查义务(R8②:命中即转人审,commit message 是脱敏扫描盲区);⑤文件约定表补 defer_counters 与待放权清单;⑥模板 frontmatter 补 `defer_counters: {}` + 新增「待放权清单」节(schema 同步);⑦本仓首实例落位:项目根 delegation.md(D1–D3 strict,人审四裁决定稿激活)+ delegation-log.md。
