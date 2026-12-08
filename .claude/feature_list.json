@@ -1223,9 +1223,9 @@
         "git mv 迁 6 个残留 skills/*/docs/ 文件至 harness/questionnaires/archive/{grill,retro}-questionnaire/ 与 harness/design/retro-questionnaire/,同步更新 retro-Q/SKILL.md L59 指针、archive/README.md 与 state.json 并先提交保史 commit",
         "逐实体锚点(~/.claude/skills、~/.codex/skills)diff 核对全等后按 realpath 去重删全局残留副本,复跑 skills-sync-check.py 与 harness-check.py 验 0 违规"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "来源:cross-host-meta-methodology L2-build-batch1-2 P0-1(串行起点,无前置);含单向门全局副本清理,须先本仓 commit + 逐锚 diff",
+      "passes": true,
+      "last_tested": "2026-12-08T19:19:30+08:00",
+      "notes": "毕(feat/cross-host-batch1-2 @ 3565d4d + 收口提交):B2 四类基线已存 scratch/b2-baseline/;skills-sync-check 6 类产物过滤且 /tmp 实测 exit 0;TODO.md questionnaire-readability 实施批逐条复核补勾;6 残留 docs/ git mv 保史迁入 harness/ 且 SHA-256 逐字节全等,更新 retro-Q SKILL/en(--stamp)/DESIGN/archive README/state.json(387 实体),经人确认删 4 宿主全局 docs 副本并同步 retro-Q SKILL;复跑 sync=0 / harness-check count=8 / i18n=0 / audit=0 / desensitize=0",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {
