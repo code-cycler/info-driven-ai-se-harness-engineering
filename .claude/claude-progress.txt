@@ -4,6 +4,11 @@ SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cr
 ================================================================================
 
 ## 完成的任务
+- F083 / P1-1(毕):
+  1. 迁 `state-db.py`、`state-check.py` 至 `skills/project-state/scripts/`,迁 `harness-check.py` 至 `skills/doctor-harness/scripts/`(同步 4 宿主);统一 `--repo-root` 与旧位置参数互斥(exit 2)及 `git > upward harness/ > cwd` 探测序(禁 `__file__`)
+  2. `state-db.py`: DDL `role` 放宽非空、`DB_VERSION=2`、安全 `init --rebuild`(先验无未导出事务与 `state.json` 同构后再备份至 tmp 重建,当场完成本仓 v1→v2)、`register/update/batch-scan` Python 层动态 `role-rules.json` 校验、清 `build_state_md` 死链、动态 `psm:` 载体 + realpath 去重 + 指针跳过、双路径 `feature_list.json` 冲突 exit 2
+  3. `state-check.py`: 剥离本仓断言②计数、补「至少 1 份非指针入口含 `psm:` 围栏」防漏检、断言⑤核 `user_version`、`collect_changes -uall`;`harness-check.py` 增 `--strict` 与放行 `-shadow.md`(本仓违规 8→1)
+  4. 仓根 `scripts/{state-db,state-check,harness-check}.py` 改 10 行 `stderr` 薄转发;三脚本 `--selftest` 5/5+8/8+24/24 全绿;新三脚本已 `register`(390 实体)
 - F082 / P0-2(毕):
   1. 改前备份 `~/.claude/CLAUDE.md.bak-2026-12-08` 与 `~/.codex/AGENTS.md.bak-2026-12-08`;生成两份独立 diff 预览并获人 confirm
   2. 写入「AI 写作语言规范(说人话)」新节至上述两物理文件首行之后;仅对实际存在 `# skill 触发边界` 节的 `~/.claude/CLAUDE.md` 条件顺改两处滞后(`harness/questionnaires/archive/` ×2 + `L0-vision → L1-contract → L2-build`),未越权搬运至 `~/.codex/AGENTS.md`;ZCode/Gemini 软链保持完好,两文件 `<!-- hb:begin/end -->` 围栏字节 0 改动

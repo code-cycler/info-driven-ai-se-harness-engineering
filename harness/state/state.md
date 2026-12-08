@@ -1,11 +1,11 @@
 # 项目状态机 · 人读派生视图(state.md)
 
-> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成(生成器 = scripts/state-db.py export,写后投影),以 state.json 为准;批间时序以 git 提交序为准。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格源:[L1 契约](../design/project-state-machine/L1-contract-project-state.md);role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
+> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成(生成器 = project-state state-db.py export,写后投影),以 state.json 为准;批间时序以 git 提交序为准。机械状态(最后提交距今)不入档,查询时从 git 实时派生——本表不展示。规格依据 = project-state 规格;role 推断规则见 [role-rules.json](role-rules.json)(人可改)。
 
 ## 概览
 
-- 实体 **387** 个(时点 = 2026-12-08T17:11:48+08:00)
-- role 分布:归档 137 / 设计套 89 / 代码 57 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
+- 实体 **390** 个(时点 = 2026-12-08T19:27:36+08:00)
+- role 分布:归档 137 / 设计套 89 / 代码 60 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
 - 状态树:节点 6,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -362,6 +362,7 @@
 | skills/doctor-harness/HARNESS-RULES.md | 代码 | 生效 |
 | skills/doctor-harness/MIGRATION-FLOW.md | 代码 | 生效 |
 | skills/doctor-harness/SKILL.md | 代码 | 生效 |
+| skills/doctor-harness/scripts/harness-check.py | 代码 | 生效 |
 | skills/grill-questionnaire/CHANGELOG.md | 代码 | 生效 |
 | skills/grill-questionnaire/DESIGN.md | 代码 | 生效 |
 | skills/grill-questionnaire/FORK-NOTES.md | 代码 | 生效 |
@@ -390,6 +391,8 @@
 | skills/project-state/DESIGN.md | 代码 | 生效 |
 | skills/project-state/FORK-NOTES.md | 代码 | 生效 |
 | skills/project-state/SKILL.md | 代码 | 生效 |
+| skills/project-state/scripts/state-check.py | 代码 | 生效 |
+| skills/project-state/scripts/state-db.py | 代码 | 生效 |
 | skills/retro-questionnaire/CHANGELOG.md | 代码 | 生效 |
 | skills/retro-questionnaire/DESIGN.md | 代码 | 生效 |
 | skills/retro-questionnaire/FORK-NOTES.md | 代码 | 生效 |
