@@ -4,7 +4,13 @@ SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cr
 ================================================================================
 
 ## 完成的任务
-- F089 / P4b(毕):
+- F090 / P5(毕):
+  1. 更新 `harness/CONTEXT.md`(增补「影子增量采纳(3 级解析优先级)」术语/英文对照、`host-bootstrap` 指向 `ADR-0033` 动静二分、独立附节「跨工具改造代号与脚本参数速查」含 M1–M7 / P0–P5 / 5 类核心脚本 CLI 与退出码)
+  2. 更新 `CHANGELOG.md`、`README.md`、`harness/OPEN-DECISIONS.md`(`OD-2`/`OD-14` 补注)、`harness/STATUS-LOG.md`、`TODO.md`(勾销批次 1–2 与 `delegate` 文卷索引,保留批次 3–4 与挂账 `b` 实例迁移待做)
+  3. 先 zh 后 en 集中回译 17 份 `TRANSLATABLE` 变动文件并逐件 `--stamp`(含 11 份 `SKILL.md`、2 份 `design-Q` 引擎、`CONTEXT`、`OPEN-DECISIONS`、`CHANGELOG`、`README`,新拆参考件链回 `../../../skills/<name>/<REF>.md`),`i18n-check` 20/20 0 违规
+  4. 通过 7 门终验 + 3 脚本 `--selftest` + 全仓活文档 0 断链 + 5 组 `/tmp` 仓外隔离实测(调用 `~/.claude/skills/` 打包脚本:有/无 git 动态 `role-rules.json` 与幻觉 role exit 2、双 `feature_list` 三脚本 exit 2、`harness-check --strict` 放行 `-shadow` 与拦截非法命名、空项目轻量推演、4 宿主 44/44 `SKILL.md` 字节一致与 `hb` 围栏完整);如实注记本仓 `harness-check --strict` 仅对历史豁免归档 `confirm-项目A-reference-w00.md` 报 1 处命名正则(0 新增违规)
+  5. 通过手编→`re-import` 更新状态机:`cross-host-meta-methodology` 树节点保持「活跃」(含 4 项 `L2-build-batch3-4` 解锁闸门清单),对比 B2 基线确认无退化(`description` 5,575→1,961 字,11 `SKILL.md` 正文 4.7–8.16 KiB)
+- F089 / P4b(毕,c7bb89f):
   1. 按 ADR-0024 先迁后删,将 11 个 skill 历史日期、F 编号与教训迁入仅项目侧 `skills/<name>/CHANGELOG.md`;清理 `HARNESS-RULES.md`、`MIGRATION-FLOW.md`、`delegation-template.md`、`RETRO-SKELETONS.md`、4 家引擎与 3 家 `FORK-NOTES.md` 等非 SKILL 分发文件纯度
   2. 全员 11 个 `SKILL.md` 瘦身与重整(`description` 最长 213 字/合计 1,961 字 ≤ 2,400,正文 4.7–8.16 KiB 全 ≤ 9.5 KiB),统一 4 组抽象短句并接入三档裁剪;`project-state`/`doctor-harness` 改写 `<当前 skill 所在目录>/scripts/<脚本>.py` 双锚调用;`delegate` 顶部增 `## 文卷速查索引`;`long-running-agent` 默认落盘改为 `harness/{feature_list.json,progress.txt}` + 单行 `<!-- compat: ... -->`
   3. 5 份超限 `SKILL.md` 拆出同目录参考件(`action-Q/ACTION-DETAILS.md`、`grill-Q/GRILL-DETAILS.md`、`design-Q/WORKFLOW-DETAILS.md`、`grill-with-docs/EXAMPLES.md`、`long-running-agent/MULTI-WORKTREE.md`),保留完整铁律、主流程骨架、硬停点/单向门与按需加载触发;`state-db.py register` 入库 5 个新文件(实体 396);同步 4 宿主 86 文件(22 物理 dir);`skill-budget-check.py --strict` 0 阻断 0 警戒、`skills-sync-check` 0、`desensitize` 0、`audit` 0、`state-check` 0 阻断

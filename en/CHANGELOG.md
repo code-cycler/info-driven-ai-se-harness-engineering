@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: 283cd9cdfeab
+zh-hash: c6bfd896742d
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,13 @@ zh-hash: 283cd9cdfeab
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## Cross-host meta-methodology P0–P5 (Batches 1–2 complete): abstract-intent decoupling, self-contained packaged scripts, budget gates & shadow incremental adoption (2026-12-08, cross-host-meta-methodology)
+
+- **11-Skill primitive decoupling, budget slimming & three-tier trimming ([ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md))**: stripped single-host tool hardcoding and historical narratives from all 11 distributable `SKILL.md` files (total frontmatter `description` cut from 5,575 to 1,961 chars, each ≤213 chars; 5 oversized `SKILL.md` files >10 KiB split into sibling on-demand reference files so every body stays ≤8.16 KiB), standardized 4 abstract host-capability phrases, and wired three-tier governance trimming (`lightweight / standard / strict`); `long-running-agent` moves its default progress file to `harness/progress.txt` (with single-line `<!-- compat: ... -->` fallback to `.claude/`), `delegate` adds a 5-line top quick-index section, and historical provenance migrated first into project-only `skills/<name>/CHANGELOG.md`.
+- **Probed host matrix & thin-adapter portal**: upgraded `skills/host-bootstrap/HOST-MATRIX.json` splitting `entry_doc` into three keys and filling verified static `primitives` across Claude Code / ZCode / Codex / Antigravity; upgraded `ENTRY-TEMPLATES.md` with single-source abstract capability phrases, dual-anchor script lookup rules, `realpath`-grouped global `hb` fence templates, and the project-level `- 治理档位:` declaration line.
+- **Self-contained cross-repo scripts packaged into skills**: migrated `state-db.py` (`DB_VERSION=2`, dynamic `role-rules.json`, safe `init --rebuild`), `state-check.py`, and `harness-check.py` (`--strict`, allowing `-shadow.md`) into `skills/*/scripts/` with `--repo-root` probing and dual `feature_list.json` conflict blocking (exit 2); repo-root paths became thin `stderr` deprecation forwarders; restored family-count checks in root `audit-check.py` and excluded `__pycache__`/caches in `skills-sync-check.py`; added `scripts/skill-budget-check.py` to enforce size & purity budgets.
+- **Shadow incremental adoption & glossary quick-reference**: `design-Q` and `retro-Q` engines gained tail incremental adoption (`改采影子` / `转下波`, un-ticked by default) + missed blind-spot checklists, 3-level resolution priority (custom text > main default + non-conflicting shadow override > explicit conflict prompt, mandatory 🔴 one-way-door recheck), aligned across the 3 existing `FORK-NOTES.md` files; added shadow incremental adoption & code/CLI appendix in [CONTEXT.md](harness/CONTEXT.md) and Batch 1–2 evidence notes in [OD-2 / OD-14](harness/OPEN-DECISIONS.md).
 
 ## Cross-host meta-methodology P2: governance files moved into `harness/` and dual-entry single-sourced (2026-12-08, cross-host-meta-methodology)
 

@@ -35,6 +35,7 @@
 - **重访触发条件**:① 有用户在其他工具适配成功 / 失败反馈;② 有人尝试移植;③ 出现「装不上」issue。
 - **2026-11-02 补注(host-bootstrap F068 双宿主 dogfood,触发②「有人尝试移植」首次命中)**:迁移假设获首个本机实证——双宿主棕地落装成功(ZCode 全量 11 同步 + 全局/项目入口 hb 围栏注入;Codex 真实路径实测修正 `~/.codex/skills/` + 补齐 8→11 + 入口注入)。**边界如实记**:绿地从零全链未发生(两宿主均非零起点)、外部宿主(Cursor / Cline 等)零反馈——状态保持 open,关闭条件 = 真实绿地落地或外部适配反馈。证据:[harness/bootstrap/ 探测报告](bootstrap/探测报告.md)。
 - **2026-12-06 补注(Antigravity 入矩阵 + 全仓硬耦合重测 + ADR-0033 路线裁决)**:`antigravity` 已实测补入 [HOST-MATRIX.json](../skills/host-bootstrap/HOST-MATRIX.json)(`~/.agents/skills/` + `GEMINI.md / AGENTS.md`),但代码级重测显示此前验证仅覆盖「静态分发装得上」,运行时仍深度绑定 Claude Code——分发文件含 `AskUserQuestion` 31 处(9 个 skill,含 proj-overview 1 处)、`CLAUDE.md` 24 处、`claude-progress` 11 处、`scripts/*.py` 跨仓调用 10 处(脚本未随 skill 自包含)、状态投影载体写死 `CLAUDE.md`、11 skill 描述合计 5,577 字符。经 2026-12-06 `/grill-with-docs` 九题深钻已定架构路线([ADR-0033](adr/0033-cross-host-meta-methodology-architecture.md)):抽象意图 + 全局 `hb` 围栏薄适配 + 自包含打包 + 双层确定性门禁(git hooks 底线)+ 分四批改造(见 [TODO.md](../TODO.md))。状态保持 open,**新关闭条件**:完成核心解耦后,在一个真实业务代码仓里用 ≥2 个不同宿主(如 Claude Code + Antigravity / Codex)跑通完整闭环。
+- **2026-12-08 补注(cross-host-meta-methodology 批次 1–2 收口)**:底座解耦与预算门禁(`F081–F090`)已落地——11 个分发包清零单一工具硬编码并接入 4 组抽象短句与三档裁剪,`description` 合计 5,575→1,961 字、正文全 ≤8.16 KiB(`skill-budget-check.py --strict` 0 阻断);三通用脚本自包含入 `skills/*/scripts/` 且 5 组 `/tmp` 仓外实测通过;4 宿主(`zcode` / `claude-code` / `codex` / `antigravity`)真实原语已入矩阵并完成 `realpath` 归组全局 `hb` 围栏与全量同步。状态保持 open,待批次 3–4 真实多模块业务仓多宿主闭环实战后推动收口。
 
 ---
 
@@ -205,6 +206,7 @@
 - **试点二数据(2026-11-07,global-agents-language W00,翻转后第二个真实运转)**:影子一致率 8/13 ≈ 62%(3 条框架新论点采纳并入),18/18 全采零取消(主清单 11 + 批量区 7)。
 - **正式回评结论(2026-11-20,questionnaire-readability W00 A5 + 小波直问)**:① **retro-Q 同步**预勾默认开 + 预勾设防三条随动 + **接入影子机制**(按新时序版,见下);② action-Q 只同步共享修订(出题文风三规则/自包含原则/解析两条),confirm-list 维持不预勾(OD-11 边界,确认式语义预勾 = AI 自我盖章);grill-Q 只同步共享修订,预勾维持不勾(有意分叉,压测场景防默认值殖民);③ 决策分级四级标签不强推进 retro/action(两家无 W00、形态不同,随批适配评估);④ **影子推广面 = 只推广 retro-Q**(形态最接近/复盘常涉范式裁决/频率低成本可控);grill/action 挂本 OD 观察项,等 design-Q 影子数据(含并行时序实效)再积累几波后一并裁(用户 2026-11-20 裁决「4 + grill action 留观察项」);⑤ **影子时序修订**:F078 串行时序(影子答完、分歧表附卷后才交付人)废止 → **并行 + 硬时限**(问卷生成立即交付并标「影子进行中」,分身后台跑;分歧表硬时限 = 落盘前确认点必达,人已作答而未到则落盘前等人先看;仍后到列复核项不强制重答)——用户 retro 提议 + 影子第三方案,retro-Q 接入即按新版。
 - **预勾设防第 3 条警告触发(2026-11-20)**:连续三波全采纳零取消(external-benchmark 重呈现后 4/4 + 批量区 9/9;global-agents-language 18/18;questionnaire-readability 5/5 + 批量区 7/7)。第三波有实质阅读证据(补充声明格式反馈「问答区表格观感不佳,不如分段」在案),疲劳顺勾证据不足,暂不回退;下波起再零取消 → 建议关闭预勾一轮对照。
+- **2026-12-08 补注(cross-host-meta-methodology P4c/L0-L2 实证)**:`design-Q` 与 `retro-Q` 引擎落地尾部「增量采纳区」+「整体遗漏盲点」(全部默认 `[ ]` 不预勾)及 3 级解析优先级(自定义 > 主区默认+无冲突采影子 > 显式冲突问人,🔴 单向门必高亮复核),并在 `retro-Q`/`grill-Q`/`action-Q` 三家 `FORK-NOTES.md` 对齐差异边界;cross-host-meta-methodology `L0-W01`(不预勾对照轮 4/6 采纳★,推荐率 67% 打破连续零取消惯性)、`L1-W00` 与 `L2-W00` 三轮完成影子新机制首检与一致率实采(L0-W00 影子一致率 5/18 ≈ 28%,L1/L2 增量改采影子各 9/9)。
 
 ---
 

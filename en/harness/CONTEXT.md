@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: harness/CONTEXT.md
-zh-hash: 1868c3ba709f
+zh-hash: 6a3f81ef649f
 ---
 [中文](../../harness/CONTEXT.md) · **English**
 
@@ -208,7 +208,7 @@ The methodology's executable carriers, 11 core skills: design-questionnaire / gr
 | long-running / delegate / doctor-harness | non-questioning (constraint system / delegation governance / harness governance) | each SKILL.md |
 | proj-overview | non-questioning (read-only derived human-readable overview generation; no questionnaire, no adversarial dimensions) | [SKILL.md](../../skills/proj-overview/SKILL.md) |
 | project-state | non-questioning (state machine: CRUD + projection + assertions; no questionnaire, no adversarial dimensions) | [SKILL.md](../../skills/project-state/SKILL.md) |
-| host-bootstrap | non-questioning (environment bootstrap guidance; mode triage by three sources + granularity three tiers ask-the-human + unknown-host ask-the-human; no questionnaire, no adversarial dimensions) | [SKILL.md](../../skills/host-bootstrap/SKILL.md) |
+| host-bootstrap | non-questioning (environment bootstrap guidance; mode triage by three sources + granularity three tiers ask-the-human + unknown-host ask-the-human; no questionnaire, no adversarial dimensions; under [ADR-0033](../../harness/adr/0033-cross-host-meta-methodology-architecture.md)'s static/dynamic split, owns static primitive mapping + `realpath`-grouped `hb` fences) | [SKILL.md](../../skills/host-bootstrap/SKILL.md) |
 
 ## The methodology's three documents (ADR-0007)
 
@@ -267,6 +267,7 @@ An attributive, naming the methodology's first practice carrier; not the reposit
 - **Project governance tier**: a one-line declaration in a downstream project's entry doc (e.g., the project-level `hb` fence in `AGENTS.md`) choosing **light / standard / strict** governance (falling back to file-existence heuristics when omitted), so the entire skill family scales automatically and never imposes heavy meta-governance on small projects when all skills are installed globally.
 - **Dual-layer deterministic gate**: cross-tool guardrail split — the **baseline layer** runs on tool-agnostic `git hooks` + standalone CLIs (enforcing desensitization, assertions, and tests before commit/push); the **optional enhancement layer** uses host-native Agent Hooks for in-session interception (blocking disallowed writes or reminding on stop).
 - **Brownfield code discovery**: an onboarding pre-step for existing codebases — scanning source code first to extract current architecture, build/test commands, conventions, and a minimal glossary, confirmed by the human before entering normal iteration.
+- **Shadow incremental adoption (three-level resolution priority)**: shadow review runs concurrently with immediate delivery ("main questionnaire delivered at once + background de-biased shadow generation & reply → diff reaches human before landing"); the questionnaire tail carries an "Incremental Adoption Zone" (`- [ ] 改采影子 #<N>` / `- [ ] 转下波 #<N>`, unticked `[ ]` by default) and "Overall Missed Blind Spots". Resolution obeys strict 3-level priority: **custom text > main-zone defaults + non-conflicting tail shadow overrides > explicit conflict prompt to human** (🔴 one-way doors always require an explicit recheck highlight; late-arriving diffs trigger a single confirmation via the host structured-questioning primitive or numbered plain-text fallback).
 
 ## Desensitization
 
@@ -385,5 +386,47 @@ This repository's content has had the author's project names / paths / personal 
 | 三档遗忘 | three-tier forgetting (disposition dimension) | [ADR-0031](../../harness/adr/0031-iron3-information-loss-layering.md) — the **disposition** tiering of information carriers: soft forgetting (mark stale / down-weight / fold, reversible) / hard forgetting (moved out of the live-doc area, waste/ + retirement-ledger trail, explicit human adjudication) / thorough forgetting (git history cleared too, desensitization / security scenarios only). Cross-referenced at first mention with "three-level triage" (diagnosis dimension): first diagnose what the problem is, then pick the disposition tier (added 2026-11-02, destructive-update) |
 | 判定三级 | three-level triage (diagnosis dimension) | destructive-update [L1 contract §5](../../harness/design/destructive-update/L1-contract-destructive-update.md) — the **diagnosis** tiering of duplicate-function findings: (a) dual-write single-sourcing (wording-aligned, not functional overlap) / (b) functional overlap (destructive only when all three conditions hold: same-problem objects + change-in-one-requires-sync-in-other + survivor-covers-all-scenarios) / (c) niche routing disambiguation. Cross-referenced at first mention with "three-tier forgetting" (disposition dimension): triage gives the verdict, tiers give the means (added 2026-11-02; grill W01-Q9 paired-disambiguation adjudication) |
 | 不可破坏清单 | non-destructible list | [ADR-0031](../../harness/adr/0031-iron3-information-loss-layering.md) decision 3 — the never-hard-forgotten negative-space boundary: current canonical body text / ADR decisions & rationale / users' verbatim questionnaire answers / the desensitization map (added 2026-11-02, destructive-update) |
+| 影子增量采纳(3 级解析优先级) | shadow incremental adoption (three-level resolution priority) | this file's "Cross-Host Meta-Methodology Terms" section + design-Q/retro-Q `PROCESSING-RULES.md` — shadow runs in parallel after immediate delivery; tail adoption & blind-spot checkboxes stay unticked by default; resolves as "custom text > main defaults + non-conflicting shadow overrides > human prompt on explicit conflict" (added 2026-12-08, F090) |
 
 > Second batch, 31 entries (from the methodology/philosophy/practical/OPEN-DECISIONS/CONTEXT translations): proposed per file batch and **confirmed by human review (2026-08-25)**; landed in the zh table above (single source) and mirrored here. Third batch, 28 entries (from the 8 SKILL.md translations): **confirmed by human review (2026-08-26, spot-check waived)**; cumulative 80 entries. Batch 4 of 4 entries (from the host-bootstrap admission, first en translation of its SKILL.md) plus 1 brownfield note removal, pending human review (2026-11-02, F067). Batch 5 of 3 entries (from the destructive-update canonical revision batch: three-tier forgetting / three-level triage / non-destructible list, paired disambiguation), confirmed by human review (2026-11-02, F071).
+
+## Appendix: Cross-Host Refactoring Codes & CLI Reference
+
+> Placed in a dedicated appendix separate from the main glossary (2026-12-08 cross-host-meta-methodology grill-W01 Q8-B ruling) for quick lookup during the refactoring period and easy retirement afterward; does not replace main glossary entries.
+
+### Module Codes (M1–M7)
+
+| Code | Module | Core Responsibility | Batch |
+|---|---|---|---|
+| **M1** | Host Adaptation & Entry Topology | Expand `HOST-MATRIX.json` static primitives, keep single-source 4 abstract capability phrases in `ENTRY-TEMPLATES.md`, render `realpath`-grouped global/project `hb` fences | Batch 1 |
+| **M2** | Skill Bodies & Budget Purity | Strip hardcoded single-host tool names and broken links from all 11 skills, archive 6 legacy files, add `scripts/skill-budget-check.py`, split oversized `SKILL.md` files, and wire three-tier trimming | Batches 1–2 |
+| **M3** | Cross-Repo Scripts & Count Restore | Package `state-db`/`state-check`/`harness-check` into `skills/*/scripts/` without repo-local assumptions (`DB_VERSION=2`), leave thin `stderr` wrappers at repo root, restore `audit-check` counts | Batch 1 |
+| **M4** | Dual-Layer Deterministic Gates | Cross-tool `git hooks` baseline dispatcher + `.local` chaining and optional native Agent Hooks templates | Batch 3 |
+| **M5** | Object Layer & Objective Impl Anchor | Integrate brownfield discovery into existing flow, migrate `long-running-agent` to `./harness/` with `verification` evidence, refresh derived views on close, run multi-host combat loop | Batch 4 |
+| **M6** | Dual-Entry Shadow Incremental UX | Add tail incremental adoption + missed blind spots, 3-level resolution priority, and late-arrival confirmation in `design-Q`/`retro-Q`; align 3 existing `FORK-NOTES.md` | Batches 1–2 |
+| **M7** | Self-Bootstrap & In-Flight Closeout | Atomically move `CONTEXT`/`OPEN-DECISIONS` into `harness/`, merge `AGENTS.md`/`CLAUDE.md` to single source, close in-flight items | Batches 1–2 |
+
+### Batches 1–2 Stage Codes (P0–P5 ↔ Feature)
+
+| Stage | Feature | Key Deliverables |
+|---|---|---|
+| **P0-1** | `F081` | Cache filtering in `skills-sync-check.py` + archive 6 legacy `docs/` files + clear 4 host copies + tick `questionnaire-readability` TODO |
+| **P0-2** | `F082` | Land `global-agents-language` prose independently into shared `~/.claude/CLAUDE.md` and standalone `~/.codex/AGENTS.md` |
+| **P1-1** | `F083` | Package 3 generic scripts into `skills/*/scripts/` + `DB_VERSION=2` safe rebuild + `--repo-root` + root `stderr` thin forwarders |
+| **P1-2** | `F084` | Restore counts & dual `feature_list` conflict check in `scripts/audit-check.py` + sync `HARNESS-RULES` §3/§6 |
+| **P2** | `F085` | Single atomic move of `docs/{CONTEXT,OPEN-DECISIONS}.md` into `harness/` + `AGENTS.md`/`CLAUDE.md` merge + close `OD-25` |
+| **P3** | `F086` | Probe 4 host `primitives`, upgrade matrix/templates, render `realpath`-grouped global `hb` fences & repo `- 治理档位: 严格` |
+| **P4a** | `F087` | Add `scripts/skill-budget-check.py` budget/purity gate + 8-group `--selftest` |
+| **P4c** | `F088` | Update canonical `design-Q` shadow incremental adoption + diff-sync `retro-Q` + update 3 `FORK-NOTES.md` |
+| **P4b** | `F089` | Migrate provenance into 11 `CHANGELOG.md` first + split 5 oversized `SKILL.md` (≤9.5 KiB) + apply 4 abstract phrases/3 tiers/purity + sync 4 hosts |
+| **P5** | `F090` | Update `CONTEXT` appendix + batch-translate & `--stamp` `en/` + 7 verification gates + 5 `/tmp` isolated tests + governance closeout |
+
+### 5 Core Script CLI & Exit-Code Reference
+
+| Script Path | Root Probing Option | Key Subcommands / Flags | Exit Codes |
+|---|---|---|---|
+| `skills/project-state/scripts/state-db.py` | `--repo-root` (explicit > git > upward `harness/` > `cwd`) | `init [--rebuild]` / `register` / `update` / `retire` / `batch-scan` / `query --sql` / `export` / `re-import` / `--selftest` | `0` ok / `1` init denied / `2` constraint or dual `feature_list` conflict / `3` missing / `4` query denied / `5` export error / `6` re-import denied |
+| `skills/project-state/scripts/state-check.py` | `--repo-root` or positional path (mutually exclusive) | `--verbose` / `--changes` / `--selftest` | `0` clean / `1` reminders only / `2` blocking errors (incl. dual `feature_list`) |
+| `skills/doctor-harness/scripts/harness-check.py` | `--repo-root` or `./harness` (mutually exclusive) | `--json` / `--strict` / `--selftest` | no `--strict`: `0` (missing dir `1`); `--strict`: `0` clean / `1` violations / `2` bad args |
+| `scripts/skill-budget-check.py` | `--repo-root` or positional path | `--json` / `--strict` / `--verbose` / `--selftest` | `0` clean / `1` warn only (`--strict` escalates) / `2` blocking errors |
+| Root `scripts/{state-db,state-check,harness-check}.py` | Pass-through | Pass-through arguments | Preserves target exit code; deprecation notice sent only to `stderr` |

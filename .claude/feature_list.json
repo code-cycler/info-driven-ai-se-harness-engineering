@@ -1357,9 +1357,9 @@
         "跑通 5 组 /tmp 仓外隔离实测(调用 ~/.claude/skills/ 打包脚本验有/无 git、自定义 role、cmd_update 拒幻觉、双 feature_list exit 2、harness-check --strict 与 -shadow 放行、空项目轻量推演、4 宿主一致与围栏渲染)",
         "治理收尾:更新 CHANGELOG.md、STATUS-LOG.md、TODO.md(勾销批次 1–2 与在途小批)、harness/OPEN-DECISIONS.md 注记与 state.json(树节点 cross-host-meta-methodology 保持「活跃」待 Batch 3–4 再 merge),对比 B2 基线确认零退化并产出解锁 L2-build-batch3-4 的 4 项硬实测清单"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F089;批次 1–2 终验收口,全绿后由人拍板合并 feat/cross-host-batch1-2 回 main 并开启 Batch 3–4 实测闸门",
+      "passes": true,
+      "last_tested": "2026-12-08T21:42:00+08:00",
+      "notes": "CONTEXT 附节+影子词条/OD-2·14/CHANGELOG/README/TODO/STATUS-LOG 已落;17 份 en/ 集中回译 --stamp(i18n=0);desensitize=0/sync=0/budget --strict=0/audit=0/3×selftest=0/state-check 0 阻断(仅 1 未跟踪提醒)/活文档 0 断链;harness-check --strict 仅 1 历史豁免 confirm-项目A-reference-w00.md(0 新增违规);5 组 /tmp 仓外实测全过;树节点 cross-host-meta-methodology 保持活跃待 Batch 3–4",
       "created_at": "2026-12-08T00:00:00+08:00"
     }
   ]

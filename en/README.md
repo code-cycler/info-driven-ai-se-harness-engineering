@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: README.md
-zh-hash: 7d4c2b5546e0
+zh-hash: 334fc061cf6d
 ---
 [中文](../README.md) · **English**
 
@@ -127,7 +127,7 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 ### /long-running-agent — constraint system for long, multi-session projects
 
 - **Triggers**: multi-session / long-horizon projects, work spanning context windows; design-Q hands off into implementation
-- **Products**: `.claude/feature_list.json` (feature tracking) + `.claude/claude-progress.txt` (cross-session progress)
+- **Products**: `harness/feature_list.json` (feature tracking; legacy `.claude/feature_list.json` compat) + `harness/progress.txt` (cross-session progress; legacy `.claude/claude-progress.txt` compat)
 - **Core mechanism**: feature_list tracking (`passes:true` only after end-to-end tests pass) + progress file against session amnesia + clean git state
 
 ### /delegate — governance for delegating pure-execution decisions (pilot)
@@ -139,7 +139,7 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 ### /doctor-harness — harness evolution governance (layering / migration / validation / traceability)
 
 - **Triggers**: "where does this file go"; harness layout / migration / validation; legacy LN migration
-- **Products**: harness/ zone organization + [HARNESS-RULES.md](../skills/doctor-harness/HARNESS-RULES.md) (rules authority) + [harness-check.py](../scripts/harness-check.py) validation
+- **Products**: harness/ zone organization + [HARNESS-RULES.md](../skills/doctor-harness/HARNESS-RULES.md) (rules authority) + [harness-check.py](../skills/doctor-harness/scripts/harness-check.py) validation (repo-root [scripts/harness-check.py](../scripts/harness-check.py) is a thin `stderr` compatibility forwarder)
 - **Core mechanism**: layering rules as the authority + migration tools / flows + layout compliance validation + evolution traceability
 
 ### /proj-overview — human-readable project-mastery view (cross-cutting tool type, read-only derived)
@@ -151,7 +151,7 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 ### /project-state — project state machine (cross-cutting infrastructure type, unified state model)
 
 - **Triggers**: "state machine update", "state backfill", "state drift", "register files", "state query", "batch registration"
-- **Products**: `harness/state/` (state.json machine-readable master + state.md human-readable derivation + role-rules.json inference rules); one-way projection into the TODO header and AGENTS status section (psm fences, no hand edits); assertions via `scripts/state-check.py`
+- **Products**: `harness/state/` (state.json machine-readable master + state.md human-readable derivation + role-rules.json inference rules); one-way projection into the TODO header and AGENTS status section (psm fences, no hand edits); assertions via [skills/project-state/scripts/state-check.py](../skills/project-state/scripts/state-check.py) (repo-root `scripts/state-check.py` is a thin `stderr` compatibility forwarder)
 - **Core mechanism**: file-level entity state (role/lifecycle + git-derived freshness) + the evolution state tree (unique mainline pointer) + host capability probing; CRUD in two primitive groups embedded in design-Q / long-running / retro-Q / doctor-harness main flows; does exactly four things — state model + CRUD + assertions + probing (ADR-0028)
 
 ### /host-bootstrap — environment bootstrap guidance (cross-cutting tool type, outward)
@@ -179,8 +179,8 @@ Dimensions = the angles at which each skill questions or confirms with you; name
 ## Tool boundaries (read this first)
 
 - The **methodology's ideas** (two pillars / five-stage loop / the Grill decision method) are tool-agnostic and **portable** to any AI programming workflow.
-- The **skills' direct execution depends on three Claude Code mechanisms**: `AskUserQuestion` (batch questionnaire questions / escape hatches), `subagent` (parallel verification — used only by design-Q / grill-Q, not needed by the others), and `SKILL.md` loading. Porting to other tools (Cursor / Cline, etc.) requires adapting these three; installation and host-difference adaptation are carried by host-bootstrap (seed matrix + unknown-host probe-and-ask protocol, [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md); evidence progress at [OD-2](../harness/OPEN-DECISIONS.md)).
-- This methodology is **practically verified on Claude Code**; adaptation to other tools is carried by the host-bootstrap installation channel, untested — feedback welcome.
+- The **skills' cross-host architecture ([ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md), decoupled in Batches 1–2)**: all 11 distributable `SKILL.md` files strip tool-specific names (`AskUserQuestion`, `SendMessage`, `/compact`, hardcoded `CLAUDE.md`) in favor of host-agnostic capability intents and plain-text fallbacks; per-host primitive mappings live in `host-bootstrap`'s seed matrix ([HOST-MATRIX.json](../skills/host-bootstrap/HOST-MATRIX.json)) and are injected into global `hb` fences, while state/validation scripts are self-contained inside `skills/*/scripts/`.
+- **Empirical cross-host boundary**: verified across Claude Code / ZCode / Codex / Antigravity for `realpath`-grouped bootstrap installation, global/project `hb`-fence injection, byte-identical `skills-sync-check` parity, and 5 `/tmp` out-of-repo isolated script tests; full closed-loop execution on a real multi-module business codebase across multiple hosts (the closing condition for [OD-2](harness/OPEN-DECISIONS.md)) runs in Batches 3–4, and external adaptation feedback is welcome.
 
 ## Repository structure (three-zone model)
 

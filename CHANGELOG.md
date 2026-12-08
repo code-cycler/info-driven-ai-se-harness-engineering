@@ -4,6 +4,13 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## 跨宿主元方法改造 P0–P5(批次 1–2 毕):抽象意图解耦、脚本自包含、预算门禁与影子增量交互(2026-12-08,cross-host-meta-methodology)
+
+- **11 个 Skill 原语解耦、预算瘦身与三档裁剪([ADR-0033](harness/adr/0033-cross-host-meta-methodology-architecture.md))**:全部 11 个分发版 `SKILL.md` 剔除单一宿主工具硬编码与历史叙事(`description` 合计由 5,575 字压至 1,961 字,单条 ≤213 字;超 10 KiB 的 5 份 `SKILL.md` 拆出同目录按需参考文件,全员正文 ≤8.16 KiB),统一嵌入 4 组宿主抽象能力短句并接入「轻量 / 标准 / 严格」三档治理裁剪;`long-running-agent` 默认进度文件改为 `harness/progress.txt`(以 `<!-- compat: ... -->` 单行兼容旧 `.claude/` 路径),`delegate` 顶部增 5 行文卷速查索引;历史出处先迁仅项目侧 `skills/<name>/CHANGELOG.md`。
+- **宿主矩阵实测与薄适配门户**:升级 `skills/host-bootstrap/HOST-MATRIX.json` 拆分 `entry_doc` 三字段并填实 Claude Code / ZCode / Codex / Antigravity 4 宿主静态 `primitives`;升级 `ENTRY-TEMPLATES.md` 承载 4 组抽象短句单源、脚本双锚调用约定、`realpath` 归组 `hb` 围栏模板与项目级 `- 治理档位:` 声明行。
+- **跨仓通用脚本自包含入包**:`state-db.py`(升级 `DB_VERSION=2`、动态 `role-rules.json`、安全 `init --rebuild`)、`state-check.py` 与 `harness-check.py`(支持 `--strict`、放行 `-shadow.md`)迁入 `skills/*/scripts/` 支持 `--repo-root` 跨仓调用与双 `feature_list.json` 冲突阻断(exit 2);仓根旧路径降为 `stderr` 薄转发;仓根 `audit-check.py` 恢复家族计数核验,`skills-sync-check.py` 排除 `__pycache__` 等缓存;新增 `scripts/skill-budget-check.py` 强制守卫预算与纯度。
+- **影子双入口增量交互与术语速查**:`design-Q` 与 `retro-Q` 引擎落地尾部「增量采纳区」与「整体遗漏盲点」(不预勾)及 3 级解析优先级(自定义 > 主区+无冲突采影子 > 冲突问人,🔴 单向门必复核),同步 3 家 `FORK-NOTES.md`;[CONTEXT.md](harness/CONTEXT.md) 补「影子增量采纳」词条与独立速查附节,[OD-2/OD-14](harness/OPEN-DECISIONS.md) 记入批次 1–2 实证。
+
 ## 跨宿主元方法改造 P2:治理文件迁入 `harness/` 与双入口单源合并(2026-12-08,cross-host-meta-methodology)
 
 - **目录布局标准化(收口 [OD-25](harness/OPEN-DECISIONS.md))**:自 2026-12-08 起,全仓术语表与待决事项由 `docs/CONTEXT.md`、`docs/OPEN-DECISIONS.md` 迁入 [harness/CONTEXT.md](harness/CONTEXT.md)、[harness/OPEN-DECISIONS.md](harness/OPEN-DECISIONS.md)(英文镜像同步自 `en/docs/` 迁至 [en/harness/](en/harness/)),正式对齐 `HARNESS-RULES` 第六节;正典、活文档、全仓 `en/` 头部 Translation Notice 与校验脚本链已原子更新。**边界豁免**:`harness/questionnaires/archive/` 下历史已用归档问卷按只读原则保持原状,不修改历史路径记录。

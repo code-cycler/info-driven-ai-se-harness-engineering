@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: skills/design-questionnaire/PROCESSING-RULES.md
-zh-hash: d77bf149a6e3
+zh-hash: 65c0c3be934d
 ---
 
 [中文](../../../skills/design-questionnaire/PROCESSING-RULES.md) · **English**
@@ -10,105 +10,117 @@ zh-hash: d77bf149a6e3
 
 # Parsing and Landing Rules (design-questionnaire engine · reusable component)
 
-> This file and [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) together form the questionnaire engine. Later skills (e.g. retro-questionnaire) reuse these two files, swapping in their own skeleton templates.
+> This file and [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) together form the questionnaire engine. Later skills (e.g., `retro-questionnaire`) reuse both files, swapping only their skeleton templates.
 
 ## Pre-revision check (OD-8 execution step)
 
-Before modifying this file or QUESTIONNAIRE-FORMAT.md, you must first compare the corresponding sections of the other three copies (the same-named engine files of design-Q / grill-Q / retro-Q / action-Q): if the difference is a revision that should be synced → sync all four; if it is an intentional fork of this skill → declare it in this skill's DESIGN.md and FORK-NOTES.md. One of the two, with a record left; silent unilateral modification is not allowed.
+Before modifying this file or `QUESTIONNAIRE-FORMAT.md`, compare the corresponding sections across the other three engine copies (`design-Q` / `grill-Q` / `retro-Q` / `action-Q`): if a revision should sync across copies → sync all four; if it is an intentional skill fork → declare it in `DESIGN.md` and `FORK-NOTES.md`. Silent unilateral edits are forbidden.
 
 ## Parsing
 
 After the user announces "done answering":
 
-1. Questionnaire status: `pending` → `answered`.
-2. Read tick states and custom text per question, handling anomalies per the table below.
-3. Read the "supplementary declarations" zone (mandatory); handle content by type: new requirements → next wave or spec revision; answer addenda → landed per the map; format feedback → revise QUESTIONNAIRE-FORMAT.md. All dispositions go into the processing report.
+1. Questionnaire `status`: `pending` → `answered`.
+2. Read tick states and custom text per question, handling anomalies per the table below:
+3. Read the mandatory "supplementary declarations" box and route by type: new requirement → next wave / spec revision; answer addendum → mapped artifact; format feedback → revise `QUESTIONNAIRE-FORMAT.md`. Record every disposition in the processing report.
 
 | Anomaly | Handling |
 |---|---|
-| Multiple ticks on a single-choice question | Record the conflict, don't guess; list in the processing report, clarify in the next wave (labeled "last-wave conflict") |
-| Skeleton mandatory question unticked with no custom text | Listed in the processing report's "unanswered" zone; re-issued next wave (labeled "last-wave unanswered") |
-| Non-mandatory question unanswered | Treated as skipped; recorded; not re-issued |
-| Conditional sub-question answered though condition unmet | Ignore that answer; recorded in the processing report |
-| Custom text ambiguous or opening a new branch | Follow up in the next wave (source noted) |
-| "Don't know / not sure / you decide / defer / up to you" in verbal quick-answers | Counts as ticking the 🤔 escape hatch; run the de-risking protocol |
-| ✍️ custom line with textual content | The text prevails (having content = tick semantics; tick state is auxiliary); no text = unanswered, handled as unanswered (2026-11-20 questionnaire-readability batch) |
-| Tick state conflicting with the supplementary statement / custom text | The statement / text prevails; a "can't understand" statement → re-present in plain language (adjusting the question form if needed, e.g. tables to paragraphs) before landing — never land directly (2026-11-20 questionnaire-readability batch) |
+| Multiple ticks on single-choice question | Flag conflict, do not guess; log in report and re-clarify next wave (mark "last-wave conflict") |
+| Mandatory skeleton question un-ticked with no custom text | Log under report "unanswered", re-emit next wave (mark "last-wave unanswered") |
+| Non-mandatory question left blank | Treat as skipped, log, do not re-emit |
+| Conditional sub-question answered when condition unmet | Ignore answer, log in processing report |
+| Custom text vague or opens new branch | Follow up in next wave (cite provenance) |
+| Verbal answer says "not sure / you decide / defer / up to you" | Treat identically to ticking 🤔 escape hatch → de-risking protocol |
+| `✍️` custom line contains text | Custom text governs (carries tick semantics; checkbox auxiliary); blank = unanswered |
+| Tick state contradicts supplementary declaration / custom text | Declaration / custom text governs; if declaration reports incomprehension ("看不懂"), re-present in plain language (adjusting layout e.g., table → paragraphs) before writing to disk |
 
-**Whitelist-package confirmation parsing (when the delegate interface triggers)**: whole-package confirmation → in-whitelist decisions land at the listed values (landing target = the corresponding layer document / the regular map; additionally list a "whitelist auto-decision list" in the processing report + append per-case to `delegation-log.md`); per-item pick-outs → picked items become formal questions for probing, the rest land at the values; whole-package rejection → all become formal questions, no auto-decisions this wave. Pick-out / rejection facts go into delegation-log (leaving a "human retraction" trace).
+**Whitelist-package confirmation parsing (delegate integration)**: whole-package confirm → land listed values (also list "Whitelist Auto-Decisions" in processing report + append each instance to `delegation-log.md`); pick out items → probe picked-out items as formal questions, land the rest; whole-package veto → convert all items into formal questions with zero auto-decision. Record vetoes/pick-outs in `delegation-log.md` ("human revocation").
 
-**preview parsing (per-layer W00)**: pre-ticking **on by default**: keeping the pre-tick `[x]` = adopt the default → land per the AI's default lean, with the processing report noting per item "source = W00 pre-answer"; untick (blank) = not adopted → moves into W01 as formal questions probed one-by-one (into the next wave if this wave's W01 is short); **one-way-door points require explicit human ticks; non-default states are re-checked item-by-item at processing**; keeping all W00 pre-ticks (full adoption) is legal — the processing report still lists the pre-answer list (and counts into the untick rate, see "pre-tick safeguard"); when a W00 pre-answer conflicts with a W01 formal-question answer, W01 prevails and the conflict is recorded in the processing report. When the user says "no pre-tick" at skill start: all `[ ]`, answered item-by-item by the human; no untick-rate concept.
+**preview parsing (per-layer W00)**: pre-ticking is **on by default**: kept `[x]` adopts default (`Source = W00 pre-answer` in report); un-ticked (blank) rejects default and turns into a W01 formal question; **one-way-door items must be explicitly ticked and individually reviewed**; keeping all pre-ticks is legal (counted into cancel rate); on conflict between W00 pre-answer and W01 formal answer, W01 governs. If disabled at launch via「不预勾」, all items start `[ ]` with no cancel rate.
 
-**Low-risk batch-zone parsing (per-layer W00)**: package check "adopt all as a package" + no pick-out lines → the whole batch zone lands at the defaults, with the processing report noting per item "**source = batch zone**"; package check + pick-out lines → picked items (e.g. `pick out: #B2`) move to W01 for probing, the rest land at the defaults, and pick-out facts count into the batch-zone pick-out rate (see "pre-tick safeguard"); **package check left blank = the whole zone unadopted → the entire batch zone moves to W01** (consistent with the main list's blank semantics); a pick-out line referencing a nonexistent number = anomaly, recorded in the processing report, that item treated as unanswered. Batch-zone point admission = low-risk·two-way-door + pure-execution (criteria in FORMAT's "decision tiering" section); a high-risk·one-way-door point misplaced into the zone is reverted under one-way-door protection (moved to the main list, forced explicit tick) and counts as 1 misjudgment per the mis-tiering criterion.
+**Low-risk batch-zone parsing (per-layer W00)**: package `[x]` + no pick-outs → all batch defaults land (`Source = batch zone`); package `[x]` + pick-outs (e.g., `挑出:#B2`) → picked-out items route to W01 (counted in batch pick-out rate), rest land; un-ticked package = entire batch routes to W01; nonexistent pick-out ID = anomaly (treated as unanswered). Only low-risk two-way doors and pure-execution items qualify; any misfiled one-way door falls back to explicit review (+1 misjudgment counter).
 
-**Shadow questionnaire and diff determination (decision-unburden F078, all waves W00 and W01+; sequencing revised 2026-11-20 by questionnaire-readability A4 to parallel + hard deadline)**: the main questionnaire is delivered to the human immediately upon generation (marked "shadow in progress"); shadow-version generation and the spawn of an independent subagent to answer start in the background at the same time (instructions and de-biasing spec in FORMAT's "Shadow questionnaire" section and SKILL §2); **diff determination = substantive-stance comparison** — the shadow's stance **differs** from the main agent's default/recommendation, or the shadow raises a **new argument not listed** in the main questionnaire = disagreement (wording differences are not disagreements); the disagreement list is appended to the main questionnaire's tail in a "shadow disagreements" section, with a **hard deadline = it must arrive before the pre-landing confirmation point (after the processing report is out, before the human confirms landing)** — if the human has answered but the diff hasn't arrived, wait for the human to read it before landing; if still late, list it as a "pre-landing review item" without forcing re-answers (the shadow's stance never overwrites the human's answers — it stays only as a second-opinion trace). "Shadow disagreements" section format:
+**Shadow questionnaire & diff adjudication (dual-entry incremental interaction; timing = parallel + hard deadline)**: deliver main questionnaire immediately ("shadow in progress"), while launching de-biased shadow generation and read-only subagent reply concurrently in the background (or isolated main-session pass when unavailable); **diff check = substantive stance comparison** (different recommendation/stance or new unlisted argument = divergence; wording difference ignored). Append diff + un-ticked incremental adoption + missed blind spots (`[ ]` by default) to the **main questionnaire tail**; **hard deadline = must arrive before pre-landing confirmation**:
 
 ```markdown
-## Shadow disagreements (second-opinion diff, human reads first, answers after)
+## Shadow Divergences (second-opinion diff, read before finalizing)
 
-| question/point | shadow stance | main agent default/recommendation | one-line difference note |
+| Q / Point | Shadow stance | Main agent default | One-line difference |
 |---|---|---|---|
-| Q1 | B + reasoning | C ★recommended | shadow questions C's cost assumption |
+| Q1 | B + rationale | C ★Recommended | Shadow challenges C's cost assumption |
+
+### Incremental adoption zone (all default [ ]; leave blank to keep main choice)
+
+- [ ] 改采影子 #1 (<Q1 shadow option summary>)
+- [ ] 转下波 #1 (<item deferred to next wave>)
+
+### Overall missed blind spots (all default [ ])
+
+- [ ] 盲点 1 纳入处理:<one-line blind-spot description>
 ```
 
-Agreement/disagreement rates are recorded per wave in the processing report's "quality signals" line, feeding the OD-14/OD-13 data path (re-evaluated after the two-feature pilot).
+**Three-level resolution priority (eliminates conflicts between main choices and tail increments)**:
+1. `Supplementary declarations` / `✍️ Custom text` outranks everything;
+2. **Main section keeps original default (untouched pre-tick `[x]`, or non-pre-ticked main + tail increment both ticked) + tail ticks `改采影子` / `转下波` → non-conflicting: tail choice overrides directly** (ticked `纳入处理` blind spots absorb into current layer or next wave);
+3. Explicit main reversal/custom text substantially contradicting tail tick → record conflict and confirm with the human before landing; **any 🔴 one-way door must always receive one explicit highlight confirmation before landing, even when `改采影子` is ticked**.
+
+**Late-arrival fallback**: if shadow review arrives after the user already answered, diff shadow positions against the user's actual answers, surface only true divergences or new blind spots, and run one consolidated confirmation before landing via **the host's structured-questioning primitive (or numbered plain-text options + escape hatch, pausing for user reply)** — never overwrite human answers silently, and record as "pre-landing review item". Log agreement/divergence rates under processing report "Quality signals".
 
 ## Landing map
 
-All landings **execute immediately upon this wave's processing**, never batched. Lazily create target files that don't exist; naming follows the project's existing conventions (e.g. the `_vN` versioning rules).
+Write **immediately after each wave** (never batch). Lazily create missing target files honoring project naming rules (`_vN`).
 
-| Answer type | Landing target |
+| Answer target | Destination |
 |---|---|
-| L0-vision layer questions (legacy name vision, alias) | `harness/design/<feature>/`'s `L0-<feature>.md` |
-| L1-contract layer questions (legacy hld, alias) | `harness/design/<feature>/`'s `L1-<feature>.md` |
-| L2-build layer questions (legacy lld, alias) | `harness/design/<feature>/`'s `L2-<feature>.md` |
-| Self-declared-layer (L1+ any) questions | `harness/design/<feature>/`'s `L<N>-<feature>.md` (naming per STAGE-SKELETONS general rules) |
-| Term-definition type | CONTEXT.md (project-inherent, path fixed; pure glossary — no decisions or implementation details) |
-| Decisions meeting the ADR three conditions | `harness/adr/NNNN-<slug>.md` (numbering continues from existing) |
-| 🤔 escape hatch (one-way door) | OPEN-DECISIONS.md (attribution per HARNESS-RULES.md section 6) |
-| 🤔 escape hatch (two-way door) | Adopt the ★recommended option **and note it in OD** (marked "two-way door / adopted recommendation X / provisional" + revisit trigger). Adopting the recommendation still leaves a trace; no more "not into OD" (no-information-loss takes priority) |
-| Action items (processing report / retro outputs) | `<project root>/TODO.md` (project-inherent, path fixed; problem → action → verification timing; lazily created) |
+| `L0-vision` layer (`vision` legacy alias) | `harness/design/<feature>/L0-<slug>.md` |
+| `L1-contract` layer (`hld` legacy alias) | `harness/design/<feature>/L1-<slug>.md` |
+| `L2-build` layer (`lld` legacy alias) | `harness/design/<feature>/L2-<slug>.md` |
+| Custom `L1+` layer | `harness/design/<feature>/L<N>-<slug>.md` |
+| Term definitions | `CONTEXT.md` (glossary only — no decisions or implementation details) |
+| Three-condition ADR decision | `harness/adr/NNNN-<slug>.md` |
+| 🤔 escape hatch (one-way door) | `OPEN-DECISIONS.md` (`HARNESS-RULES.md` §6 placement) |
+| 🤔 escape hatch (two-way door) | Adopt ★recommendation **AND log in OD** (`two-way / provisional / revisit trigger`) |
+| Action items | `<project-root>/TODO.md` (`problem → action → verification timing`, lazily created) |
 
-The legacy trio naming (VISION/HLD/LLD) is **legacy-file-exempt only**; new artifacts always use LN naming.
+Legacy `VISION`/`HLD`/`LLD` names are exempted only for existing stock files; new outputs use `LN` naming.
 
-ADR three conditions (all required, else don't write): hard to reverse + confusing without context + genuinely weighed alternatives.
+ADR three conditions (all required): hard to reverse + confusing without context + real tradeoff.
 
-## De-risking protocol (on escape-hatch trigger)
+## De-risking protocol (on escape hatch)
 
-1. **Judge reversibility**: two-way door (naming, internal structure, defaults, config) → adopt the ★recommended option, **noting it in OD at the same time** (recording "adopted recommendation + two-way door + revisit trigger"), telling the user it's cheap to change. Adopting the recommendation still leaves a trace.
-2. **Defer or shrink** (one-way door): deferrable as a whole → into OD; a minimal reversible slice definable first → define the slice, the irreversible part into OD. Find the most reversible placeholder and explain each option's pros/cons to the user in plain language (filling the knowledge gap along the way).
-3. **Last resort** (must decide now and irreversible): give a clear recommendation + the reasoning + a reversibility assessment (the cost of changing one's mind, and which signals should trigger re-examination); the user's role degrades to "veto or accept"; into OD marked provisional.
-4. **OD-entry mandatory fields**: problem, deferral reason (knowledge gap / experience gap / unpredictable), current placeholder, reversibility, **revisit trigger** (a concrete signal; "we'll see later" is forbidden).
+1. **Assess reversibility**: two-way doors adopt ★recommendation **and log in OD** (`recommendation + two-way + trigger`), noting low undo cost.
+2. **Defer or shrink (one-way door)**: defer fully into OD or lock only a minimal reversible slice while deferring the irreversible remainder; pick the most reversible placeholder and explain tradeoffs in plain language.
+3. **Last resort (must decide now AND irreversible)**: provide explicit recommendation + reasoning + undo-cost & revisit signal, reducing user's burden to accept/veto, and log as provisional in OD.
+4. **Required OD fields**: question, deferral reason (knowledge gap / experience gap / unforeseeable), current placeholder, reversibility, and concrete **revisit trigger** ("revisit later" forbidden).
 
-## Pre-tick safeguard (applies when pre-ticking is on by default and not turned off by "no pre-tick")
+## Pre-tick safeguards (when pre-tick default-on is active)
 
-With pre-ticking **on by default** (the user hasn't said "no pre-tick"), guard against the default effect degrading into a rubber-stamp ritual:
+1. **Default-cancel rate metric**: report `default-cancel rate` (`W00` and `W01+` separately) and merge **batch-zone pick-out rate** side-by-side (guarding against whole-package rubber-stamping).
+2. **Pre-landing explicit confirmation point**: list all "Default-Adopted Items" (including whole-package batch items) for human approval before landing.
+3. **3 consecutive zero-cancel waves → warning + suggest revert**: when cancel rate = 0 AND pick-out rate = 0 AND zero custom edits for 3 waves straight, warn of ritualized confirmation and suggest disabling pre-ticks or reviewing question quality.
+4. **One-way-door safeguard**: require individual manual confirmation before landing any one-way-door item still in a default state.
 
-1. **Untick-default rate metric**: every wave's processing report must carry the "untick-default rate" (unticked pre-ticks / total pre-ticks); W00 and W01+ tallied separately. **The batch-zone pick-out rate merges into the untick-rate statistical caliber**: batch-zone picked-out count / batch-zone point total, reported alongside the untick-default rate — the rubber-stamp defense extends from per-question level to whole-package level (once the batch zone and pre-ticking cut confirmation cost, "taken for granted" may shift into whole-package stamping).
-2. **Explicit pre-landing confirmation point**: the processing report must list the "default-adoption list" (items landed at defaults without human modification, including batch-zone package-adopted items); no landing before user confirmation — the confirmation point sits between the processing report's output and the landing.
-3. **3 consecutive waves with zero unticks → warn + suggest rollback**: 3 consecutive waves of "untick-default rate = 0 and batch-zone pick-out rate = 0" with no custom modifications → warn "pre-ticking may have degraded into ritual"; suggest turning the switch off or re-examining questionnaire quality.
-4. **One-way-door question protection**: if a one-way-door question lands in default state (anomaly), force item-by-item re-check at the explicit pre-landing confirmation; landing is blocked if the re-check fails.
+When disabled (`不预勾`), still track **full-adoption rate** across W00 waves as a guardrail signal (`≥3` consecutive waves → warn of fatigue-ticking) without conflating it with pre-tick mechanism evaluation.
 
-When the user says "no pre-tick" and turns it off: the pre-tick safeguard doesn't apply, but **quality signals are still observed**: each W00 processing report tallies the "**full-adoption rate**" (ticked-adopted count / total points); ≥3 consecutive fully-adopted waves → the processing report prompts "possible fatigue ticking; suggest re-examining point quality". Boundary: this is a guardrail observation (against the default effect, aligning with the second pillar "no guardrail → output quietly degrades"), **not mechanism-value statistics** (untick rate / moved-to-W01 counts and other W00-shape-validation statistics are not collected, preventing conflation).
-
-## Processing report (mandatory per wave, output in-conversation)
+## Processing report (mandatory per wave, in chat)
 
 ```markdown
-## Processing report · <stage> W<NN>
+## Processing Report · <stage> W<NN>
 
-- Landings: Q1 → VISION.md#core-scenarios; Q3 → harness/adr/0018-xxx.md ……
-- Files added/updated: <list>
-- Anomalies: Q5 multi-tick on single-choice → clarify in W02; Q7 mandatory unanswered → re-issued in W02
-- Escape hatches: Q4 judged two-way door → adopted recommendation B; Q8 one-way door → OD entry, trigger "……"
-- preview statistics (W00 only): ticked-adopted X / blank-unadopted Y / moved-to-formal N (no 🤔 items); batch zone: package-adopted M / picked-out K / package-blank whole-zone-to-W01 Z
-- pre-tick statistics (pre-ticking on by default): default-adopted X items (untick-default rate Y% / batch-zone pick-out rate W%) / one-way-door explicit confirmations N / default-adoption list listed, awaiting confirmation
-- Next-wave candidates: <new questions / deep branches raised>
-- Stage coverage: skeleton X/Y items covered; dynamic blind spots remaining N
+- Landed: Q1 → VISION.md#CoreScenario; Q3 → harness/adr/0018-xxx.md ...
+- Created/Updated files: <list>
+- Anomalies: Q5 multi-tick on single-choice → clarify W02; Q7 mandatory blank → re-emit W02
+- Escape hatches: Q4 two-way → ★option B + OD; Q8 one-way → OD entry (trigger: "...")
+- preview stats (W00 only): ticked X / blank Y / routed to formal Qs N (no 🤔); batch zone: package M / picked-out K / un-ticked batch to W01 Z
+- Pre-tick stats (when default-on): default-adopted X (cancel rate Y% / batch pick-out W%) / one-way doors confirmed N / default list ready for confirmation
+- Next-wave candidates: <new questions / deep branches>
+- Stage coverage: skeleton X/Y covered; dynamic blind spots N remaining
 ```
 
 ## Archiving
 
-1. Processing report output with no user objection → questionnaire status: `processed` → `archived`, moved into `harness/questionnaires/archive/`, filename unchanged.
-2. Before archiving, append the **full processing report** to the file's tail (per-question disposition / anomalies / escape-hatch handling / next-wave candidates / coverage), keeping the summary section at the top (a quick list of landing-file links) — "no raw information is lost" covers parsing artifacts (the "why" of decisions); cross-session recovery (reopening layers under the rollback protocol / long-running back-derivation) depends on this retention.
+1. After report sign-off, update `status: processed` → `archived`, move to `harness/questionnaires/archive/` with filename unchanged.
+2. Append the **full processing report** at the bottom and add a link summary at the top before archiving (no raw info loss).
 3. Move only, never delete.
-4. The Q&A and processing summary of quick-ask waves (≤3 questions, no questionnaire file generated) are appended to the tail of the most recently archived questionnaire, labeled "quick-ask wave".
+4. Inline small-wave Q&As (`≤3` questions) append verbatim to the tail of the most recently archived questionnaire marked "Question Wave".

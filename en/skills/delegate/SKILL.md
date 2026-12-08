@@ -1,100 +1,95 @@
 ---
 name: delegate
-description: Project-level governance of decision-class delegation. Manages the per-project delegation governance file (project-root delegation.md: the delegable decision-class whitelist + never-delegate list + per-entry revocation conditions + master switch); the AI autonomously executes only decision classes inside the list and logs every case (delegation-log.md, an auditable queue); anything outside the list always goes to the human — the AI has only an escalation-proposal right, no self-classification right; judgment rights (product / engineering / security / merge) are never delegated; end-of-task / retro summarizes and reviews; preview-grade documents have migrated to design-questionnaire (single source), and this skill handles only the whitelist / log / revocation. Triggers: initializing the delegation list for a new project / new engineering effort, "delegate", "delegate decisions", "delegate", "delegation", enabling / adjusting / revoking delegation, viewing the AI autonomous-decision log, decision-delegation dogfood pilot.
+description: Project-level governance for delegating pure-execution decision classes. Manages project-root delegation.md and append-only delegation-log.md; autonomous execution only inside active whitelist, escalation proposal outside, never judgment rights. Triggers: "delegate", "delegation", setup/revoke, view log.
 lang: en
 en-source: skills/delegate/SKILL.md
-zh-hash: 0806ee087a47
+zh-hash: 2438e70d001e
 ---
 
 [中文](../../../skills/delegate/SKILL.md) · **English**
 
 > **Translation notice** — This is a translation of the Chinese original. The Chinese text is canonical; in case of conflict, the Chinese version governs ([ADR-0025](../../../harness/adr/0025-english-mirror-drift-governance-integration.md)). Terms follow the English Glossary in [CONTEXT](../../harness/CONTEXT.md).
 
-> Governance history: see this skill directory's CHANGELOG.md in the project repository (project side only); intentional forks: see FORK-NOTES.md in this directory (no such file = no rule-body-level fork).
+> Governance history: see this skill directory's `CHANGELOG.md` in the project repository (project side only); intentional forks: see `FORK-NOTES.md` in this directory (absent = no rule-body fork).
 
-# delegate · decision-class delegation
+# delegate · Decision-Class Delegation
 
-> Makes "delegate simple decisions to the AI, keep the human focused on judgment" a governable, traceable, revocable mechanism.
-> Origin: the host project's OD-23 (delegate pilot and controllability verification) (produced by a grill-questionnaire stress test; timeline in the CHANGELOG). Currently a dogfood pilot; feedback returns to that OD entry.
+> Make "delegate routine decisions to the AI while humans keep judgment rights" governable, auditable, and revocable.
+> Origin: host project OD-23 (delegate pilot and controllability verification); pilot edition — report feedback there.
+
+## Document quick index
+
+| Concern | Lookup entry |
+|---|---|
+| Template & init | [templates/delegation-template.md](../../../skills/delegate/templates/delegation-template.md) (enabled in strict/standard tiers; skipped in lightweight when omitted) |
+| Whitelist & forbidden zones | § Main flow 2 (whitelist active → autonomous + immediate log; check sensitive-term map before commits; unlisted → log in "pending delegation list") |
+| Delegation panel & quick ask | § Main flow 3.5 (process at natural stop points: ≥4 items batch panel / ≤3 items invoke host structured-questioning primitive) |
+| Revocation, log & full-authority | § Main flow 3–4 & "Full-authority mode" (revocation condition stops immediately; `delegation-log.md` is append-only) |
 
 ## Iron rules (inviolable)
 
-1. **Judgment rights are never delegated** — the four judgment classes (product, engineering, security, merge) always stay with the human; this skill handles only execution-layer "decision classes".
-2. **The AI has no self-classification right** — a decision point not in the whitelist → always ask the human; the AI can only "propose escalation" (propose adding a class to the whitelist; the human decides).
-3. **Forbidden zones take precedence** — when a decision seems to fall both in the whitelist and the never-delegate list, treat it as forbidden.
-4. **Log every case, no batching** — every autonomous decision is written to delegation-log.md immediately; raw information is not lost; append-only, never edited.
-5. **List changes are human-initiated only** — the AI may propose, the human approves; every change must be recorded in delegation.md's Changelog. **Sole exemption (decision-unburden R4)**: the frontmatter `defer_counters` counting field is machine-writable (event-counting semantics, not a list change; the human may hand-edit it to zero, and the machine never overwrites a human-edited value).
-6. **Revocation takes precedence** — the moment a per-entry revocation condition hits, stop (that decision class → suspended); no arguing, no carrying on; with the master switch `enabled: false`, everything goes to the human.
+1. **Judgment rights are never delegated** — product, engineering, security, and merge judgment belong permanently to humans; this skill handles only execution-layer decision classes.
+2. **No self-classification by AI** — unlisted decision points always go to the human; the AI may only propose escalation.
+3. **Forbidden zones win** — if a decision touches both whitelist and never-delegate zone, treat it as forbidden.
+4. **Log every case, never batch** — write to `delegation-log.md` immediately upon each autonomous choice; append-only, never edited.
+5. **List changes require human initiation** — only humans authorize whitelist edits (recorded in `delegation.md` Changelog). **Sole machine-writable exemption**: frontmatter `defer_counters` (event counters only; humans may reset, machine never overwrites human-edited values).
+6. **Revocation wins immediately** — hitting a per-entry revocation condition flips that class to `suspended` on the spot; when `enabled: false`, ask the human for everything.
 
 ## File conventions
 
-| file | role | nature |
+| File | Role | Nature |
 |---|---|---|
-| `<project root>/delegation.md` | governance file: whitelist, forbidden zones, revocation conditions, master switch (`enabled`/`mode`), anti-nag decay counters (`defer_counters`, machine-writable exemption), pending-delegation list, Changelog | single source of truth; changes must be human-initiated (defer_counters exemption: iron rule 5) |
-| `<project root>/delegation-log.md` | auditable queue: one entry per AI autonomous decision | append-only log; entries added, never edited |
+| `<project-root>/delegation.md` | Whitelist, forbidden zones, revocation triggers, switch (`enabled`/`mode`), anti-nag counters (`defer_counters`), pending list, Changelog | Single source of truth; edits human-initiated (except `defer_counters`) |
+| `<project-root>/delegation-log.md` | Auditable queue: one row per autonomous decision | Append-only log; never edited |
 
-Both files are version-controlled. Templates in [templates/](../../../skills/delegate/templates/).
+Both live under version control. Templates: [templates/](../../../skills/delegate/templates/).
 
 ## Main flow
 
-### 1. init (at the start of a project / engineering effort, or on first enablement)
+### 1. init (project start or first enablement)
 
-1. Read the project conventions (CLAUDE.md / AGENTS.md / existing agreements) and draft this project's delegation.md per `templates/delegation-template.md`: whitelist candidates listed class-by-class, each class spelling out its scope / constraints and revocation triggers.
-2. **The human reviews class-by-class**: delete, modify, confirm; the forbidden-zone list is walked item-by-item.
-3. On finalization, record the first Changelog entry (initial enumeration, initiator = human), and **create an empty delegation-log.md (with header) at the same time** — the log file must exist from init on, never back-filled afterwards.
-4. Until the whitelist is finalized, everything runs as "ask the human for everything".
+1. Read the project's primary entry doc (`AGENTS.md` or host-convention entry doc) and existing conventions; draft `delegation.md` from `templates/delegation-template.md` listing candidate classes with scope and revocation triggers.
+2. **Human item-by-item review**: edit/confirm every class and every forbidden zone.
+3. Record initial Changelog entry (human-initiated) and **create empty `delegation-log.md` (with table header) immediately**.
+4. Before whitelist confirmation, ask the human for everything.
 
-### 2. Daily execution (on hitting a decision point)
+### 2. Daily execution (at a decision point)
 
-1. Determine which decision class the point belongs to:
-   - **In the whitelist and active** → execute autonomously, and immediately write delegation-log.md (decision class, decision, grounds, reversibility). For commit-message classes: before writing any commit, the AI self-checks the project's desensitization/sensitive-word list (e.g. `desensitize_map.local.json`); on any hit, do not take the whitelist path — route to the human (decision-unburden R8② precedent — commit messages are a desensitization-scan blind spot).
-   - **Touches a forbidden zone** → never autonomous; route to the human per the project's existing process.
-   - **Neither** → ask the human as usual; if the class recurs, **propose escalation = record, don't interrupt** (decision-unburden L1 §M2-3): append a bookkeeping row in delegation.md's "pending-delegation list" section (class name / scope proposal / revocation-condition proposal / occurrence count so far / first-seen date), without interrupting the current work; the candidate queue is processed at natural stop points via the delegation panel (see §3.5).
-2. Before any decision in a session, first confirm delegation.md exists and `enabled: true`; a missing file or a closed switch = ask the human for everything.
+1. Classify the point:
+   - **In active whitelist** → act autonomously and write `delegation-log.md` immediately (class, decision, grounds, reversibility). For commit messages: self-check against the project's local desensitization map first — any hit blocks autonomous commit and escalates to human review.
+   - **Touches forbidden zone** → never autonomous; hand to human per repo flow.
+   - **Unlisted** → ask the human normally; if recurring, **propose escalation without interrupting**: append to the "pending delegation list" in `delegation.md` for batch review at natural stop points (§3.5).
+2. Always check that `delegation.md` exists and `enabled: true` before acting; missing file or `enabled: false` means ask for everything.
 
 ### 3. Revocation
 
-- **Per entry**: a decision class's revocation trigger hits (e.g. "the naming caused ambiguity once") → that class's state becomes `suspended`, record in the Changelog, write the log, inform the human explicitly; restoration requires explicit human action.
-- **Wholesale**: the human sets `enabled` to `false` (or verbally announces revocation) → immediately ask the human for everything; record in the Changelog.
+- **Single class**: revocation trigger hits (e.g., naming ambiguity 1×) → flip class to `suspended`, update Changelog & log, inform human clearly; only human action restores it.
+- **Global**: human sets `enabled: false` (or verbally revokes) → immediately ask for everything and log in Changelog.
 
-### 3.5 Delegation panel (the processing stop point for the pending-delegation list, decision-unburden L1 §M2-4)
+### 3.5 Delegation panel (batch stop point for pending escalation list)
 
-- **Trigger points** = natural stop points: retro / task end / layer gate — no instant interruption; the candidate queue accumulates until a stop point for batch processing.
-- **Dual track by backlog size**:
-  - **≥4 items → batch panel**: reuses the design-Q W00 preview shape — one point per line (proposed class + scope proposal + revocation-condition proposal + occurrence count), **three states**: confirm as a package (all go through list change into the whitelist) / pick out per item (pick-out line; picked items go to formal probing, the rest enter the whitelist) / reject as a package (none enter; bookkeeping cleared).
-  - **≤3 items → AskUserQuestion quick ask** (aligned with the questionnaire family's small-wave threshold ≤3): one question per item, confirm/reject binary.
-- **After processing**: clear the corresponding "pending-delegation list" entries + record in the Changelog (whitelist entries go through list change; rejections are noted, preventing the same proposal from repeatedly re-queuing).
-- Panel answers leave traces with the stop-point artifacts (retro report / task-close record); no information is lost.
+- **Trigger** = natural stop points (retro / task close / layer gate) — never interrupt mid-flow.
+- **Two tracks by queue size**:
+  - **≥4 items → batch panel**: preview style (one line per item + occurrences) with **three states**: accept package / pick out specific items for deep dive / reject package & clear.
+  - **≤3 items → quick ask**: invoke the host's structured-questioning primitive (if unavailable, list numbered plain-text options with an escape hatch and wait for reply) — binary accept/reject per item.
+- Clear handled entries from the pending list and record approved additions or rejections in `delegation.md` Changelog.
 
 ### 4. Review (task end / retro)
 
-- **Log existence check (mandatory)**: first confirm delegation-log.md exists. A missing file = a process gap (logging went unexecuted); it must be explicitly flagged in the review report and the file re-created (recoverable entries back-filled, marked "restored after the fact"); never continue silently.
-- Summarize this period's delegation-log.md: total entries, distribution across decision classes, escalation-to-human count, misjudgment / revocation events. **Zero entries** must be explicitly explained as "no AI autonomous decisions this period" (zero entries is itself a fact that must be explained, not a default success).
-- After the human's review, decide: keep, adjust the list (via change), or revoke.
-- Dogfood pilot projects: bring the summary data (escalation-to-human rate, post-hoc veto / rollback rate, misjudgment count, subjective fatigue before/after) back to the host project's OD-23 (delegate pilot and controllability verification).
+- **Mandatory log check**: verify `delegation-log.md` exists (if missing, flag process gap, recreate, and backfill recoverable facts marked "post-hoc recovery").
+- Summarize entry counts, class distribution, escalations, and revocations (**zero entries** must explicitly state "zero autonomous AI decisions this period").
+- Bring metrics (escalation rate, post-hoc veto rate, misjudgment revocations, subjective fatigue contrast) back to host `OD-23`.
 
-### 5. preview-grade stage documents (migrated to design-questionnaire)
+### 5. Preview documents (migrated to `design-questionnaire`)
 
-preview has been migrated into design-questionnaire as a **mandatory stage step** (now an independent W00 wave; the single-source spec is design-Q's QUESTIONNAIRE-FORMAT.md); delegate no longer maintains its own preview flow. Non-design-Q scenarios needing a preview should follow the design-Q spec manually. Migration reasons and process: see the CHANGELOG.
+Preview (`W00`) now lives exclusively inside `design-questionnaire`; `delegate` no longer maintains preview rules.
 
-## List-change governance
+## List-change governance & full-authority mode (`mode: full`)
 
-- Adding / adjusting / deleting a decision class = an explicit revision of delegation.md: human-initiated, recorded in the Changelog (date, change, initiator, reason).
-- AI proposals only go to "propose escalation"; they never touch the file directly.
-- Creeping-erosion defense: every "but this one's simple too" must go through the same change flow, no exceptions.
+- Adding/changing/removing classes requires human initiation + Changelog entry (zero exceptions).
+- **`mode: full` (challenger contrast mode, `strict` default)**: human-initiated toggle flipping whitelist semantics to an **exclusion set** ("executable unless listed in forbidden zones"). Unchanging floor: forbidden zones, **publish / pay / external comms / delete data**, judgment rights, and append-only logging all stay non-autonomous; read-only probes remain autonomous while classification still returns to human/exclusion rules; revocation wins immediately.
 
-## Full-authority mode (mode: full)
+## Relation to other skills
 
-Produced by the grill-Q stress test (OD-13): a loose mode for the "AI full autonomy" dual-track comparison (shadow / champion-challenger).
-
-- **Switch**: delegation.md frontmatter `mode: full` (`strict` is the default); switching is human-initiated only, recorded in the Changelog.
-- **Semantics**: with `mode: full` on, whitelist semantics invert into an **exclusion set** — "anything not in the forbidden zones (the never-delegate list) is executable by default"; under `strict` the original whitelist semantics hold.
-- **The floor is unchanged**: the forbidden-zone list, **release / payment / external publication / data deletion — four classes never auto-executed**, and judgment rights (product / engineering / security / merge) never delegated — all three remain in force under `full`.
-- **Traceability is unchanged**: every autonomous decision still goes to delegation-log.md (append-only).
-- **Hands-on-test clause (new discipline)**: "The AI may autonomously run hands-on tests first (read-only: tools / scripts / bash commands); the post-test decision classification still goes to the human, or into the `full`-mode exclusion set" — resolves the tension between "the AI tests first, then classifies" and "the AI has no self-classification right". Autonomous hands-on testing is **read-only only**; write operations stay within the whitelist / exclusion-set framework.
-- **Revocation first**: applies under `full` as well — the moment a revocation condition hits, stop; no arguing.
-
-## Relation to family skills
-
-- Orthogonal to design-questionnaire / grill-questionnaire: they govern "how the human makes batch decisions"; delegate governs "which execution-layer decisions stop being asked of the human".
-- The questionnaire engine's 🤔 escape hatch (de-risking protocol) is a one-off, temporary transfer of a single decision; delegate is the standing delegation of enumerated decision classes; the two do not substitute for each other.
+- Orthogonal to `design-questionnaire` / `grill-questionnaire` (which govern human batch decisions); `delegate` governs which execution decisions stop interrupting humans.
+- 🤔 escape hatch (one-off de-risking) does not substitute for permanent `delegate` whitelists.

@@ -1,60 +1,57 @@
 ---
 name: project-state
-description: Project state machine (cross-cutting infrastructure type, 10th in the skill family). Uses harness/state/state.json as the machine-readable master (the AI's fact source), uniformly managing file-level entity state (role/lifecycle/freshness dimensions) + the evolution state tree (feature/stage/branch, unique mainline pointer) + host capability profiles; CRUD in two primitive groups (entity group register/query/update/retire/batch-scan + tree group fork/merge/suspend/kill); one-way projection into the TODO header and CLAUDE status section (psm fences); assertions live in scripts/state-check.py. Does exactly four things: state model + CRUD + assertions + probing — no view rendering (proj-overview's domain), no layout governance (doctor-harness's domain), no execution orchestration (long-running's domain). Triggers: "state machine update", "state backfill", "state drift", "register files", "state query", "batch registration". Spec authority: the L1 contract (in this repository); ADR-0027/0028.
+description: Project state machine (cross-cutting infrastructure) using harness/state/state.json to manage per-file entity state (role/lifecycle/freshness), evolution tree, and host profiles, with one-way projection to TODO/entry psm fences and assertions. Triggers: "state machine update", "state drift", "register files".
 lang: en
 en-source: skills/project-state/SKILL.md
-zh-hash: ebcb5712a3f0
+zh-hash: f01764bdaf65
 ---
+
+[中文](../../../skills/project-state/SKILL.md) · **English**
 
 > **Translation notice** — This is a translation of the Chinese original. The Chinese text is canonical; in case of conflict, the Chinese version governs ([ADR-0025](../../../harness/adr/0025-english-mirror-drift-governance-integration.md)). Terms follow the English Glossary in [CONTEXT](../../harness/CONTEXT.md).
 
 <what-to-do>
 
-Maintain the project's unified state model: file-level entity state + evolution state tree + host profiles — one master, one-way projection, assertions as backstop.
+Maintain the project's unified state model — per-file entity state + evolution state tree + host profiles — with a single master, one-way projections, and deterministic assertion guards.
 
 ## Iron rules
 
-1. **The AI makes no judgment calls for the human** — state is factual record; judgment-bearing transitions (kill/suspend/merge adjudication) are triggered by process events (layer gates / stage close-outs) or by the human; the AI only executes and leaves a trail.
-2. **Record and assert only; never modify sources** — entity file contents are untouched; drift repair touches only the carriers' fenced zones (file-to-file drift) or escalates to human adjudication (file-to-reality drift, ADR-0016 semantics).
-3. **Never touch outside the fences** — inside the `<!-- psm:begin/end -->` fences of the projection carriers (TODO header / CLAUDE status section), hand edits are forbidden (assertion ① backstops); the human-written zones outside fences are untouched.
-4. **Sediment immediately, never batch** — state-machine updates happen in the same batch as the events that produce the state (aligning with design-Q/long-running's existing iron rules); there is no periodic regeneration.
-5. **No raw information is lost** — retire is a marker, not physical deletion; killed tree branches record a death snapshot; git is the version history — the master keeps no events log (commits are the change history).
+1. **AI never decides for the human** — state records facts; judgment transitions (`kill`/`suspend`/`merge`) trigger on process events (layer gates / closeouts) or human decisions.
+2. **Record and assert only, never alter sources** — never mutate tracked entity files; repair only fenced derived zones (file-to-file drift) or escalate to human adjudication (file-to-reality drift, ADR-0016).
+3. **Never touch outside fences** — never hand-edit inside `<!-- psm:begin/end -->` fences of projection carriers (`TODO.md` header / non-pointer primary entry doc); never modify user prose outside fences.
+   - **Three-tier governance trimming**: `strict` enables and enforces assertions; `standard` enables on demand; `lightweight` skips creating `harness/state/`.
+4. **Sediment immediately, never batch** — update state alongside the events producing state changes.
+5. **No original information is lost** — `retire` marks rather than physically deletes; discarded tree branches record death snapshots; git provides commit history.
 
-## Master structure (harness/state/, dual-track)
+## Master structure (`harness/state/` dual track)
 
-- `state.json` machine-readable master: four top-level keys — `meta` (schema_version / generated-at / status_line / next) / `entities` (keys = file relative paths, **path-sorted**) / `tree` (nodes sorted by id + the mainline pointer) / `host` (three-capability profiles). **Stable key order is a hard constraint** (shrinks the git merge-conflict surface).
-- `state.db` SQLite write medium (optional track, [ADR-0029](../../../harness/adr/0029-sqlite-write-medium-trust-anchor.md)): the sole constrained write entry for CRUD — schema CHECK enums / primary-key uniqueness / dangling-reference checks **mechanically reject hallucinated values at the write entry** (countering the "AI-written md trustworthiness" problem without relying on AI self-discipline); state.json is mechanically exported by `state-db.py` (overwriting; the sole master and the triple contract — git-diff readability / hand-edit fallback / lock-free merging — all preserved). Commands always exist, no explicit switch: adoption is expressed by usage (a small project not using it = naturally not enabled; a large project enables it); carried by `.gitignore` (binaries stay out of git; rebuildable from state.json in git).
-- `state.md` human-readable derivation: generated overwriting (entity table + tree mermaid + host table); `role-rules.json` role-inference rules (order = priority, human-editable). On the db track, state.md/fence regeneration is carried by export's post-write projection.
-- freshness is not stored: mechanical state derives from git on demand; semantic override declarations (e.g. PROJECT-OVERVIEW defers to source files) go in the entity's `freshness_note`.
+- `state.json` master: 4 top-level keys (`meta`, path-sorted `entities`, `tree` with id-sorted nodes & unique `mainline`, and 3-capability `host` profiles); stable key order is mandatory to curb merge conflicts.
+- `state.db` SQLite write medium (optional, ADR-0029): constrained write entry via `state-db.py`, dynamically validating allowed `role` values against `harness/state/role-rules.json`, CHECK enums, primary keys, and dangling links to block hallucinated values; exports atomically to overwrite `state.json` while remaining rebuildable via `init [--rebuild]` from git-tracked `state.json` (`.gitignore` excludes `.db`).
+- `state.md` readable view & `role-rules.json`: regenerated by `export`; `freshness` derives dynamically from git (`freshness_note` stores semantic overrides).
 
-## CRUD primitives (operations are state transitions)
+## CRUD primitives
 
-**Entity group** (object = files; db track = via `python3 scripts/state-db.py`, the constrained write entry with mandatory post-write triple projection; projects without the db = the AI edits state.json directly, same source as the hand-edit fallback channel):
-- `register <path>` register a new file (role inferred per role-rules; lifecycle defaults to "active"; a nonexistent file = hallucinated path, rejected)
-- `query <path|role|lifecycle>` single entity / filter by dimension / tree queries; the db track adds `query --sql "SELECT ..."` (query_only read-only connection, SELECT only) — SQL filtering / aggregation / large-inventory scans
-- `update <path> <field=value>` update state fields (including lifecycle transitions: draft → active → closed → retired; field whitelist role/lifecycle/freshness_note)
-- `retire <path>` retirement marker (not physical deletion — forgetting is deferred, OD-29 item ⑤)
-- `batch-scan` bulk backfill (end of session / legacy restructuring; assertion ③'s unregistered list is its input; a subagent can carry it; rejection details go into the report)
-- `re-import` (db track) fully flows a hand-edited state.json back into the db; refused and escalated if the db has unexported transactions (guards against overwriting and losing writes)
+**Entity group** (db track runs `python3 <this-skill-dir>/scripts/state-db.py [--repo-root <project-root>]` anchored via global `hb` fence `installed skills → <user-skills-dir>`, projecting trio after every write; non-db fallback edits `state.json` directly):
+- `register <path>` (role inferred from `role-rules.json`, `lifecycle="生效"`; non-existent paths rejected)
+- `query` / `query --sql "SELECT ..."` (`query_only` SELECT-only inspection)
+- `update <path> <field=value>` (`role`/`lifecycle`/`freshness_note` whitelist)
+- `retire <path>` (marks retired without deleting)
+- `batch-scan` (fills unregistered paths; refusal details reported)
+- `re-import` (flows hand-edited `state.json` back into `state.db`; aborts if unexported db writes exist)
 
-**Tree group** (object = workflow units; four states = active/merged/suspended/abandoned):
-- `fork` (open a branch; worktree start = fork; logical branches decouple from git physical branches)
-- `merge` (into the mainline, recording the merge point; **a layer gate passing / a stage closing = merge**)
-- `suspend` / `kill` (an abandoned branch records a **death snapshot**: post-hoc testable, reconstructable from git/TODO)
+**Tree group** (`活跃`/`合并`/`挂起`/`废弃`): `fork`, `merge` (at layer gate / stage close), `suspend` / `kill` (with post-hoc death snapshot). Concurrency uses git merge (`re-import` afterward).
 
-Multi-session concurrency: lock-free, git merges; a json conflict itself is the escalation-to-human signal (db track: after merging, `state-db.py re-import` flows back). The human's write channel is dual: initiate in conversation (the main path; the AI executes update and leaves a trail) or hand-edit state.json (transparent fallback; tools tolerate it and re-sort keys; the db track flows back via re-import).
+## One-way projection protocol (state → carriers)
 
-## Projection protocol (one-way: state machine → carriers)
+Dynamically scan `<project-root>/TODO.md` and non-pointer primary entry docs (`AGENTS.md` / host-convention entry doc / `GEMINI.md`, deduplicated by `realpath` skipping `@` thin pointers) carrying `<!-- psm:begin/end -->`; if uninitialized, default to `AGENTS.md` or existing primary entry doc. Inject pointer line, self-declared `generated_at` timestamp, status line, and next-step line (`state-db.py` refreshes trio atomically).
 
-First phase, two carriers: the `TODO.md` header + the `CLAUDE.md` status section. Inside the fence, fixed content: the pointer line (full state in state.json / human-readable in state.md) + the self-declaration line (generation timestamp · state.json governs) + the current-status line (meta.status_line) + the next-step line (meta.next). Projection updates trigger **on the same event** as state-machine updates; db-track note: fence (and state.md) refresh is carried by `state-db.py`'s post-write projection (triple set = atomic state.json replace + state.md regeneration + both fences; timestamp = generated_at, single source). Entry-document adaptation: projection landing follows the host AI's default entry document (ZCode routes via AGENTS.md to CLAUDE.md / Claude Code = CLAUDE.md; cross-tool differences belong to the adaptation feature).
+## Assertions & drift repair
 
-## Assertions and drift repair
+`python3 <this-skill-dir>/scripts/state-check.py [--repo-root <project-root>] [--verbose]`: ① fence consistency (blocking), ③ session-change registration rate (reminder), ④ `feature_list` ↔ tree mapping (blocking; blocks exit 2 if both `harness/feature_list.json` and legacy `.claude/` exist <!-- compat: 兼容读既有 .claude/feature_list.json -->), ⑤ `db` ↔ `state.json` consistency incl. `user_version` (blocking), ⑥ retired entity ↔ `waste.log` consistency (blocking). Exit `0/1/2` = clean / reminders only / blocking. File-to-file drift auto-repairs derived fences; file-to-reality drift pauses the suspect assertion and escalates to human adjudication.
 
-`python3 scripts/state-check.py`: ① derived-zone consistency (blocking) ② family-count single source, read-side (reminder) ③ session-change registration rate (reminder) ④ feature_list ↔ tree mapping (blocking) ⑤ db ↔ state.json consistency (blocking, db track): semantic comparison detects divergence (hand edits not flowed back / db not projected / crash window); db missing = a reminder guiding init (escalates to blocking once `.gitignore` declares state.db); db corrupted = blocking, guiding init rebuild; exit `0/1/2` = all pass / reminders only / blocking findings. Drift bifurcation: **file-to-file drift** (fenced zone vs master) → the state machine is authoritative, auto-repair the carrier leaving a trail; **file-to-reality drift** (master vs project reality) → ADR-0016's "suspected-invalid → suspend adoption → human adjudication", suspending the relevant assertions pending the human.
+## Three init modes & host capability probing
 
-## Three initialization modes and capability probing
-
-- Greenfield: built alongside L0 during design-Q; governed brownfield: doctor-harness legacy restructuring + backfill (missing items `<!-- 待补 -->`, never ghost-written); ungoverned brownfield: minimum = one status inventory.
-- Probing, three capability bits: **hooks** (event set + runner effectiveness) / **subagent** (dispatchable) / **skill** (mechanism); host profiles cached in host; probe once at initialization, manually re-probe on environment change. Degradation matrix: no hooks → the three DoD questions; no subagent → the main agent self-scans; none at all → pure DoD. **Note: "event exists" ≠ "runner works" — ZCode desktop has seven events in the docs but the runner was measured not to fire (2026-10-28 field evidence in this repo's design suite, p0-hooks-evidence.md); the hook track is degraded to mainline carrying, with the fixture left in place for plug-in re-verification.**
+- Greenfield: initialize with L0 (`strict` required / `standard` optional / `lightweight` skip); governed brownfield: backfill after `doctor-harness`; ungoverned brownfield: minimal inventory.
+- Probe `hooks` (events + live runner) / `subagent` / `skill` once and cache in `host` profiles (events ≠ live runner; degrade to DoD checks if hooks fail and record probe reality in `host`).
 
 </what-to-do>

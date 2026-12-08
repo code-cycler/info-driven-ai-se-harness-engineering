@@ -119,7 +119,7 @@ flowchart TD
 ### /long-running-agent —— 跨会话长项目约束系统
 
 - **触发**:多会话 / 长周期项目、跨上下文窗口的工作;design-Q 收尾衔接实现期
-- **产物**:`.claude/feature_list.json`(功能跟踪)+ `.claude/claude-progress.txt`(跨会话进度)
+- **产物**:`harness/feature_list.json`(功能跟踪,兼容旧 `.claude/feature_list.json`)+ `harness/progress.txt`(跨会话进度,兼容旧 `.claude/claude-progress.txt`)
 - **核心机制**:feature_list 跟踪(端到端测试通过才 `passes:true`)+ 进度文件对抗会话失忆 + git 整洁状态
 
 ### /delegate —— 纯执行决策下放治理(试点)
@@ -131,7 +131,7 @@ flowchart TD
 ### /doctor-harness —— harness 演进治理(分层 / 迁移 / 校验 / 留痕)
 
 - **触发**:「这个文件放哪」、harness 布局 / 迁移 / 校验、LN 制旧档迁移
-- **产物**:harness/ 区组织 + [HARNESS-RULES.md](skills/doctor-harness/HARNESS-RULES.md)(规则权威)+ [harness-check.py](scripts/harness-check.py) 校验
+- **产物**:harness/ 区组织 + [HARNESS-RULES.md](skills/doctor-harness/HARNESS-RULES.md)(规则权威)+ [harness-check.py](skills/doctor-harness/scripts/harness-check.py) 校验(仓根 [scripts/harness-check.py](scripts/harness-check.py) 为 `stderr` 兼容薄转发)
 - **核心机制**:分层规则权威化 + 迁移工具 / 流程 + 布局合规校验 + 演进留痕
 
 ### /proj-overview —— 人读项目掌控视图(横切工具型,只读派生)
@@ -143,7 +143,7 @@ flowchart TD
 ### /project-state —— 项目状态机(横切基础设施型,统一状态模型)
 
 - **触发**:「状态机更新」「状态回填」「状态漂移」「登记文件」「状态查询」「批量登记」
-- **产物**:`harness/state/`(state.json 机读主档 + state.md 人读派生 + role-rules.json 推断规则);投影单向写入 TODO 头部与 AGENTS 状态节(psm 围栏,禁手改);断言 `scripts/state-check.py`
+- **产物**:`harness/state/`(state.json 机读主档 + state.md 人读派生 + role-rules.json 推断规则);投影单向写入 TODO 头部与 AGENTS 状态节(psm 围栏,禁手改);断言 [skills/project-state/scripts/state-check.py](skills/project-state/scripts/state-check.py)(仓根 `scripts/state-check.py` 为 `stderr` 兼容薄转发)
 - **核心机制**:文件级实体状态(role/lifecycle + git 派生 freshness)+ 演进状态树(主线指针唯一)+ 宿主能力探测;CRUD 两组原语嵌入 design-Q / long-running / retro-Q / doctor-harness 主流程;只做状态模型 + CRUD + 断言 + 探测四件事(ADR-0028)
 
 ### /host-bootstrap —— 环境落地引导(横切工具型,向外)
@@ -170,8 +170,8 @@ flowchart TD
 ## 工具边界(请先读)
 
 - **方法论理念**(双支柱 / 5 环节闭环 / Grill 决策法)工具无关,**可迁移**到任意 AI 编程工作流。
-- **skill 直接运行依赖 Claude Code** 的三项机制:`AskUserQuestion`(批量问卷提问 / 逃生舱)、`subagent`(并行核实,仅 design-Q / grill-Q 使用,其余 skill 不需要)、`SKILL.md` 加载。迁移到其他工具(Cursor / Cline 等)需适配这三项;落装与宿主差异适配由 host-bootstrap 承载(种子矩阵 + 未知宿主探测协议,[ADR-0030](harness/adr/0030-host-bootstrap-skill-family-eleventh.md);实证进度见 [OD-2](harness/OPEN-DECISIONS.md))。
-- 本方法论**在 Claude Code 上实践验证**;其他工具的适配经 host-bootstrap 落装通道承载,尚未实测,欢迎反馈。
+- **skill 跨宿主架构([ADR-0033](harness/adr/0033-cross-host-meta-methodology-architecture.md) 批次 1–2 已解耦)**:全部 11 个分发版 `SKILL.md` 已剥离 `AskUserQuestion` / `SendMessage` / `/compact` / 硬编码 `CLAUDE.md` 等单一宿主专有名词,改为宿主无关的抽象能力意图与纯文本降级路径;各宿主工具映射数据由 `host-bootstrap` 种子矩阵([HOST-MATRIX.json](skills/host-bootstrap/HOST-MATRIX.json))注入对应全局入口 `hb` 围栏,校验与状态脚本已自包含打入 `skills/*/scripts/`。
+- **跨宿主实证边界**:已在 Claude Code / ZCode / Codex / Antigravity 四款宿主完成 `realpath` 归组落装、全局/项目 `hb` 围栏注入、`skills-sync-check` 一致性与 5 组 `/tmp` 仓外脚本实测;在真实多模块业务代码仓跑通多宿主完整实现闭环(`OD-2` 收口条件)将在批次 3–4 验证并欢迎外部适配反馈。
 
 ## 仓库结构(三区模型)
 

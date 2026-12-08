@@ -200,7 +200,7 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 | long-running / delegate / doctor-harness | 非提问类(约束系统 / 下放治理 / harness 治理) | 各 SKILL.md |
 | proj-overview | 非提问类(只读派生人读视图生成;无问卷无对抗维度) | [SKILL.md](../skills/proj-overview/SKILL.md) |
 | project-state | 非提问类(状态机:CRUD + 投影 + 断言;无问卷无对抗维度) | [SKILL.md](../skills/project-state/SKILL.md) |
-| host-bootstrap | 非提问类(环境落地引导;模式判别三源 + 粒度三档问人 + 未知宿主问人;无问卷无对抗维度) | [SKILL.md](../skills/host-bootstrap/SKILL.md) |
+| host-bootstrap | 非提问类(环境落地引导;模式判别三源 + 粒度三档问人 + 未知宿主问人;无问卷无对抗维度;[ADR-0033](adr/0033-cross-host-meta-methodology-architecture.md) 动静二分下管静态原语映射 + `realpath` 归组 `hb` 围栏) | [SKILL.md](../skills/host-bootstrap/SKILL.md) |
 
 ## 方法论文档三块(ADR-0007)
 
@@ -259,6 +259,7 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 - **项目治理档位**:下游项目在入口文档(如 `AGENTS.md` 的项目级 `hb` 围栏)用一行声明的治理轻重级别——**轻量 / 标准 / 严格**三档(未声明时按文件存在性兜底),供全家族 skill 自动伸缩裁剪,避免全局安装全量 skill 时对小项目强塞重治理。
 - **双层确定性门禁**:面向多工具的确定性护栏分工——**底线层**依托全工具共享的 `git hooks` + 独立 CLI(提交/推送前强跑脱敏、断言与测试);**可选增强层**由各宿主原生 Agent Hooks 承担(会话中途拦截违规写入或收口提醒)。
 - **棕地源码反提**:面向存量老项目的接入前置动作——先扫描源码抽取现状架构、构建/测试命令、已有惯例与最小术语表,经人确认后再进入正常迭代。
+- **影子增量采纳(3 级解析优先级)**:影子评审按「主问卷立即交付 + 后台并发生成/代答 → 落盘前必达分歧表」运行;问卷尾部附「增量采纳区」(`- [ ] 改采影子 #<N>` / `- [ ] 转下波 #<N>`,默认 `[ ]` 不预勾)与「整体遗漏盲点」。解析严格遵循 3 级优先级:**自定义文字 > 主区勾选默认 + 尾部无冲突采影子覆写 > 显式冲突问人**(单向门 🔴 必高亮复核一次;晚到分歧用宿主结构化提问或编号纯文本一次确认)。
 
 ## 脱敏
 
@@ -377,5 +378,47 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 三档遗忘 | three-tier forgetting(处置维度) | [ADR-0031](adr/0031-iron3-information-loss-layering.md)——信息载体的**处置**分级:软遗忘(标记过期 / 降权 / 折叠,可逆)/ 硬遗忘(移出活文档区,waste/ + 台账留痕,人显式裁决)/ 彻底遗忘(连 git 历史也清,仅脱敏 / 安全场景)。与「判定三级」(诊断维度)首句互指:先判定是什么问题,再选处置档(2026-11-02 destructive-update 入表) |
 | 判定三级 | three-level triage(诊断维度) | destructive-update [L1 契约五](design/destructive-update/L1-contract-destructive-update.md)——重复功能的**诊断**分级:a 双写单源化(措辞一致非功能重叠)/ b 功能重叠(同类对象 + 修改须同步 + 可独立承担全部场景,三条件全中方判破坏式)/ c 生态位路由消歧。与「三档遗忘」(处置维度)首句互指:判定给结论,三档给手段(2026-11-02 入表;grill W01-Q9 裁决成对消歧) |
 | 不可破坏清单 | non-destructible list | [ADR-0031](adr/0031-iron3-information-loss-layering.md) 决策 3——永不硬遗忘的负空间边界:当前 canonical 正文 / ADR 决策与理由 / 用户作答原文(问卷)/ 脱敏映射表(2026-11-02 destructive-update 入表) |
+| 影子增量采纳(3 级解析优先级) | shadow incremental adoption (three-level resolution priority) | 本文件「跨工具元方法术语」节 + design-Q/retro-Q `PROCESSING-RULES.md`——主问卷交付后并行跑影子,尾部增量采纳与盲点默认不预勾,按「自定义 > 主区+无冲突采影子 > 显式冲突问人」解析(2026-12-08 F090 入表) |
 
 > 首批 18 条(上表第 3–20 行)随 P2 README 翻译提取,人审通过(2026-08-23);第二批 31 条随 P3 四件翻译批量提名,人审通过(2026-08-25);第三批 28 条随 P4 八件 SKILL.md 翻译批量提名,人审通过(2026-08-26,免抽查直收),累计 80 条;第四批 4 条随 host-bootstrap 入库(en SKILL.md 首译)批量提名、棕地 1 条销注,待人审(2026-11-02 F067);第五批 3 条随 destructive-update canonical 修订批入表(三档遗忘 / 判定级 / 不可破坏清单,成对消歧),人审通过(2026-11-02 F071);后续文件翻译时随翻随补(七步流程第②步,按文件批量)。
+
+## 附:跨工具改造代号与脚本参数速查
+
+> 本附节与主术语表分区放置(2026-12-08 cross-host-meta-methodology grill-W01 Q8-B 裁决),专供跨工具改造期间快速检索并便于后续整节回收,不替代主术语表。
+
+### 模块代号(M1–M7)
+
+| 代号 | 模块名 | 核心职责 | 归属批次 |
+|---|---|---|---|
+| **M1** | 宿主适配与入口拓扑 | 扩展 `HOST-MATRIX.json` 静态原语、`ENTRY-TEMPLATES.md` 4 组抽象短句单源、`realpath` 归组全局/项目 `hb` 围栏 | 批次 1 |
+| **M2** | Skill 本体与预算纯度 | 11 分发 skill 去工具硬编码与断链、归档 6 历史件、`scripts/skill-budget-check.py` 预算与纯度门禁、5 大 skill 拆参考件、三档裁剪 | 批次 1–2 |
+| **M3** | 跨仓通用脚本与计数回迁 | `state-db`/`state-check`/`harness-check` 入 `skills/*/scripts/` 去私货(`DB_VERSION=2`)、仓根留 `stderr` 薄转发、`audit-check` 计数恢复 | 批次 1 |
+| **M4** | 双层确定性门禁 | 跨工具 `git hooks` 底线调度与 `.local` 链式共存 + 可选原生 Agent Hooks 模板 | 批次 3 |
+| **M5** | 对象层与实现期客观锚 | 棕地源码反提并入既有入口、`long-running-agent` 迁 `./harness/` 加 `verification`、派生视图刷新、多宿主实战闭环 | 批次 4 |
+| **M6** | 影子双入口增量交互 | `design-Q`/`retro-Q` 尾部增量采纳区与盲点勾选、3 级优先级解析与 3 家 `FORK-NOTES.md` 边界对齐 | 批次 1–2 |
+| **M7** | 本仓自举与在途收口 | `CONTEXT`/`OPEN-DECISIONS` 原子迁 `harness/`、`AGENTS.md`/`CLAUDE.md` 单源合并、在途三小批分流收口 | 批次 1–2 |
+
+### 批次 1–2 阶段代号(P0–P5 ↔ Feature)
+
+| 阶段 | Feature | 核心交付物 |
+|---|---|---|
+| **P0-1** | `F081` | `skills-sync-check.py` 缓存排除 + 6 历史 `docs/` 归档与 4 宿主清理 + 核销 `questionnaire-readability` TODO |
+| **P0-2** | `F082` | `global-agents-language` 写作规范写入共链 `~/.claude/CLAUDE.md` 与独立 `~/.codex/AGENTS.md` |
+| **P1-1** | `F083` | 3 通用脚本入 `skills/*/scripts/` + `DB_VERSION=2` 安全重建 + `--repo-root` + 仓根 `stderr` 薄转发 |
+| **P1-2** | `F084` | `scripts/audit-check.py` 计数回迁 + 双 `feature_list` 冲突检查 + `HARNESS-RULES` §3/§6 同步 |
+| **P2** | `F085` | 单原子迁 `docs/{CONTEXT,OPEN-DECISIONS}.md` 入 `harness/` + `AGENTS.md`/`CLAUDE.md` 单源合并 + `OD-25` 收口 |
+| **P3** | `F086` | 4 宿主 `primitives` 实测填表 + 模板升级 + `realpath` 归组全局 `hb` 围栏与 `- 治理档位: 严格` |
+| **P4a** | `F087` | `scripts/skill-budget-check.py` 预算纯度门禁 + 8 组 `--selftest` |
+| **P4c** | `F088` | `design-Q` 先改影子双入口 3 级优先级 + `diff` 同步 `retro-Q` + 更新 3 家 `FORK-NOTES.md` |
+| **P4b** | `F089` | 11 CHANGELOG 先迁后删 + 5 超 10 KiB `SKILL.md` 拆参考件压 ≤9.5 KiB + 4 抽象短句/三档/纯度/4 宿主同步 |
+| **P5** | `F090` | `CONTEXT` 附节 + 集中回译 `en/` 与 `--stamp` + 7 门终验 + 5 组 `/tmp` 仓外实测 + 治理收尾 |
+
+### 5 类核心脚本参数与退出码速查
+
+| 脚本路径 | 根探测参数 | 关键子命令 / 选项 | 退出码语义 |
+|---|---|---|---|
+| `skills/project-state/scripts/state-db.py` | `--repo-root`(显式 > git > 向上 `harness/` > `cwd`) | `init [--rebuild]` / `register` / `update` / `retire` / `batch-scan` / `query --sql` / `export` / `re-import` / `--selftest` | `0` 成功 / `1` init 拒 / `2` 约束或双 `feature_list` 冲突 / `3` 未找到 / `4` 查询拒 / `5` 导出失败 / `6` re-import 拒 |
+| `skills/project-state/scripts/state-check.py` | `--repo-root` 或旧位置参数(互斥) | `--verbose` / `--changes` / `--selftest` | `0` 全过 / `1` 仅提醒 / `2` 有阻断(含双 `feature_list` 冲突) |
+| `skills/doctor-harness/scripts/harness-check.py` | `--repo-root` 或 `./harness`(互斥) | `--json` / `--strict` / `--selftest` | 无 `--strict`: `0`(缺目录 `1`);有 `--strict`: `0` 0 违规 / `1` 有违规 / `2` 参数错 |
+| `scripts/skill-budget-check.py` | `--repo-root` 或位置参数 | `--json` / `--strict` / `--verbose` / `--selftest` | `0` 全过 / `1` 仅警戒(`--strict` 升阻断) / `2` 有阻断 |
+| 仓根 `scripts/{state-db,state-check,harness-check}.py` | 原样透传 | 原样透传目标脚本参数 | 原样透传目标退出码;弃用提示仅写 `stderr` |
