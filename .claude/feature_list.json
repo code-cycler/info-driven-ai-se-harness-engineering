@@ -1256,7 +1256,7 @@
       ],
       "passes": true,
       "last_tested": "2026-12-08T19:28:30+08:00",
-      "notes": "毕(feat/cross-host-batch1-2):三通用脚本已入包、--repo-root 互斥与探测序统一、DB_VERSION=2 安全 init --rebuild 已当场升库且断言⑤ 0 阻断、三 --selftest 全绿(5/5, 8/8, 24/24)、390 实体已登记、仓根 10 行薄转发 --json stdout 纯净且 stderr 提示、4 宿主 sync=0;顺修 collect_changes -uall 防未跟踪目录名误报",,
+      "notes": "毕(feat/cross-host-batch1-2):三通用脚本已入包、--repo-root 互斥与探测序统一、DB_VERSION=2 安全 init --rebuild 已当场升库且断言⑤ 0 阻断、三 --selftest 全绿(5/5, 8/8, 24/24)、390 实体已登记、仓根 10 行薄转发 --json stdout 纯净且 stderr 提示、4 宿主 sync=0;顺修 collect_changes -uall 防未跟踪目录名误报",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {
