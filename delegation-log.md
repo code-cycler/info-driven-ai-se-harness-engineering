@@ -20,3 +20,19 @@
 | 2026-11-20 | D2 问卷归档 | questionnaire-readability 两件(W00 + W00-shadow)移入 archive/questionnaire-readability/(新建子目录);尾部处理报告全文 + 实施批自纠注记已附;archive/README 表同步新行(第十节⑤);state 文本级迁移+re-import+已收口 | 层闸门通过(2026-11-20 用户「无补充,单层定稿」)+ 实施批执行毕即归档 = design-Q 流程内置步骤 + global-agents-language 先例;D2 白名单内;影子卷随主问卷同批归档(F078 规格) | 高(文件可移回) | D2 第三例;OD-23 窗口计数中;同批 D3 第二例(本波双类) |
 | 2026-11-20 | D1 commit message 措辞 | feat(harness): questionnaire-readability 问卷引擎可读性更新批——范式裁决落地与 OD-14 正式回评(主题行,全文见 git log 2a4f104) | 收尾面板用户裁决「现在提交」显式授权;范围 = 本批全部产物 + 并行批 global-agents-language 落盘件与 grill 活动卷(message 内已注明);写前 R8② 自查词表非空键值 0 命中(脚本化,排除空值键误报一次) | 高(git commit 可 amend/revert) | 第十一条;终验六门前置全绿;log 本条自身留工作树随下批入库(沿 F076 先例) |
 | 2026-12-06 | D1 常规本地 commit 与 message 措辞 | feat(host-bootstrap): 新增 Antigravity 宿主矩阵条目并纳入 4 锚同步校验(主题行,全文见 git log e4fa7f6) | 用户 `/delegate` 权限面板显式授权分 2 个 commit 先交组 B(3 文件:HOST-MATRIX/CHANGELOG/既往 delegation-log),组 C 活动问卷留工作区;写前 R8② 自查脱敏词表 7 非空键值 0 命中;skills-sync(4 宿主)/desensitize 前置全绿 | 高(git commit 可 amend/revert) | 第十二条;未 push(禁区);随紧邻的 Commit 2 一起入库 |
+| 2026-12-06 | D1 常规本地 commit 与 message 措辞 | docs(adr): 落盘 ADR-0033 跨工具元方法架构裁决与 D1 commit 白名单扩权(主题行,全文见 git log c610b7c) | 用户 `/delegate` 权限面板显式授权交组 A(ADR-0033/CONTEXT·OD-2 中英/TODO/状态机三件)并同批落盘扩大后的 D1 白名单(delegation.md + Changelog)+ 第十二条 log(11 文件),组 C 活动问卷保持不提交;写前 R8② 自查脱敏词表 7 非空键值 0 命中;六门前置全绿 | 高(git commit 可 amend/revert) | 第十三条;未 push(禁区);log 本条自身留工作树随下批入库(沿 F076 先例) |
+
+| 2026-12-06 | D2 问卷归档 | cross-host-meta-methodology L0-W00 两件(主卷 + -shadow 卷)追加顶部归档摘要与尾部处理报告全文后移入 archive/cross-host-meta-methodology/(新建子目录),同步更新 archive/README.md 子目录一览表(新增 2026-12 批,份数 2) | 用户于 L0-W00 落盘确认面板显式确认落盘与归档,且启动面板已整包启用 D1–D3 白名单;D2 白名单内操作,只移不删并履行 HARNESS-RULES 第十节⑤ README 同步义务 | 高(文件可移回) | 第十四条;D2 第四例;影子卷随主卷同批归档 |
+| 2026-12-06 | D3 TODO 条目化 | TODO.md cross-host-meta-methodology 块头更新设计启动说明并新增 L0-W00 已完成项 + L0-W01 收口待办项(未增删/重排原四批次项) | 用户已确认 W00 落盘及进入 W01 正式问卷,且启动面板已整包启用 D1–D3 白名单;D3 白名单内(问题→行动→核验时机格式写入对应块) | 高(TODO 行可撤) | 第十五条;D3 第四例;未涉优先级或跨块移动 |
+
+| 2026-12-08 | D2 问卷归档 | cross-host-meta-methodology L0-W01 两件(主卷 + -shadow 卷)追加顶部归档摘要与尾部处理报告全文后移入 archive/cross-host-meta-methodology/,同步更新 archive/README.md 份数 2→4 | 用户于 L0 层闸门显式确认无补充定稿过闸并批准按白名单归档;D2 白名单内操作,只移不删并同步 README 索引 | 高(文件可移回) | 第十六条;D2 第五例;L0 两波四件全归档 |
+| 2026-12-08 | D3 TODO 条目化 | TODO.md cross-host-meta-methodology 块勾销 L0-W01 收口项并新增 L1-contract 契约层待办行(未增删/重排原四批次项) | 用户已通过 L0 层闸门并确认进 L1 契约层,启动面板已整包启用 D1–D3 白名单;D3 白名单内写入对应块 | 高(TODO 行可撤) | 第十七条;D3 第五例 |
+
+| 2026-12-08 | D2 问卷归档 | cross-host-meta-methodology L1-W00 两件(主卷 + -shadow 卷)追加顶部归档摘要与尾部处理报告全文后移入 archive/cross-host-meta-methodology/,同步更新 archive/README.md 份数 4→6 | 用户于 L1 层闸门显式确认无补充定稿过闸并批准按白名单归档;D2 白名单内操作,只移不删并同步 README 索引 | 高(文件可移回) | 第十八条;D2 第六例;L1 单波双件归档 |
+| 2026-12-08 | D3 TODO 条目化 | TODO.md cross-host-meta-methodology 块勾销 L1-contract 项并新增 L2-build-batch1-2 待办行(未增删/重排原四批次项) | 用户已通过 L1 层闸门并确认进 L2-build-batch1-2,启动面板已整包启用 D1–D3 白名单;D3 白名单内写入对应块 | 高(TODO 行可撤) | 第十九条;D3 第六例 |
+
+| 2026-12-08 | D2 问卷归档 | cross-host-meta-methodology L2-build-batch1-2 W00 两件(主卷 + -shadow 卷)追加顶部归档摘要与尾部处理报告全文后移入 archive/cross-host-meta-methodology/,同步更新 archive/README.md 份数 6→8 | 用户于 L2 层闸门显式确认无补充定稿过闸并批准按白名单归档;D2 白名单内操作,只移不删并同步 README 索引 | 高(文件可移回) | 第二十条;D2 第七例;三层设计套 4 波 8 件问卷全归档 |
+| 2026-12-08 | D3 TODO 条目化 | TODO.md cross-host-meta-methodology 块勾销 L2-build-batch1-2 项并记三层设计套收口状态(未增删/重排原四批次项) | 用户已通过 L2 层闸门,启动面板已整包启用 D1–D3 白名单;D3 白名单内写入对应块 | 高(TODO 行可撤) | 第二十一条;D3 第七例 |
+
+| 2026-12-08 | D2 问卷归档 | cross-host-meta-methodology grill-W01 追加顶部归档摘要与尾部处理报告全文后移入 archive/cross-host-meta-methodology/,同步更新 archive/README.md 份数 8→9 | 用户已通过 grill-Q 分层授权面板确认 R1–R8 修订并无异议,启动面板已整包启用 D1–D3 白名单;D2 白名单内操作,只移不删并同步 README 索引 | 高(文件可移回) | 第二十二条;D2 第八例;设计+压测 9 份问卷全归档 |
+| 2026-12-08 | D3 TODO 条目化 | TODO.md cross-host-meta-methodology 块勾销 grill-Q 压测项并追加 long-running 规划段落盘记录(F081–F090,未增删/重排原四批次项) | 用户已批准压测修订与收尾面板 A4 衔接规划段,D3 白名单内写入对应块 | 高(TODO 行可撤) | 第二十三条;D3 第八例 |

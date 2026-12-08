@@ -98,9 +98,9 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-12-06T16:28:24+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;decision-unburden 决策减负机制链全收口 2026-11-05(F075–F080:决策分级四级标签+低风险批量区+预勾默认开(OD-14 第三轮,ADR-0032)+置信度+前置放权询问三分支+影子第二意见+delegation.md 首实例激活(OD-23)+AGENTS.md 决策点协议主锚+CONTEXT 五词条);前链 destructive-update / host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:OD-14 两 feature 试点回评(取消率/挑出率/影子一致率/疲劳+token 成本;retro-Q·action-Q 副本同步随评)/ OD-23 首批三次运行窗口(2026-11-05 起,retro 汇总:升级问人率/事后否决率/误判收回/疲劳)/ 挂账 abc(retro:long-running 收尾固定项白名单候选·long-running-agent 默认位置改 ./harness/·入口结构分治)/ OD-34 state.db 观察 / F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案
+<!-- 自声明:生成于 2026-12-08T17:11:48+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;cross-host-meta-methodology 跨工具元方法总改造(ADR-0033)设计套三层(L0/L1/L2-batch1-2)+ grill-Q 压测(R1–R8)+ long-running 规划段(F081–F090)全落盘(2026-12-08),待实现停点裁决开工——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:cross-host-meta-methodology 批次 1–2 实现(F081–F090,独立分支 feat/cross-host-batch1-2,P0-1 至 P5 串行推进)→ 销项 H1/H2 解锁 L2-build-batch3-4 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。

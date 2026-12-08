@@ -1211,6 +1211,156 @@
       "last_tested": "2026-11-05T00:00:00+08:00",
       "notes": "毕:TODO 块终态(标题收口+义务行勾销+F080 行);CHANGELOG 中英双落(7efec41cd39c)+STATUS-LOG;树节点合并(ended 2026-11-05)+meta status_line/next 更新;delegation-log 第二条;终验六门全绿(sync 0/i18n 0 en 22 件/harness 0/脱敏 0/state 363/audit 0 含挂账行编号误判断修);F075–F080 六批全 passes,L0 验收 10 条全达成",
       "created_at": "2026-11-05T00:00:00+08:00"
+    },
+    {
+      "id": "F081",
+      "name": "P0-1 同步过滤 + 6 个残留文件保史迁移与 4 宿主清理 + questionnaire-readability TODO 核销(L2 P0-1,含 B2 基线)",
+      "steps": [
+        "采集并留存 B2 改造前 4 类回归基线(6 脚本输出与退出码 / state.json SHA-256 与 state.db 备份 / 11 个 SKILL.md 字数与字节表 / 4 宿主全局拓扑快照与物理备份)",
+        "切出独立功能分支 feat/cross-host-batch1-2",
+        "更新 scripts/skills-sync-check.py collect_files() 与双向扫描统一过滤 __pycache__/.pytest_cache/*.pyc/*.pyo/.DS_Store/*.swp",
+        "只读核实 questionnaire-readability 实态并勾销 TODO 滞后项(若有漏项记入 F089 顺修)",
+        "git mv 迁 6 个残留 skills/*/docs/ 文件至 harness/questionnaires/archive/{grill,retro}-questionnaire/ 与 harness/design/retro-questionnaire/,同步更新 retro-Q/SKILL.md L59 指针、archive/README.md 与 state.json 并先提交保史 commit",
+        "逐实体锚点(~/.claude/skills、~/.codex/skills)diff 核对全等后按 realpath 去重删全局残留副本,复跑 skills-sync-check.py 与 harness-check.py 验 0 违规"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "来源:cross-host-meta-methodology L2-build-batch1-2 P0-1(串行起点,无前置);含单向门全局副本清理,须先本仓 commit + 逐锚 diff",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F082",
+      "name": "P0-2 global-agents-language 独立落地(共享全局入口与独立 Codex 入口围栏外条件顺改,L2 P0-2 + grill R5)",
+      "steps": [
+        "备份 ~/.claude/CLAUDE.md 与 ~/.codex/AGENTS.md(后缀 .bak-2026-12-08)",
+        "生成两份独立 diff 预览并经人 confirm:两份文件均在首行后插入 AI 写作语言规范新节;按文件实态条件顺改 2 处旧路径/LN 制滞后(仅对存在对应节的 ~/.claude/CLAUDE.md 执行,绝不越权搬运 # skill 触发边界至 ~/.codex/AGENTS.md)",
+        "grep 验证两份文件均含「AI 写作语言规范」,且两份文件 <!-- hb:begin/end --> 围栏区字节 0 改动",
+        "勾销 TODO.md global-agents-language 实施项"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F081;纯仓外单向门操作,须改前备份 + 独立 diff confirm(grill-W01 R5)",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F083",
+      "name": "P1-1 三个通用脚本自包含入包、统一 CLI、DB_VERSION=2 安全重建与仓根 stderr 薄转发(L2 P1-1 + grill R1)",
+      "steps": [
+        "迁 state-db.py / state-check.py 至 skills/project-state/scripts/,迁 harness-check.py 至 skills/doctor-harness/scripts/",
+        "三脚本统一支持 --repo-root(与旧位置参数互斥;harness-check 消歧 ./harness vs --repo-root);默认探测序 = 显式 > git rev-parse --show-toplevel > 向上找 harness/ > cwd",
+        "state-db.py DDL 放宽 role 为非空、升 DB_VERSION=2、新增安全 init --rebuild(先校验与 state.json 一致无未导出事务才备份重建,分叉 exit 1 拒开升人)、cmd_register/update/batch-scan 补齐 Python 层 role-rules.json 动态校验、清 build_state_md L319 死链、支持动态非指针入口 psm: 载体与双路径 feature_list 冲突 exit 2",
+        "state-check.py 剥离断言②本仓计数、补「至少 1 份非指针入口含 psm: 围栏」防静默漏检、修 L277 旧提示、补齐三脚本 /tmp --selftest",
+        "harness-check.py 增 --strict(违规 exit 1)与合法 -shadow.md 放行",
+        "当场执行 state-db.py init --rebuild 将本仓 state.db 升至 user_version=2 且 state-check.py 断言⑤ 0 阻断",
+        "仓根 scripts/{state-db,state-check,harness-check}.py 改 ≤15 行薄转发(弃用提示仅走 stderr,验证 --json stdout 可被 json.loads 解析)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F082;含 grill-W01 R1 安全 --rebuild 与当场迁 v1→v2",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F084",
+      "name": "P1-2 audit-check.py 计数防线回迁激活与 HARNESS-RULES.md §3/§6 同步(L2 P1-2)",
+      "steps": [
+        "重新激活仓根 scripts/audit-check.py 既有 check_counts()(P1 暂保留 CLAUDE.md / docs/CONTEXT.md 路径待 P2 原子切换;优先读 state.json 统计、回退 skills/ 实数),并接入双路径 feature_list.json 冲突阻断 exit 2",
+        "同步修订 skills/doctor-harness/HARNESS-RULES.md 第三节(放行可选 -shadow 后缀)与第六节(补录 harness/feature_list.json 与 progress.txt),记入 skills/doctor-harness/CHANGELOG.md",
+        "同步 4 宿主并跑通 python3 scripts/audit-check.py(0) 与 python3 scripts/skills-sync-check.py(0)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F083;守住 OD-30 计数单源防线与规则权威同步",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F085",
+      "name": "P2 本仓目录标准化与双入口单源合并——五面单原子提交(L2 P2 + grill R4/R6/R7)",
+      "steps": [
+        "单原子 commit 内执行:git mv docs/{CONTEXT,OPEN-DECISIONS}.md → harness/ 与 en/docs/{CONTEXT,OPEN-DECISIONS}.md → en/harness/",
+        "将 CLAUDE.md 全量规范正文与 psm:/hb 围栏合并入唯一实体主锚 AGENTS.md;CLAUDE.md 缩为 ≤5 行指针(首行 @AGENTS.md + 显式非 @ 语法降级阅读指引句,不含正文与围栏)",
+        "一次性脚本重写 harness/{CONTEXT,OPEN-DECISIONS}.md 与 en/harness/ 自身内部全部相对链接层级,同步修本设计套 7 处旧链、全仓活文档链与约 19 份 en/**/*.md 头部 Translation Notice 中 docs/CONTEXT.md 链接",
+        "机械替换中文正典 23 处与英文正典 25 处相对链接;人工逐行核查 git diff docs/methodology/ en/docs/methodology/ 确认 0 语义改动",
+        "原子更新 i18n-check.py TRANSLATABLE、audit-check.py COUNT_FILES、role-rules.json、state.json 实体键并 re-import 重投影;先 zh 后 en 对改动镜像逐一 --stamp",
+        "收口 OD-25、勾销 TODO 挂账 c、在 ADR-0018/0033 补纯路径特例注记,并在 OD-25/CHANGELOG/README 公告迁移与 archive/ 只读豁免",
+        "终验全绿:i18n-check(0) / state-check(0 阻断) / audit-check(0) / harness-check --strict(0) / 全仓活 Markdown 相对断链扫描 0 命中(豁免 archive/)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F084;严禁拆分,失败整批回滚至 F084 检查点并从 state.json 重建 state.db(grill R4/R6/R7)",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F086",
+      "name": "P3 四宿主原语实测、HOST-MATRIX/ENTRY-TEMPLATES 升级与 realpath 归组 hb 围栏落地(L2 P3 + grill R3)",
+      "steps": [
+        "逐宿主实测 claude-code / zcode / codex / antigravity 静态 primitives 5 键(未实证键诚实填 null,不照抄示例),升级 skills/host-bootstrap/HOST-MATRIX.json(entry_doc 拆 global_path + project_name + level)",
+        "升级 skills/host-bootstrap/ENTRY-TEMPLATES.md:落 4 组抽象短句单源、跨 4 宿主脚本双锚定位说明、按 realpath 归组单/多宿主全局 hb 围栏模板、项目级 - 治理档位: 行(升级保旧值)",
+        "在 ADR-0030 与旧 host-bootstrap L1 头部补局部演进指针(不动正文)",
+        "改前备份 + diff 预览 + confirm 后,按 realpath 归组更新共享入口 ~/.claude/CLAUDE.md(多宿主紧凑对照表,共链不拆软链)与独立入口 ~/.codex/AGENTS.md(单宿主速查),并在本仓 AGENTS.md 项目 hb 围栏声明「- 治理档位: 严格」",
+        "同步 4 宿主并跑通 skills-sync-check.py(0),确认共链软链未断且围栏外 0 改动"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F085;含仓外全局围栏写入单向门 confirm",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F087",
+      "name": "P4a 新建独立预算与纯度门禁脚本 scripts/skill-budget-check.py 与 --selftest(L2 P4a)",
+      "steps": [
+        "新建纯标准库静态脚本 scripts/skill-budget-check.py(支持 --repo-root/--json/--strict/--verbose/--selftest,退出码 0/1/2)",
+        "实现 4 条硬规则:中文源 description len() 单条 ≤250 / 11 条合计 ≤2,500(禁 ADR- 与相对链);SKILL.md 去 frontmatter 正文 >10 KiB(10240 B) 警 / >15 KiB(15360 B) 阻;分发 .md(排除 CHANGELOG/DESIGN/scripts/*.py)仅剥围栏代码块严禁剥行内反引号后跑纯度正则;顶部集中白名单豁免 <!-- compat: ... -->",
+        "编写并跑通 --selftest(覆盖 21 KiB 短行阻断、行内反引号命中、围栏代码块豁免、scripts/*.py 排除等 8 组正反用例)",
+        "在当前基线运行核实可准确拦截 design-Q 20.5 KiB 与现存工具硬编码且不误报示例 JSON"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F086;为后续 F088/F089 提供机械门禁护栏",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F088",
+      "name": "P4c 影子双入口增量交互引擎(先改 design-Q 再 diff 同步 retro-Q + 3 家 FORK-NOTES,L2 P4c + grill R2)",
+      "steps": [
+        "修订 canonical skills/design-questionnaire/{QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md:尾部增增量采纳区([ ] 改采影子/转下波)与盲点独立勾选区(全默认 [ ] 不预勾);写入 3 级解析优先级(主区原默认+尾部采影子判无冲突覆写、单向门必复核、晚到抽象一次确认)",
+        "逐节 diff 同步上述修订至 skills/retro-questionnaire/{QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md",
+        "仅更新实际存在的 3 家 FORK-NOTES.md(retro-Q/grill-Q/action-Q)声明影子交互边界,不给 design-Q 硬建 FORK-NOTES.md(留痕进其 CHANGELOG.md)",
+        "同步 4 宿主并跑通 skills-sync-check.py(0)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F087;先于 F089 改引擎以防与瘦身翻修互相覆写(grill-W01 R2)",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F089",
+      "name": "P4b 11 个 Skill 一次性翻修、瘦身拆参考件、三档接入、非 SKILL 纯度与 delegate 索引(L2 P4b + grill R3/R7)",
+      "steps": [
+        "按 ADR-0024 先迁后删:将从分发文件剔除的历史日期、feature 编号与事故教训先迁入仅项目侧 skills/<name>/CHANGELOG.md",
+        "11 个 SKILL.md 全部压 description ≤220 字(合计 ≤2,400 字)、全员套 4 组抽象短句、清断链与历史叙事、接入三档裁剪;project-state/doctor-harness 写入 <当前 skill 所在目录>/scripts/<脚本>.py 双锚调用约定;delegate/SKILL.md 顶部增 5 行文卷索引;long-running-agent 将 claude-progress.txt 去前缀为 progress.txt + <!-- compat: 兼容读旧 .claude/claude-progress.txt -->",
+        "5 份超 10 KiB SKILL.md(design-Q/long-running/grill-Q/grill-with-docs/action-Q)拆同目录参考文件全压至 ≤9.5 KiB,逐份核对拆分前后主文件必留红线(完整铁律节、主流程骨架、全部硬停点/单向门与二级加载条件)0 丢失",
+        "清理 HARNESS-RULES.md、MIGRATION-FLOW.md、4 家引擎与 3 家 FORK-NOTES.md 等非 SKILL.md 分发文档纯度",
+        "同步 4 宿主(含新拆参考件),跑通 skill-budget-check.py --strict(0 阻断 0 警戒)与 skills-sync-check.py(0)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F088;en/ 内容译文按功能分支双轨留至 F090 集中一次回译(grill R3/R7)",
+      "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F090",
+      "name": "P5 CONTEXT 速查附节 + 集中回译 en/ + 七门终验 + 五组 /tmp 仓外实测与治理收尾(L2 P5 + grill R8)",
+      "steps": [
+        "按 grill-W01 Q8-B 裁决在 harness/CONTEXT.md 增补「影子增量采纳(3 级解析优先级)」词条、微调 host-bootstrap/种子矩阵表项指向 ADR-0033 动静二分,并增设独立附节「跨工具改造代号与脚本参数速查」(M1–M7、P0–P5 与 5 类核心脚本参数)",
+        "严格按先 zh 后 en 再 --stamp 顺序集中回译 TRANSLATABLE 全部变动项(11 份 en/skills/*/SKILL.md、en/skills/design-questionnaire/{QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md、en/harness/{CONTEXT,OPEN-DECISIONS}.md、en/{README,CHANGELOG}.md 等;新拆参考件在英文 SKILL.md 链回 ../../../skills/<name>/<REF>.md)",
+        "连过 7 道校验门全部 exit 0:desensitize / skills-sync-check / skill-budget-check --strict / i18n-check / harness-check --strict / state-check(0 阻断)+三脚本 --selftest / audit-check + 全仓活文档 0 断链",
+        "跑通 5 组 /tmp 仓外隔离实测(调用 ~/.claude/skills/ 打包脚本验有/无 git、自定义 role、cmd_update 拒幻觉、双 feature_list exit 2、harness-check --strict 与 -shadow 放行、空项目轻量推演、4 宿主一致与围栏渲染)",
+        "治理收尾:更新 CHANGELOG.md、STATUS-LOG.md、TODO.md(勾销批次 1–2 与在途小批)、harness/OPEN-DECISIONS.md 注记与 state.json(树节点 cross-host-meta-methodology 保持「活跃」待 Batch 3–4 再 merge),对比 B2 基线确认零退化并产出解锁 L2-build-batch3-4 的 4 项硬实测清单"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "依赖 F089;批次 1–2 终验收口,全绿后由人拍板合并 feat/cross-host-batch1-2 回 main 并开启 Batch 3–4 实测闸门",
+      "created_at": "2026-12-08T00:00:00+08:00"
     }
   ]
 }

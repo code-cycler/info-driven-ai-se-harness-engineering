@@ -43,6 +43,8 @@
 | `external-benchmark/` | external-benchmark 调研改进批(轻量单层 delegate dogfood 首跑):L0 W00 + 影子卷(-shadow)+ retro W01(体检节首跑) | 3 |
 | `global-agents-language/` | 全局 AGENTS.md 写作语言规范 feature(OD-32 触发②正式立项·全局侧,单层交付):L0 W00 18/18 全采 + 影子卷(一致率 8/13≈62%,3 条框架新论点采纳) | 2 |
 | `questionnaire-readability/` | questionnaire-readability 问卷引擎可读性更新批(范式裁决落地·影子时序改并行硬时限·OD-14 正式回评·四方同步):L0 W00 5/5+7/7 全采 + 影子卷(一致率 75%,3 分歧全吸收,第三方案胜出) | 2 |
+| **—— 2026-12 批 ——** | | |
+| `cross-host-meta-methodology/` | 跨工具元方法四批次总改造(ADR-0033):L0(W00+W01 不预勾对照)+ L1(W00 改采影子 9/9+盲点 5/5)+ L2-batch1-2(W00 改采影子 9/9+盲点 5/5,10 条 feature)+ 四影子卷 + grill W01(8 题 D1–D8 压测,R1–R8 全回灌) | 9 |
 
 ## 检索说明
 

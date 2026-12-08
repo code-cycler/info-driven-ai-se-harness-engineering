@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-06T16:28:24+08:00",
+    "generated_at": "2026-12-08T17:11:48+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "OD-14 两 feature 试点回评(取消率/挑出率/影子一致率/疲劳+token 成本;retro-Q·action-Q 副本同步随评)/ OD-23 首批三次运行窗口(2026-11-05 起,retro 汇总:升级问人率/事后否决率/误判收回/疲劳)/ 挂账 abc(retro:long-running 收尾固定项白名单候选·long-running-agent 默认位置改 ./harness/·入口结构分治)/ OD-34 state.db 观察 / F073 试点挂起待 b 级实锤 / hook 轨立项 / CONTRIBUTING / git author / 术语审计 B 方案",
-    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;decision-unburden 决策减负机制链全收口 2026-11-05(F075–F080:决策分级四级标签+低风险批量区+预勾默认开(OD-14 第三轮,ADR-0032)+置信度+前置放权询问三分支+影子第二意见+delegation.md 首实例激活(OD-23)+AGENTS.md 决策点协议主锚+CONTEXT 五词条);前链 destructive-update / host-bootstrap / state-sqlite / project-state-machine——历史状态时间线见 harness/STATUS-LOG.md"
+    "next": "cross-host-meta-methodology 批次 1–2 实现(F081–F090,独立分支 feat/cross-host-batch1-2,P0-1 至 P5 串行推进)→ 销项 H1/H2 解锁 L2-build-batch3-4 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤",
+    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;cross-host-meta-methodology 跨工具元方法总改造(ADR-0033)设计套三层(L0/L1/L2-batch1-2)+ grill-Q 压测(R1–R8)+ long-running 规划段(F081–F090)全落盘(2026-12-08),待实现停点裁决开工——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
@@ -375,6 +375,18 @@
       "lifecycle": "生效"
     },
     "harness/design/VISION.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/design/cross-host-meta-methodology/L0-vision-cross-host-meta-methodology.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md": {
+      "role": "设计套",
+      "lifecycle": "生效"
+    },
+    "harness/design/cross-host-meta-methodology/L2-build-batch1-2.md": {
       "role": "设计套",
       "lifecycle": "生效"
     },
@@ -798,6 +810,42 @@
       "lifecycle": "已收口"
     },
     "harness/questionnaires/archive/ai-autonomy/grill-ai-autonomy-w02.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L0-vision-w00-shadow.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L0-vision-w00.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L0-vision-w01-shadow.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L0-vision-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L1-contract-w00-shadow.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L1-contract-w00.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L2-build-batch1-2-w00-shadow.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L2-build-batch1-2-w00.md": {
+      "role": "归档",
+      "lifecycle": "已收口"
+    },
+    "harness/questionnaires/archive/cross-host-meta-methodology/grill-cross-host-meta-methodology-w01.md": {
       "role": "归档",
       "lifecycle": "已收口"
     },
@@ -1523,8 +1571,25 @@
     }
   },
   "tree": {
-    "mainline": "decision-unburden",
+    "mainline": "cross-host-meta-methodology",
     "nodes": [
+      {
+        "id": "cross-host-meta-methodology",
+        "type": "feature",
+        "title": "跨工具元方法架构总改造——原语解耦、自包含打包、预算门禁、三档治理、双层钩子与影子交互(ADR-0033)",
+        "status": "活跃",
+        "started": "2026-12-06",
+        "links": {
+          "design": "harness/design/cross-host-meta-methodology/",
+          "questionnaires": "harness/questionnaires/archive/cross-host-meta-methodology/",
+          "todo": "TODO.md(cross-host-meta-methodology 块)",
+          "adr": [
+            "harness/adr/0033-cross-host-meta-methodology-architecture.md"
+          ],
+          "feature_list": "F081–F090"
+        },
+        "note": "fork 2026-12-06 自 decision-unburden(已合并);ADR-0033 九锚点定调后启动 design-Q 四批次总设计(L0+L1+两份 L2);L0-W00 18/18 全采纳(4 单向门显式确认 + 补充声明纳入影子交互优化);L0-W01 6 题不预勾对照轮(Q1-C/Q1.1-C 影子双入口交互、Q2-C 在途小批分流、Q3-A 非推荐本仓标准化、Q4-A 非推荐仅锁红线①②、Q5-D L2 拆两份+en 双轨 + 吸收影子盲点 2/3,推荐率 67% 破连续 4 波 0% 取消惯性);2026-12-08 L0 层闸门无补充定稿过闸,进入 L1-contract(继续不预勾);2026-12-08 L1-W00 不预勾单波收口(12/12+7/7+改采影子 9/9+盲点 5/5)并过 L1 层闸门(3 单向门复核确认),进入 L2-build-batch1-2(继续不预勾);2026-12-08 L2-build-batch1-2 W00 不预勾单波收口(11/11+6/6+改采影子 9/9+盲点 5/5,10 条串行 feature P0-1 至 P5)并过 L2 层闸门,三层设计套定稿全归档(8 份问卷),待收尾四问面板裁决;2026-12-08 design-Q 收尾面板四裁决:单线程串行 / dogfood 随 P5 五组仓外实测内建 / 接受 grill-Q 单波压测(L0+L1+L2-batch1-2) / 压测毕衔接 long-running 规划段(反推 10 条 feature 不写代码);2026-12-08 grill-Q 单波代码库压测 8 题全答(0 跑偏 0 逃生舱,D1–D8 全覆),分层授权 R1–R8 全回灌 L0/L1/L2-batch1-2 + 归档(9 份问卷全齐);long-running 规划段反推 F081–F090 落盘 feature_list.json(总 90 条,不写实现代码),停实现停点待人裁决"
+      },
       {
         "id": "decision-unburden",
         "type": "feature",
