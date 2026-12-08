@@ -1327,9 +1327,9 @@
         "仅更新实际存在的 3 家 FORK-NOTES.md(retro-Q/grill-Q/action-Q)声明影子交互边界,不给 design-Q 硬建 FORK-NOTES.md(留痕进其 CHANGELOG.md)",
         "同步 4 宿主并跑通 skills-sync-check.py(0)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F087;先于 F089 改引擎以防与瘦身翻修互相覆写(grill-W01 R2)",
+      "passes": true,
+      "last_tested": "2026-12-08T20:52:05+08:00",
+      "notes": "毕(feat/cross-host-batch1-2,P4c):先改 canonical design-Q 引擎两件(尾部增量采纳区+整体遗漏盲点全默认[ ]不预勾+3级解析优先级+单向门🔴复核+晚到抽象提问一次确认)→逐节 diff 同步 retro-Q 引擎两件及 SKILL.md 入口引用→仅更新实际存在 3 家 FORK-NOTES.md(未建 design-Q FORK-NOTES,已双记 CHANGELOG);4 宿主同步 skills-sync-check=0 / 脱敏=0 / audit=0(en 三件留 F090 P5 集中回译)",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {

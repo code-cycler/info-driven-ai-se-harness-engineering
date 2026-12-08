@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移时间线)。追加式,只增不改;设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-08 · 影子双入口增量交互同步(cross-host P4c / F088)
+
+- **变更**:逐节 diff 同步 design-Q canonical 影子双入口增量交互——[QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) 增尾部 `增量采纳区` + `整体遗漏盲点`(全部默认 `[ ]` 不预勾);[PROCESSING-RULES.md](./PROCESSING-RULES.md) 同步 3 级解析优先级(不可逆/单向门必复核)+ 晚到抽象结构化提问合并确认一次;[SKILL.md](./SKILL.md) 同步入口引用,[FORK-NOTES.md](./FORK-NOTES.md) 记录已同步边界(仍无 W00)。
+- **原因**:按 OD-8 与 cross-host L1 §2.11 同步双入口影子交互改进,保持两家已接入影子 skill 口径一致。
+- **出处**: [L1-contract](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) §2.11 / feature F088。
+
 ## 2026-11-20 · 预勾翻转同步 + 影子机制接入 + 共享修订(questionnaire-readability,OD-14 回评)
 
 - **变更**:①规则 14 预勾 opt-in 默认关 → **默认开**(「不预勾」可关;单向门永不预勾不变),PROCESSING「预勾设防」节随动改默认开版(关闭时保留全采纳率观测);②**影子卷机制接入**(FORMAT 新增「影子卷」节/PROCESSING 新增 diff 判定节/SKILL 主流程 2 增 spawn 条)——按 design-Q 新时序版「并行 + 硬时限」,retro 无 W00,影子卷形态 = 题干+选项自然序+出题依据+✍️ 自由书行;③共享修订:规则 15 出题文风三规则 +「文件结构」自包含问卷原则 + 解析异常表两行;FORK-NOTES 待同步行转正,决策分级标签经回评不强推本副本。

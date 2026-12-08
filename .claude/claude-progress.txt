@@ -4,7 +4,11 @@ SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cr
 ================================================================================
 
 ## 完成的任务
-- F087 / P4a(毕):
+- F088 / P4c(毕):
+  1. 先改 canonical `skills/design-questionnaire/{QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md`:在「影子分歧」表下增「增量采纳区」(`- [ ] 改采影子 #<N>` / `- [ ] 转下波 #<N>`)与「整体遗漏盲点」(`- [ ] 盲点 <N> 纳入处理`),全部默认 `[ ]` 不预勾;写入 3 级解析优先级(自定义文字 > 主区默认+尾部采影子无冲突覆写 > 显式冲突问人,且单向门 🔴 必高亮复核一次)及晚到抽象能力一次确认协议
+  2. 逐节 `diff` 同步 `skills/retro-questionnaire/{QUESTIONNAIRE-FORMAT,PROCESSING-RULES}.md` 与 `SKILL.md` 入口引用;仅更新实际存在的 3 家 `FORK-NOTES.md`(`retro-Q`/`grill-Q`/`action-Q`),未建 `design-Q/FORK-NOTES.md`,历史写入 `design-Q`/`retro-Q` `CHANGELOG.md`
+  3. 同步 4 宿主 `skills-sync-check` 0 / `audit` 0 / 脱敏 0（3 件 `en/` 译文按 L1 双轨留 F090 集中回译）
+- F087 / P4a(毕,c3ce374):
   1. 新建独立纯标准库静态脚本 `scripts/skill-budget-check.py`（`--repo-root`/`--json`/`--strict`/`--verbose`/`--selftest`，退出码 0/1/2），实现四硬规则（`description` 单条 ≤250 / 合计 ≤2,500 且禁 ADR 与相对链；正文 >10 KiB 警 / >15 KiB 阻；分发 `.md` 仅剥围栏代码块、禁剥行内反引号跑 8 类纯度正则；顶部集中白名单 `<!-- compat: ... -->` 且仅剥注释标签自身）
   2. `--selftest` 8 组 10 项断言全绿（含 21 KiB 短行阻断、行内反引号命中、围栏豁免、`CHANGELOG`/`DESIGN`/`scripts`/`json` 排除、`compat` 仅剥注释）；基线实测准确拦截 5,575 字、design-Q 20.52 KiB 阻断、4 份 >10 KiB 警戒与 163 处纯度违规，示例 JSON 与 `ENTRY-TEMPLATES.md` 0 误报；已 `state-db.py register`（391 实体，0 阻断）
 - F086 / P3(毕,6197c85):

@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/裁决时间线/引擎同步/压测修订)。追加式,只增不改;规则现值见 SKILL.md 与各引擎文件,设计决策见 [DESIGN.md](./DESIGN.md)。
 
+## 2026-12-08 · 影子双入口增量交互与 3 级解析优先级(cross-host P4c / F088)
+
+- **变更**:① [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) 尾部「影子分歧」表下方新增「增量采纳区」(`- [ ] 改采影子 #<N>` / `- [ ] 转下波 #<N>`)与「整体遗漏盲点」(`- [ ] 盲点 <N> 纳入处理`),全部默认 `[ ]` 不预勾(留空 = 维持主区答案);② [PROCESSING-RULES.md](./PROCESSING-RULES.md) 写入 3 级解析优先级(自定义文字 > 主区默认+尾部采影子无冲突直接覆写 > 显式冲突问人,且单向门 🔴 必高亮复核一次)与晚到兜底抽象提问一次确认协议;③ 逐节 diff 同步至 `retro-questionnaire` 并仅更新实际存在的 3 家 `FORK-NOTES.md`(不给 canonical `design-questionnaire` 建 `FORK-NOTES.md`)。
+- **原因**:消除影子分歧/盲点须手抄进补充声明的高操作摩擦,并按 L1 §2.11 / grill-W01 R2 提前于 P4b 瘦身落盘防相互覆写。
+- **出处**: [L1-contract](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) §2.11 / feature F088。
+
 ## 2026-11-20 · 可读性批(文风三规则+自包含原则+解析两条+出题自核+影子时序并行版,questionnaire-readability)
 
 - **变更**:①FORMAT 新增规则 17「出题文风三规则」(单句软上限 60 字/术语首现白话括注/内部代号每句 ≤2,校准起点值+出题后自检执行条款)+「文件结构」节新增**自包含问卷原则**(头部术语速查,一次交互只读一个文件);②PROCESSING 异常表新增两行(✍️ 有文字 = 按文字为准 / 勾选与声明冲突以声明为准,「看不懂」类转大白话重呈现);③SKILL §2 新增**出题默认自核**(默认倾向对照本波引用 OD/ADR 查冲突,范围限本波引用编号);④影子时序三处(SKILL/FORMAT/PROCESSING)由 F078 串行(答完才交付)改为**并行 + 硬时限**(问卷即时交付标「影子进行中」,分歧表落盘前确认点必达,逾期等人先看,仍后到列复核项)。
