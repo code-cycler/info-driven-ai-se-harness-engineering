@@ -2,6 +2,13 @@
 
 > harness 组织变更(迁移/规则修订)记录于此,可回溯「harness 为什么长这样」。追加式,只增不改。
 
+## 2026-12-08 · §三放行 -shadow 后缀与 §六补录实现期追踪文件(cross-host P1-2 / F084)
+
+- **变更**:① `HARNESS-RULES.md` 第三节问卷命名模式明确放行可选 `-shadow` 后缀(同步 [harness-check.py](scripts/harness-check.py) `NAME_PATTERNS` 改动);② 第六节治理文件归属补录 `harness/feature_list.json` 与 `harness/progress.txt`(附 `<!-- compat: -->` 兼容注记与双路径共存冲突规则)。
+- **原因**:`cross-host-meta-methodology` L1 §2.10 与 L2 P1-2 同步规则权威与校验脚本,消除 `-shadow.md` 7 处误报并固化实现期去工具化路径。
+- **影响**:[HARNESS-RULES.md](HARNESS-RULES.md#三命名规范questionnaires)(及第六节),已同步 4 宿主。
+- **出处**:[L1 §2.10](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + [L2 P1-2](../../harness/design/cross-host-meta-methodology/L2-build-batch1-2.md) + F084。
+
 ## 2026-11-02 · 增第十节「退役治理」(destructive-update F069/P0)
 
 - **变更**:HARNESS-RULES 增第十节(①waste/ 布局与台账 ②断言⑥台账一致 ③状态机排除双防线 ④软遗忘折叠规范 ⑤归档索引同步义务「新归档子目录必须同步入 README 表」);语义引 [ADR-0031](../../harness/adr/0031-iron3-information-loss-layering.md)(铁律 3 分层),格值细节引 [destructive-update L1 契约](../../harness/design/destructive-update/L1-contract-destructive-update.md)——本节只做布局侧摘要,不重复格值(单点事实)。同步:role-rules.json waste/ 规则改 exclude 形态 + state-db.py is_excluded 双防线(batch-scan 跳过/register 拒绝)。

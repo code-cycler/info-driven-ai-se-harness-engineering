@@ -4,7 +4,10 @@ SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cr
 ================================================================================
 
 ## 完成的任务
-- F083 / P1-1(毕):
+- F084 / P1-2(毕):
+  1. `scripts/audit-check.py` 重新激活 `check_counts()`(优先 `state.json`:11,缺省回退 `skills/`;`COUNT_FILES` 暂留 `CLAUDE.md`/`docs/CONTEXT.md` 待 P2 原子切换;`TODO.md` 头部扫前 12 行覆盖 `psm:` 围栏)+ 接入双路径 `feature_list.json` 冲突 exit 2(`/tmp` 实测 exit 2)
+  2. `skills/doctor-harness/HARNESS-RULES.md` §3 放行 `-shadow` 后缀、§6 补录 `harness/feature_list.json` 与 `progress.txt`(含 `<!-- compat: -->`),并写入 `skills/doctor-harness/CHANGELOG.md` + 同步 4 宿主;`audit-check` 0、`skills-sync-check` 0
+- F083 / P1-1(毕,c97a611 + 7f0a31b):
   1. 迁 `state-db.py`、`state-check.py` 至 `skills/project-state/scripts/`,迁 `harness-check.py` 至 `skills/doctor-harness/scripts/`(同步 4 宿主);统一 `--repo-root` 与旧位置参数互斥(exit 2)及 `git > upward harness/ > cwd` 探测序(禁 `__file__`)
   2. `state-db.py`: DDL `role` 放宽非空、`DB_VERSION=2`、安全 `init --rebuild`(先验无未导出事务与 `state.json` 同构后再备份至 tmp 重建,当场完成本仓 v1→v2)、`register/update/batch-scan` Python 层动态 `role-rules.json` 校验、清 `build_state_md` 死链、动态 `psm:` 载体 + realpath 去重 + 指针跳过、双路径 `feature_list.json` 冲突 exit 2
   3. `state-check.py`: 剥离本仓断言②计数、补「至少 1 份非指针入口含 `psm:` 围栏」防漏检、断言⑤核 `user_version`、`collect_changes -uall`;`harness-check.py` 增 `--strict` 与放行 `-shadow.md`(本仓违规 8→1)

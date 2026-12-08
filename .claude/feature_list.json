@@ -1267,9 +1267,9 @@
         "同步修订 skills/doctor-harness/HARNESS-RULES.md 第三节(放行可选 -shadow 后缀)与第六节(补录 harness/feature_list.json 与 progress.txt),记入 skills/doctor-harness/CHANGELOG.md",
         "同步 4 宿主并跑通 python3 scripts/audit-check.py(0) 与 python3 scripts/skills-sync-check.py(0)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F083;守住 OD-30 计数单源防线与规则权威同步",
+      "passes": true,
+      "last_tested": "2026-12-08T19:30:30+08:00",
+      "notes": "毕(feat/cross-host-batch1-2):audit-check.py 重新激活 check_counts()(源=state.json:11 回退 skills/,COUNT_FILES 暂留 CLAUDE.md/docs/CONTEXT.md 待 P2 切)与双路径 feature_list exit 2;HARNESS-RULES §3(-shadow 放行)/§6(harness/feature_list.json+progress.txt 附 compat)+doctor-harness CHANGELOG 已同步 4 宿主;audit-check=0 / skills-sync=0 / /tmp 双路径冲突=exit 2",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {

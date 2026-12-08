@@ -32,11 +32,13 @@
 
 | 模式 | 命名 | 示例 |
 |---|---|---|
-| init | `<stage>-w<NN>.md`(stage ∈ vision/hld/lld) | `vision-w01.md` |
-| feature | `feature-<slug>-<stage>-w<NN>.md` | `feature-repo-design-hld-w00.md` |
-| grill | `grill-<slug>-w<NN>.md` | `grill-repo-design-w01.md` |
-| retro | `retro-<主题>-w<NN>.md` | `retro-repo-design-w01.md` |
-| confirm | `confirm-<slug>-w00.md` | `confirm-skill-harness-sink-w00.md` |
+| init | `<stage>-w<NN>.md`(stage ∈ vision/hld/lld,可带 `-shadow`) | `vision-w01.md` / `vision-w01-shadow.md` |
+| feature | `feature-<slug>-<stage>-w<NN>.md`(可带 `-shadow`) | `feature-repo-design-hld-w00.md` / `feature-repo-design-hld-w00-shadow.md` |
+| grill | `grill-<slug>-w<NN>.md`(可带 `-shadow`) | `grill-repo-design-w01.md` |
+| retro | `retro-<主题>-w<NN>.md`(可带 `-shadow`) | `retro-repo-design-w01.md` / `retro-repo-design-w01-shadow.md` |
+| confirm | `confirm-<slug>-w00.md`(可带 `-shadow`) | `confirm-skill-harness-sink-w00.md` |
+
+**影子后缀约定**:启用平行影子评审的问卷可在 `.md` 前追加 `-shadow`（如 `<问卷名>-shadow.md`）,随主问卷同目录流转与归档,LAYOUT 校验放行该可选后缀。
 
 **slug 规范**:来源 = feature 名 / 主题名 kebab-case;去重(生成前自查同 prefix 已有文件);禁通用词(skill/design 等易混淆词)。
 
@@ -65,6 +67,7 @@
 - 项目已建 `harness/` 的:**OPEN-DECISIONS.md / TODO.md / CONTEXT.md 归 `harness/` 根**;ADR 归 `harness/adr/`(懒创建,0001 起编号)。治理文件是 harness 内部组织形态,不污染项目根 `docs/`(与 ADR-0011/0012 同一精神)。
 - **人读派生视图**(2026-09-25,proj-overview skill 入库新增,[ADR-0026](../../harness/adr/0026-proj-overview-derived-view-route.md);**2026-09-26 落点修订:归项目根,不归 harness/**——认读第一入口可发现性优先,与 README/CLAUDE/TODO 同级,用户裁决):`PROJECT-OVERVIEW.md` 归项目根。特性四条:只读派生(以源文件为准,不新增权威源)/ 手动重生成(覆盖式,git 历史即版本)/ 宽松漂移(不进 harness-check 校验、无强制同步义务)/ 新鲜度三件套自声明(生成时间戳 + 源清单 + 派生声明)。
 - **项目状态机主档**(2026-10-28 增补,project-state-machine L1 契约「模块与边界」+ [L2-P4 第 5 项](../../harness/design/project-state-machine/L2-build-project-state-machine.md) P1 前置;2026-11-01 改述双轨,state-sqlite [L1](../../harness/design/state-sqlite/L1-contract-state-sqlite.md) + [ADR-0029](../../harness/adr/0029-sqlite-write-medium-trust-anchor.md)):`harness/state/` 归 `harness/` 根下(ADR-0011 硬编码 harness 区精神,不污染项目根)。内容:`state.json`(机读主档,AI 读事实源:实体状态 + 演进状态树 + 宿主档案)+ `state.db`(SQLite 写介质,可选轨:CRUD 唯一写入口,CHECK 枚举/主键/悬空引用在写入口机械拒幻觉值;**db 是写介质非派生物**——state.json 由其机械导出,主档地位不变;gitignore 理由 = 二进制不进 git + 可从 git 里 state.json `init` 重建,恢复源恒在)+ `state.md`(人读派生,覆盖式生成)+ `role-rules.json`(role 推断规则表,人可改)。特性:覆盖式更新、git 即版本(同 `feature_list.json` 先例,不适用 `_vN`)/ 不进 i18n TRANSLATABLE(内部工作文件,同 STATUS-LOG 定位)/ harness-check 不校验其内部结构(状态断言归 `scripts/state-check.py`,P2 起,含⑤ db↔json 一致性;本目录存在性本身合法)。
+- **实现期追踪文件**:`long-running-agent` 新建项目默认落 `harness/feature_list.json` 与 `harness/progress.txt`（<!-- compat: 兼容读既有 .claude/feature_list.json 与 .claude/claude-progress.txt -->;两处 `feature_list.json` 共存视为阻断冲突）。
 - 项目无 `harness/` 的:沿用各 skill 原约定(grill-with-docs:`docs/OPEN-DECISIONS.md` 或 CONTEXT 旁)。
 - 各 skill 文档不内联复制本条路径,引用「治理文件归属见 HARNESS-RULES.md」。
 
