@@ -32,4 +32,4 @@ TODO 长期立项位「类 Claude 工具适配 feature」(用户裁决:下个 fe
 ## 关联
 
 - 来源:host-bootstrap [L0](../design/host-bootstrap/L0-vision-host-bootstrap.md) / [L1](../design/host-bootstrap/L1-contract-host-bootstrap.md) + [L1-W00](../questionnaires/archive/host-bootstrap/feature-host-bootstrap-L1-contract-w00.md) #14。
-- 相关:[ADR-0028](0028-project-state-skill-family-tenth.md)(第 10 个 skill 先例 + 能力探测抽象预留)、[ADR-0024](0024-governance-history-split-dual-form.md)(双侧形态分工)、[ADR-0027](0027-unified-state-model-projection-oneway.md)(host 档案归属)、[OD-2](../../docs/OPEN-DECISIONS.md)(重访触发②命中)、[TODO 适配实据条](../../TODO.md)。
+- 相关:[ADR-0028](0028-project-state-skill-family-tenth.md)(第 10 个 skill 先例 + 能力探测抽象预留)、[ADR-0024](0024-governance-history-split-dual-form.md)(双侧形态分工)、[ADR-0027](0027-unified-state-model-projection-oneway.md)(host 档案归属)、[OD-2](../OPEN-DECISIONS.md)(重访触发②命中)、[TODO 适配实据条](../../TODO.md)。

@@ -4,6 +4,11 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## 跨宿主元方法改造 P2:治理文件迁入 `harness/` 与双入口单源合并(2026-12-08,cross-host-meta-methodology)
+
+- **目录布局标准化(收口 [OD-25](harness/OPEN-DECISIONS.md))**:自 2026-12-08 起,全仓术语表与待决事项由 `docs/CONTEXT.md`、`docs/OPEN-DECISIONS.md` 迁入 [harness/CONTEXT.md](harness/CONTEXT.md)、[harness/OPEN-DECISIONS.md](harness/OPEN-DECISIONS.md)(英文镜像同步自 `en/docs/` 迁至 [en/harness/](en/harness/)),正式对齐 `HARNESS-RULES` 第六节;正典、活文档、全仓 `en/` 头部 Translation Notice 与校验脚本链已原子更新。**边界豁免**:`harness/questionnaires/archive/` 下历史已用归档问卷按只读原则保持原状,不修改历史路径记录。
+- **入口文件单源合并**:原 [CLAUDE.md](CLAUDE.md) 全部规范正文、协作图、铁律与 `psm:`/`hb` 围栏合并迁入唯一实体治理主锚 [AGENTS.md](AGENTS.md);[CLAUDE.md](CLAUDE.md) 退化为 ≤5 行跨平台薄指针(`@AGENTS.md` + 非 `@` 语法显式降级读取提示),消除双份实体维护漂移(同步销项 `TODO` 挂账 c)。
+
 ## 决策减负机制链:决策分级 + 预勾默认开 + 低风险批量区 + 白名单放权协议 + 影子第二意见(2026-11-05,decision-unburden)
 
 - **skill 行为变化(design-Q 引擎,[ADR-0032](harness/adr/0032-decision-tiering-default-delegation.md))**:①W00 出题**先分级后落格式**——四级文字标签(高风险·单向门 🔴 / 中风险·广影响 🟡 / 低风险·双向门 🟢 / 纯执行 ⚪,文字在前符号为辅;判据锚单向门清单六项完整枚举与跨文件联动 ≥5 处,不锚 AI 主观);②新增 W00「**低风险批量区**」——🟢/⚪ 要点整节一个确认勾 + `挑出:#BN` 逐条挑出通道;③**预勾翻转为默认开**(OD-14 第三轮:opt-in 默认关 → 默认开,说「不预勾」可关;单向门永不预勾 + 三设防全保留,批量区挑出率并入取消率口径);④置信度标注 `〔置信:高/中/低〕`(高影响题必标);⑤**前置放权询问三分支**(启动时检测 delegation.md:无 → 提议起草锚 L0 层闸门 / enabled → 问白名单包确认 / disabled → 静默;防打扰衰减计数器 defer_counters 机器可写豁免);⑥**影子第二意见**(每波双读者:人读主问卷,subagent 读去倾向化 `-shadow.md` 版——去 ★/推荐理由/推荐后置排序,保留利弊注释与出题依据;创造性作答;实质立场 diff 分歧清单人先看后答,铁律 1 不动)。
@@ -15,7 +20,7 @@
 
 - **方法论内容变化(canonical,[ADR-0031](harness/adr/0031-iron3-information-loss-layering.md))**:铁律 3「原始信息不丢失」由绝对表述改为分层表述——**决策与理由永不丢**(每处破坏留可回溯最小记录),**信息载体本体可按分对象矩阵降级 / 折叠 / 退役**;§二信息生命周期图「回溯」后新增「退役 / 衰减」环节(含误判回退虚线,呼应回退演练义务);CONTEXT 新术语三条成对入表(**三档遗忘[处置维度]↔ 判定三级[诊断维度]首句互指** + 不可破坏清单);哲学 §4.4 归档项分层补述。en 镜像五件随批回译。
 - **skill 行为变化**:doctor-harness HARNESS-RULES 新增第十节「退役治理」(waste/ 布局 + 台账一致 + 软遗忘折叠规范 + **归档索引同步义务**「新归档子目录必须同步入 README 表」);retro-Q 骨架新增「**harness 体检节**」(规模数字客观统计 + 阈值比对[参考默认 50/30/30,000,宿主自定可零采用]+ 衰减候选清单,宿主未建 harness 区整节跳过)。
-- **工具行为变化**:`state-check.py` 新增**断言⑥**(退役实体↔退役台账双向一致,阻断级:已退役实体必匹配台账条目 / hard·purge 条目双锚校验 / purge 回退必为哨值;selftest 19 用例);`state-db.py` 新增排除规则(role-rules.json `exclude` 字段,首条命中语义 + 台账 exact 豁免——batch-scan 跳过 / register 拒绝 waste/ 前缀,防状态机自身只增);`waste/waste.log` 泛化为六字段统一退役台账并首入 git(`*.log` 通配误伤反排除);archive/README 索引修补(表 16→24 行 + 年代分组折叠)。**试点延迟**(用户裁决):硬遗忘全流程挂起待真实 b 级实锤(判定三级三条件全中 + 人显式裁决触发),[OD-29](docs/OPEN-DECISIONS.md) 挂起注记。
+- **工具行为变化**:`state-check.py` 新增**断言⑥**(退役实体↔退役台账双向一致,阻断级:已退役实体必匹配台账条目 / hard·purge 条目双锚校验 / purge 回退必为哨值;selftest 19 用例);`state-db.py` 新增排除规则(role-rules.json `exclude` 字段,首条命中语义 + 台账 exact 豁免——batch-scan 跳过 / register 拒绝 waste/ 前缀,防状态机自身只增);`waste/waste.log` 泛化为六字段统一退役台账并首入 git(`*.log` 通配误伤反排除);archive/README 索引修补(表 16→24 行 + 年代分组折叠)。**试点延迟**(用户裁决):硬遗忘全流程挂起待真实 b 级实锤(判定三级三条件全中 + 人显式裁决触发),[OD-29](harness/OPEN-DECISIONS.md) 挂起注记。
 
 ## 第 11 个 skill 入库:host-bootstrap 环境落地引导 + sync-check 锚点 N 化(2026-11-02,host-bootstrap)
 
@@ -155,7 +160,7 @@
 ## v4(2026-08-05)
 
 - **方法论 + 哲学升 v4**:受众收窄为**个人开发者**;第二支柱补机制层立论(「无护栏 → AI 产出悄悄劣化」);哲学文件学科化(人因工程 / 软件工程 / 运筹学三视角)。
-- **术语版本注**:8 术语**全保留**(未换词),新增学科参照注记 + 新词引入三条件门槛(见 [CONTEXT 术语治理节](docs/CONTEXT.md));旧版 skill 副本无需术语迁移,但落盘路径(harness/)与规范优先级以本仓库为准。
+- **术语版本注**:8 术语**全保留**(未换词),新增学科参照注记 + 新词引入三条件门槛(见 [CONTEXT 术语治理节](harness/CONTEXT.md));旧版 skill 副本无需术语迁移,但落盘路径(harness/)与规范优先级以本仓库为准。
 - **仓库结构**:harness/(设计文档 + 归档问卷)与 docs/(项目文件)物理分离;新增 AGENTS.md(Codex 入口路由)。
 - **规范优先级**:方法论主张(canonical)> ADR > CONTEXT 术语 > skill 规格 > 实操(见 [CLAUDE.md](CLAUDE.md));v3 保留作历史母本。
 

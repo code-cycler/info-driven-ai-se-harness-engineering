@@ -39,5 +39,5 @@
 - 来源:[feature-governance-history-split L0-vision W00/W01 + L1-contract W00](../questionnaires/archive/governance-history-split/)(2026-08-20,W00 18/19 + W01 5 题 + 小波澄清 1 + L1 W00 20/20 全采纳)。
 - **压测回灌**:[grill-gov-history-split-w01](../questionnaires/archive/governance-history-split/grill-gov-history-split-w01.md)(2026-08-20,10 题:9 采推荐 + Q10 推翻推荐选 B;0 逃生舱/0 跑偏;10 项修订全授权执行——含决策 2 补 DOGFOOD-LOG 特例、L1 补全局侧删除前置检查/引擎头部拆分/锚点更新义务/「规则本体」定义/索引行落位/根 CHANGELOG 义务/TODO 头部压缩/FORK-NOTES 条目级精简)。
 - 设计套:[L0-vision-scope-acceptance.md](../design/governance-history-split/L0-vision-scope-acceptance.md) / [L1-contract-gov-history-split.md](../design/governance-history-split/L1-contract-gov-history-split.md)。
-- 相关:[ADR-0023](0023-skill-md-layered-slimming.md)(分层原则与本 ADR 的被推翻/衔接关系)、[OD-10](../../docs/OPEN-DECISIONS.md)(分发洁净)、[OD-24](../../docs/OPEN-DECISIONS.md)(双副本策略)、[OD-8](../../docs/OPEN-DECISIONS.md)(引擎漂移)、CLAUDE.md 铁律 8(语义改写随 P0)。
+- 相关:[ADR-0023](0023-skill-md-layered-slimming.md)(分层原则与本 ADR 的被推翻/衔接关系)、[OD-10](../OPEN-DECISIONS.md)(分发洁净)、[OD-24](../OPEN-DECISIONS.md)(双副本策略)、[OD-8](../OPEN-DECISIONS.md)(引擎漂移)、CLAUDE.md 铁律 8(语义改写随 P0)。
 - 执行:HARNESS-RULES 第九节 + sync-check 类规则(含 DOGFOOD-LOG 白名单登记)随 P0 落盘;迁移 P1–P4 见 L1 契约。

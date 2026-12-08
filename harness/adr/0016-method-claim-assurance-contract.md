@@ -7,7 +7,7 @@
 
 本项目已经有「AI 不替人做判断性决策、关键决策留痕、独立验证、发现文档与现实冲突先停」等核心原则,但它们主要分散在哲学、方法论、实操文件和各 skill 规格中。相较之下,同级对标仓库即使尚无可运行实现,仍把不变量、验收属性、实现映射和暂定状态分开写,避免把「规格存在」误读成「实现或效果已经验证」。
 
-grill-Q W04 进一步确认:本项目需要吸收这种结构化优点,但不把哲学直接改造成完整系统架构规格。Q1 关于是否完整采用 Level 1/2/3 的选择与 Q10 的最小切片选择存在冲突,单独留在 [OD-20](../../docs/OPEN-DECISIONS.md),本 ADR 只记录两者的共同治理底座。
+grill-Q W04 进一步确认:本项目需要吸收这种结构化优点,但不把哲学直接改造成完整系统架构规格。Q1 关于是否完整采用 Level 1/2/3 的选择与 Q10 的最小切片选择存在冲突,单独留在 [OD-20](../OPEN-DECISIONS.md),本 ADR 只记录两者的共同治理底座。
 
 ## 决策
 
@@ -29,9 +29,9 @@ grill-Q W04 进一步确认:本项目需要吸收这种结构化优点,但不把
 - (+) 把核心原则从散文主张连接到最小证据、失败处理和变更影响,降低跨文件漂移与「规格即证据」误读。
 - (+) 保留哲学/方法论/实操三块现有结构,不因对标仓库而立即进行大规模迁移。
 - (−) 新增不变量、验证卡和变更清单会产生维护成本,也可能诱发新的形式主义;需用数量上限和核心主张范围控制。
-- (−) 完整 Level 1/2/3 是否适合本项目仍未决,见 [OD-20](../../docs/OPEN-DECISIONS.md)。
+- (−) 完整 Level 1/2/3 是否适合本项目仍未决,见 [OD-20](../OPEN-DECISIONS.md)。
 
 ## 关联
 
 - 来源:[grill-philosophy-v5-w04](../questionnaires/archive/philosophy-v5/grill-philosophy-v5-w04.md) Q2–Q6/Q8/Q10(2026-08-13)。
-- 相关:[ADR-0009](0009-repo-entry-and-spec-priority.md)(入口与规范优先级)、[ADR-0012](0012-harness-layering-rule.md)(harness 分层规则)、[ADR-0017](0017-philosophy-section-compatibility.md)(哲学章节连续化与历史兼容)、[ADR-0018](0018-canonical-dual-challenge-governance.md)(哲学 / 方法论双文件交叉挑战)、[OD-19](../../docs/OPEN-DECISIONS.md)(形式化 V&V 缺口)、[OD-20](../../docs/OPEN-DECISIONS.md)(文档分层深度)。
+- 相关:[ADR-0009](0009-repo-entry-and-spec-priority.md)(入口与规范优先级)、[ADR-0012](0012-harness-layering-rule.md)(harness 分层规则)、[ADR-0017](0017-philosophy-section-compatibility.md)(哲学章节连续化与历史兼容)、[ADR-0018](0018-canonical-dual-challenge-governance.md)(哲学 / 方法论双文件交叉挑战)、[OD-19](../OPEN-DECISIONS.md)(形式化 V&V 缺口)、[OD-20](../OPEN-DECISIONS.md)(文档分层深度)。

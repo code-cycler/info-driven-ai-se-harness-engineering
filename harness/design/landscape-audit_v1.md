@@ -2,7 +2,7 @@
 
 > **性质**:一次性全局对标调研报告(AI 产出,2026-11-01 会话完成;外部信息为当日检索快照,star 数等会漂移)。
 > **落盘依据**:[HARNESS-RULES.md 第一节](../../skills/doctor-harness/HARNESS-RULES.md)判定句——全局性、非 feature 级设计,裸放 `design/` 根(先例 `methodology-audit_v1.md`)。
-> **用途**:支撑 README「为什么是这个(差异化)」节与 [OD-6](../../docs/OPEN-DECISIONS.md)(差异化定位待市场验证);非 canonical,方法论冲突时以方法论三件套为准。
+> **用途**:支撑 README「为什么是这个(差异化)」节与 [OD-6](../OPEN-DECISIONS.md)(差异化定位待市场验证);非 canonical,方法论冲突时以方法论三件套为准。
 > **方法**:web 检索定位同类项目 → 抓取各项目 README / 官方文档核对 → 按维度比较;外部事实均核对原文,未核对处已标注。
 
 ---

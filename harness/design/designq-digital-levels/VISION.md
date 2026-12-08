@@ -1,7 +1,7 @@
 # VISION · design-Q 数字层级改造(feature-designq-digital-levels)
 
 > 来源:grill-Q methodology-improvement W01(Q3-A + 自定义 + 补充声明)→ design-Q feature 流程;vision W00(15/17 采纳 + 2 条转 W01 + 补充声明 4 裁决,2026-08-14)。
-> 执行路径:改造落全局实验版 → DOGFOOD 实测 → 回灌本项目([OD-24](../../../docs/OPEN-DECISIONS.md))。
+> 执行路径:改造落全局实验版 → DOGFOOD 实测 → 回灌本项目([OD-24](../../OPEN-DECISIONS.md))。
 
 ## 目标(V1)
 

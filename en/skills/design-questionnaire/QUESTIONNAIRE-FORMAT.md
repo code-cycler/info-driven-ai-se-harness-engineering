@@ -6,7 +6,7 @@ zh-hash: 308e04c7b203
 
 [中文](../../../skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md) · **English**
 
-> **Translation notice** — This is a translation of the Chinese original. The Chinese text is canonical; in case of conflict, the Chinese version governs ([ADR-0025](../../../harness/adr/0025-english-mirror-drift-governance-integration.md)). Terms follow the English Glossary in [CONTEXT](../../docs/CONTEXT.md).
+> **Translation notice** — This is a translation of the Chinese original. The Chinese text is canonical; in case of conflict, the Chinese version governs ([ADR-0025](../../../harness/adr/0025-english-mirror-drift-governance-integration.md)). Terms follow the English Glossary in [CONTEXT](../../harness/CONTEXT.md).
 
 # Questionnaire Format Spec (design-questionnaire engine · reusable component)
 

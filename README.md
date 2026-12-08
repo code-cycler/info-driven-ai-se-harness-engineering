@@ -44,7 +44,7 @@
 - **外部参照**:Anthropic 最新《[AI-Native SDLC Playbook](https://claude.com/blog/the-ai-native-sdlc-playbook)》与本方法论在「人写意图、AI 跑中间、机器可验证、全程留痕」上同构(行业级双向收敛),但面向团队、串行面试式、默认多放权——本方法论面向个人、批量问卷式、默认少放权且放的可审计。
 - **同类比对**(2026-11-01):一轮系统性外部比对(GitHub Spec Kit / BMAD-METHOD / SuperClaude / Anthropic Playbook / AWS Kiro / Memory Bank 家族)确认行业已在「spec 先行 + Markdown 工件 + 人守关卡 + 版本化留痕」上收敛;批量问卷交互、grill 对抗压测环节、放权最小化与审计化为本项目独有物(报告全文见 [harness/design/landscape-audit_v1.md](harness/design/landscape-audit_v1.md))。
 
-本仓库是 **方法论 + 可直接运行的 skill 执行体** 一体化——文章讲为什么,skill 让你能直接跑。(此差异化定位待市场验证,见 [OD-6](docs/OPEN-DECISIONS.md)。)
+本仓库是 **方法论 + 可直接运行的 skill 执行体** 一体化——文章讲为什么,skill 让你能直接跑。(此差异化定位待市场验证,见 [OD-6](harness/OPEN-DECISIONS.md)。)
 
 ## 快速上手:skill 使用流程
 
@@ -143,7 +143,7 @@ flowchart TD
 ### /project-state —— 项目状态机(横切基础设施型,统一状态模型)
 
 - **触发**:「状态机更新」「状态回填」「状态漂移」「登记文件」「状态查询」「批量登记」
-- **产物**:`harness/state/`(state.json 机读主档 + state.md 人读派生 + role-rules.json 推断规则);投影单向写入 TODO 头部与 CLAUDE 状态节(psm 围栏,禁手改);断言 `scripts/state-check.py`
+- **产物**:`harness/state/`(state.json 机读主档 + state.md 人读派生 + role-rules.json 推断规则);投影单向写入 TODO 头部与 AGENTS 状态节(psm 围栏,禁手改);断言 `scripts/state-check.py`
 - **核心机制**:文件级实体状态(role/lifecycle + git 派生 freshness)+ 演进状态树(主线指针唯一)+ 宿主能力探测;CRUD 两组原语嵌入 design-Q / long-running / retro-Q / doctor-harness 主流程;只做状态模型 + CRUD + 断言 + 探测四件事(ADR-0028)
 
 ### /host-bootstrap —— 环境落地引导(横切工具型,向外)
@@ -156,7 +156,7 @@ flowchart TD
 
 维度 = 各 skill 向你提问 / 确认的角度;名称与权威定义见 CONTEXT。
 
-> **权威 = [CONTEXT「提问维度速查」](docs/CONTEXT.md),此处为导览,漂移以 CONTEXT 为准。**
+> **权威 = [CONTEXT「提问维度速查」](harness/CONTEXT.md),此处为导览,漂移以 CONTEXT 为准。**
 
 | skill | 核心维度 | 骨架出处 |
 |---|---|---|
@@ -170,14 +170,14 @@ flowchart TD
 ## 工具边界(请先读)
 
 - **方法论理念**(双支柱 / 5 环节闭环 / Grill 决策法)工具无关,**可迁移**到任意 AI 编程工作流。
-- **skill 直接运行依赖 Claude Code** 的三项机制:`AskUserQuestion`(批量问卷提问 / 逃生舱)、`subagent`(并行核实,仅 design-Q / grill-Q 使用,其余 skill 不需要)、`SKILL.md` 加载。迁移到其他工具(Cursor / Cline 等)需适配这三项;落装与宿主差异适配由 host-bootstrap 承载(种子矩阵 + 未知宿主探测协议,[ADR-0030](harness/adr/0030-host-bootstrap-skill-family-eleventh.md);实证进度见 [OD-2](docs/OPEN-DECISIONS.md))。
+- **skill 直接运行依赖 Claude Code** 的三项机制:`AskUserQuestion`(批量问卷提问 / 逃生舱)、`subagent`(并行核实,仅 design-Q / grill-Q 使用,其余 skill 不需要)、`SKILL.md` 加载。迁移到其他工具(Cursor / Cline 等)需适配这三项;落装与宿主差异适配由 host-bootstrap 承载(种子矩阵 + 未知宿主探测协议,[ADR-0030](harness/adr/0030-host-bootstrap-skill-family-eleventh.md);实证进度见 [OD-2](harness/OPEN-DECISIONS.md))。
 - 本方法论**在 Claude Code 上实践验证**;其他工具的适配经 host-bootstrap 落装通道承载,尚未实测,欢迎反馈。
 
 ## 仓库结构(三区模型)
 
 ```
 docs/methodology/    方法论文章(CC-BY 4.0)——methodology_v5 + philosophy_v7 为 current
-docs/CONTEXT.md      术语表 / harness/adr/ 架构决策记录 / docs/OPEN-DECISIONS.md 待决事项
+harness/CONTEXT.md   术语表 / harness/adr/ 架构决策记录 / harness/OPEN-DECISIONS.md 待决事项
 harness/design/      AI 流程产物:设计文档套(按 feature/主题子目录:repo/ doctor-harness/ skill-spec-revamp/ 等)
 harness/questionnaires/ 已用问卷归档区(archive/ 按 feature/主题子目录 + README 索引)
 skills/              11 个核心方法论 skill(MIT)
@@ -185,7 +185,9 @@ scripts/             脱敏检查 / harness 校验等工具
 CHANGELOG.md         仓库级对外变更记录(原 README「发布说明」节,2026-08-20 外移)
 ```
 
-分区规则:**内容 = 项目文件(docs/);决策记录与流程产物(ADR / 设计文档 / 问卷)= harness 文件;执行体与工具(skills/ scripts/)= 根级产物**。入口文件(CLAUDE.md / AGENTS.md / README)因工具约定留在仓库根,只做路由。
+分区规则:**内容 = 项目文件(docs/);决策记录与流程产物(术语表 / ADR / 待决事项 / 设计文档 / 问卷)= harness 文件;执行体与工具(skills/ scripts/)= 根级产物**。入口文件(AGENTS.md 唯一治理主锚 / CLAUDE.md 薄指针 / README)因工具约定留在仓库根,只做路由与入口承载。
+
+> **目录迁移公告(2026-12-08)**:原 `docs/CONTEXT.md`、`docs/OPEN-DECISIONS.md` 自 2026-12-08 起迁入 `harness/`(对应英文镜像自 `en/docs/` 迁入 `en/harness/`),正式对齐 `HARNESS-RULES` 第六节并收口 [OD-25](harness/OPEN-DECISIONS.md);双入口正文单源合并至 [AGENTS.md](AGENTS.md),[CLAUDE.md](CLAUDE.md) 保留为 `@AGENTS.md` 薄指针。`harness/questionnaires/archive/` 历史已用归档问卷按只读原则保持原状豁免。
 
 ## License
 
@@ -219,6 +221,6 @@ AI 通读本仓库自己的档案(哲学挑战报告 / 全部开放决策 / 归�
 
 1. 11 个 skill 几乎全部是信任装置——问卷逼真话、grill 攻计划、delegate 拴自主权、doctor 查 harness、long-running 抗失忆、proj-overview 翻译给人、host-bootstrap 搬新家;数月产出,几乎只有信任基础设施。
 2. 挑战报告最致命的三条中,两条(挑战一操作化、挑战三治理膨胀)先后被接住——分别以谱系化定义与 proj-overview 派生视图回应;唯一没有装置解的挑战二(人审回路自指),反馈区空到今天。
-3. 这门信任只有一种考法——用这套 harness 真正交付一个对象层的东西。考试考过一次([OD-13](docs/OPEN-DECISIONS.md) DOGFOOD,判词「AI 自评可玩 ≠ 人类实际可玩」),之后再没考过。
+3. 这门信任只有一种考法——用这套 harness 真正交付一个对象层的东西。考试考过一次([OD-13](harness/OPEN-DECISIONS.md) DOGFOOD,判词「AI 自评可玩 ≠ 人类实际可玩」),之后再没考过。
 
 它问不出口,因为**没有装置解**:每次逼近,手会伸向熟悉的工具——再压测一轮,再加一个检查脚本——用建造回避一个无法用建造回答的问题。而最后一重回环是:连「该问什么」也是外包给被怀疑的对象完成的,这个问题本身,就是它所描述的断层(挑战五:断层方向逆转)的现场。答案对不对,由作者在通道之外裁决——人判优先。

@@ -35,4 +35,4 @@ design-Q 原产物为 VISION/HLD/LLD 三时间阶段(坍缩三档),层次被阶�
 ## 关联
 
 - 来源:[grill-methodology-improvement-w01](../questionnaires/archive/_misc/grill-methodology-improvement-w01.md) Q3-A;设计套 [designq-digital-levels/](../design/designq-digital-levels/);压测 [grill-designq-digital-levels-design-w01](../questionnaires/archive/designq-digital-levels/)。
-- 相关:[ADR-0021](0021-design-implementation-deviation-governance.md)(偏差治理 = 契约变更路径)、[ADR-0020](0020-cross-skill-minimum-governance-contract.md)、[OD-24](../../docs/OPEN-DECISIONS.md)(实验路径,已随回灌关闭该轮)。
+- 相关:[ADR-0021](0021-design-implementation-deviation-governance.md)(偏差治理 = 契约变更路径)、[ADR-0020](0020-cross-skill-minimum-governance-contract.md)、[OD-24](../OPEN-DECISIONS.md)(实验路径,已随回灌关闭该轮)。

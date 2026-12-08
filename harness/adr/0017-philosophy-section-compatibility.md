@@ -29,4 +29,4 @@
 ## 关联
 
 - 来源:[grill-philosophy-v6-w01](../questionnaires/archive/philosophy-v6/grill-philosophy-v6-w01.md) Q1/Q8、[grill-philosophy-v6-w02](../questionnaires/archive/philosophy-v6/grill-philosophy-v6-w02.md) Q1/Q7。
-- 相关:[ADR-0007](0007-methodology-three-way-split.md)(三块拆分)、[OD-21](../../docs/OPEN-DECISIONS.md)(双文件治理焦点)。
+- 相关:[ADR-0007](0007-methodology-three-way-split.md)(三块拆分)、[OD-21](../OPEN-DECISIONS.md)(双文件治理焦点)。

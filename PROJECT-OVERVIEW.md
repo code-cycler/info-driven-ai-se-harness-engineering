@@ -4,7 +4,7 @@
 >
 > **信息源清单**(按段分列,分级读取):
 > - 结构类·全读:[README.md](README.md) / [CLAUDE.md](CLAUDE.md) / 目录树(ls 实测)
-> - 治理类·全量条目读:[harness/adr/](harness/adr/) 28 份(标题+状态)/ [docs/OPEN-DECISIONS.md](docs/OPEN-DECISIONS.md) 33 条(标题+状态字段直读)
+> - 治理类·全量条目读:[harness/adr/](harness/adr/) 28 份(标题+状态)/ [docs/OPEN-DECISIONS.md](harness/OPEN-DECISIONS.md) 33 条(标题+状态字段直读)
 > - 状态类·状态机取数:[harness/state/state.json](harness/state/state.json)(meta + 树,首次自此取数)/ [harness/STATUS-LOG.md](harness/STATUS-LOG.md) 顶部 / [CHANGELOG.md](CHANGELOG.md) 近 3 条 / git log 近 6
 > - 关键选读:[project-state-machine 设计套 + 归档问卷](harness/questionnaires/archive/project-state-machine/)(本次主线)/ [ADR-0027](harness/adr/0027-unified-state-model-projection-oneway.md) / [ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md)
 
@@ -84,7 +84,7 @@ flowchart TD
 
 | # | 主题 | 状态 |
 |---|---|---|
-| [OD-1](docs/OPEN-DECISIONS.md) | 脱敏发布门槛(单向门) | open |
+| [OD-1](harness/OPEN-DECISIONS.md) | 脱敏发布门槛(单向门) | open |
 | OD-2 | 「方法论可迁移到通用工具」未验证假设 | open |
 | OD-3 | 维护承诺对冲(单向门) | open |
 | OD-4 | 方法论文章的母本同步 | open |

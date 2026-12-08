@@ -35,4 +35,4 @@
 ## 关联
 
 - 来源:[grill-philosophy-v7-w02](../questionnaires/archive/philosophy-v7/grill-philosophy-v7-w02.md) Q1/Q2/Q10。
-- 相关:[ADR-0016](0016-method-claim-assurance-contract.md)(主张验证与变更合同)、[ADR-0018](0018-canonical-dual-challenge-governance.md)(双文件交叉挑战)、[ADR-0019](0019-methodology-nonnegotiable-guardrails.md)(不可裁剪核心)、[OD-20](../../docs/OPEN-DECISIONS.md)(治理分层深度)、[OD-22](../../docs/OPEN-DECISIONS.md)(skill 路由表)。
+- 相关:[ADR-0016](0016-method-claim-assurance-contract.md)(主张验证与变更合同)、[ADR-0018](0018-canonical-dual-challenge-governance.md)(双文件交叉挑战)、[ADR-0019](0019-methodology-nonnegotiable-guardrails.md)(不可裁剪核心)、[OD-20](../OPEN-DECISIONS.md)(治理分层深度)、[OD-22](../OPEN-DECISIONS.md)(skill 路由表)。

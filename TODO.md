@@ -22,7 +22,7 @@
 
 ### 🟣 cross-host-meta-methodology:跨工具元方法架构升级路线图(2026-12-06 grill-with-docs 九题深钻定调,ADR-0033)
 
-> 来源:2026-12-06 `/grill-with-docs` 跨工具与元方法全面诊断 + Q1–Q9 决策树人审裁决,架构锚点已落 [ADR-0033](harness/adr/0033-cross-host-meta-methodology-architecture.md)、[CONTEXT.md](docs/CONTEXT.md) 与 [OD-2](docs/OPEN-DECISIONS.md)。目标:把本项目从「Claude Code 绑定的文档治理仓」升级为兼容 Claude Code / ZCode / Codex / Antigravity 等多工具、可独立分发到各类业务项目的通用元方法。2026-12-06 启动 design-Q 全四批次总设计(slug = `cross-host-meta-methodology`,L0+L1+L2 三层多文件,前置放权整包启用 D1–D3);L0-W00 18/18 全采纳(4 单向门显式确认 + 补充声明纳入「影子机制交互优化」),影子一致率 5/18≈28%(揪出 4 处实质纠偏与 2 条整体遗漏盲点);因连续 4 波零取消,L0-W01 切换「不预勾」对照一轮。
+> 来源:2026-12-06 `/grill-with-docs` 跨工具与元方法全面诊断 + Q1–Q9 决策树人审裁决,架构锚点已落 [ADR-0033](harness/adr/0033-cross-host-meta-methodology-architecture.md)、[CONTEXT.md](harness/CONTEXT.md) 与 [OD-2](harness/OPEN-DECISIONS.md)。目标:把本项目从「Claude Code 绑定的文档治理仓」升级为兼容 Claude Code / ZCode / Codex / Antigravity 等多工具、可独立分发到各类业务项目的通用元方法。2026-12-06 启动 design-Q 全四批次总设计(slug = `cross-host-meta-methodology`,L0+L1+L2 三层多文件,前置放权整包启用 D1–D3);L0-W00 18/18 全采纳(4 单向门显式确认 + 补充声明纳入「影子机制交互优化」),影子一致率 5/18≈28%(揪出 4 处实质纠偏与 2 条整体遗漏盲点);因连续 4 波零取消,L0-W01 切换「不预勾」对照一轮。
 
 - [x] **L0-vision W00 作答 + 初稿落盘 + 归档毕**(2026-12-06:18/18 全采纳,4 条单向门显式确认;补充声明新增「影子机制交互优化」入范围;[L0 初稿](harness/design/cross-host-meta-methodology/L0-vision-cross-host-meta-methodology.md) 落盘 + [W00 与影子卷](harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L0-vision-w00.md) 归档 + archive 索引同步) → 核验:✅ L0 七必含框架在位,待 W01 收口 5 个动态盲点后过 L0 层闸门
 - [x] **L0-vision W01 正式问卷收口 + L0 层闸门毕**(2026-12-08:6 题不预勾对照轮——Q1-C/Q1.1-C 影子双入口交互落 design-Q+retro-Q / Q2-C 在途小批分流吸收 / **Q3-A 非推荐:本仓 docs/CONTEXT·OD 迁 harness/ 并合并双入口** / **Q4-A 非推荐:仅锁红线①②,其余 6 项下放 L1/L2** / Q5-D L2 按批次拆两份+en 双轨回译 + 吸收影子盲点 2/3,盲点 1 三宿主共链留 L1;推荐率 4/6=67% 打破连续 4 波零取消惯性;L0 层闸门无补充定稿,自检命中 4/5 确认进 L1 + 两份 L2,L1 W00 继续不预勾) → 核验:✅ [L0 定稿](harness/design/cross-host-meta-methodology/L0-vision-cross-host-meta-methodology.md) ⏳ 清零 + W01 双件归档 + 树节点活跃
@@ -78,11 +78,11 @@
 - [x] **F079 治理回写八件批毕**(2026-11-05,P4;①**OD-27 → 已收口**(状态改定+✅收口段:载体 = ADR-0032 + F075/F076;残余张力由分级机制消解——批量区使 init 场景从逐条问收敛整包勾+前置放权询问覆盖无文件场景;原三触发关切由挑出率设防/OD-23 pilot/CONTEXT 成对消歧承接);②**OD-14 第三轮修订**(预勾翻转记录+ADR-0032 承载摇摆史+新设防指标:批量区挑出率并入取消率+影子一致率+重访触发增补:design-Q 试点两 feature 回评四指标+token 成本收益,retro-Q/action-Q 同步随评);③**OD-23 首实例注记**(观察中保持——本仓 delegation.md 定稿激活+log 首条 cff6a9a;「首批三次运行」计时起点 2026-11-05;retro 数据路径:升级问人率/事后否决率/误判收回/疲劳对比;关联补 ADR-0032+delegation.md 链接);④**OD-1 发布 DoD 增补两条**(R8①:delegation-log 全文纳入 push 前语义人审;R8②:AI 写 commit 前自查脱敏映射词表命中即转人审);⑤ADR-0032 状态复核毕(accepted+相对链接全在位);⑥**CONTEXT 新增「决策减负术语」节五词条**(决策分级四级标签/automation bias·橡皮图章含 Felt 外推边界注记 R1/LOA·L4-L5 分界/放权询问/**单向门清单↔永不下放清单成对消歧** R3:同源枚举两层用途——前者出题分级判据后者下放禁区判定);⑦log 首批=F076 已落+research-notes 已随设计链入库(b93f50f);⑧retro-Q 挂账候选 a 注记(经待放权清单记账);en 回译 CONTEXT(ebbc85b5347d)+OPEN-DECISIONS(7166ddcdc78c)四条增补段) → 核验:✅ grep 五词条+成对消歧 ×3+OD 三修订+DoD 增补全中 + i18n 0 + 脱敏 0 + state 363
 - [x] **F080 治理收口毕**(2026-11-05,P5;CHANGELOG 中英双落(决策减负机制链四段条目:design-Q 六变化/delegate 双轨/治理结构 AGENTS 双职能+决策点协议+delegation 首实例/术语与决策记录)+STATUS-LOG 追加全批状态史;树节点 decision-unburden → **合并**(ended 2026-11-05,note 全链记录;mainline 保留指向最近合并主线);meta status_line/next 更新(OD-14 两 feature 回评/OD-23 三次运行窗口/挂账 abc);delegation-log 第二条留痕(F080 commit,D1);终验六门复跑全绿) → 核验:✅ sync 0 / i18n 0(en 22 件)/ harness 0 / 脱敏 0 / state 363 无提醒 / audit 0(顺修:挂账行「F079 注记」字样触发 audit 误判,改无编号表述清零)
 - [x] **实现批义务(验收 10 条,L0 已定;执行序 = L1 六步)**:①~~M1 引擎规格修订~~(F075 毕)→ ②~~delegation.md 起草+人审定稿~~(F076 毕,log 首条已随批兑现)→ ③~~AGENTS.md/CLAUDE.md/en 协议节~~(F077 毕)→ ④~~影子机制~~(F078 毕)→ ⑤~~治理回写八件~~(F079 毕)→ ⑥~~终验六门~~(F080 毕) → 核验:✅ 验收 10 条全达成(1 分级判据/2 批量区/3 预勾翻转+grill 分叉/4 置信度/5 delegation 双件+发布 DoD 两增补/6 协议节+AGENTS 声明/7 前置放权询问/8 治理八件/9 影子规格(试点实证=后续自然使用)/10 放权双轨)+ 六门
-- [ ] **挂账候选(本 feature 不做,留 retro 评估;治理回写批注记:retro-Q 体检节衰减候选清单输出时逐项触及)**:a. long-running 治理收尾固定项(TODO 勾销/CHANGELOG·STATUS-LOG 追加)进白名单候选(W00#7/#17;经 delegation.md「待放权清单」记账 → 放权面板处理);b. **long-running-agent 默认文件位置改为 `./harness/` + 后续拓展治理**(L1-W00 补充声明用户指示);c. 仓库入口结构完整分治(CLAUDE.md 主文档/AGENTS.md 路由 → 按工具分治,本 feature 只落协议节主从)(**外部证据备料 2026-11-07,external-benchmark #B3**:OpenAI AGENTS.md ~100 行地图制 / agents.md 开放标准生态定位「轻量地图」/ GitHub 2500 仓「专家论」——见 [research-notes](harness/design/external-benchmark/research-notes.md) B2/B1/A2 条;**优先级不变,仍留 retro**) → 核验:retro 触及
+- [ ] **挂账候选(本 feature 不做,留 retro 评估;治理回写批注记:retro-Q 体检节衰减候选清单输出时逐项触及)**:a. long-running 治理收尾固定项(TODO 勾销/CHANGELOG·STATUS-LOG 追加)进白名单候选(W00#7/#17;经 delegation.md「待放权清单」记账 → 放权面板处理);b. **long-running-agent 默认文件位置改为 `./harness/` + 后续拓展治理**(L1-W00 补充声明用户指示);~~c. 仓库入口结构完整分治(CLAUDE.md 主文档/AGENTS.md 路由 → 按工具分治,本 feature 只落协议节主从)~~(**✅ 2026-12-08 已随 cross-host-meta-methodology P2 销项**:规范正文与围栏单源合并至唯一治理主锚 [AGENTS.md](AGENTS.md),[CLAUDE.md](CLAUDE.md) 缩为 `@AGENTS.md` + 降级指令薄指针;外部证据备料 2026-11-07,external-benchmark #B3:OpenAI AGENTS.md 约 100 行地图制 / agents.md 开放标准生态定位「轻量地图」/ GitHub 2500 仓「专家论」——见 [research-notes](harness/design/external-benchmark/research-notes.md) B2/B1/A2 条) → 核验:retro 触及(仅剩 a/b)
 
 ### 🟣 destructive-update:破坏式更新 / 可遗忘能力(机制链全收口 2026-11-02:design-Q 两层 + grill + F069–F072/F074;F073 试点延迟挂起待 b 级实锤)
 
-> 来源:用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合,多维度考量」。= [OD-29](docs/OPEN-DECISIONS.md) 触发⑤席位承接(语义已裁:三档遗忘 + 不可破坏清单 + AI 权限边界,注记在 OD-29)。定模:feature 模式 L0+L1 两层多文件,slug = destructive-update;L0-W00 21/21 全采零留空,无 W01 直接定稿 [L0-vision-destructive-update.md](harness/design/destructive-update/L0-vision-destructive-update.md)。**事实修正(W00#14 处理时核实)**:lifecycle 枚举在规格层(project-state-machine L1 契约)与脚本层(state-db.py CHECK)均已含「已退役」,仅数据层零使用——状态机侧工作 = 启用 `retire` 原语 + 补退役↔台账断言,非扩展枚举;state-sqlite DDL 无需改。
+> 来源:用户发起「信息不可丢失原则下基本只有增量,实际项目应允许破坏式更新,重复功能需破坏整合,多维度考量」。= [OD-29](harness/OPEN-DECISIONS.md) 触发⑤席位承接(语义已裁:三档遗忘 + 不可破坏清单 + AI 权限边界,注记在 OD-29)。定模:feature 模式 L0+L1 两层多文件,slug = destructive-update;L0-W00 21/21 全采零留空,无 W01 直接定稿 [L0-vision-destructive-update.md](harness/design/destructive-update/L0-vision-destructive-update.md)。**事实修正(W00#14 处理时核实)**:lifecycle 枚举在规格层(project-state-machine L1 契约)与脚本层(state-db.py CHECK)均已含「已退役」,仅数据层零使用——状态机侧工作 = 启用 `retire` 原语 + 补退役↔台账断言,非扩展枚举;state-sqlite DDL 无需改。
 
 - [x] **L1-contract 契约层定稿**(2026-11-02:W00 19/19 全采零留空→无 W01 直接定稿;六必含全——矩阵八类格值 / 断言⑥双向阻断 / waste.log 六字段 / 三档流程表 / 被否决×3 / 宿主三步指引;[ADR-0031](harness/adr/0031-iron3-information-loss-layering.md) 落盘 accepted——铁律 3 语义分层:决策与理由永不丢,载体可退役) → 核验:✅ [L1-contract-destructive-update.md](harness/design/destructive-update/L1-contract-destructive-update.md) + 两波问卷全归档 + L0 验收 1
 - [x] **L1 层闸门 + design-Q 收尾面板四裁决**(2026-11-02:无补充;**单线程串行** / **试点即 dogfood**(L1 部署节奏②内建,免单独 dogfood 轮) / **grill-Q 压测接受**(对象 = L0/L1 + ADR-0031,接 write→review 闭环) / **压测毕接 long-running 规划段**(从 L1 修改清单八件反推 feature_list,不写实现代码;规划完停点四选项人裁决)) → 核验:✅ 裁决记录在案(本行 + 树 note);**design-Q 两层全链收口**
@@ -150,7 +150,7 @@
 
 ### 🟣 Winston《How to Speak》透镜压测产出(grill-Q howtospeak W01,2026-10-18)
 
-> 来源:[grill-howtospeak-w01](harness/questionnaires/archive/howtospeak/grill-howtospeak-w01.md)(透镜 = MIT OCW《How to Speak》;表达/验证/介质三组攻击面,D1–D8 全开;10 题:9 采 ★推荐 + Q8 推翻推荐选 D 推迟;0 逃生舱 0 跑偏)。补充声明新需求(AI 生成文件文字可读性治理)已立 [OD-32](docs/OPEN-DECISIONS.md);冷验证试点立 [OD-33](docs/OPEN-DECISIONS.md);课程概念已入 [CONTEXT「外源透镜概念分立」节](docs/CONTEXT.md)(译名待人确认)。⚠ 项 = 措辞裁量 / canonical 审查,批量授权不含、须逐条确认。
+> 来源:[grill-howtospeak-w01](harness/questionnaires/archive/howtospeak/grill-howtospeak-w01.md)(透镜 = MIT OCW《How to Speak》;表达/验证/介质三组攻击面,D1–D8 全开;10 题:9 采 ★推荐 + Q8 推翻推荐选 D 推迟;0 逃生舱 0 跑偏)。补充声明新需求(AI 生成文件文字可读性治理)已立 [OD-32](harness/OPEN-DECISIONS.md);冷验证试点立 [OD-33](harness/OPEN-DECISIONS.md);课程概念已入 [CONTEXT「外源透镜概念分立」节](harness/CONTEXT.md)(译名待人确认)。⚠ 项 = 措辞裁量 / canonical 审查,批量授权不含、须逐条确认。
 
 - [x] **README 赋能承诺 + 贡献式收尾**(Q1-D + Q10-B①;2026-10-18 用户批准草案执行):「这是什么」加 salient 引用块 + 赋能承诺句;最小采用切片节首加承诺句;「备注」前加「你现在拿到了什么」节 + 目录行 → 核验:✅ 三处 grep 命中(en 镜像同步本批执行)
 - [x] **salient idea README 高亮**(Q5-B;2026-10-18 用户批准草案执行):「这是什么」双支柱前引用块「AI 返工的根子是信息断层;把信息管起来——对齐、沉淀、绝不丢失——返工消失,纪律变便宜。」;CONTEXT 词条已指向落地句 → 核验:✅ README 高亮句与 CONTEXT 词条一致
@@ -163,7 +163,7 @@
 - [ ] **W02-Q8 难懂采集三通道**(Q8-B):① issue 模板加「哪部分难懂」可选问(随 CONTRIBUTING 立项最小建);② retro 骨架「出问题与原因假设」候选原因加「文档难懂」(retro-q SKILL + RETRO-SKELETONS 双侧同步);③ 冷读者通道常态化(与 OD-33 裁决联动) → 核验:三通道各自在位
 - [ ] **W02-Q9 skill 主观能动性条款候选**(✍️ 新诉求,超出可读性范围):「各司其职 + 主动发现问题上报 + 突发情况兜底」是否为 9 skill 通用条款 → design-Q 立项评估(涉及全部 SKILL.md 双侧同步,大改) → 核验:立项裁决记录
 - [ ] **W02-Q7 方法论阅读路线**(Q7-B,⚠ canonical):顶部补「阅读路线」≤6 行(主线一段 + 各章一句);与介质自觉小节(W01 Q7)同批过 canonical 审查 → 核验:方法论顶部阅读路线在位 + 修订记录行
-- [x] **冷 AI 双试点**(Q2-E/Q4-E,[OD-33](docs/OPEN-DECISIONS.md);2026-10-18 两份试点均通过,结果回填 OD-33;**三选一裁决 = 轻量机制化**(canonical 升版前跑复述 / README 大改后跑入口测试,checklist 提醒级,非硬 DoD 门)) → 核验:✅ 结果回填 + 裁决落 OD-33 + CONTEXT 词条更新
+- [x] **冷 AI 双试点**(Q2-E/Q4-E,[OD-33](harness/OPEN-DECISIONS.md);2026-10-18 两份试点均通过,结果回填 OD-33;**三选一裁决 = 轻量机制化**(canonical 升版前跑复述 / README 大改后跑入口测试,checklist 提醒级,非硬 DoD 门)) → 核验:✅ 结果回填 + 裁决落 OD-33 + CONTEXT 词条更新
 - [x] **方法论「介质自觉」小节**(W01 Q7-B,⚠ canonical;2026-10-18 用户批准草案执行:落 §五 引言后粗体标题段,不动 5.1–5.5 编号;随机介质单点权威 / 线性介质节点重申 / 派生介质以源为准 + 对应实践收拢;修订记录行已加,人审 + 用户批准 = canonical 审查通道) → 核验:✅ 方法论 grep「介质自觉」命中 + 修订记录行在位
 - [ ] **案例叙事层评估**(Q8-D 推迟 + ✍️ 自定义「记TODO」):等三文件层级化治理落定(OD-20 裁决 + B3/C5/C7 收敛)后评估是否加「三个真实返工故事」助记层(标注「助记层,非证据」保三区分野) → 核验:三文件层级化收口时本条显式回访
 
@@ -204,21 +204,21 @@
 
 ### 🟡 skill 家族形态修订(grill-Q skill-family W01 产出,2026-08-19)
 
-> 来源:[grill-skill-family-w01](harness/questionnaires/archive/_misc/grill-skill-family-w01.md)(10 题裁决;焦点 = 轻任务过度准备 / grill 合并提案 / 精炼判据 / 哲学符合度)。grill 合并提案被否(维持 [OD-12](docs/OPEN-DECISIONS.md),提问方法论第 5 份隐性副本进 [OD-8](docs/OPEN-DECISIONS.md) 治理);核心发现 = 哲学已预判过度准备风险(元原则失败模式表)但 skill 规格层未承接(无轻重分级、无轻量模式、无轻任务下限)。
+> 来源:[grill-skill-family-w01](harness/questionnaires/archive/_misc/grill-skill-family-w01.md)(10 题裁决;焦点 = 轻任务过度准备 / grill 合并提案 / 精炼判据 / 哲学符合度)。grill 合并提案被否(维持 [OD-12](harness/OPEN-DECISIONS.md),提问方法论第 5 份隐性副本进 [OD-8](harness/OPEN-DECISIONS.md) 治理);核心发现 = 哲学已预判过度准备风险(元原则失败模式表)但 skill 规格层未承接(无轻重分级、无轻量模式、无轻任务下限)。
 
 - [x] **轻量模式规范起草**(Q4-B + Q3/Q4 自定义):三问卷 skill(action-Q / grill-Q / design-Q)已加「轻量模式」节——调研分级(轻任务只读 CLAUDE.md + 直接涉及代码区)+「轻量执行提议」(AI 提议、人拍板,AI 无自裁权)+ 轻量管道(小波直问 / 免归档)+「初步结论先行 + 人工轻验证」条款(与 OD-13 / OD-19 同构)。✅ 2026-08-19 双侧同步完成
 - [x] **action-Q 铁律 3 措辞对齐**(Q5-C):铁律 3 已收窄至 description 三口径(多文件 / 多决策 / 涉外部依赖)+ 四判据落地细则附注(单文件 + git 可回退 + 不涉网络/付费/删除 + 无新决策,全客观才豁免)。✅ 2026-08-19 双侧同步完成
 - [x] **SKILL.md 分层迁移**(Q8-A,依据 [ADR-0023](harness/adr/0023-skill-md-layered-slimming.md)):样板迁移完成(design-Q dogfood 过程叙述收拢);**全量迁移评估为低收益、缓行**——实测 9 skill 日期注记多为规则出处不可分割,纯过程叙述 < 5%,ADR-0023 主要价值 = 升格机制 + 新增教训归位纪律。存量分层随各 skill 自然大修顺带做(顺手收敛)。✅ 2026-08-19 评估落盘 design-Q DESIGN.md
 - [x] **专门「skill 家族使用体验 retro」**(Q10-A):已完成——[skill-family-experience_v1.md](docs/retro/skill-family-experience_v1.md)(7 题解析:在用 7 / 低频 grill+delegate / 走形式=都不 / 轻任务「流程耗时>>任务」实证 / 价值最大=grill-Q / 可退役=delegate+grill 走 OD 重访 / 结论=形态合理+需裁剪并存)。✅ 2026-08-19;裁剪清单见下两条 + 补充声明(维度可见性)已落 CONTEXT
 - [ ] **轻量模式 dogfood 验证**(retro Action Item):下次轻任务自然触发时验证轻量模式是否切中「流程耗时 >> 任务」痛点 → 核验:真实轻任务后回评
-- [ ] **delegate 使用率重访**(retro Action Item):delegate 走 [OD-23](docs/OPEN-DECISIONS.md)(首批三次运行或 30 天窗口)→ 核验:OD 触发条件命中时
-- [x] **grill 退役**(2026-08-19 用户显式裁决,派生自 mattpocock grill-with-docs、适用场景少):grill 已归 `waste/skills/grill/`(双侧,可回退)+ waste.log;生态位由 grill-with-docs 通用模式承接;全仓活文档同步(CLAUDE/README/CONTEXT/方法论/哲学 §版本内修订),家族 9→8;[OD-12](docs/OPEN-DECISIONS.md) 观察期终止转正式退役。✅ 2026-08-19
+- [ ] **delegate 使用率重访**(retro Action Item):delegate 走 [OD-23](harness/OPEN-DECISIONS.md)(首批三次运行或 30 天窗口)→ 核验:OD 触发条件命中时
+- [x] **grill 退役**(2026-08-19 用户显式裁决,派生自 mattpocock grill-with-docs、适用场景少):grill 已归 `waste/skills/grill/`(双侧,可回退)+ waste.log;生态位由 grill-with-docs 通用模式承接;全仓活文档同步(CLAUDE/README/CONTEXT/方法论/哲学 §版本内修订),家族 9→8;[OD-12](harness/OPEN-DECISIONS.md) 观察期终止转正式退役。✅ 2026-08-19
 - [ ] **五处分工冗余顺手收敛**(Q7-C,不立项):任一处因其他原因修订时,顺手核对 CLAUDE.md 协作图 / CONTEXT skill 家族节 / 方法论 §3.3.1 路由表 / §4.3 两族表 / 各 SKILL.md 内嵌分工表五处对齐(铁律 7 同款策略)
 
 ### 🟡 grill 边界与跑偏治理修订包(grill-with-docs 深钻,2026-08-19)
 
-> 来源:grill-with-docs 绑库深钻「grill-Q vs grill-with-docs 场景区分 / 误用切换 / 跑偏兜底 / 优化机制」。四分支裁决:**G1 认知状态三态接线**(主缺口;G2 判据自指 / G3 中途相变 / G4 冲突裁决全认并存,分别由校准闸门 / 相变协议 / 优先级句承接)+ **入口+中途双检测** + **校准闸门与题级 ❌ 标注双件** + **优化回路走既有三回路**(处理报告质量信号节 → retro 聚合 → ADR-0023 升格;[OD-26](docs/OPEN-DECISIONS.md) provisional 内嵌、台账推迟)。斯多葛视角不落盘(对话层,用户裁决)。
-> skill 规格层已授权「包一全授权」落地(2026-08-19):grill-Q SKILL(族间自检 / 入口校准闸门 / 阻塞性逃生舱分流 / 质量信号节)+ FORMAT 规则 15(❌ 专属分叉)+ PROCESSING-RULES(❌ 解析 + ≥2 停波回炉)+ DESIGN(有意分叉声明)+ with-docs SKILL(反向相变条款)+ [CONTEXT](docs/CONTEXT.md)(认知状态三态)。双侧同步 + skills-sync-check 0 违规。
+> 来源:grill-with-docs 绑库深钻「grill-Q vs grill-with-docs 场景区分 / 误用切换 / 跑偏兜底 / 优化机制」。四分支裁决:**G1 认知状态三态接线**(主缺口;G2 判据自指 / G3 中途相变 / G4 冲突裁决全认并存,分别由校准闸门 / 相变协议 / 优先级句承接)+ **入口+中途双检测** + **校准闸门与题级 ❌ 标注双件** + **优化回路走既有三回路**(处理报告质量信号节 → retro 聚合 → ADR-0023 升格;[OD-26](harness/OPEN-DECISIONS.md) provisional 内嵌、台账推迟)。斯多葛视角不落盘(对话层,用户裁决)。
+> skill 规格层已授权「包一全授权」落地(2026-08-19):grill-Q SKILL(族间自检 / 入口校准闸门 / 阻塞性逃生舱分流 / 质量信号节)+ FORMAT 规则 15(❌ 专属分叉)+ PROCESSING-RULES(❌ 解析 + ≥2 停波回炉)+ DESIGN(有意分叉声明)+ with-docs SKILL(反向相变条款)+ [CONTEXT](harness/CONTEXT.md)(认知状态三态)。双侧同步 + skills-sync-check 0 违规。
 
 - ✅ **canonical 复压批次(包二)**(2026-08-19 完成,[grill-boundary-canonical-w01](harness/questionnaires/archive/_misc/grill-boundary-canonical-w01.md),9 题:8 采纳 ★推荐 + Q8 推翻推荐 → 项目 CLAUDE.md 同步三态;0 逃生舱 0 ❌;自定义 3 条 + 补充声明 2 条全处理):哲学 §3.1 加「认知状态」行(Q7 保持「两族共管」)+ 方法论 §4.1 接线句(含存疑从重·启发式·学习场景边界)/ §4.3 优先级句(门型>形态;认知状态>可预知性;AI 提议人确认)/ §3.3.1 指针注 / §八 第 25 条(三态机械分类)+ 两文件头修订记录行 + 项目 CLAUDE.md 三态落(速查表指针行 + 协作图节点注)+ CONTEXT 三态补三条边界。版本内修订不升版;OD-4 母本同步累计一笔(仓库外)
 - ✅ **dogfood 验证(首次,本波复压即首次真实使用)**:入口校准闸门执行(1 轮确认通过,本次零跑偏——机制在位,未拦到反例,有效性待更多样本)/ ❌ 标注在位未触发(0/9 被标)/ 质量信号节已进处理报告 / 族间自检执行并引用三态(输入已成形,未触发转深钻);**阻塞性分流未遇触发场景,留自然回访** → 后续核验:分流条款首次触发时回评
@@ -274,7 +274,7 @@
 - ⏳ **P6 发布门 + dogfood**(进行中):① OD-4 母本同步——**已执行**(2026-08-05,7 处副本标注「开发副本,以 v4 为准」,复核发现 07-30 标注因清理丢失已重标,证据入 OD-4);② 语义人审(含 git 提交信息,OD-1 ②);③ dogfood——实操文件一次真实轻量修订任务按新规范走通(**验收 = 用户实际执行**,压测 Q11)
 
 - ✅ **脱敏语义人审**(OD-1 ②,2026-08-01 完成):subagent×4 全文遍历执行(归档问卷 / docs+根 / skills+scripts / git 层),占位通顺度与语义指纹均审;发现与修复见🟡节两条 ✅;遗留 git author 身份与历史指纹两项决策(见下)
-- ⏳ **design-questionnaire 正式设计**:vision → HLD → LLD。本批 [ADR](harness/adr/) / [OD](docs/OPEN-DECISIONS.md) 作输入
+- ⏳ **design-questionnaire 正式设计**:vision → HLD → LLD。本批 [ADR](harness/adr/) / [OD](harness/OPEN-DECISIONS.md) 作输入
 - ✅ **远程仓库建立 + push**(2026-07-29):[code-cycler/info-driven-ai-se-harness-engineering](https://github.com/code-cycler/info-driven-ai-se-harness-engineering),首次推送 2 个 commit(建仓全量 + long-running 工件);push 前 OD-1 三道门全绿(脚本 0 命中 / 语义人审已过 / 映射表外置)
 - ⏳ **CONTRIBUTING + issue 模板**(OD-3):experimental 维护声明落地
 - ⏳ **skill 内容审校**:复制的 7 skill 是否完整;引擎副本漂移(OD-8)是否需在 skill 区 README 说明
@@ -311,7 +311,7 @@
 
 ### 🔵 AI 双轨对照 pilot + 问卷默认勾选试点(grill-Q ai-autonomy W01/W02 压测产出,2026-08-01)
 
-> 来源:[grill-ai-autonomy-w01](harness/questionnaires/archive/ai-autonomy/grill-ai-autonomy-w01.md)+ [w02](harness/questionnaires/archive/ai-autonomy/grill-ai-autonomy-w02.md),共 18 题全答,0 逃生舱。压测对象:用户双轨构想(影子模式 + 冠军挑战者)与 skill 改动提案。裁决落 [OD-13](docs/OPEN-DECISIONS.md)(双轨 pilot 立项,含 W02 补正)/ [OD-14](docs/OPEN-DECISIONS.md)(默认勾选试点,5 条边界)。
+> 来源:[grill-ai-autonomy-w01](harness/questionnaires/archive/ai-autonomy/grill-ai-autonomy-w01.md)+ [w02](harness/questionnaires/archive/ai-autonomy/grill-ai-autonomy-w02.md),共 18 题全答,0 逃生舱。压测对象:用户双轨构想(影子模式 + 冠军挑战者)与 skill 改动提案。裁决落 [OD-13](harness/OPEN-DECISIONS.md)(双轨 pilot 立项,含 W02 补正)/ [OD-14](harness/OPEN-DECISIONS.md)(默认勾选试点,5 条边界)。
 > 核验时机:各行动完成后,核对是否满足 OD-13/OD-14 的边界条款(单向门豁免 / 选项排序 / 取消率设防 / 禁区保留 / mode: full 底线不变)。
 
 - ✅ **shadow pilot skill 创建 + 首轮 dogfood**(2026-08-01 创建;2026-08-03 首轮反馈沉淀):`~/.claude/skills/shadow/`(SKILL.md + DESIGN.md)——先影子后真实、影子 = 自动 dogfood 不设 N、subagent 仅双轨、权限 = delegate `mode: full` 排除集、验收 = 事前 DoD + 端到端测试 + 人仲裁、日志脱敏(绝对路径 → `~`,相对路径引用允许)。**暂不入家族**(OD-13,家族化 = OD-13 重访触发②);仓库 skills/ 暂不放置(pilot 期不进入分发面)。首轮 dogfood(DOGFOOD 沙盒 shapez-game-test):**「AI 自评可玩 ≠ 人类可玩」实证 + 价值定位调为模板/demo + 升级条件化(人试玩通过)**,数据落 OD-13
@@ -347,7 +347,7 @@
 ### 🟤 harness 文件管理规格压测(grill-Q harness-file-mgmt W01 产出,2026-08-08)
 
 > 来源:[grill-harness-file-mgmt-w01](harness/questionnaires/archive/harness-file-mgmt/grill-harness-file-mgmt-w01.md),14 题(用户以补充声明定向,未逐题勾选)。压测对象:skill 家族 harness 文件管理规格(ADR-0011 硬编码 + 各 SKILL.md 落盘路径)。**用户裁决(补充声明)**:① harness 文件严格归 `harness/` 父级 + 父级下子文件夹分层,**不污染项目根**;② 设计 doctor-for-harness skill 处理演进中的文件迁移/规范;③ 格式反馈:单波次上限 10、直接问答上限 3。
-> 立项见 [OD-15](docs/OPEN-DECISIONS.md)。核验时机:✅ 4 项全部执行,逐项核对落地。
+> 立项见 [OD-15](harness/OPEN-DECISIONS.md)。核验时机:✅ 4 项全部执行,逐项核对落地。
 
 - ✅ **doctor-for-harness skill 设计**(2026-08-08,commit 7310dd0):设计套 VISION/HLD/LLD + ADR-0012/0013 + OD-15 更新;分层落地作为其第一个治理任务
 - ✅ **harness 分层迁移执行**(2026-08-08,F019,commit 5a0221a):design/ 已天然分层(ADR-0012 判定句确认),本次实为确认 + 归档链接修复(9 处层级链接 + 3 处豁免)
@@ -356,7 +356,7 @@
 
 ### 🟠 doctor-for-harness 设计套压测(grill-Q doctor-harness W01 产出,2026-08-08)
 
-> 来源:[grill-doctor-harness-w01](harness/questionnaires/archive/doctor-harness/grill-doctor-harness-w01.md),10 题全认定(A)。压测对象:doctor-harness 设计套(VISION/HLD/LLD + ADR-0012/13)。可沉淀项已落 [OD-16](docs/OPEN-DECISIONS.md)(可选档重访)/ [OD-17](docs/OPEN-DECISIONS.md)(使用率验证)。下述 7 项**工件修订建议已全部执行**(2026-08-08,用户授权,commit 2629e2f)。
+> 来源:[grill-doctor-harness-w01](harness/questionnaires/archive/doctor-harness/grill-doctor-harness-w01.md),10 题全认定(A)。压测对象:doctor-harness 设计套(VISION/HLD/LLD + ADR-0012/13)。可沉淀项已落 [OD-16](harness/OPEN-DECISIONS.md)(可选档重访)/ [OD-17](harness/OPEN-DECISIONS.md)(使用率验证)。下述 7 项**工件修订建议已全部执行**(2026-08-08,用户授权,commit 2629e2f)。
 > 核验时机:✅ 已执行,逐项核对落地。
 
 - ✅ **Q1+Q8 校验脚本补 design/ report 模式**:harness-check.py 加 report_design_layout(列裸放/子目录现状,不判对错);HLD 选型表补 report 被否决项
@@ -400,10 +400,10 @@
 
 ### 🔶 哲学 v5 立论重构(grill-Q discipline-mapping W01 补充声明,2026-08-10)
 
-> 来源:[grill-discipline-mapping-w01](harness/questionnaires/archive/methodology/grill-discipline-mapping-w01.md) **补充声明**:用户提议「开新版哲学文件(philosophy_v5)+ 安全科学升支柱级 + 强调去 AI 黑盒」。这超出 grill-Q(压测)范围,是 **design-Q 级(生成式立论设计)**。grill-Q W01 的 10 项决策(分层策略 / 机制判据 / CONTEXT 学科地图 / OD 回顾)已落 [ADR-0014](harness/adr/0014-discipline-mapping-strategy.md) + [CONTEXT「项目学科地图」节](docs/CONTEXT.md) + [OD-18](docs/OPEN-DECISIONS.md);Q1 哲学挂接 + Q3 元原则注记等哲学正文修订**不在 v4 落地,转 v5**。
+> 来源:[grill-discipline-mapping-w01](harness/questionnaires/archive/methodology/grill-discipline-mapping-w01.md) **补充声明**:用户提议「开新版哲学文件(philosophy_v5)+ 安全科学升支柱级 + 强调去 AI 黑盒」。这超出 grill-Q(压测)范围,是 **design-Q 级(生成式立论设计)**。grill-Q W01 的 10 项决策(分层策略 / 机制判据 / CONTEXT 学科地图 / OD 回顾)已落 [ADR-0014](harness/adr/0014-discipline-mapping-strategy.md) + [CONTEXT「项目学科地图」节](harness/CONTEXT.md) + [OD-18](harness/OPEN-DECISIONS.md);Q1 哲学挂接 + Q3 元原则注记等哲学正文修订**不在 v4 落地,转 v5**。
 > 核验时机:v5 design-Q 设计套产出后,按 P3(类比 v3→v4)执行。
 
-- ✅ **grill-with-docs 深钻「去 AI 黑盒」立论锚点完成**(2026-08-10,6 点结晶):① 黑盒=三层次(过程不透明 / 依据不可追溯 / 结果不可独立验证);② 与第一支柱正交(独立维度);③ 风险=三坏后果(潜伏沉积 / 失控放大 / 信任劫持);④ 对策=统合已有可审计装置 + 形式化 V&V 缺口留 [OD-19](docs/OPEN-DECISIONS.md);⑤ 度=弹性边界(WAI 定底线 / WAD 留空间);⑥ 过程模型术语冲突=区分命名(STAMP 用全称「安全控制过程模型」)。结晶落 [CONTEXT「AI 黑盒」节](docs/CONTEXT.md) + [OD-19](docs/OPEN-DECISIONS.md)。
+- ✅ **grill-with-docs 深钻「去 AI 黑盒」立论锚点完成**(2026-08-10,6 点结晶):① 黑盒=三层次(过程不透明 / 依据不可追溯 / 结果不可独立验证);② 与第一支柱正交(独立维度);③ 风险=三坏后果(潜伏沉积 / 失控放大 / 信任劫持);④ 对策=统合已有可审计装置 + 形式化 V&V 缺口留 [OD-19](harness/OPEN-DECISIONS.md);⑤ 度=弹性边界(WAI 定底线 / WAD 留空间);⑥ 过程模型术语冲突=区分命名(STAMP 用全称「安全控制过程模型」)。结晶落 [CONTEXT「AI 黑盒」节](harness/CONTEXT.md) + [OD-19](harness/OPEN-DECISIONS.md)。
 
 
 ### 🟢 retro · designq-digital-levels Action Items(2026-08-17,首份 retro)
@@ -495,8 +495,8 @@
 
 ### 🔶 grill-Q philosophy-v5 对标同级仓库 W04(2026-08-13,处理完成;Q1/Q10 分层深度待决)
 
-> 来源:[grill-philosophy-v5-w04](harness/questionnaires/archive/philosophy-v5/grill-philosophy-v5-w04.md)。10 题全答,0 异常,0 逃生舱;Q1 自定义追问「权威分层是什么学科的知识」已在处理报告解释。Q1 选择完整 Level 1/2/3 与 Q10 选择最小治理切片互相冲突,已进 [OD-20](docs/OPEN-DECISIONS.md),未静默裁决。
-> 已即时落盘:[ADR-0016](harness/adr/0016-method-claim-assurance-contract.md) 核心主张验证/变更合同;[CONTEXT](docs/CONTEXT.md) harness 术语边界与证据状态/范围。
+> 来源:[grill-philosophy-v5-w04](harness/questionnaires/archive/philosophy-v5/grill-philosophy-v5-w04.md)。10 题全答,0 异常,0 逃生舱;Q1 自定义追问「权威分层是什么学科的知识」已在处理报告解释。Q1 选择完整 Level 1/2/3 与 Q10 选择最小治理切片互相冲突,已进 [OD-20](harness/OPEN-DECISIONS.md),未静默裁决。
+> 已即时落盘:[ADR-0016](harness/adr/0016-method-claim-assurance-contract.md) 核心主张验证/变更合同;[CONTEXT](harness/CONTEXT.md) harness 术语边界与证据状态/范围。
 
 - ⏳ **方法不变量**:抽取 6–10 条核心不变量,每条补稳定 ID、违反症状、最小证据、例外边界、唯一权威;核验时机 = 首批验证卡完成时。
 - ⏳ **最小验证卡**:为核心主张记录适用范围、反例、代理指标、独立证据、阈值/重访条件;核验时机 = 首轮方法论 dogfood / retro。
@@ -519,7 +519,7 @@
 
 - ✅ **行文主线**:顶部补「信息断层 → 返工 → 分工 → 判断资源配置 → 黑盒治理 → 方法论治理」阅读路线;§一→§六、§六→§七、§七→§八、§8.5→§8.6 补过渡句。
 - ✅ **治理对象澄清**:§8.6 更名为「方法论自身的治理闭环:从主张到证据」,明确前文治理 AI 执行不透明,本节治理方法论漂移、误读与伪验证。
-- ✅ **状态一致性**:新增统一模板「主张 → 适用范围 → 当前状态 → 最小证据 → 失效信号 → 重访条件」,并同步 [CONTEXT](docs/CONTEXT.md)。
+- ✅ **状态一致性**:新增统一模板「主张 → 适用范围 → 当前状态 → 最小证据 → 失效信号 → 重访条件」,并同步 [CONTEXT](harness/CONTEXT.md)。
 - ✅ **学科治理映射**:新增系统/需求工程、认识论/测量科学、配置管理/QMS、认知科学/HCI、知识管理/组织学习、信息安全/威胁建模、形式化方法、控制论/决策理论的「学科 → 治理机制 → 最小产物 → 进入条件」路线图;明确不是八个强制流程。
 - ✅ **版本与入口**:AGENTS、CLAUDE、README、methodology_v4、practical_v1、CONTEXT、OPEN-DECISIONS 已切换 v6;v5 移入 `docs/methodology/archive/`。
 - ⏳ **后续验证**:首批 6–10 条方法不变量和验证卡仍待建立;先执行系统/需求工程、认识论/测量科学、配置管理/QMS 三行最小切片;核验时机 = 首轮方法论 dogfood / retro。信息安全、形式化方法、控制论等按风险与数据触发。
@@ -531,7 +531,7 @@
 - **Q1 明确方向**:用户选择 v7 起将哲学正文改为连续独立编号,同时保留旧章节映射与兼容锚点;兼容策略细节受 Q8 题面歧义影响,转 W02 澄清。
 - **Q2–Q8、Q10**:虽有勾选,但推荐项的理由与对应选项正文不一致,无法确认用户采纳的是选项正文还是理由指向的另一选项;不静默解释,逐题转 W02 正确题面重出。
 - **Q9**:A、B 同时勾选,属于单选冲突,转 W02 澄清「路线图保留」与「前三行增加进入/退出模板」二者是否合并。
-- **补充声明**:用户提出「收窄到哲学与方法论,让两者各自演进又相互挑战」。已新增 [OD-21](docs/OPEN-DECISIONS.md),暂不删除、合并或重命名实操文件;W02 新增该结构治理契约题。
+- **补充声明**:用户提出「收窄到哲学与方法论,让两者各自演进又相互挑战」。已新增 [OD-21](harness/OPEN-DECISIONS.md),暂不删除、合并或重命名实操文件;W02 新增该结构治理契约题。
 - **问卷质量行动**:W02 重出题目时修正推荐项与理由错位;后续出题自检需同时检查「推荐标记所在选项」与「推荐理由描述的方案」一致。
 
 ### ✅ grill-Q philosophy-v6 W02(2026-08-14,处理完成;正文修订已授权并执行)
@@ -547,7 +547,7 @@
 - ✅ **Q7**:v7 连续编号保留历史映射、兼容别名 / 重定向说明,历史问卷与 ADR 不重写;已记录 [ADR-0017](harness/adr/0017-philosophy-section-compatibility.md)。
 - ✅ **Q8**:前三类学科治理映射增加最小进入 / 退出模板;具体行动仍待首批治理切片执行。
 - ✅ **Q9**:哲学 v7 增加 current 状态注,允许带已知缺口,并区分目标治理、未验证、反思提示与开放问题。
-- ✅ **Q10**:采用哲学 + 方法论 canonical 对等双文件,各自演进且每次 canonical 修订要求另一方交叉审查或 grill-Q 一致性检查;实操保留为非 canonical,已记录 [ADR-0018](harness/adr/0018-canonical-dual-challenge-governance.md) 与 [OD-21](docs/OPEN-DECISIONS.md)。
+- ✅ **Q10**:采用哲学 + 方法论 canonical 对等双文件,各自演进且每次 canonical 修订要求另一方交叉审查或 grill-Q 一致性检查;实操保留为非 canonical,已记录 [ADR-0018](harness/adr/0018-canonical-dual-challenge-governance.md) 与 [OD-21](harness/OPEN-DECISIONS.md)。
 - ✅ **用户授权后修订包**:用户选择“1”后已全部执行:哲学 v7 连续编号与跨文件导航;CONTEXT 最小判别表与例子;§4.6 harness 边界;v7 current 已知缺口状态说明;前三行学科治理进入 / 退出模板;代理指标反思边界;入口文档与历史文件归档。
 
 ### ✅ philosophy_v7 · 哲学连续章节与双文件交叉治理(2026-08-14)
@@ -556,8 +556,8 @@
 
 - ✅ **连续章节与独立入口**:正文统一为 §一至§五;顶部保留旧 v3 → v7 映射、跨文件阅读路线与 [ADR-0017](harness/adr/0017-philosophy-section-compatibility.md) 兼容策略。
 - ✅ **治理边界与状态诚实化**:§4.6 增加方法论 harness / 运行时 harness 边界;方法不变量与验证卡标为目标治理/未验证;current 明确不等于全部已验证。
-- ✅ **最小切片边界**:前三行学科治理映射获得进入/退出模板;代理指标只作反思提示,不新增测量契约或自动验收门;完整 Level 1/2/3 继续由 [OD-20](docs/OPEN-DECISIONS.md) 管理。
-- ✅ **双文件治理**:哲学与 methodology_v4 作为 canonical 对等双文件,各自演进并相互交叉审查;实操保留为非 canonical,见 [ADR-0018](harness/adr/0018-canonical-dual-challenge-governance.md) / [OD-21](docs/OPEN-DECISIONS.md)。
+- ✅ **最小切片边界**:前三行学科治理映射获得进入/退出模板;代理指标只作反思提示,不新增测量契约或自动验收门;完整 Level 1/2/3 继续由 [OD-20](harness/OPEN-DECISIONS.md) 管理。
+- ✅ **双文件治理**:哲学与 methodology_v4 作为 canonical 对等双文件,各自演进并相互交叉审查;实操保留为非 canonical,见 [ADR-0018](harness/adr/0018-canonical-dual-challenge-governance.md) / [OD-21](harness/OPEN-DECISIONS.md)。
 - ⏳ **后续验证**:首批方法不变量、验证卡与前三行模板的 dogfood 证据仍待建立;执行窗口 = 首轮方法论 dogfood / retro。
 
 ### ✅ grill-Q philosophy-v7 W01(2026-08-14,处理完成;W02 动态压测)
@@ -580,11 +580,11 @@
 > 来源:[grill-philosophy-v7-w02](harness/questionnaires/archive/philosophy-v7/grill-philosophy-v7-w02.md)。10 题全答,0 自定义;Q3 选择逃生舱,按降风险协议暂采推荐方案;无新增补充声明。本轮覆盖 W01 提出的 skill 生态、设计-实现偏差、delegate 控制、证据前置、测试强度和边缘失败模式。
 
 - ✅ **Q1/Q2/Q10**:保留九个 skill,先建立每个 skill 的最小生态位卡、四项不可裁剪核心及高风险路径的最小覆盖矩阵、跨 skill 最小契约;暂不新增第十个总控 skill。已记录 [ADR-0020](harness/adr/0020-cross-skill-minimum-governance-contract.md)。
-- ✅ **Q3**:保留现有命名,先用唯一权威路由表补偿歧义;已按逃生舱协议写入临时开放决策 [OD-22](docs/OPEN-DECISIONS.md),重复误触发证据出现后再重命名。
+- ✅ **Q3**:保留现有命名,先用唯一权威路由表补偿歧义;已按逃生舱协议写入临时开放决策 [OD-22](harness/OPEN-DECISIONS.md),重复误触发证据出现后再重命名。
 - ✅ **Q4**:局部实现优化允许在实现记录 / retro 留痕;改变目标、约束、风险、接口或验收的偏差必须暂停不可逆动作、更新 canonical 设计并重新交叉挑战。已记录 [ADR-0021](harness/adr/0021-design-implementation-deviation-governance.md)。
-- ✅ **Q5/Q6**:delegate 保持 opt-in / 默认关闭,先做 1–2 类低风险可逆 pilot,定义使用、收回、纠正、日志完整度信号并进行故障注入 / 撤销演练;已记录 [OD-23](docs/OPEN-DECISIONS.md)。
+- ✅ **Q5/Q6**:delegate 保持 opt-in / 默认关闭,先做 1–2 类低风险可逆 pilot,定义使用、收回、纠正、日志完整度信号并进行故障注入 / 撤销演练;已记录 [OD-23](harness/OPEN-DECISIONS.md)。
 - ✅ **Q7**:已把“工具 / 代码行为 / 外部依赖 / 不可逆动作”的风险触发证据前置纳入方法论 §4.3.2 与 CONTEXT;未核实事实标记未验证,高风险动作暂停。
-- ✅ **Q8**:已将风险分层最低 assurance 写入哲学 §4.1 / §4.4 与方法论 §9.3.1,并同步 [OD-19](docs/OPEN-DECISIONS.md):测试证据标范围,AI oracle 人审,可玩产物 / 单向门人试玩或确认,高风险或反例信号再升级。
+- ✅ **Q8**:已将风险分层最低 assurance 写入哲学 §4.1 / §4.4 与方法论 §9.3.1,并同步 [OD-19](harness/OPEN-DECISIONS.md):测试证据标范围,AI oracle 人审,可玩产物 / 单向门人试玩或确认,高风险或反例信号再升级。
 - ✅ **Q9**:已在方法论 §4.3.2 与哲学 §4.6.3 建立设计、压测、dogfood / 测试、retro 间的最低失败模式交接;未覆盖边界必须显式标注并回灌为规则或验证卡。
 - ✅ **收尾**:W01/W02 已覆盖 D1–D8、原始关键声明与动态盲点;用户选择”1”后已执行本轮 canonical 正文修订与治理最小切片,不再生成 W03。剩余工作仅是首轮真实案例 dogfood / retro 验证,不能以文档存在替代验证。
 
@@ -597,7 +597,7 @@
 
 ### 🟠 dogfood 最优先 + 定义消歧(grill-Q methodology-improvement W01 Q7-A,2026-08-14)
 
-> 来源:同上 Q7 选 A(冻结新机制新增,F006 dogfood 设最优先)+ 补充声明执行场裁决(全局实验 skill + DOGFOOD 实测 + 本项目 backup = [OD-24](docs/OPEN-DECISIONS.md))。
+> 来源:同上 Q7 选 A(冻结新机制新增,F006 dogfood 设最优先)+ 补充声明执行场裁决(全局实验 skill + DOGFOOD 实测 + 本项目 backup = [OD-24](harness/OPEN-DECISIONS.md))。
 > **冻结边界(Q7-A)**:除确凿修正(Q5/Q6)与已裁决立项(design-Q 改造 / Q9 裁定 / Q10 落盘)外,新增治理机制一律降级「待 dogfood 后评估」。
 
 - ⏳ **dogfood 定义消歧(动态盲点)**:现存两个定义——① F006 原定义 = 实操文件一次真实轻量修订任务(用户验收,repo 设计压测 Q11);② [methodology-governance LLD L5](harness/design/methodology-governance/LLD.md) = 一个真实低风险可回退案例走完五环节 + MC-01～04 逐卡填证据。两者范围不同;**执行前裁决:一次 dogfood 同时覆盖(实操修订作为五环节案例载体)还是分两次跑**

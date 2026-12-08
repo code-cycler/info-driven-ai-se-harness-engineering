@@ -37,8 +37,8 @@
 | 问题 | 行动 | 核验时机 |
 |---|---|---|
 | 轻任务过度准备(Q4) | 轻量模式规范已落地(W01 Q4);需真实轻任务 dogfood 验证是否切中 | 下次轻任务自然触发时 |
-| delegate 未 pilot(Q6) | 走 [OD-23](../OPEN-DECISIONS.md) 既有重访(首批三次运行或 30 天窗口),不擅自退役 | OD-23 触发条件命中 |
-| grill 零使用(Q6) | 走 [OD-12](../OPEN-DECISIONS.md) 收窄后重访(触发词混淆实例 / 作者主动重估),不擅自删 | OD-12 触发条件命中 |
+| delegate 未 pilot(Q6) | 走 [OD-23](../../harness/OPEN-DECISIONS.md) 既有重访(首批三次运行或 30 天窗口),不擅自退役 | OD-23 触发条件命中 |
+| grill 零使用(Q6) | 走 [OD-12](../../harness/OPEN-DECISIONS.md) 收窄后重访(触发词混淆实例 / 作者主动重估),不擅自删 | OD-12 触发条件命中 |
 
-> **收尾注记(2026-08-19 同日)**:上表 grill 行已被当日的正式退役 supersede——用户显式裁决移除 grill(派生自 mattpocock grill-with-docs、适用场景少),grill 已归 `waste/skills/grill/`,生态位由 grill-with-docs 通用模式承接(见 [OD-12](../OPEN-DECISIONS.md));家族由 9 收为 8。本 retro 主体(复盘时点「9 个核心 skill」「grill 零使用」等表述)按 retro「只记录原貌」原则不改,仅以此注记标记演进。delegate 行走 OD-23 重访,不变。
+> **收尾注记(2026-08-19 同日)**:上表 grill 行已被当日的正式退役 supersede——用户显式裁决移除 grill(派生自 mattpocock grill-with-docs、适用场景少),grill 已归 `waste/skills/grill/`,生态位由 grill-with-docs 通用模式承接(见 [OD-12](../../harness/OPEN-DECISIONS.md));家族由 9 收为 8。本 retro 主体(复盘时点「9 个核心 skill」「grill 零使用」等表述)按 retro「只记录原貌」原则不改,仅以此注记标记演进。delegate 行走 OD-23 重访,不变。
 | 维度可见性缺口(补充声明) | 聚合各 skill 提问维度到 CONTEXT「skill 家族」节(用户积极查看处) | 本轮 retro 处理时即做 |

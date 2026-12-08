@@ -1284,9 +1284,9 @@
         "收口 OD-25、勾销 TODO 挂账 c、在 ADR-0018/0033 补纯路径特例注记,并在 OD-25/CHANGELOG/README 公告迁移与 archive/ 只读豁免",
         "终验全绿:i18n-check(0) / state-check(0 阻断) / audit-check(0) / harness-check --strict(0) / 全仓活 Markdown 相对断链扫描 0 命中(豁免 archive/)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F084;严禁拆分,失败整批回滚至 F084 检查点并从 state.json 重建 state.db(grill R4/R6/R7)",
+      "passes": true,
+      "last_tested": "2026-12-08T19:46:30+08:00",
+      "notes": "毕(feat/cross-host-batch1-2,P2 单原子 commit):docs/{CONTEXT,OPEN-DECISIONS}.md→harness/ 与 en/docs/→en/harness/ 完成;CLAUDE.md 全量正文与 psm:/hb 围栏单源合并入 AGENTS.md(133 行),CLAUDE.md 缩为 4 行 @AGENTS.md+降级指令薄指针;重写四件自身链接、正典 zh 23 行(24 处)/en 26 行(27 处)纯路径(0 语义改动,经人确认)、en/ 头部 Translation Notice、设计套 7 处与全仓活链;OD-25 收口、TODO 挂账 c 勾销、ADR-0018/0033 注记及中英 README/CHANGELOG 公告(含 archive/ 只读豁免)已落;i18n/audit/role-rules/state(390 实体)同步并 --stamp(20 件 0 违规);3 份 SKILL.md 同步 4 宿主 sync=0;脱敏=0 / state 0 阻断 / harness 0 新增违规(count=1 仅 B2 既有 archive/_misc/confirm-项目A-reference-w00.md,经人确认放行)/ 活链 0 新增断链",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {

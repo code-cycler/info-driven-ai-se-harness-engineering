@@ -33,4 +33,4 @@
 ## 关联
 
 - 来源:[project-state-machine L0](../design/project-state-machine/L0-vision-project-state-machine.md) / [L1](../design/project-state-machine/L1-contract-project-state.md) 设计套 + [L1-W01](../questionnaires/feature-project-state-machine-L1-contract-w01.md) Q6-A。
-- 相关:[ADR-0016](0016-method-claim-assurance-contract.md)(边界延伸)、[ADR-0024](0024-governance-history-split-dual-form.md) / [ADR-0026](0026-proj-overview-derived-view-route.md)(载体语义保持)、[ADR-0028](0028-project-state-skill-family-tenth.md)(执行体)、[OD-30](../../docs/OPEN-DECISIONS.md) / [OD-31](../../docs/OPEN-DECISIONS.md)(收口衔接)、[OD-29](../../docs/OPEN-DECISIONS.md) 第⑤条(遗忘推迟)。
+- 相关:[ADR-0016](0016-method-claim-assurance-contract.md)(边界延伸)、[ADR-0024](0024-governance-history-split-dual-form.md) / [ADR-0026](0026-proj-overview-derived-view-route.md)(载体语义保持)、[ADR-0028](0028-project-state-skill-family-tenth.md)(执行体)、[OD-30](../OPEN-DECISIONS.md) / [OD-31](../OPEN-DECISIONS.md)(收口衔接)、[OD-29](../OPEN-DECISIONS.md) 第⑤条(遗忘推迟)。

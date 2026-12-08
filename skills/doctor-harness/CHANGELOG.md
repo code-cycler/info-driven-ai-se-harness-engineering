@@ -129,7 +129,7 @@
 - **依据**:HARNESS-RULES 第四节(2026-08-08 修订)+ MIGRATION-FLOW 7 步;断链回归 0 新增。
 ## 2026-08-08 · skill 创建(起源 + 设计实现 + 入家族;历史回填自 DESIGN.md)
 
-- **变更**:① 设计套完成(VISION/HLD/LLD + ADR-0012/0013)——起源:压测 [grill-harness-file-mgmt-w01](../../harness/questionnaires/archive/harness-file-mgmt/grill-harness-file-mgmt-w01.md) 发现 harness 文件管理规格「简单未考虑实际情况」(无层次化设计、feature/子项目无单独文件夹、边缘与实际工程场景未覆盖),用户裁决 harness 文件**严格**归 `harness/` 父级 + 子文件夹分层、不污染项目根,设计 skill 处理演进,立项 [OD-15](../../docs/OPEN-DECISIONS.md);② P1 规则权威:HARNESS-RULES.md 起草 + 6 skill 引用句;③ P2 校验脚本:harness-check.py 实现 + 现状跑通/违规样本验证;④ P3 分层迁移:design/ 天然分层确认 + 归档 9 处层级链接修复(LLD P3 dogfood);⑤ P4 双副本 + 家族表述;⑥ **家族身份 done**:先 dogfood 后入家族(OD-15 重访触发②),F020 已同步「第 9 个」(CLAUDE.md 家族图 / CONTEXT skill 家族节 / 落盘速查表)——F019 分层迁移符合「dogfood 通过」定义(规则核对 + 脚本 0 违规 + 断链回归)。
+- **变更**:① 设计套完成(VISION/HLD/LLD + ADR-0012/0013)——起源:压测 [grill-harness-file-mgmt-w01](../../harness/questionnaires/archive/harness-file-mgmt/grill-harness-file-mgmt-w01.md) 发现 harness 文件管理规格「简单未考虑实际情况」(无层次化设计、feature/子项目无单独文件夹、边缘与实际工程场景未覆盖),用户裁决 harness 文件**严格**归 `harness/` 父级 + 子文件夹分层、不污染项目根,设计 skill 处理演进,立项 [OD-15](../../harness/OPEN-DECISIONS.md);② P1 规则权威:HARNESS-RULES.md 起草 + 6 skill 引用句;③ P2 校验脚本:harness-check.py 实现 + 现状跑通/违规样本验证;④ P3 分层迁移:design/ 天然分层确认 + 归档 9 处层级链接修复(LLD P3 dogfood);⑤ P4 双副本 + 家族表述;⑥ **家族身份 done**:先 dogfood 后入家族(OD-15 重访触发②),F020 已同步「第 9 个」(CLAUDE.md 家族图 / CONTEXT skill 家族节 / 落盘速查表)——F019 分层迁移符合「dogfood 通过」定义(规则核对 + 脚本 0 违规 + 断链回归)。
 - **原因**:压测产出 direction,用户裁决先设计后实现。
 - **影响**: DESIGN.md#设计决策(V1–V12 决策表留在 DESIGN,本条为其时间线背景)
 - **出处**: VISION/HLD/LLD 设计套 + grill-harness-file-mgmt-w01

@@ -34,4 +34,4 @@
 ## 关联
 
 - 来源:decision-unburden [L0](../design/decision-unburden/L0-vision-decision-unburden.md) / [L1](../design/decision-unburden/L1-contract-decision-unburden.md) + 问卷三波(L0-W00 22/23 / L0-W01 六题 / L1-W00 18/18)+ [research-notes](../design/decision-unburden/research-notes.md)(37 条,Felt 已独立核实)。
-- 相关:[OD-14](../../docs/OPEN-DECISIONS.md)(两轮摇摆史载体,随实现追加修订轮)、[OD-23](../../docs/OPEN-DECISIONS.md)(破冰首实例)、[OD-27](../../docs/OPEN-DECISIONS.md)(随实现收口)、[OD-13](../../docs/OPEN-DECISIONS.md)(影子常态化 + 90/10 原话)、[ADR-0019](0019-methodology-nonnegotiable-guardrails.md)(单向门底线不动)、[ADR-0024](0024-governance-history-split-dual-form.md)(分发洁净形态)、方法论 §4.5(决策分层 canonical,分级出题的实现承载)。
+- 相关:[OD-14](../OPEN-DECISIONS.md)(两轮摇摆史载体,随实现追加修订轮)、[OD-23](../OPEN-DECISIONS.md)(破冰首实例)、[OD-27](../OPEN-DECISIONS.md)(随实现收口)、[OD-13](../OPEN-DECISIONS.md)(影子常态化 + 90/10 原话)、[ADR-0019](0019-methodology-nonnegotiable-guardrails.md)(单向门底线不动)、[ADR-0024](0024-governance-history-split-dual-form.md)(分发洁净形态)、方法论 §4.5(决策分层 canonical,分级出题的实现承载)。

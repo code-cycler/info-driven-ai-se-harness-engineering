@@ -31,7 +31,7 @@ SKILL.md 是每次触发即加载进上下文的**常驻 token 成本**(9 skill 
 ## 关联
 
 - 来源:[grill-skill-family-w01](../questionnaires/archive/_misc/grill-skill-family-w01.md) Q8-A + 补充声明(2026-08-19)。
-- 相关:[OD-10](../../docs/OPEN-DECISIONS.md)(分发洁净,本 ADR 为其机制化路径)、[OD-8](../../docs/OPEN-DECISIONS.md)(副本漂移治理)、CLAUDE.md 铁律 8(skill 双侧同步)。
+- 相关:[OD-10](../OPEN-DECISIONS.md)(分发洁净,本 ADR 为其机制化路径)、[OD-8](../OPEN-DECISIONS.md)(副本漂移治理)、CLAUDE.md 铁律 8(skill 双侧同步)。
 
 ## 后续演进(2026-08-20)
 

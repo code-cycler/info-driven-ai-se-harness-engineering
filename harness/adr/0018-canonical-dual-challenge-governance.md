@@ -38,4 +38,5 @@
 ## 关联
 
 - 来源:[grill-philosophy-v6-w01](../questionnaires/archive/philosophy-v6/grill-philosophy-v6-w01.md) 补充声明、[grill-philosophy-v6-w02](../questionnaires/archive/philosophy-v6/grill-philosophy-v6-w02.md) Q10。
-- 相关:[ADR-0007](0007-methodology-three-way-split.md)(三块拆分)、[ADR-0016](0016-method-claim-assurance-contract.md)(主张验证与变更合同)、[OD-21](../../docs/OPEN-DECISIONS.md)(双文件治理焦点)。
+- 相关:[ADR-0007](0007-methodology-three-way-split.md)(三块拆分)、[ADR-0016](0016-method-claim-assurance-contract.md)(主张验证与变更合同)、[OD-21](../OPEN-DECISIONS.md)(双文件治理焦点)。
+- **机械迁移特例注记(2026-12-08)**:`cross-host-meta-methodology` P2 随 `docs/{CONTEXT,OPEN-DECISIONS}.md` 迁入 `harness/` 对双正典相对路径作纯字符级机械替换(零语义与文字变更,见 [OD-25](../OPEN-DECISIONS.md)),不触发双文件挑战审查流程。

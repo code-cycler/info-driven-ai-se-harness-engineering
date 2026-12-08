@@ -42,5 +42,5 @@
 
 - 来源:[feature-i18n-support L0-vision W00 + L1-contract W00](../questionnaires/archive/i18n-support/)(2026-08-22/23,L0 23/23 + L1 21/21 全采纳)。
 - 设计套:[L0-vision-i18n-support.md](../design/i18n-support/L0-vision-i18n-support.md) / [L1-contract-en-mirror-governance.md](../design/i18n-support/L1-contract-en-mirror-governance.md)。
-- 相关:[ADR-0024](0024-governance-history-split-dual-form.md)(双侧常态分工,本 ADR 第三轴与之正交)、[ADR-0021](0021-design-implementation-deviation-governance.md)(实现偏离路径)、[OD-8](../../docs/OPEN-DECISIONS.md)(引擎副本漂移)、[OD-10](../../docs/OPEN-DECISIONS.md)(分发洁净,全局侧零动作)、[OD-24](../../docs/OPEN-DECISIONS.md)(双副本实验策略)、readme-revamp L0 设计文档(「不做英文 README」已决项,本次重访推翻,留痕见 TODO)。
+- 相关:[ADR-0024](0024-governance-history-split-dual-form.md)(双侧常态分工,本 ADR 第三轴与之正交)、[ADR-0021](0021-design-implementation-deviation-governance.md)(实现偏离路径)、[OD-8](../OPEN-DECISIONS.md)(引擎副本漂移)、[OD-10](../OPEN-DECISIONS.md)(分发洁净,全局侧零动作)、[OD-24](../OPEN-DECISIONS.md)(双副本实验策略)、readme-revamp L0 设计文档(「不做英文 README」已决项,本次重访推翻,留痕见 TODO)。
 - 执行:HARNESS-RULES 布局不受影响(en/ 顶级目录非 harness 区);CONTEXT 英文术语对照节已随本 ADR 落位。

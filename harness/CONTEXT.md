@@ -1,20 +1,20 @@
 # CONTEXT — 术语表
 
-> 纯术语表:只放概念定义,不放决策(见 [harness/adr/](../harness/adr/))与实现细节。
+> 纯术语表:只放概念定义,不放决策(见 [harness/adr/](adr/))与实现细节。
 > 首次创建:2026-07-28。
 >
-> **规范导航(2026-08-14,grill-Q methodology-improvement W01 Q10)**:文档冲突裁决的规范优先级唯一权威处 = [CLAUDE.md](../../CLAUDE.md)(方法论主张 > ADR > CONTEXT 术语 > skill 规格 > 实操文件),此处不复制。本表只补 CLAUDE.md 未覆盖的一层:**设计套内层级裁决——HLD 契约(接口契约 / 全局选型 / 模块边界)优先于 LLD 细节;LLD 与之冲突时以 HLD 为准,改契约必须走 [ADR-0021](../harness/adr/0021-design-implementation-deviation-governance.md) 治理性偏差路径**(W01 Q1 裁决;规格落地随 design-Q 数字层级改造一并写入,见 TODO 对应立项块)。
+> **规范导航(2026-08-14,grill-Q methodology-improvement W01 Q10)**:文档冲突裁决的规范优先级唯一权威处 = [AGENTS.md](../AGENTS.md)(方法论主张 > ADR > CONTEXT 术语 > skill 规格 > 实操文件),此处不复制。本表只补 AGENTS.md 未覆盖的一层:**设计套内层级裁决——HLD 契约(接口契约 / 全局选型 / 模块边界)优先于 LLD 细节;LLD 与之冲突时以 HLD 为准,改契约必须走 [ADR-0021](adr/0021-design-implementation-deviation-governance.md) 治理性偏差路径**(W01 Q1 裁决;规格落地随 design-Q 数字层级改造一并写入,见 TODO 对应立项块)。
 
 ## 双支柱
 
-方法论的核心理念,相乘缺一为零(详见 [methodology_v5 §二](methodology/methodology_v5.md)):
+方法论的核心理念,相乘缺一为零(详见 [methodology_v5 §二](../docs/methodology/methodology_v5.md)):
 
 - **第一支柱 · 以信息为核心**:与 AI 协作的本质是信息流转;瓶颈在有效上下文的质与量,以及对抗 AI 在信息真空中的幻觉式自作主张决策。
 - **第二支柱 · 驾驭工程 = AI × 软件工程**:AI 是加速器,软件工程纪律(设计先行 / TDD / Code Review / ADR / 复盘)是骨架。
 
 ## 第一支柱术语分层(v3)
 
-第一支柱相关术语的层级归属(详见方法论文件 [§2.1 / §5.1](methodology/methodology_v5.md)、哲学文件 [§1.2](methodology/philosophy_v7.md)):
+第一支柱相关术语的层级归属(详见方法论文件 [§2.1 / §5.1](../docs/methodology/methodology_v5.md)、哲学文件 [§1.2](../docs/methodology/philosophy_v7.md)):
 
 - **信息断层** = 返工的根源框架,分两类:人与人断层(由 AI 替代角色解决)、人与 AI 断层(由问答对齐解决);返工是其可见症状。
 - **信息流转** = 过程模型:上下文进入模型,模型产出结果,结果沉淀为新的信息。
@@ -40,7 +40,7 @@
 - **文件-文件漂移** = file-to-file drift:同一事实多处双写后不同步(单源失守)。v5 §11.17「引擎漂移」/ §11.22「标准句脱节」均为其实例;既有治理 = 核心定义子串多处一致(ADR-0005)+ 特定文件对脚本(skills-sync-check / i18n-check)+ OD-8 保留现状声明。学科参照:违背 single source of truth 的同步债。
 - **文件-现实漂移** = file-to-reality drift:沉淀文档落后于代码与项目实际状态(文档腐化,documentation rot)。既有对策仅铁律 6「脱节时先更新文档」(原则级自律)与 proj-overview「视图过期→回源核对」(下游兜底),无检测 / 保鲜流程。与第一类不同物:消除双写(单源化)不能消除它——单源也会落后于现实。
 - **纠缠态** = 两类并发时的失效临界:多处副本互不同步、且都落后于现实,读者(人或 AI)无从判断哪个可信——信息资产翻转为信息负债。
-- 修复路径分流(2026-10-22,project-state-machine L1-W01 Q3,详见 [L1 契约](../harness/design/project-state-machine/L1-contract-project-state.md)「部署运维」节 + [ADR-0027](../harness/adr/0027-unified-state-model-projection-oneway.md)):文件-文件漂移 → 状态机权威,自动修载体派生区(留痕);文件-现实漂移 → [ADR-0016](../harness/adr/0016-method-claim-assurance-contract.md)「疑似失效 → 暂停采用 → 人裁决」语义,暂停相关断言升人裁决;分流载体 = state-check.py 断言分级。
+- 修复路径分流(2026-10-22,project-state-machine L1-W01 Q3,详见 [L1 契约](design/project-state-machine/L1-contract-project-state.md)「部署运维」节 + [ADR-0027](adr/0027-unified-state-model-projection-oneway.md)):文件-文件漂移 → 状态机权威,自动修载体派生区(留痕);文件-现实漂移 → [ADR-0016](adr/0016-method-claim-assurance-contract.md)「疑似失效 → 暂停采用 → 人裁决」语义,暂停相关断言升人裁决;分流载体 = state-check.py 断言分级。
 - 边界:retro 粗归因字段「需求漂移」指外部需求变化,不属本节两类(内部文档漂移)。
 
 ## 人机分工术语
@@ -91,7 +91,7 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 
 ## 外源透镜概念分立(howtospeak,2026-10-18 grill-Q W01)
 
-> 来源:[grill-howtospeak-w01](../harness/questionnaires/archive/howtospeak/grill-howtospeak-w01.md)(透镜 = MIT OCW《How to Speak》,Patrick Winston)。外源概念按新词三条件门槛分流:下表三词过门槛(① 学科标准词无对应 ② 方法论落地必需 ③ 定义清晰);纯装饰性外源概念(empowerment promise / fence / cycling / hapax legomenon 等)不登记,随用注明出处即可。
+> 来源:[grill-howtospeak-w01](questionnaires/archive/howtospeak/grill-howtospeak-w01.md)(透镜 = MIT OCW《How to Speak》,Patrick Winston)。外源概念按新词三条件门槛分流:下表三词过门槛(① 学科标准词无对应 ② 方法论落地必需 ③ 定义清晰);纯装饰性外源概念(empowerment promise / fence / cycling / hapax legomenon 等)不登记,随用注明出处即可。
 
 - **salient idea(凸出想法)** = 项目/文档的主命题——「关于什么」的一句话凸出表达;区别于 slogan(怎么被记住)与 symbol(视觉锚)。W01 Q5 裁决:本项目 salient idea = 「信息断层 → 返工,问答对齐是对抗手段」链;**落地句(2026-10-18 批准)= README「这是什么」引用块:「AI 返工的根子是信息断层;把信息管起来——对齐、沉淀、绝不丢失——返工消失,纪律变便宜。」**
 - **冷读者测试** = 不知情验证:零项目上下文的读者(AI 试点版 = 新会话冷 AI;原版 = 不了解项目的人)限时读完目标文档后复述关键主张,与作者意图对比。课程依据:「知道你在做什么的人会幻觉出内容里不存在的东西」——知情审阅者(含建造 AI)不可自测可读性/说服力。两变体:入口说服力层(README 5 分钟)/ 主张保真度层(方法论复述)。**归宿(2026-10-18 OD-33 裁决)= 轻量机制化**:canonical 升版前跑方法论复述、README 大改后跑入口测试,修订 checklist 提醒级,不设硬 DoD 门。
@@ -100,7 +100,7 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 
 ## 可读性基线(2026-10-18 grill-Q howtospeak W02)
 
-> 来源:[grill-howtospeak-w02](../harness/questionnaires/archive/howtospeak/grill-howtospeak-w02.md)(Q1-C / Q2-B / Q4-D+自定义 / Q6-B + 补充声明)。三判据为 ISO 24495-1:2023(Plain Language)的**阐述性借用,非认证、非经验证方法**(与学科挂接诚实标注先例一致)。
+> 来源:[grill-howtospeak-w02](questionnaires/archive/howtospeak/grill-howtospeak-w02.md)(Q1-C / Q2-B / Q4-D+自定义 / Q6-B + 补充声明)。三判据为 ISO 24495-1:2023(Plain Language)的**阐述性借用,非认证、非经验证方法**(与学科挂接诚实标注先例一致)。
 
 - **三判据**:读者能**找到**(导航 / 锚点 / 导读分层)、**理解**(术语定义前置 / 句式约束)、**使用**(最小采用切片 / 操作规范)所需信息。
 - **两档适用面**(Q1-C 定豁免边界;2026-11-20 questionnaire-readability 批改分档制):**按读者与用途分档,不按文件类型**——**强制档** = 人要据此做决策、或必须读懂的产出:问卷、层文件、设计文档、汇报、对话报告,以及 TODO/OD/CONTEXT 中「人要据此裁决」的条目,交付给人阅读/作答的那一刻起适用全部可读性规则;**不强制档** = 纯记录、给机器读的产出(状态文件、日志、台账、已归档问卷)。档位按「交付那一刻」判定,归档后转记录档。原对外件清单(README / methodology_v5 / philosophy_v7 / practical_v1 / skill SKILL.md / CHANGELOG / en 镜像)天然属强制档,清单保留作速查。分档口径对齐全局 `~/.zcode/AGENTS.md`「AI 写作语言规范」节(措辞权威 = global-agents-language 批 L0 文件);skill 规格与文风要求冲突时,以读者用途制为准。
@@ -111,7 +111,7 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 ## 项目学科地图(2026-08-10 grill-Q discipline-mapping W01 产出)
 
 
-> 哲学正文只挂「立论核心学科」(其机制直接支撑方法论立论);本节承载**完整学科全景**——实践对应但无立论贡献的学科。挂接判据与分层策略见 [ADR-0014](../harness/adr/0014-discipline-mapping-strategy.md)。
+> 哲学正文只挂「立论核心学科」(其机制直接支撑方法论立论);本节承载**完整学科全景**——实践对应但无立论贡献的学科。挂接判据与分层策略见 [ADR-0014](adr/0014-discipline-mapping-strategy.md)。
 >
 > **性质标注(2026-08-18,grill-Q first-principles W01 Q4)**:本地图为**阐述性装饰 / 灵感来源记录**——立论逻辑不依赖本表(承重测试:删除全部学科注脚,四条立论无一逻辑塌落);表的价值 = 检索入口与启发溯源,不是论证依据,不产生验证义务。
 
@@ -158,9 +158,9 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 
 ## AI 黑盒(v7 第四学科视角立论锚点 · grill-with-docs 深钻结晶,2026-08-10)
 
-> 安全科学作第四学科视角的立论锚点;v7 继承并扩展了该挂接([philosophy_v7 §四](methodology/philosophy_v7.md#四安全科学视角去-ai-黑盒))。深钻来源:grill-with-docs「去 AI 黑盒」单点深钻(2026-08-10,6 点结晶)。
+> 安全科学作第四学科视角的立论锚点;v7 继承并扩展了该挂接([philosophy_v7 §四](../docs/methodology/philosophy_v7.md#四安全科学视角去-ai-黑盒))。深钻来源:grill-with-docs「去 AI 黑盒」单点深钻(2026-08-10,6 点结晶)。
 
-- **AI 黑盒** = AI 不透明的三个相互独立、可叠加的维度(①②③ = 哲学 §4.1 的 L1/L2/L3,2026-08-14 grill-Q philosophy-v7 W01 Q5):① **决策过程不透明**(推理链不可见);② **决策依据不可追溯**(为什么选 X 不选 Y 无留痕);③ **产出正确性不可独立验证**(功能正确性有客观裁决源但常由 AI 自写——嵌套黑盒;判断类产出只能人审,详见 [philosophy_v7 §4.1](methodology/philosophy_v7.md#41-什么是-ai-黑盒))。任一维度的留痕或验证都不能替代另外两个维度的证据。
+- **AI 黑盒** = AI 不透明的三个相互独立、可叠加的维度(①②③ = 哲学 §4.1 的 L1/L2/L3,2026-08-14 grill-Q philosophy-v7 W01 Q5):① **决策过程不透明**(推理链不可见);② **决策依据不可追溯**(为什么选 X 不选 Y 无留痕);③ **产出正确性不可独立验证**(功能正确性有客观裁决源但常由 AI 自写——嵌套黑盒;判断类产出只能人审,详见 [philosophy_v7 §4.1](../docs/methodology/philosophy_v7.md#41-什么是-ai-黑盒))。任一维度的留痕或验证都不能替代另外两个维度的证据。
 - **与第一支柱正交**:第一支柱治「AI 决策**错**」(信息维度,对策=给信息);去黑盒治「AI 决策**过程不可见**」(审计维度,对策=留痕/可追溯)。两者独立——信息给够仍可能黑盒,过程留痕仍可能决策错。够格作第四学科视角独立锚点。
 - **黑盒风险(三坏后果)**:潜伏沉积(可靠性,Reason 潜伏条件)+ 失控放大(安全,STAMP 系统层失控)+ 信任劫持(人因,黑盒→放弃审查→盲信)。
 - **对策方向**:统合项目审计装置为「对抗黑盒」立论——黑盒被制衡而非完全打开(L1 推理链无对策,留痕 = AI 自陈理由);装置状态按「规范已定义 / 执行体可调用 / 本仓库已实测 / 下游项目需接入」四类核实,不再用无状态的「已定义/可用」概括;形式化 V&V 缺口(结果可独立验证)留 [OD-19](OPEN-DECISIONS.md)。
@@ -170,20 +170,20 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 
 ## 5 环节闭环
 
-开发工作流主路径(详见 [methodology_v5 §三](methodology/methodology_v5.md)):design-Q → grill-Q → dogfood → long-running → retro;delegate 横切。grill-Q / dogfood / retro / delegate 是正交方法论,可任意环节插入,不锁死在线性阶段。
+开发工作流主路径(详见 [methodology_v5 §三](../docs/methodology/methodology_v5.md)):design-Q → grill-Q → dogfood → long-running → retro;delegate 横切。grill-Q / dogfood / retro / delegate 是正交方法论,可任意环节插入,不锁死在线性阶段。
 
 ## Grill 家族
 
-决策引擎,分两族(详见 [methodology_v5 §4.3](methodology/methodology_v5.md)):
+决策引擎,分两族(详见 [methodology_v5 §4.3](../docs/methodology/methodology_v5.md)):
 
 - **批量问卷族**:design-Q / grill-Q / retro-Q / action-Q(多波次问卷,离线作答;action-Q = confirm-list 确认式分叉,复用引擎族属不变——2026-08-13 grill-Q philosophy-v5 W02 Q3 补录,对齐哲学 §7.1 成员集;v7 起该节为 §3.1)。
 - **单点深钻族**:grill-with-docs(一问一答,逐轮等待;绑库模式默认 + 通用模式承载通用场景——原 grill 已于 2026-08-19 退役,生态位由通用模式承接,见 [OD-12](OPEN-DECISIONS.md))。
-- **80/20 判断成本原则**(两族分层判据;grill-Q 原初设计原则,2026-07-31 作者补述):批量问卷族处理可预知、可离线的基础问题;单点深钻族处理依赖链深、决策未成形、需即时反馈或必须绑定现实证据的关键问题。80/20 是路由启发式,不是时间配额或统计结论;四项分流判据与交接见 [methodology_v5 §3.3.1](methodology/methodology_v5.md#331-skill-生态位路由与跨-skill-最小契约v7-w02) / [§5.2](methodology/methodology_v5.md#42-演进说明从一问一答到批量问卷)。
+- **80/20 判断成本原则**(两族分层判据;grill-Q 原初设计原则,2026-07-31 作者补述):批量问卷族处理可预知、可离线的基础问题;单点深钻族处理依赖链深、决策未成形、需即时反馈或必须绑定现实证据的关键问题。80/20 是路由启发式,不是时间配额或统计结论;四项分流判据与交接见 [methodology_v5 §3.3.1](../docs/methodology/methodology_v5.md#331-skill-生态位路由与跨-skill-最小契约v7-w02) / [§5.2](../docs/methodology/methodology_v5.md#42-演进说明从一问一答到批量问卷)。
 - **认知状态三态**(2026-08-19,grill-with-docs「grill 家族边界与跑偏治理」深钻结晶)= 两族路由的**认知层判据**,按「答案材料此刻在哪里」分流,与方法论 §4.1 (a)(b) 盲区分类接线:① **知道·可离线答**(答案材料在人脑,只是没写——(a) 类)→ 批量问卷族;② **知道方向·决策未成形**(答案需依赖链逐轮推演生成、需即时反馈)→ 单点深钻族;③ **不知道自己不知道**(隐含假设——(b) 类)→ 对抗维度逼出(grill-Q D1/D5/D7,或深钻的具体场景测边界)。**跑偏的判据层定义** = AI 误判认知状态出题(把②③当①批量问,或对工件框架理解错致整卷问错对象);体系内闸门 = grill-Q 入口校准闸门 + 题级 ❌ 跑偏标注(见 grill-Q SKILL/FORMAT 规则 15)。**三条边界**(复压 grill-boundary-canonical-w01):本判据是**路由判据非真值判据**——错误认知(材料在但错误,「以为知道其实知道错」)归验证层(D7 与现实矛盾 / 先验证再出题)兜底,不进本判据(Q2);认知状态由 **AI 提议、人确认**,AI 不独立判定(Q3);人本身不具备任务知识的学习/探索场景不适用——答案材料两边都没有,走方法论 §零 任务级流程(Q3 自定义)。**接线状态**:✅ 已接线(2026-08-19,复压全采纳执行)——哲学 §3.1 已加「认知状态」行,方法论 §4.1 接线句 / §4.3 优先级句 / §3.3.1 指针注 / §八 第 25 条已落。
 
 ## skill 家族
 
-方法论的可执行载体,11 个核心 skill:design-questionnaire / grill-questionnaire / grill-with-docs / retro-questionnaire / long-running-agent / delegate + **action-questionnaire**(确认式问卷:非正式行动写操作前的细节确认清单,轻量前奏,2026-08-01 入库)+ **doctor-harness**(harness 演进治理:分层/迁移/校验/留痕,横切如 delegate,2026-08-08 入库)+ **proj-overview**(人读项目掌控视图生成器:只读派生,回应元系统膨胀的视图派生路线,[ADR-0026](../harness/adr/0026-proj-overview-derived-view-route.md),2026-09-25 入库)+ **project-state**(项目状态机:实体状态 + 演进树 + 单向投影 + 四断言,统一状态模型路线,[ADR-0028](../harness/adr/0028-project-state-skill-family-tenth.md),2026-10-28 入库)+ **host-bootstrap**(环境落地引导:种子矩阵驱动的落装/体检/使用引导三合一,横切工具型向外——本家族向新宿主环境的分发通道,[ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md),2026-11-02 入库)。**grill 已于 2026-08-19 退役**(归 `waste/skills/grill/`;其通用×单点生态位由 grill-with-docs 通用模式承载,见 [OD-12](OPEN-DECISIONS.md))。本仓库为其唯一 source of truth([ADR-0001](../harness/adr/0001-source-of-truth.md));唯一入口路由、输入 / 输出 / 决策权 / 禁止越界 / 交接条件见 [methodology_v5 §3.3.1](methodology/methodology_v5.md#331-skill-生态位路由与跨-skill-最小契约v7-w02)。
+方法论的可执行载体,11 个核心 skill:design-questionnaire / grill-questionnaire / grill-with-docs / retro-questionnaire / long-running-agent / delegate + **action-questionnaire**(确认式问卷:非正式行动写操作前的细节确认清单,轻量前奏,2026-08-01 入库)+ **doctor-harness**(harness 演进治理:分层/迁移/校验/留痕,横切如 delegate,2026-08-08 入库)+ **proj-overview**(人读项目掌控视图生成器:只读派生,回应元系统膨胀的视图派生路线,[ADR-0026](adr/0026-proj-overview-derived-view-route.md),2026-09-25 入库)+ **project-state**(项目状态机:实体状态 + 演进树 + 单向投影 + 四断言,统一状态模型路线,[ADR-0028](adr/0028-project-state-skill-family-tenth.md),2026-10-28 入库)+ **host-bootstrap**(环境落地引导:种子矩阵驱动的落装/体检/使用引导三合一,横切工具型向外——本家族向新宿主环境的分发通道,[ADR-0030](adr/0030-host-bootstrap-skill-family-eleventh.md),2026-11-02 入库)。**grill 已于 2026-08-19 退役**(归 `waste/skills/grill/`;其通用×单点生态位由 grill-with-docs 通用模式承载,见 [OD-12](OPEN-DECISIONS.md))。本仓库为其唯一 source of truth([ADR-0001](adr/0001-source-of-truth.md));唯一入口路由、输入 / 输出 / 决策权 / 禁止越界 / 交接条件见 [methodology_v5 §3.3.1](../docs/methodology/methodology_v5.md#331-skill-生态位路由与跨-skill-最小契约v7-w02)。
 
 ### 提问维度速查(2026-08-19,retro skill-family W01 补充声明)
 
@@ -204,7 +204,7 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 
 ## 方法论文档三块(ADR-0007)
 
-methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分设计定稿 2026-08-03/04,详见 [ADR-0007](../harness/adr/0007-methodology-three-way-split.md) 与 [HLD](../harness/design/hld-methodology-separation.md)):
+methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分设计定稿 2026-08-03/04,详见 [ADR-0007](adr/0007-methodology-three-way-split.md) 与 [HLD](design/hld-methodology-separation.md)):
 
 - **方法论文件** = 「怎么做」的完整阐述(流程 / 方法 / 规范;§零/§二/§三/§四/§五/§七主体/§九/§十/§十一/§十二等);**canonical 成员**,保留「独立成文/自包含」主张。
 - **哲学文件** = 「为什么」的阐述(失败模式与信息断层 / 人机分工 / 元原则;v7 §一至§五);**canonical 成员**(属「方法论主张」)。
@@ -212,7 +212,7 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 
 「方法论」一词拆分后双重含义:总称(方法论体系)vs 三块之一(方法论文件)——文档表述用「方法论文件」指具体文件,「方法论」默认指总称。
 
-- **canonical 审查**(2026-08-13 grill-Q philosophy-v5 W02 Q8 补定义——此前该词仅见于哲学顶部与 OD-18,无定义)= canonical 成员(方法论文件 + 哲学文件)修订前的必经动作:grill-Q 压测(或人逐行审)+ 用户批准;母本同步见 [OD-4](OPEN-DECISIONS.md)。当前 canonical 哲学文件为 v7;双文件交叉治理见 [ADR-0018](../harness/adr/0018-canonical-dual-challenge-governance.md)。
+- **canonical 审查**(2026-08-13 grill-Q philosophy-v5 W02 Q8 补定义——此前该词仅见于哲学顶部与 OD-18,无定义)= canonical 成员(方法论文件 + 哲学文件)修订前的必经动作:grill-Q 压测(或人逐行审)+ 用户批准;母本同步见 [OD-4](OPEN-DECISIONS.md)。当前 canonical 哲学文件为 v7;双文件交叉治理见 [ADR-0018](adr/0018-canonical-dual-challenge-governance.md)。
 - **canonical 升版判据**(2026-08-18,grill-Q first-principles W02 T5):**结构性变化才升版**——编号重组 / 章节增删 / 立论变更 / 规范优先级变化;内容同步、注记补充、措辞修正一律走**版本内修订**(文件头修订记录行留痕,不升版)。追溯标注:v5 / v7 之后的内容修订(含 2026-08-18 first-principles W01 十项、W02 五项)均为版本内修订,不追溯改号;下次升版时按 ADR-0017 做兼容映射与全库引用审查。
 
 ## Harness 术语边界
@@ -242,7 +242,7 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 - **已知缺口** = 已明确承认尚无系统化对策或独立证据的部分。
 - **审计装置状态四分法(v7 W01)** = 「规范已定义 / 执行体可调用 / 本仓库已实测 / 下游项目需接入」;四类分别回答应不应该有、能不能调用、当前仓库是否跑通过、采用项目还需补什么,不能互相冒充。
 
-这些状态词只用于核心主张和审计装置清单。**本仓库的证据范围**是文档/skill 的执行一致性与过程治理,不是下游项目开发效率或质量因果关系的证明;下游效果须由采用项目自行进行 dogfood / retro 验证。状态治理与验证卡见 [ADR-0016](../harness/adr/0016-method-claim-assurance-contract.md)。
+这些状态词只用于核心主张和审计装置清单。**本仓库的证据范围**是文档/skill 的执行一致性与过程治理,不是下游项目开发效率或质量因果关系的证明;下游效果须由采用项目自行进行 dogfood / retro 验证。状态治理与验证卡见 [ADR-0016](adr/0016-method-claim-assurance-contract.md)。
 
 **统一主张状态模板(v7)**:核心主张和审计装置按「**主张 → 适用范围 → 当前状态 → 最小证据 → 失效信号 → 重访条件**」组织。该顺序是审计路径,不是要求每条正文都增加表格;哲学保留原则,验证卡、实测记录和具体状态落在实操或 `harness/` 区。
 
@@ -250,12 +250,12 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 
 ## Claude Code(在本仓库的定位)
 
-定语,指方法论的首个实践载体;非仓库品牌、非「专属」。方法论理念(双支柱 / 5 环节 / Grill)工具无关、可迁移;执行体演进路线已确立为**跨宿主抽象意图 + 薄适配层**([ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md)),存量 skill 逐步剥离对单一宿主工具名的硬编码依赖([OD-2](OPEN-DECISIONS.md))。
+定语,指方法论的首个实践载体;非仓库品牌、非「专属」。方法论理念(双支柱 / 5 环节 / Grill)工具无关、可迁移;执行体演进路线已确立为**跨宿主抽象意图 + 薄适配层**([ADR-0033](adr/0033-cross-host-meta-methodology-architecture.md)),存量 skill 逐步剥离对单一宿主工具名的硬编码依赖([OD-2](OPEN-DECISIONS.md))。
 
 ## 跨工具元方法术语(2026-12-06,grill-with-docs 深钻结晶,ADR-0033)
 
 - **抽象意图与宿主薄适配层**:skill 规则正文只表达宿主无关的能力意图与无该能力时的降级路径,不硬写具体工具名;各宿主的工具原语映射以数据承载于种子矩阵,落装时注入对应宿主的全局入口 `hb` 围栏,保持所有宿主侧 `SKILL.md` 逐字节一致与零编译。
-- **静态原语映射 ↔ 动态实效探测(成对消歧)**:宿主信息的动静二分(局部修订 [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md))——工具固有的**静态原语映射**(交互提问工具 / 子代理与并行原语 / 入口文档名 / skills 路径)归 `host-bootstrap` 的种子矩阵;依赖本机当前版本实测的**动态实效探测**(如本机 hooks runner 是否真生效)仍归 `project-state` 的宿主档案。
+- **静态原语映射 ↔ 动态实效探测(成对消歧)**:宿主信息的动静二分(局部修订 [ADR-0030](adr/0030-host-bootstrap-skill-family-eleventh.md))——工具固有的**静态原语映射**(交互提问工具 / 子代理与并行原语 / 入口文档名 / skills 路径)归 `host-bootstrap` 的种子矩阵;依赖本机当前版本实测的**动态实效探测**(如本机 hooks runner 是否真生效)仍归 `project-state` 的宿主档案。
 - **项目治理档位**:下游项目在入口文档(如 `AGENTS.md` 的项目级 `hb` 围栏)用一行声明的治理轻重级别——**轻量 / 标准 / 严格**三档(未声明时按文件存在性兜底),供全家族 skill 自动伸缩裁剪,避免全局安装全量 skill 时对小项目强塞重治理。
 - **双层确定性门禁**:面向多工具的确定性护栏分工——**底线层**依托全工具共享的 `git hooks` + 独立 CLI(提交/推送前强跑脱敏、断言与测试);**可选增强层**由各宿主原生 Agent Hooks 承担(会话中途拦截违规写入或收口提醒)。
 - **棕地源码反提**:面向存量老项目的接入前置动作——先扫描源码抽取现状架构、构建/测试命令、已有惯例与最小术语表,经人确认后再进入正常迭代。
@@ -266,12 +266,12 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 
 ## 英文术语对照(English Glossary)(2026-08-23,i18n-support L1 契约)
 
-> 英文镜像(`en/`)翻译的唯一术语事实源([ADR-0025](../harness/adr/0025-english-mirror-drift-governance-integration.md));新译名 = agent 起草 + 人确认后入本表,翻译以本表为准,**禁各文件自译**。首批高频术语随首期翻译逐文件提取补齐;中文定义以「定义锚点」指向的既有中文定义为权威,本表只加译名列,不改中文定义。与哲学文档「关键术语中英并置」(WAI/WAD)裁决先例一致。
+> 英文镜像(`en/`)翻译的唯一术语事实源([ADR-0025](adr/0025-english-mirror-drift-governance-integration.md));新译名 = agent 起草 + 人确认后入本表,翻译以本表为准,**禁各文件自译**。首批高频术语随首期翻译逐文件提取补齐;中文定义以「定义锚点」指向的既有中文定义为权威,本表只加译名列,不改中文定义。与哲学文档「关键术语中英并置」(WAI/WAD)裁决先例一致。
 
 | 术语 | EN | 定义锚点 |
 |---|---|---|
 | 镜像(发布镜像) | release mirror | [OD-10](OPEN-DECISIONS.md)——skill 发布分发副本语义;与下行「英文镜像」不同义,**禁混用**(2026-08-23 消歧裁决) |
-| 英文镜像 | translation mirror | [ADR-0025](../harness/adr/0025-english-mirror-drift-governance-integration.md)——本仓库 `en/` 翻译镜像树(i18n-support feature);中文源为唯一 canonical,英文单向派生 |
+| 英文镜像 | translation mirror | [ADR-0025](adr/0025-english-mirror-drift-governance-integration.md)——本仓库 `en/` 翻译镜像树(i18n-support feature);中文源为唯一 canonical,英文单向派生 |
 | 翻译义务清单 | TRANSLATABLE | [i18n-check.py](../scripts/i18n-check.py)——en 镜像漂移检查的承诺集(「进清单即负翻译义务」,随阶段扩容);旧称「翻译白名单」。与 delegate「下放白名单」、sync-check「EXCEPTIONS 例外白名单」**不同义**,文档表述弃用裸「白名单」(2026-08-23 grill-Q Q8 消歧) |
 | 双支柱 | two pillars | 本文件「双支柱」节 |
 | 以信息为核心 | Information as the Core | 本文件「双支柱」节(第一支柱) |
@@ -311,13 +311,13 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 双向门 | two-way door | 方法论 §4.4 门型表 |
 | 爆炸半径 | blast radius | grill-Q D4 |
 | 失败模式 | failure mode | 方法论 §八 / 哲学 §五 |
-| 治理性偏差 | governance-level deviation | [ADR-0021](../harness/adr/0021-design-implementation-deviation-governance.md) |
+| 治理性偏差 | governance-level deviation | [ADR-0021](adr/0021-design-implementation-deviation-governance.md) |
 | 契约优先 | contract-first | 方法论 §5.3 时序纪律 |
 | 时序纪律 | sequencing discipline | 方法论 §5.3 |
 | 证据前置 | evidence-first | 方法论 §3.3.2 |
 | 未验证假设台账 | unverified-assumption ledger | design-Q STAGE-SKELETONS §1 |
-| 验证卡 | verification card | [ADR-0016](../harness/adr/0016-method-claim-assurance-contract.md) |
-| 不可裁剪治理核心 | non-negotiable governance core | [ADR-0019](../harness/adr/0019-methodology-nonnegotiable-guardrails.md) |
+| 验证卡 | verification card | [ADR-0016](adr/0016-method-claim-assurance-contract.md) |
+| 不可裁剪治理核心 | non-negotiable governance core | [ADR-0019](adr/0019-methodology-nonnegotiable-guardrails.md) |
 | 元原则 | meta-principles | 哲学 §五 |
 | 嵌套黑盒 | nested black box | 本文件「AI 黑盒」节(L3) |
 | 信任劫持 | trust hijacking | 本文件「AI 黑盒」节 |
@@ -361,21 +361,21 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 重构型 / 缝补型 | structural rework / patch rework | 本文件「推进受挫谱系」节 |
 | 受挫死 / 自然死 | frustrated death / natural death | 本文件「推进受挫谱系」节 |
 | 补测式死亡快照 | post-hoc death snapshot | 本文件「推进受挫谱系」节 |
-| 人读派生视图 | human-readable derived view | [ADR-0026](../harness/adr/0026-proj-overview-derived-view-route.md)——proj-overview 产物语义(只读派生、以源文件为准);2026-09-25 人确认 |
-| 认读第一入口 | first-reading entry(译名待人确认) | [ADR-0026](../harness/adr/0026-proj-overview-derived-view-route.md)——PROJECT-OVERVIEW.md 定位语义:人重载上下文的第一入口;与 CLAUDE.md(偏 AI 会话)、README(偏对外采用)三入口各有侧重、允许重叠(2026-09-26 grill-proj-overview-v2 W01 Q7-B 入表) |
+| 人读派生视图 | human-readable derived view | [ADR-0026](adr/0026-proj-overview-derived-view-route.md)——proj-overview 产物语义(只读派生、以源文件为准);2026-09-25 人确认 |
+| 认读第一入口 | first-reading entry(译名待人确认) | [ADR-0026](adr/0026-proj-overview-derived-view-route.md)——PROJECT-OVERVIEW.md 定位语义:人重载上下文的第一入口;与 CLAUDE.md(偏 AI 会话)、README(偏对外采用)三入口各有侧重、允许重叠(2026-09-26 grill-proj-overview-v2 W01 Q7-B 入表) |
 | 两类漂移 | two types of drift | 本文件「两类漂移」节(2026-09-25 grill-with-docs 深钻结晶) |
 | 文件-文件漂移 | file-to-file drift | 本文件「两类漂移」节——同一事实多处双写不同步 |
 | 文件-现实漂移 | file-to-reality drift | 本文件「两类漂移」节——文档落后于代码/项目实际状态,单源化不消除 |
 | 纠缠态 | entangled drift | 本文件「两类漂移」节——两类并发,无从判断哪个可信;译名 2026-09-25 用户裁决 |
-| 项目状态机 | project state machine(译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)——统一状态模型层:文件级实体状态 + 演进状态树 + CRUD 集成;现有状态文件(TODO / CHANGELOG / STATUS-LOG / PROJECT-OVERVIEW / feature_list)为其载体 / 投影,不新增记录文件;机械状态从 git 派生,状态机只记语义状态(2026-10-22 design-Q L0 立项,W00#1;schema 细节 L1 落定后回填)。**消歧(2026-10-22 grill-project-state-machine W01 Q10)**:与 [ADR-0016](../harness/adr/0016-method-claim-assurance-contract.md)「方法级最小状态协议」(方法**主张**的状态:疑似失效 → 暂停采用 → …)不同词族——本词指文件 / 演进状态;漂移修复路径借用其状态语义 |
-| 棕地 | brownfield(SE 标准词) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——与绿地(greenfield)对举:一切存量项目,下分「已治理 / 未治理」两个采用度子级(2026-10-22 W01-Q4 裁决「两态 + 采用度子级」,不发明第三态词)。2026-11-02 host-bootstrap 复用为体检模式入口(判据三源任一命中即棕地:宿主 skills 目录命中 / 入口文档 hb 围栏 / host 档案),译名销「待人确认」(经 en 首译实际使用,grill W01-Q5) |
-| 绿地模式 | greenfield mode | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md)——目标环境无本家族任何痕迹(判据三源皆无)时的全链落装模式(七步);与棕地对举(2026-11-02 F067 入表) |
-| 宿主 | host | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md) / [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md) / [ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md)——运行本方法论 skill 家族的 AI 编码工具环境(入口文档 / skills 路径 / 工具原语因宿主而异);2026-12-06 ADR-0033 动静二分:静态工具原语映射归种子矩阵,本机动态实效探测仍归状态机 host 档案(2026-11-02 F067 入表,2026-12-06 修订) |
-| 落装 | host bootstrap | [host-bootstrap L0](../harness/design/host-bootstrap/L0-vision-host-bootstrap.md)——把 skill 家族装入目标宿主环境的动作总称(skills 分发 + 入口文档 hb 围栏注入 + 使用引导,三合一);与裸「拷贝安装」的区别:含入口文档注入与体检语义(ADR-0030)(2026-11-02 F067 入表) |
-| 种子矩阵 | seed matrix(HOST-MATRIX.json) | [host-bootstrap L1 §2.1](../harness/design/host-bootstrap/L1-contract-host-bootstrap.md) / [ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md)——HOST-MATRIX.json:宿主静态差异的数据载体(入口文档 / skills 路径 / 静态工具原语映射 / 验证状态),数据非逻辑;未知宿主经探测 + 问人当场入矩阵(unverified 起步)(ADR-0030 决策 3;2026-12-06 ADR-0033 扩展纳入静态原语映射) |
-| 采用度 | adoption level(借 SE adoption 语义,译名待人确认) | [project-state-machine L0](../harness/design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——项目对本方法论的接入深浅(已治理 / 未治理),与绿地 / 棕地形态维度正交;同一项目从未治理变已治理 = 采用度跃迁,不换形态词(2026-10-22 W01-Q4) |
-| 三档遗忘 | three-tier forgetting(处置维度) | [ADR-0031](../harness/adr/0031-iron3-information-loss-layering.md)——信息载体的**处置**分级:软遗忘(标记过期 / 降权 / 折叠,可逆)/ 硬遗忘(移出活文档区,waste/ + 台账留痕,人显式裁决)/ 彻底遗忘(连 git 历史也清,仅脱敏 / 安全场景)。与「判定三级」(诊断维度)首句互指:先判定是什么问题,再选处置档(2026-11-02 destructive-update 入表) |
-| 判定三级 | three-level triage(诊断维度) | destructive-update [L1 契约五](../harness/design/destructive-update/L1-contract-destructive-update.md)——重复功能的**诊断**分级:a 双写单源化(措辞一致非功能重叠)/ b 功能重叠(同类对象 + 修改须同步 + 可独立承担全部场景,三条件全中方判破坏式)/ c 生态位路由消歧。与「三档遗忘」(处置维度)首句互指:判定给结论,三档给手段(2026-11-02 入表;grill W01-Q9 裁决成对消歧) |
-| 不可破坏清单 | non-destructible list | [ADR-0031](../harness/adr/0031-iron3-information-loss-layering.md) 决策 3——永不硬遗忘的负空间边界:当前 canonical 正文 / ADR 决策与理由 / 用户作答原文(问卷)/ 脱敏映射表(2026-11-02 destructive-update 入表) |
+| 项目状态机 | project state machine(译名待人确认) | [project-state-machine L0](design/project-state-machine/L0-vision-project-state-machine.md)——统一状态模型层:文件级实体状态 + 演进状态树 + CRUD 集成;现有状态文件(TODO / CHANGELOG / STATUS-LOG / PROJECT-OVERVIEW / feature_list)为其载体 / 投影,不新增记录文件;机械状态从 git 派生,状态机只记语义状态(2026-10-22 design-Q L0 立项,W00#1;schema 细节 L1 落定后回填)。**消歧(2026-10-22 grill-project-state-machine W01 Q10)**:与 [ADR-0016](adr/0016-method-claim-assurance-contract.md)「方法级最小状态协议」(方法**主张**的状态:疑似失效 → 暂停采用 → …)不同词族——本词指文件 / 演进状态;漂移修复路径借用其状态语义 |
+| 棕地 | brownfield(SE 标准词) | [project-state-machine L0](design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——与绿地(greenfield)对举:一切存量项目,下分「已治理 / 未治理」两个采用度子级(2026-10-22 W01-Q4 裁决「两态 + 采用度子级」,不发明第三态词)。2026-11-02 host-bootstrap 复用为体检模式入口(判据三源任一命中即棕地:宿主 skills 目录命中 / 入口文档 hb 围栏 / host 档案),译名销「待人确认」(经 en 首译实际使用,grill W01-Q5) |
+| 绿地模式 | greenfield mode | [host-bootstrap L0](design/host-bootstrap/L0-vision-host-bootstrap.md)——目标环境无本家族任何痕迹(判据三源皆无)时的全链落装模式(七步);与棕地对举(2026-11-02 F067 入表) |
+| 宿主 | host | [host-bootstrap L0](design/host-bootstrap/L0-vision-host-bootstrap.md) / [ADR-0030](adr/0030-host-bootstrap-skill-family-eleventh.md) / [ADR-0033](adr/0033-cross-host-meta-methodology-architecture.md)——运行本方法论 skill 家族的 AI 编码工具环境(入口文档 / skills 路径 / 工具原语因宿主而异);2026-12-06 ADR-0033 动静二分:静态工具原语映射归种子矩阵,本机动态实效探测仍归状态机 host 档案(2026-11-02 F067 入表,2026-12-06 修订) |
+| 落装 | host bootstrap | [host-bootstrap L0](design/host-bootstrap/L0-vision-host-bootstrap.md)——把 skill 家族装入目标宿主环境的动作总称(skills 分发 + 入口文档 hb 围栏注入 + 使用引导,三合一);与裸「拷贝安装」的区别:含入口文档注入与体检语义(ADR-0030)(2026-11-02 F067 入表) |
+| 种子矩阵 | seed matrix(HOST-MATRIX.json) | [host-bootstrap L1 §2.1](design/host-bootstrap/L1-contract-host-bootstrap.md) / [ADR-0033](adr/0033-cross-host-meta-methodology-architecture.md)——HOST-MATRIX.json:宿主静态差异的数据载体(入口文档 / skills 路径 / 静态工具原语映射 / 验证状态),数据非逻辑;未知宿主经探测 + 问人当场入矩阵(unverified 起步)(ADR-0030 决策 3;2026-12-06 ADR-0033 扩展纳入静态原语映射) |
+| 采用度 | adoption level(借 SE adoption 语义,译名待人确认) | [project-state-machine L0](design/project-state-machine/L0-vision-project-state-machine.md)「项目形态兜底」条——项目对本方法论的接入深浅(已治理 / 未治理),与绿地 / 棕地形态维度正交;同一项目从未治理变已治理 = 采用度跃迁,不换形态词(2026-10-22 W01-Q4) |
+| 三档遗忘 | three-tier forgetting(处置维度) | [ADR-0031](adr/0031-iron3-information-loss-layering.md)——信息载体的**处置**分级:软遗忘(标记过期 / 降权 / 折叠,可逆)/ 硬遗忘(移出活文档区,waste/ + 台账留痕,人显式裁决)/ 彻底遗忘(连 git 历史也清,仅脱敏 / 安全场景)。与「判定三级」(诊断维度)首句互指:先判定是什么问题,再选处置档(2026-11-02 destructive-update 入表) |
+| 判定三级 | three-level triage(诊断维度) | destructive-update [L1 契约五](design/destructive-update/L1-contract-destructive-update.md)——重复功能的**诊断**分级:a 双写单源化(措辞一致非功能重叠)/ b 功能重叠(同类对象 + 修改须同步 + 可独立承担全部场景,三条件全中方判破坏式)/ c 生态位路由消歧。与「三档遗忘」(处置维度)首句互指:判定给结论,三档给手段(2026-11-02 入表;grill W01-Q9 裁决成对消歧) |
+| 不可破坏清单 | non-destructible list | [ADR-0031](adr/0031-iron3-information-loss-layering.md) 决策 3——永不硬遗忘的负空间边界:当前 canonical 正文 / ADR 决策与理由 / 用户作答原文(问卷)/ 脱敏映射表(2026-11-02 destructive-update 入表) |
 
 > 首批 18 条(上表第 3–20 行)随 P2 README 翻译提取,人审通过(2026-08-23);第二批 31 条随 P3 四件翻译批量提名,人审通过(2026-08-25);第三批 28 条随 P4 八件 SKILL.md 翻译批量提名,人审通过(2026-08-26,免抽查直收),累计 80 条;第四批 4 条随 host-bootstrap 入库(en SKILL.md 首译)批量提名、棕地 1 条销注,待人审(2026-11-02 F067);第五批 3 条随 destructive-update canonical 修订批入表(三档遗忘 / 判定级 / 不可破坏清单,成对消歧),人审通过(2026-11-02 F071);后续文件翻译时随翻随补(七步流程第②步,按文件批量)。

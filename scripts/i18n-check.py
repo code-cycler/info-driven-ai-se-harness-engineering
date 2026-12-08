@@ -45,8 +45,8 @@ from pathlib import Path
 # 当前进度:P5 完成 = 首期收官(README + docs 五件 + 8 个 SKILL.md + CHANGELOG,15 件全集)。
 TRANSLATABLE = [
     "README.md",
-    # P3 扩容(2026-08-25,F046 交付,出处 L1 §2.3 + L2 §2 P3):
-    "docs/CONTEXT.md", "docs/OPEN-DECISIONS.md",
+    # P3 扩容(2026-08-25,F046 交付,出处 L1 §2.3 + L2 §2 P3;2026-12-08 P2 迁入 harness/):
+    "harness/CONTEXT.md", "harness/OPEN-DECISIONS.md",
     "docs/methodology/methodology_v5.md",
     "docs/methodology/philosophy_v7.md",
     "docs/methodology/practical_v1.md",

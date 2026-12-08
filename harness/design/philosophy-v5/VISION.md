@@ -1,7 +1,7 @@
 # VISION · philosophy_v5
 
 > design-Q feature 模式产物(feature-philosophy-v5);vision 阶段 2026-08-10。
-> 来源:W00 preview 全采纳(15/15)+ W01 小波(2 题)。前序输入:[ADR-0014](../../adr/0014-discipline-mapping-strategy.md)(学科挂接分层策略)+ [CONTEXT「AI 黑盒」节](../../../docs/CONTEXT.md)(grill-with-docs 去黑盒 6 点结晶)+ [OD-19](../../../docs/OPEN-DECISIONS.md)(V&V 缺口)。
+> 来源:W00 preview 全采纳(15/15)+ W01 小波(2 题)。前序输入:[ADR-0014](../../adr/0014-discipline-mapping-strategy.md)(学科挂接分层策略)+ [CONTEXT「AI 黑盒」节](../../CONTEXT.md)(grill-with-docs 去黑盒 6 点结晶)+ [OD-19](../../OPEN-DECISIONS.md)(V&V 缺口)。
 
 ## 目标与受众
 
@@ -16,14 +16,14 @@
   - 不动方法论 v4 立论、不重写实操、不动 skill([ADR-0007](../../adr/0007-methodology-three-way-split.md) 三块拆分职责);
   - 不加第三支柱(双支柱够);
   - 不全挂学科(守 ADR-0014 分层);
-  - 不引入形式化 V&V(对个人方法论过载,留 [OD-19](../../../docs/OPEN-DECISIONS.md));
+  - 不引入形式化 V&V(对个人方法论过载,留 [OD-19](../../OPEN-DECISIONS.md));
   - **三文件层级化治理(宪法→基本法→地方法)+ 方法论瘦身审计 = 单独立项**,不进 v5(W01 Q2 裁决)。
 - **v4 处置**:v4 → archive(历史母本),v5 为 current canonical。
 
 ## 核心场景
 
 - **读者场景**:个人开发者读哲学理解「为什么」(含去黑盒为什么是独立风险维度,与第一支柱 AI 幻觉正交)+ 按学科视角挂接实践。
-- **学科挂接场景**:读者通过「顶部学科挂接(立论核心 = 人因 / 软工 / 运筹 / 安全科学)+ [CONTEXT 学科地图](../../../docs/CONTEXT.md)(全景)」两层理解项目实践的学科归属(ADR-0014 分层)。
+- **学科挂接场景**:读者通过「顶部学科挂接(立论核心 = 人因 / 软工 / 运筹 / 安全科学)+ [CONTEXT 学科地图](../../CONTEXT.md)(全景)」两层理解项目实践的学科归属(ADR-0014 分层)。
 
 ## 验收标准(DoD)
 
@@ -47,8 +47,8 @@
 
 v5 动机 = 已记推导链(不重述):
 
-1. **grill-Q discipline-mapping W01**(2026-08-10):压测学科挂接,发现项目建桥研究通篇讲安全科学(STAMP / Reason / HRO / Safety-II)但哲学 0 处承认 → [ADR-0014](../../adr/0014-discipline-mapping-strategy.md)(分层策略 + 机制判据)+ [CONTEXT 学科地图](../../../docs/CONTEXT.md) + [OD-18](../../../docs/OPEN-DECISIONS.md)。
-2. **grill-with-docs 去黑盒深钻**(2026-08-10,6 点结晶):黑盒=三层次;与第一支柱正交;三风险;统合对策;弹性边界;过程模型术语区分 → [CONTEXT AI 黑盒节](../../../docs/CONTEXT.md) + [OD-19](../../../docs/OPEN-DECISIONS.md)。
+1. **grill-Q discipline-mapping W01**(2026-08-10):压测学科挂接,发现项目建桥研究通篇讲安全科学(STAMP / Reason / HRO / Safety-II)但哲学 0 处承认 → [ADR-0014](../../adr/0014-discipline-mapping-strategy.md)(分层策略 + 机制判据)+ [CONTEXT 学科地图](../../CONTEXT.md) + [OD-18](../../OPEN-DECISIONS.md)。
+2. **grill-with-docs 去黑盒深钻**(2026-08-10,6 点结晶):黑盒=三层次;与第一支柱正交;三风险;统合对策;弹性边界;过程模型术语区分 → [CONTEXT AI 黑盒节](../../CONTEXT.md) + [OD-19](../../OPEN-DECISIONS.md)。
 3. **design-Q v5**(本设计):把 grill 结晶落为 philosophy_v5 立论。
 
 ## 被否决项

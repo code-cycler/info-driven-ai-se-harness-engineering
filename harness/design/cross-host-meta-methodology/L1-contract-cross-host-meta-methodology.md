@@ -233,7 +233,7 @@
 
 对照 ADR 三条件（难逆转 + 缺上下文会困惑 + 经过真实权衡）：
 - 本改造的九项顶层跨工具架构权衡已完整沉淀在 [ADR-0033](../../adr/0033-cross-host-meta-methodology-architecture.md)（`accepted`）。
-- 本层新增的本仓标准化（`docs/` → `harness/` + `AGENTS.md`/`CLAUDE.md` 单源合并）属于对既有 [OD-25](../../../docs/OPEN-DECISIONS.md) 与 TODO 挂账 c 的正式收口，与 [ADR-0011](../../adr/0011-abandon-plan-r-hardcode-harness.md)（硬编码 `harness/`）方向一致；正典 48 处机械路径修复特例在 ADR-0018/ADR-0033 关联注记与 OD-25 收口段留痕即可。
+- 本层新增的本仓标准化（`docs/` → `harness/` + `AGENTS.md`/`CLAUDE.md` 单源合并）属于对既有 [OD-25](../../OPEN-DECISIONS.md) 与 TODO 挂账 c 的正式收口，与 [ADR-0011](../../adr/0011-abandon-plan-r-hardcode-harness.md)（硬编码 `harness/`）方向一致；正典 48 处机械路径修复特例在 ADR-0018/ADR-0033 关联注记与 OD-25 收口段留痕即可。
 - **结论**：本层**不新立重复 ADR**，避免 ADR 编号稀释（承 B6 裁决）。
 
 ---

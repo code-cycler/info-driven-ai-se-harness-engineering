@@ -47,4 +47,4 @@ project-state 状态机以 `harness/state/state.json` 为唯一机读主档(ADR-
 ## 关联
 
 - 来源:[state-sqlite L0](../design/state-sqlite/L0-vision-state-sqlite.md) / [L1](../design/state-sqlite/L1-contract-state-sqlite.md) 设计套 + [L0-W00 补充声明](../questionnaires/archive/state-sqlite/feature-state-sqlite-L0-vision-w00.md)。
-- 相关:[ADR-0027](0027-unified-state-model-projection-oneway.md)(统一状态模型——本 ADR 是其写路径的信任强化,投影单向化不变)/ [ADR-0028](0028-project-state-skill-family-tenth.md)(project-state skill 边界)/ [OD-34](../../docs/OPEN-DECISIONS.md)(db 轨 dogfood 有效性,观察中)。
+- 相关:[ADR-0027](0027-unified-state-model-projection-oneway.md)(统一状态模型——本 ADR 是其写路径的信任强化,投影单向化不变)/ [ADR-0028](0028-project-state-skill-family-tenth.md)(project-state skill 边界)/ [OD-34](../OPEN-DECISIONS.md)(db 轨 dogfood 有效性,观察中)。

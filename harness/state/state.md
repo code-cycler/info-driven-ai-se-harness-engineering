@@ -19,16 +19,14 @@
 | .zcode/hooks/stop-echo.sh | 其他 | 生效 |
 | AGENTS.md | 治理 | 生效 |
 | CHANGELOG.md | 核心状态 | 生效 |
-| CLAUDE.md | 治理 | 生效 |
+| CLAUDE.md | 治理 | 生效(P2 降为 @AGENTS.md 跨平台薄指针(正文与围栏单源合并至 AGENTS.md)) |
 | LICENSE | 其他 | 生效 |
 | PROJECT-OVERVIEW.md | 核心状态 | 生效(以源文件为准(只读派生视图,L1 语义覆盖声明例)) |
 | README.md | 其他 | 生效 |
 | TODO.md | 核心状态 | 生效 |
 | delegation-log.md | 治理 | 生效(F076 delegation-log 首建,R8①② 义务注记) |
 | delegation.md | 治理 | 生效(F076 delegation 破冰:OD-23 首实例,D1-D3 strict 人审定稿激活) |
-| docs/CONTEXT.md | 治理 | 生效 |
 | docs/LICENSE | 其他 | 生效 |
-| docs/OPEN-DECISIONS.md | 治理 | 生效 |
 | docs/methodology/archive/methodology_v2.md | 方法论 canonical | 生效 |
 | docs/methodology/archive/methodology_v3.md | 方法论 canonical | 生效 |
 | docs/methodology/archive/methodology_v4.md | 方法论 canonical | 生效 |
@@ -43,12 +41,12 @@
 | docs/retro/skill-family-experience_v1.md | 其他 | 生效 |
 | en/CHANGELOG.md | 镜像 | 生效 |
 | en/README.md | 镜像 | 生效 |
-| en/docs/CONTEXT.md | 镜像 | 生效 |
 | en/docs/LICENSE | 镜像 | 生效 |
-| en/docs/OPEN-DECISIONS.md | 镜像 | 生效 |
 | en/docs/methodology/methodology_v5.md | 镜像 | 生效 |
 | en/docs/methodology/philosophy_v7.md | 镜像 | 生效 |
 | en/docs/methodology/practical_v1.md | 镜像 | 生效 |
+| en/harness/CONTEXT.md | 镜像 | 生效 |
+| en/harness/OPEN-DECISIONS.md | 镜像 | 生效 |
 | en/skills/action-questionnaire/SKILL.md | 镜像 | 生效 |
 | en/skills/delegate/SKILL.md | 镜像 | 生效 |
 | en/skills/design-questionnaire/PROCESSING-RULES.md | 镜像 | 生效(F075 en 镜像新建入 TRANSLATABLE(P6 扩容)) |
@@ -64,6 +62,8 @@
 | en/skills/project-state/ | 镜像 | 生效 |
 | en/skills/project-state/SKILL.md | 镜像 | 生效 |
 | en/skills/retro-questionnaire/SKILL.md | 镜像 | 生效 |
+| harness/CONTEXT.md | 治理 | 生效 |
+| harness/OPEN-DECISIONS.md | 治理 | 生效 |
 | harness/STATUS-LOG.md | 核心状态 | 生效 |
 | harness/adr/0001-source-of-truth.md | 治理 | 生效 |
 | harness/adr/0002-license-choice.md | 治理 | 生效 |

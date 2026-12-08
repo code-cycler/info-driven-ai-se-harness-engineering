@@ -1,9 +1,9 @@
 ---
 lang: en
-en-source: docs/OPEN-DECISIONS.md
-zh-hash: 1f531c564e00
+en-source: harness/OPEN-DECISIONS.md
+zh-hash: e3250f1d8e4e
 ---
-[中文](../../docs/OPEN-DECISIONS.md) · **English**
+[中文](../../harness/OPEN-DECISIONS.md) · **English**
 
 > **Translation notice** — This is a translation of the Chinese original. The Chinese text is canonical; in case of conflict, the Chinese version governs ([ADR-0025](../../harness/adr/0025-english-mirror-drift-governance-integration.md)). OD numbers and statuses are stable identifiers; dates and decision records are translated faithfully.
 
@@ -301,7 +301,7 @@ zh-hash: 1f531c564e00
 - **Problem**: the nine skills' responsibilities are locally divided, but `grill`, `grill-with-docs`, `grill-questionnaire`, and the two questionnaire entry types can still be mis-triggered by name alone; there is no single authoritative routing table of inputs, outputs, decision power, hard boundaries, and handoff conditions.
 - **Source**: [grill-philosophy-v7-w02](../../harness/questionnaires/archive/philosophy-v7/grill-philosophy-v7-w02.md) Q1/Q3. Q3 took the escape hatch; the recommendation was adopted provisionally per the de-risking protocol.
 - **Deferral reason**: no repeated mis-triggers or real handoff-failure samples yet; immediate renaming would break historical trigger words, references, and usage habits — migration cost above the evidence-supported benefit.
-- **Current placeholder**: keep the current names; the single authoritative routing table and the nine skills' minimal niche cards are in [methodology_v5 §3.3.1](methodology/methodology_v5.md), covering inputs, outputs, decision power, hard boundaries, and handoff conditions. Real-case validation and repeated mis-trigger evidence still accumulate; no renaming before then.
+- **Current placeholder**: keep the current names; the single authoritative routing table and the nine skills' minimal niche cards are in [methodology_v5 §3.3.1](../docs/methodology/methodology_v5.md), covering inputs, outputs, decision power, hard boundaries, and handoff conditions. Real-case validation and repeated mis-trigger evidence still accumulate; no renaming before then.
 - **Reversibility**: two-way door. The routing table is a reversible compensating layer; renaming stays in reserve.
 - **Revisit triggers**: two independent mis-triggers within three months; one mis-trigger causing wrong artifacts or irreversible actions; the routing table showing an unresolved dual authority for the same responsibility; or a real dogfood proving the niche cards cannot produce traceable handoffs.
 
@@ -333,13 +333,14 @@ zh-hash: 1f531c564e00
 
 ## OD-25 This repository's governance-file layout vs HARNESS-RULES §6 (two-way door)
 
-- **Status**: watching
+- **Status**: closed (2026-12-08, cross-host-meta-methodology P2)
 - **Problem**: HARNESS-RULES §6 (ruled 2026-08-14) states "for projects with a `harness/`: OPEN-DECISIONS.md / TODO.md / CONTEXT.md belong at the `harness/` root"; this repository itself keeps OPEN-DECISIONS / CONTEXT under `docs/` and TODO at the repository root — the methodology's own production workshop conflicts with its own authoritative rule. Root cause is chronology: ADR-0011 (2026-08-07) "CONTEXT/OPEN-DECISIONS/TODO are project-inherent files; paths unchanged" predates the §6 ruling (2026-08-14), which made no disposition for this repository's legacy layout.
 - **Deferral reason**: migration means repository-wide reference-repair (README/CLAUDE.md/ADR/archived-questionnaire living references) — a full MIGRATION-FLOW round; not appropriate to do in passing during a README stress round; and whether this repository, as rule-maker, should "self-migrate as demonstration" or claim a "production-workshop exemption" is a positioning judgment needing its own ruling.
 - **Current placeholder**: keep the current layout (the README's "repository structure" section describes it truthfully); rule §6 takes effect as usual for new host projects.
 - **Reversibility**: two-way door (pure file moves + reference repair; re-migrable).
 - **Revisit triggers**: ① the next large harness governance / migration round executes MIGRATION-FLOW together; ② an external adopter is confused by this repository's layout conflicting with §6; ③ the doctor-harness validation script adds §6 to its checks, flagging this repository. Any one → rule "self-migrate as demonstration vs exemption note" and execute.
 - **Related**: [HARNESS-RULES §6](../../skills/doctor-harness/HARNESS-RULES.md), [ADR-0011](../../harness/adr/0011-abandon-plan-r-hardcode-harness.md) (the original "paths unchanged" ruling), [MIGRATION-FLOW](../../skills/doctor-harness/MIGRATION-FLOW.md).
+- **✅ Closed (2026-12-08, cross-host-meta-methodology P2)**: triggers ①③ hit ([L1-contract-cross-host-meta-methodology](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) / [ADR-0033](../../harness/adr/0033-cross-host-meta-methodology-architecture.md)) — adjudicated "self-migrate as demonstration", executed in one atomic commit: `docs/{CONTEXT,OPEN-DECISIONS}.md` → `harness/` and `en/docs/{CONTEXT,OPEN-DECISIONS}.md` → `en/harness/`, merging `CLAUDE.md` normative body into the single governance anchor `AGENTS.md` (reducing `CLAUDE.md` to a ≤5-line `@AGENTS.md` + fallback reading instruction pointer), and mechanically repairing relative links across canonicals, living docs, repository-wide `en/` Translation Notices, state machine, and audit scripts (with explicit notices in root [CHANGELOG](../../CHANGELOG.md) and [README](../../README.md)). **Boundary exemption**: historical used questionnaires under `harness/questionnaires/archive/` ([archive index](../../harness/questionnaires/archive/README.md)) remain read-only historical facts with original paths preserved (see [HARNESS-RULES §10](../../skills/doctor-harness/HARNESS-RULES.md)).
 
 ## OD-26 grill-Q questionnaire quality data-pipeline form — embedded in processing reports vs an independent ledger (two-way door · provisional)
 

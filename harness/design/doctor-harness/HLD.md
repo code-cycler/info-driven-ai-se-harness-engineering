@@ -1,7 +1,7 @@
 # HLD · doctor-for-harness
 
 > 来源:design-questionnaire feature 模式 hld 阶段 W00(2026-08-08,12/14 采纳;#13/#14 转 W01)。
-> 上游:[VISION](VISION.md)(W00 20 条 + W01 10 条全采纳)+ [OD-15](../../../docs/OPEN-DECISIONS.md) + [ADR-0011](../../adr/0011-abandon-plan-r-hardcode-harness.md)。
+> 上游:[VISION](VISION.md)(W00 20 条 + W01 10 条全采纳)+ [OD-15](../../OPEN-DECISIONS.md) + [ADR-0011](../../adr/0011-abandon-plan-r-hardcode-harness.md)。
 > 本文件 = 架构层;落地规格见 LLD(分阶段实现)。
 
 ## 系统架构

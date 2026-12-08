@@ -23,7 +23,7 @@
 
 **3. 形式主义软边界**:
 - 哲学正文学科数 = 「能说出『该学科的哪个机制支撑哪条立论』的学科数」;
-- 量化触发:哲学学科数 > 6 时复核是否形式主义([OD-18](../../docs/OPEN-DECISIONS.md) 重访触发③)。
+- 量化触发:哲学学科数 > 6 时复核是否形式主义([OD-18](../OPEN-DECISIONS.md) 重访触发③)。
 
 **4. 术语边界**(消除建桥研究 #2 节的混用):
 - **安全科学**(Leveson STAMP,安全 = 系统级控制)
@@ -45,5 +45,5 @@
 ## 关联
 
 - 压测来源:[grill-discipline-mapping-w01](../questionnaires/archive/methodology/grill-discipline-mapping-w01.md)(10 题全 C + 补充声明)
-- 学科全景见 [CONTEXT「项目学科地图」节](../../docs/CONTEXT.md)
-- 完整性回顾见 [OD-18](../../docs/OPEN-DECISIONS.md)
+- 学科全景见 [CONTEXT「项目学科地图」节](../CONTEXT.md)
+- 完整性回顾见 [OD-18](../OPEN-DECISIONS.md)

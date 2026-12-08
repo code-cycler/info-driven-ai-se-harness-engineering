@@ -29,4 +29,4 @@
 ## 关联
 
 - 来源:[project-state-machine L0](../design/project-state-machine/L0-vision-project-state-machine.md) / [L1](../design/project-state-machine/L1-contract-project-state.md) + [L1-W01](../questionnaires/feature-project-state-machine-L1-contract-w01.md) Q6-B。
-- 相关:[ADR-0027](0027-unified-state-model-projection-oneway.md)(状态模型决策)、[ADR-0011](0011-abandon-plan-r-hardcode-harness.md)(harness 硬编码)、[ADR-0023](0023-skill-md-layered-slimming.md)(skill 分层)、[OD-30](../../docs/OPEN-DECISIONS.md)(重访触发②命中)、delegate(横切先例)。
+- 相关:[ADR-0027](0027-unified-state-model-projection-oneway.md)(状态模型决策)、[ADR-0011](0011-abandon-plan-r-hardcode-harness.md)(harness 硬编码)、[ADR-0023](0023-skill-md-layered-slimming.md)(skill 分层)、[OD-30](../OPEN-DECISIONS.md)(重访触发②命中)、delegate(横切先例)。

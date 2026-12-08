@@ -32,4 +32,4 @@
 ## 关联
 
 - 来源:destructive-update [L0](../design/destructive-update/L0-vision-destructive-update.md) / [L1](../design/destructive-update/L1-contract-destructive-update.md) + [L1-W00](../questionnaires/archive/destructive-update/feature-destructive-update-L1-contract-w00.md) #16。
-- 相关:[OD-29](../../docs/OPEN-DECISIONS.md)(触发⑤席位,收口条件挂本 feature 验收)、[ADR-0019](0019-methodology-nonnegotiable-guardrails.md)(单向门先停并留痕 + 人承担判断)、[ADR-0027](0027-unified-state-model-projection-oneway.md)(状态机 lifecycle 枚举承载)、[ADR-0029](0029-sqlite-write-medium-trust-anchor.md)(db 轨边界——台账不入 db 的选型依据)、[OD-1](../../docs/OPEN-DECISIONS.md)(彻底遗忘档的唯一场景)、[OD-12](../../docs/OPEN-DECISIONS.md)(grill 退役先例)。
+- 相关:[OD-29](../OPEN-DECISIONS.md)(触发⑤席位,收口条件挂本 feature 验收)、[ADR-0019](0019-methodology-nonnegotiable-guardrails.md)(单向门先停并留痕 + 人承担判断)、[ADR-0027](0027-unified-state-model-projection-oneway.md)(状态机 lifecycle 枚举承载)、[ADR-0029](0029-sqlite-write-medium-trust-anchor.md)(db 轨边界——台账不入 db 的选型依据)、[OD-1](../OPEN-DECISIONS.md)(彻底遗忘档的唯一场景)、[OD-12](../OPEN-DECISIONS.md)(grill 退役先例)。

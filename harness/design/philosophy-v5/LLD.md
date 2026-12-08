@@ -20,15 +20,15 @@
 ## L2 §八 详细设计
 
 **§八 结构**(7 小节):
-1. 引子(安全科学视角:为什么哲学挂安全科学;**安全科学作统称,含可靠性工程 Reason/HRO + 韧性工程 Safety-II 交叉,三分详见 [CONTEXT](../../../docs/CONTEXT.md)**)
+1. 引子(安全科学视角:为什么哲学挂安全科学;**安全科学作统称,含可靠性工程 Reason/HRO + 韧性工程 Safety-II 交叉,三分详见 [CONTEXT](../../CONTEXT.md)**)
 2. 去黑盒定义(三层次:过程不透明 / 依据不可追溯 / 结果不可独立验证)
 3. 与第一支柱正交(**独立性论证**:第一支柱治决策错 / 信息维度,去黑盒治过程不可见 / 审计维度,两者正交——信息给够仍可能黑盒;治「过程不可见」非「决策错」,独立维度)
 4. 三风险(潜伏沉积 Reason / 失控放大 STAMP / 信任劫持 人因)
 5. 对策(统合已有可审计装置:delegation-log / ADR / 人审 / dogfood)
 6. 弹性边界(WAI 定底线:关键强制留痕;WAD 留空间:纯执行灵活)
-7. V&V 缺口(结果可独立验证缺装置,指向 [OD-19](../../../docs/OPEN-DECISIONS.md),不假装完备)
+7. V&V 缺口(结果可独立验证缺装置,指向 [OD-19](../../OPEN-DECISIONS.md),不假装完备)
 
-**内容来源**:[CONTEXT AI 黑盒节](../../../docs/CONTEXT.md) 6 点结晶直接落哲学正文(术语一致,不重造)。
+**内容来源**:[CONTEXT AI 黑盒节](../../CONTEXT.md) 6 点结晶直接落哲学正文(术语一致,不重造)。
 
 **篇幅控制**:目标 ~60–80 行(与 §七 运筹节相当,守 [ADR-0014](../../adr/0014-discipline-mapping-strategy.md) 防膨胀软边界)。
 
@@ -45,5 +45,5 @@
 
 ## L5 依赖与预估
 
-- **前置依赖**:grill 结晶([CONTEXT AI 黑盒节](../../../docs/CONTEXT.md))+ [ADR-0014](../../adr/0014-discipline-mapping-strategy.md) / [0015](../../adr/0015-deblackbox-anchor.md) 已就绪 ✅;无阻塞
+- **前置依赖**:grill 结晶([CONTEXT AI 黑盒节](../../CONTEXT.md))+ [ADR-0014](../../adr/0014-discipline-mapping-strategy.md) / [0015](../../adr/0015-deblackbox-anchor.md) 已就绪 ✅;无阻塞
 - **工作量预估**:6 步约 1 个 long-running 会话(类比 v3→v4 P3 单会话)

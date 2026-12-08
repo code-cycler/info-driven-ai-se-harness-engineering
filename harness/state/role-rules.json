@@ -67,12 +67,12 @@
     },
     {
       "match": "exact",
-      "path": "docs/CONTEXT.md",
+      "path": "harness/CONTEXT.md",
       "role": "治理"
     },
     {
       "match": "exact",
-      "path": "docs/OPEN-DECISIONS.md",
+      "path": "harness/OPEN-DECISIONS.md",
       "role": "治理"
     },
     {

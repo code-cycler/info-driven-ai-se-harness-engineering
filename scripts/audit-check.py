@@ -18,14 +18,14 @@ import re
 import sys
 from pathlib import Path
 
-# 计数表述扫描面(P1 暂保留 CLAUDE.md / docs/CONTEXT.md,P2 随迁入统一入口与 harness/ 原子切换)
+# 计数表述扫描面(2026-12-08 P2 原子切换至唯一治理主锚 AGENTS.md 与 harness/CONTEXT.md)
 COUNT_FILES = [
-    "CLAUDE.md",
+    "AGENTS.md",
     "README.md",
     "TODO.md",  # 只扫头部状态区(前 12 行)
     "docs/methodology/practical_v1.md",
     "docs/methodology/philosophy_v7.md",
-    "docs/CONTEXT.md",
+    "harness/CONTEXT.md",
     "en/README.md",
 ]
 CN_NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}

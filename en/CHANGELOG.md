@@ -1,18 +1,23 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: 7efec41cd39c
+zh-hash: 283cd9cdfeab
 ---
 
 [中文](../CHANGELOG.md) · **English**
 
-> **Translation notice** — This is a translation of the Chinese original. The Chinese text is canonical; in case of conflict, the Chinese version governs ([ADR-0025](../harness/adr/0025-english-mirror-drift-governance-integration.md)). Terms follow the English Glossary in [CONTEXT](docs/CONTEXT.md). Incremental protocol: each new zh entry ships with its en counterpart (append-only mirror).
+> **Translation notice** — This is a translation of the Chinese original. The Chinese text is canonical; in case of conflict, the Chinese version governs ([ADR-0025](../harness/adr/0025-english-mirror-drift-governance-integration.md)). Terms follow the English Glossary in [CONTEXT](harness/CONTEXT.md). Incremental protocol: each new zh entry ships with its en counterpart (append-only mirror).
 
 # Changelog
 
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## Cross-host meta-methodology P2: governance files moved into `harness/` and dual-entry single-sourced (2026-12-08, cross-host-meta-methodology)
+
+- **Directory layout standardization (closing [OD-25](harness/OPEN-DECISIONS.md))**: effective 2026-12-08, the repository glossary and open decisions moved from `docs/CONTEXT.md` and `docs/OPEN-DECISIONS.md` into [harness/CONTEXT.md](../harness/CONTEXT.md) and [harness/OPEN-DECISIONS.md](../harness/OPEN-DECISIONS.md) (with English mirrors moving from `en/docs/` into [en/harness/CONTEXT.md](harness/CONTEXT.md) and [en/harness/OPEN-DECISIONS.md](harness/OPEN-DECISIONS.md)), aligning with `HARNESS-RULES` §6; canonicals, living docs, repository-wide `en/` Translation Notices, and validation scripts were updated atomically. **Boundary exemption**: historical used questionnaires under `harness/questionnaires/archive/` remain read-only without rewriting historical paths.
+- **Single-source entry merge**: all normative body text, workflow diagrams, iron rules, and `psm:`/`hb` fences from [CLAUDE.md](../CLAUDE.md) merged into the single governance anchor [AGENTS.md](../AGENTS.md); [CLAUDE.md](../CLAUDE.md) is reduced to a ≤5-line cross-platform thin pointer (`@AGENTS.md` + explicit fallback reading instruction for tools without `@` expansion), eliminating dual-file maintenance drift (closing `TODO` carryover item c).
 
 ## Decision-unburden mechanism chain: decision tiering + pre-tick on by default + low-risk batch zone + whitelist delegation protocol + shadow second opinion (2026-11-05, decision-unburden)
 
@@ -25,7 +30,7 @@ zh-hash: 7efec41cd39c
 
 - **Methodology content change (canonical, [ADR-0031](../harness/adr/0031-iron3-information-loss-layering.md))**: iron rule 3 "no original information is lost" moves from an absolute statement to a layered one — **decisions and rationale are never lost** (every destruction leaves a minimal traceable record), while **the information carriers themselves may be downgraded / folded / retired per the per-object matrix**; the §2 information-lifecycle diagram gains a "retire / decay" stage after "trace back" (with a misjudged-rollback dashed edge, echoing the rollback-drill obligation); three paired glossary entries added to CONTEXT (**three-tier forgetting [disposition] ↔ three-level triage [diagnosis], cross-referenced at first mention** + non-destructible list); philosophy §4.4 archive item gains the layered note. Five en mirrors back-translated in the same batch.
 - **Skill behavior changes**: doctor-harness HARNESS-RULES adds §10 "Retirement governance" (waste/ layout + ledger consistency + soft-forgetting folding norms + **archive-index sync obligation**: every new archive subdirectory must enter the README table in the same action); the retro-Q skeleton gains a "**harness health-check section**" (objective scale statistics + threshold comparison [reference defaults 50/30/30,000, host-tunable or zero-adoption] + decay-candidate list; skipped entirely when the host has no harness area).
-- **Tool behavior changes**: `state-check.py` adds **assertion ⑥** (retired entities ↔ retirement-ledger bidirectional consistency, blocking: retired entities must match ledger entries / hard·purge entries get dual-anchor checks / purge rollback must be the sentinel; 19 selftest cases); `state-db.py` adds exclusion rules (role-rules.json `exclude` field, first-hit semantics + ledger exact exemption — batch-scan skips and register rejects the waste/ prefix, preventing the state machine itself from ever-growing); `waste/waste.log` generalizes into the six-field unified retirement ledger and enters git for the first time (`*.log` glob false-positive un-ignored); archive/README index repair (table 16→24 rows + era-grouped folding). **Pilot deferred** (user adjudication): the hard-forgetting full flow awaits a genuine class-b finding (all three triage conditions + explicit human adjudication); [OD-29](../docs/OPEN-DECISIONS.md) annotated as pending.
+- **Tool behavior changes**: `state-check.py` adds **assertion ⑥** (retired entities ↔ retirement-ledger bidirectional consistency, blocking: retired entities must match ledger entries / hard·purge entries get dual-anchor checks / purge rollback must be the sentinel; 19 selftest cases); `state-db.py` adds exclusion rules (role-rules.json `exclude` field, first-hit semantics + ledger exact exemption — batch-scan skips and register rejects the waste/ prefix, preventing the state machine itself from ever-growing); `waste/waste.log` generalizes into the six-field unified retirement ledger and enters git for the first time (`*.log` glob false-positive un-ignored); archive/README index repair (table 16→24 rows + era-grouped folding). **Pilot deferred** (user adjudication): the hard-forgetting full flow awaits a genuine class-b finding (all three triage conditions + explicit human adjudication); [OD-29](../harness/OPEN-DECISIONS.md) annotated as pending.
 
 ## The 11th skill joins: host-bootstrap environment bootstrap guidance + sync-check anchors go N-way (2026-11-02, host-bootstrap)
 
@@ -165,6 +170,6 @@ zh-hash: 7efec41cd39c
 ## v4 (2026-08-05)
 
 - **Methodology + philosophy upgraded to v4**: audience narrowed to the **individual developer**; pillar two gains the mechanism-layer thesis ("no guardrails → AI output quietly degrades"); the philosophy file disciplined (human-factors engineering / software engineering / operations research — three views).
-- **Terminology version note**: all 8 terms **retained** (no rewording), with discipline-reference annotations + the three-condition gate for new terms added (see the [CONTEXT terminology-governance section](docs/CONTEXT.md)); old skill copies need no term migration, but landing paths (harness/) and normative priority follow this repository.
+- **Terminology version note**: all 8 terms **retained** (no rewording), with discipline-reference annotations + the three-condition gate for new terms added (see the [CONTEXT terminology-governance section](harness/CONTEXT.md)); old skill copies need no term migration, but landing paths (harness/) and normative priority follow this repository.
 - **Repository structure**: harness/ (design docs + archived questionnaires) and docs/ (project files) physically separated; AGENTS.md added (Codex entry routing).
 - **Normative priority**: methodology claims (canonical) > ADR > CONTEXT terms > skill specs > practice (see [CLAUDE.md](../CLAUDE.md)); v3 kept as the historical master.

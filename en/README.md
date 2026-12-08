@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: README.md
-zh-hash: a016771b1599
+zh-hash: 7d4c2b5546e0
 ---
 [中文](../README.md) · **English**
 
@@ -52,7 +52,7 @@ Most comparable work is either "articles only" or "framework only":
 - **External reference**: Anthropic's recent "[AI-Native SDLC Playbook](https://claude.com/blog/the-ai-native-sdlc-playbook)" is structurally aligned with this methodology on "humans write intent, AI runs the middle, machine-verifiable outputs, traceability throughout" (industry-level convergent evolution) — but it targets teams, uses serial interview-style interaction, and defaults to broad delegation. This methodology targets individuals, uses batch questionnaires, and defaults to narrow, auditable delegation.
 - **Landscape comparison** (2026-11-01): a systematic external comparison (GitHub Spec Kit / BMAD-METHOD / SuperClaude / Anthropic Playbook / AWS Kiro / Memory Bank family) confirms the industry has converged on "spec-first + Markdown artifacts + humans at the gates + versioned traceability"; batch-questionnaire interaction, the grill adversarial stress-test stage, and minimal + auditable delegation are unique to this project (full report: [harness/design/landscape-audit_v1.md](../harness/design/landscape-audit_v1.md), Chinese).
 
-This repository is **methodology + ready-to-run skill executables** in one — the articles explain why, the skills let you actually run it. (This positioning awaits market validation; see [OD-6](../docs/OPEN-DECISIONS.md).)
+This repository is **methodology + ready-to-run skill executables** in one — the articles explain why, the skills let you actually run it. (This positioning awaits market validation; see [OD-6](../harness/OPEN-DECISIONS.md).)
 
 ## Quick start: the skill workflow
 
@@ -151,7 +151,7 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 ### /project-state — project state machine (cross-cutting infrastructure type, unified state model)
 
 - **Triggers**: "state machine update", "state backfill", "state drift", "register files", "state query", "batch registration"
-- **Products**: `harness/state/` (state.json machine-readable master + state.md human-readable derivation + role-rules.json inference rules); one-way projection into the TODO header and CLAUDE status section (psm fences, no hand edits); assertions via `scripts/state-check.py`
+- **Products**: `harness/state/` (state.json machine-readable master + state.md human-readable derivation + role-rules.json inference rules); one-way projection into the TODO header and AGENTS status section (psm fences, no hand edits); assertions via `scripts/state-check.py`
 - **Core mechanism**: file-level entity state (role/lifecycle + git-derived freshness) + the evolution state tree (unique mainline pointer) + host capability probing; CRUD in two primitive groups embedded in design-Q / long-running / retro-Q / doctor-harness main flows; does exactly four things — state model + CRUD + assertions + probing (ADR-0028)
 
 ### /host-bootstrap — environment bootstrap guidance (cross-cutting tool type, outward)
@@ -164,7 +164,7 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 
 Dimensions = the angles at which each skill questions or confirms with you; names and authoritative definitions live in CONTEXT.
 
-> **Authority = [CONTEXT "提问维度速查"](../docs/CONTEXT.md); this table is an overview — on drift, CONTEXT governs.**
+> **Authority = [CONTEXT "提问维度速查"](../harness/CONTEXT.md); this table is an overview — on drift, CONTEXT governs.**
 
 
 | skill                                    | core dimensions                                                                                                                                                                              | skeleton source                                                         |
@@ -179,14 +179,14 @@ Dimensions = the angles at which each skill questions or confirms with you; name
 ## Tool boundaries (read this first)
 
 - The **methodology's ideas** (two pillars / five-stage loop / the Grill decision method) are tool-agnostic and **portable** to any AI programming workflow.
-- The **skills' direct execution depends on three Claude Code mechanisms**: `AskUserQuestion` (batch questionnaire questions / escape hatches), `subagent` (parallel verification — used only by design-Q / grill-Q, not needed by the others), and `SKILL.md` loading. Porting to other tools (Cursor / Cline, etc.) requires adapting these three; installation and host-difference adaptation are carried by host-bootstrap (seed matrix + unknown-host probe-and-ask protocol, [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md); evidence progress at [OD-2](../docs/OPEN-DECISIONS.md)).
+- The **skills' direct execution depends on three Claude Code mechanisms**: `AskUserQuestion` (batch questionnaire questions / escape hatches), `subagent` (parallel verification — used only by design-Q / grill-Q, not needed by the others), and `SKILL.md` loading. Porting to other tools (Cursor / Cline, etc.) requires adapting these three; installation and host-difference adaptation are carried by host-bootstrap (seed matrix + unknown-host probe-and-ask protocol, [ADR-0030](../harness/adr/0030-host-bootstrap-skill-family-eleventh.md); evidence progress at [OD-2](../harness/OPEN-DECISIONS.md)).
 - This methodology is **practically verified on Claude Code**; adaptation to other tools is carried by the host-bootstrap installation channel, untested — feedback welcome.
 
 ## Repository structure (three-zone model)
 
 ```
 docs/methodology/    methodology articles (CC-BY 4.0) — methodology_v5 + philosophy_v7 are current
-docs/CONTEXT.md      glossary / harness/adr/ architecture decision records / docs/OPEN-DECISIONS.md open decisions
+harness/CONTEXT.md   glossary / harness/adr/ architecture decision records / harness/OPEN-DECISIONS.md open decisions
 harness/design/      AI-process products: design doc suites (per feature/topic subdirectories: repo/ doctor-harness/ skill-spec-revamp/ etc.)
 harness/questionnaires/ used-questionnaire archive (archive/ per feature/topic subdirectories + README index)
 skills/              the 11 core methodology skills (MIT)
@@ -194,7 +194,9 @@ scripts/             desensitization check / harness validation and other tools
 CHANGELOG.md         repository-level external change log (moved out of the README "release notes" section, 2026-08-20)
 ```
 
-Zoning rule: **content = project files (docs/); decision records and process products (ADRs / design docs / questionnaires) = harness files; executables and tools (skills/ scripts/) = root-level products**. Entry files (CLAUDE.md / AGENTS.md / README) stay at the repository root by tool convention and serve only as routing.
+Zoning rule: **content = project files (docs/); decision records and process products (glossary / ADRs / open decisions / design docs / questionnaires) = harness files; executables and tools (skills/ scripts/) = root-level products**. Entry files (AGENTS.md single governance anchor / CLAUDE.md thin pointer / README) stay at the repository root by tool convention and serve as routing and entry carriers.
+
+> **Directory migration notice (2026-12-08)**: effective 2026-12-08, `docs/CONTEXT.md` and `docs/OPEN-DECISIONS.md` moved into `harness/` (with English mirrors moving from `en/docs/` into `en/harness/`), aligning with `HARNESS-RULES` §6 and closing [OD-25](../harness/OPEN-DECISIONS.md); dual-entry normative prose merged into [AGENTS.md](../AGENTS.md), leaving [CLAUDE.md](../CLAUDE.md) as an `@AGENTS.md` thin pointer. Historical used questionnaires under `harness/questionnaires/archive/` remain read-only without rewriting historical paths.
 
 ## License
 
@@ -219,7 +221,7 @@ Repository-level external changes: see [CHANGELOG.md](../CHANGELOG.md) (Chinese)
 English translations live under `en/`, mirroring the Chinese paths one-to-one (`en/<path>` ↔ `<path>`). The Chinese originals are canonical; each mirror file records the source fingerprint (`zh-hash`) checked by [scripts/i18n-check.py](../scripts/i18n-check.py). Current coverage (expanding per phase, [ADR-0025](../harness/adr/0025-english-mirror-drift-governance-integration.md)):
 
 - ✅ `en/README.md` — this file
-- ✅ `en/docs/CONTEXT.md`, `en/docs/OPEN-DECISIONS.md`, `en/docs/methodology/` (methodology_v5 / philosophy_v7 / practical_v1) — done (2026-08-25)
+- ✅ `en/harness/CONTEXT.md`, `en/harness/OPEN-DECISIONS.md`, `en/docs/methodology/` (methodology_v5 / philosophy_v7 / practical_v1) — done (2026-08-25; CONTEXT / OPEN-DECISIONS migrated from `en/docs/` to `en/harness/` on 2026-12-08)
 - ✅ `en/skills/*/SKILL.md` (8 files; grill-with-docs = special case, English body carried verbatim + residual Chinese translated) — done (2026-08-26)
 - ✅ `en/CHANGELOG.md` — done (2026-08-26) — first phase complete: 15 files, full set
 
@@ -237,6 +239,6 @@ Three pieces of supporting evidence, all from this repository's own records:
 
 1. Nearly all eleven skills are trust devices — questionnaires extract candor, grill attacks plans, delegate leashes autonomy, doctor audits the harness, long-running fights amnesia, proj-overview translates for humans, host-bootstrap moves the family into new homes; months of output, almost nothing but trust infrastructure.
 2. Of the three most fatal challenges in the challenge report, the two with device-shaped answers (#1 operationalization, #3 governance bloat) were picked up — answered with a rework taxonomy and a derived overview view respectively; the only one without a device-shaped answer, #2 (the self-referential human-review loop), has an empty feedback row to this day.
-3. This trust has exactly one final exam — use this harness to actually deliver something at the object level. The exam was taken once ([OD-13](../docs/OPEN-DECISIONS.md), DOGFOOD, verdict: "AI self-assessed playable ≠ actually playable by humans") and never taken again.
+3. This trust has exactly one final exam — use this harness to actually deliver something at the object level. The exam was taken once ([OD-13](../harness/OPEN-DECISIONS.md), DOGFOOD, verdict: "AI self-assessed playable ≠ actually playable by humans") and never taken again.
 
 It could not be asked because it has **no device-shaped answer**: each time it was approached, the hand reached for familiar tools — another round of stress testing, one more check script — building to dodge a question that building cannot answer. And the final loop: even "what should I ask" was outsourced to the very object under suspicion; this question itself is the live scene of the reversed information gap it describes (challenge #5). Whether the answer is right is for the author to judge outside the channel — human judgment first.
