@@ -1299,9 +1299,9 @@
         "改前备份 + diff 预览 + confirm 后,按 realpath 归组更新共享入口 ~/.claude/CLAUDE.md(多宿主紧凑对照表,共链不拆软链)与独立入口 ~/.codex/AGENTS.md(单宿主速查),并在本仓 AGENTS.md 项目 hb 围栏声明「- 治理档位: 严格」",
         "同步 4 宿主并跑通 skills-sync-check.py(0),确认共链软链未断且围栏外 0 改动"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F085;含仓外全局围栏写入单向门 confirm",
+      "passes": true,
+      "last_tested": "2026-12-08T19:52:40+08:00",
+      "notes": "毕(feat/cross-host-batch1-2,P3):实测 4 宿主静态 primitives 5 键(codex hooks_config_dir 未实证置 null,zcode/claude/antigravity/codex 均从本机 rollout/二进制/内置文档取证);HOST-MATRIX.json(entry_doc 拆 global_path/project_name/level + primitives 5 键)与 ENTRY-TEMPLATES.md(4 抽象短句单源/脚本双锚/realpath 归组模板 1A·1B/项目 - 治理档位: 行,围栏外纯度 0 命中)升级并记入 host-bootstrap/CHANGELOG.md;ADR-0030 与 host-bootstrap L1 头部补局部演进指针;改前存 .bak-p3-2026-12-08 并经人 confirm 后更新共享 ~/.claude/CLAUDE.md(~/.zcode/AGENTS.md 与 ~/.gemini/GEMINI.md 软链完好不断)、独立 ~/.codex/AGENTS.md(围栏外 0 字节改动)与本仓 AGENTS.md(- 治理档位: 严格);host-bootstrap 同步 4 宿主 sync=0 / audit=0 / i18n=0 / 脱敏=0",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {

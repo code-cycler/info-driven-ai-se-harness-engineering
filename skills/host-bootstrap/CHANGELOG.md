@@ -1,5 +1,11 @@
 # host-bootstrap · CHANGELOG(项目侧历史层)
 
+## 2026-12-08 · P3 四宿主静态原语实测、矩阵/模板升级与 realpath 归组 hb 围栏(cross-host P3)
+
+- **变更**:① 本机逐宿主实测 `zcode`/`claude-code`/`codex`/`antigravity` 静态原语(`ask_user`/`subagent`/`agent_messaging`/`context_compact`/`hooks_config_dir`),未实证的 Codex `hooks_config_dir` 诚实置 `null`；② 升级 [HOST-MATRIX.json](HOST-MATRIX.json) 将 `entry_doc` 拆为 `global_path` + `project_name` + `level`(消除 `"GEMINI.md / AGENTS.md"` 拼接串)并新增静态 5 键 `primitives`；③ 升级 [ENTRY-TEMPLATES.md](ENTRY-TEMPLATES.md) 收纳 4 组抽象能力短句单源、跨宿主脚本双锚定位、`realpath` 归组单/多宿主全局 `hb` 围栏模板及项目级 `- 治理档位:` 行；④ 在 [ADR-0030](../../harness/adr/0030-host-bootstrap-skill-family-eleventh.md) 与 [host-bootstrap L1](../../harness/design/host-bootstrap/L1-contract-host-bootstrap.md) 头部补演进指针；⑤ 按 `realpath` 归组更新全局与本仓项目级 `hb` 围栏并同步 4 宿主。
+- **原因**:`cross-host-meta-methodology` P3([ADR-0033](../../harness/adr/0033-cross-host-meta-methodology-architecture.md)),使 4 宿主运行期拥有薄适配速查表且保持 `SKILL.md` 零硬编码与共链软链不断。
+- **背景**:同批实测覆盖 `~/.zcode/cli/rollout`、`ZCode app.asar`、`~/.local/bin/claude`(2.1.281)、`ChatGPT.app codex-cli`(0.154.0-alpha.6.2) 与 Antigravity `agy-customizations`。
+
 ## 2026-12-06 · 新增 Antigravity 宿主矩阵条目并纳入 4 锚同步校验
 
 - **变更**:① `HOST-MATRIX.json` 新增 `antigravity` 条目(`user = ~/.agents/skills/`、`project = .agents/skills/`、`entry_doc = GEMINI.md / AGENTS.md`、`status = verified`);② 本机 `~/.agents/skills/` 落装全家族 11 个 skill(软链指向 `~/.claude/skills/`,替换并备份原 2 个 2026-08-20 旧版目录),`~/.zcode/skills/host-bootstrap` 同步统一为软链;③ `HOST-MATRIX.json` 同步分发至 `~/.claude/skills/host-bootstrap/` 与 `~/.codex/skills/host-bootstrap/`(Antigravity 与 ZCode 通过软链共享),`skills-sync-check.py` 扩展至 4 锚校验。

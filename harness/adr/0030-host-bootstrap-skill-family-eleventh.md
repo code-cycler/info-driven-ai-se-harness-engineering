@@ -2,6 +2,7 @@
 
 - 状态:accepted(2026-11-01,host-bootstrap design-Q L1-W00 #14 人裁决)
 - 决策日期:2026-11-01
+- **后续演进指针(2026-12-08,不动历史正文)**:[ADR-0033](0033-cross-host-meta-methodology-architecture.md) 与 [cross-host-meta-methodology L1](../design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) §2.3–2.4 局部修订决策 2–3——`HOST-MATRIX.json` 扩展纳入静态工具原语映射 5 键并将 `entry_doc` 拆为 `global_path`/`project_name`/`level`,全局 `hb` 围栏按 `realpath` 归组渲染(动态实效探测仍归 `project-state` 档案)。
 
 ## 背景
 

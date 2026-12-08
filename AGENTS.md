@@ -125,8 +125,9 @@ flowchart LR
 **下一步主线**:见 [TODO.md](TODO.md)。
 
 <!-- hb:begin -->
-<!-- 生成于 2026-11-02T00:52:00+08:00 · 源版本 eddaa3c · 围栏外内容不属于本项目,更新只动围栏内 -->
+<!-- 生成于 2026-12-08T19:52:00+08:00 · 源版本 c50e13b · 围栏外内容不属于本项目,更新只动围栏内 -->
 ## 本项目已接入方法论 harness(落装路由)
+- 治理档位: 严格
 - 项目级 skills:无(仅全局档;本仓为方法论 source 仓库本身)
 - 方法论正文与家族路由:[docs/methodology/](docs/methodology/)(§3.3.1 路由表)
 - 落装产物:本目录 [harness/bootstrap/](harness/bootstrap/)(探测报告 / 落地清单 / 使用指引三件)

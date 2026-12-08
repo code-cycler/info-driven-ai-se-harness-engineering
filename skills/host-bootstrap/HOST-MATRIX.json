@@ -1,61 +1,93 @@
 {
-  "_schema": "host-bootstrap 种子矩阵(L1 §2.1,ADR-0030 决策 3:数据非逻辑)。矩阵只存落装静态信息,不存能力探测结果——能力位唯一权威 = project-state host 档案(harness/state/state.json 顶层 host 键),本矩阵不复制不映射(grill W01-Q2 瘦身裁决)。skills_paths.project 可空(null = 该宿主无项目级 skills 机制,分发时跳过并在落地清单留痕;grill W01-Q6)。未知宿主协议:查无 → 探测 + 问人 → 人确认后当场写入(unverified 起步,探测毕升 verified),新增条目入落地清单留痕(L1 §2.2)。",
+  "_schema": "host-bootstrap 种子矩阵(L1 §2.1,ADR-0030 决策 3;2026-12-08 ADR-0033 / cross-host L1 §2.4 局部修订:entry_doc 拆 global_path/project_name/level,新增静态 primitives 5 键;数据非逻辑)。矩阵仅存宿主静态路径与固有原语名称,不存本机动态能力实效——能力实效唯一权威 = project-state host 档案(harness/state/state.json 顶层 host 键),本矩阵不复制(grill W01-Q2)。primitives 均取 string|null(null = 无该能力或未在本机实证,运行时自动走抽象降级)。skills_paths.project 可空(null = 无项目级机制;grill W01-Q6)。未知宿主协议:查无 → 探测 + 问人 → 人确认后当场写入(unverified 起步,探测毕升 verified),L1 §2.2。",
   "hosts": [
     {
       "host": "zcode",
       "entry_doc": {
-        "name": "AGENTS.md",
+        "global_path": "~/.zcode/AGENTS.md",
+        "project_name": "AGENTS.md",
         "level": "layered"
       },
       "skills_paths": {
         "user": "~/.zcode/skills/",
         "project": ".zcode/skills/"
       },
+      "primitives": {
+        "ask_user": "AskUserQuestion",
+        "subagent": "Agent",
+        "agent_messaging": "SendMessage",
+        "context_compact": "/compact",
+        "hooks_config_dir": ".zcode/config.json"
+      },
       "status": "verified",
-      "evidence": "本仓实测:user 路径 ~/.zcode/skills/ 装载在用(skills-sync-check 锚点);AGENTS.md 分层路由(全局 + 项目入口路由 CLAUDE.md);project 级 .zcode/ 机制本仓实配(config.json + hooks)",
-      "last_probed": "2026-11-01"
+      "evidence": "本机实测(2026-12-08):~/.zcode/cli/rollout 会话工具表实证 Agent/AskUserQuestion/SendMessage,ZCode.app app.asar 实证 /compact 与 .zcode/config.json(本仓实配含 Stop/PreToolUse);全局 ~/.zcode/AGENTS.md 软链至 ~/.claude/CLAUDE.md;user 路径 ~/.zcode/skills/ 在用(hooks runner 动态实效归 state.json)",
+      "last_probed": "2026-12-08"
     },
     {
       "host": "claude-code",
       "entry_doc": {
-        "name": "CLAUDE.md",
+        "global_path": "~/.claude/CLAUDE.md",
+        "project_name": "CLAUDE.md",
         "level": "layered"
       },
       "skills_paths": {
         "user": "~/.claude/skills/",
         "project": ".claude/skills/"
       },
+      "primitives": {
+        "ask_user": "AskUserQuestion",
+        "subagent": "Agent",
+        "agent_messaging": "SendMessage",
+        "context_compact": "/compact",
+        "hooks_config_dir": "~/.claude/settings.json (.claude/settings.json)"
+      },
       "status": "verified",
-      "evidence": "本仓实测:user 路径 ~/.claude/skills/ 双侧同步在用(skills-sync-check 锚点);CLAUDE.md 全局 + 项目分层在用;project 级路径为官方文档口径(未在本仓实例化)",
-      "last_probed": "2026-11-01"
+      "evidence": "本机实测(2026-12-08):~/.local/bin/claude(2.1.281) --help 与二进制实证 AskUserQuestion/Agent(兼容 Task)/SendMessage//compact/settings.json;~/.claude/settings.json 现配 8 类 hooks 事件;全局 ~/.claude/CLAUDE.md 与 ~/.claude/skills/ 在用",
+      "last_probed": "2026-12-08"
     },
     {
       "host": "codex",
       "entry_doc": {
-        "name": "AGENTS.md",
+        "global_path": "~/.codex/AGENTS.md",
+        "project_name": "AGENTS.md",
         "level": "layered"
       },
       "skills_paths": {
         "user": "~/.codex/skills/",
         "project": null
       },
+      "primitives": {
+        "ask_user": "request_user_input",
+        "subagent": "spawn_agent",
+        "agent_messaging": "send_input",
+        "context_compact": "/compact",
+        "hooks_config_dir": null
+      },
       "status": "verified",
-      "evidence": "本机实测(2026-11-02 F068 dogfood):~/.codex/skills/ 为真实装载路径(家族 8 skill 在位,补齐后 11);原记 ~/.agents/skills/(2026-04 文档报道)与本机现实不符,人确认修正;entry_doc = ~/.codex/AGENTS.md 在位(已注入 hb 围栏);project = null(未验证项目级机制)",
-      "last_probed": "2026-11-02"
+      "evidence": "本机实测(2026-12-08):ChatGPT.app 内置 codex-cli 0.154.0-alpha.6.2 二进制实证 request_user_input(exec 模式不可用)/spawn_agent(multi_agent=stable)/send_input//compact;hooks 特性虽在列但本机 ~/.codex/ 无实证 hooks.json 且运行态配置位置未实测,诚实置 null;~/.codex/AGENTS.md 与 ~/.codex/skills/ 在用",
+      "last_probed": "2026-12-08"
     },
     {
       "host": "antigravity",
       "entry_doc": {
-        "name": "GEMINI.md / AGENTS.md",
+        "global_path": "~/.gemini/GEMINI.md",
+        "project_name": "AGENTS.md",
         "level": "layered"
       },
       "skills_paths": {
         "user": "~/.agents/skills/",
         "project": ".agents/skills/"
       },
+      "primitives": {
+        "ask_user": "ask_question",
+        "subagent": "invoke_subagent",
+        "agent_messaging": "send_message",
+        "context_compact": "/compact",
+        "hooks_config_dir": ".agents/hooks.json"
+      },
       "status": "verified",
-      "evidence": "本机实测(2026-12-06):user 路径 ~/.agents/skills/ 为 Antigravity 实际全局加载路径(11 skill 软链至 ~/.claude/skills/,与 ZCode 共链同步);entry_doc 全局 ~/.gemini/GEMINI.md 软链至 ~/.claude/CLAUDE.md,项目根读取 AGENTS.md;project 级 .agents/skills/ 见内置 agy-customizations 规格(未在本仓实例化)",
-      "last_probed": "2026-12-06"
+      "evidence": "本机实测(2026-12-08):当前运行态工具声明实证 ask_question/invoke_subagent/send_message,斜杠命令文档含 /compact;内置 agy-customizations/docs/hooks.md 实证 .agents/hooks.json(插件为 <plugin_dir>/hooks.json,全局配置根 ~/.gemini/config/);全局 ~/.gemini/GEMINI.md 软链至 ~/.claude/CLAUDE.md,项目根读 AGENTS.md,skills 路径 ~/.agents/skills/",
+      "last_probed": "2026-12-08"
     }
   ]
 }

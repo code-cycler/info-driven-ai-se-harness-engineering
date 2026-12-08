@@ -4,7 +4,11 @@ SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cr
 ================================================================================
 
 ## 完成的任务
-- F085 / P2(毕,单原子提交):
+- F086 / P3(毕):
+  1. 本机逐宿主实测 4 宿主静态原语：`zcode`(`AskUserQuestion`/`Agent`/`SendMessage`/`/compact`/`.zcode/config.json`)、`claude-code`(`AskUserQuestion`/`Agent`/`SendMessage`/`/compact`/`~/.claude/settings.json (.claude/settings.json)`)、`codex`(`request_user_input`/`spawn_agent`/`send_input`/`/compact`/未实证 `hooks_config_dir=null`)、`antigravity`(`ask_question`/`invoke_subagent`/`send_message`/`/compact`/`.agents/hooks.json`)
+  2. 升级 `skills/host-bootstrap/HOST-MATRIX.json`（`entry_doc` 拆 `global_path`/`project_name`/`level`，新增 `primitives` 5 键）与 `ENTRY-TEMPLATES.md`（4 组抽象短句单源、脚本双锚约定、`realpath` 归组模板 1A/1B、项目级 `- 治理档位:` 行且围栏外纯度 0 违规），并记入 `skills/host-bootstrap/CHANGELOG.md`；在 `ADR-0030` 与旧 `host-bootstrap` L1 头部补局部演进指针
+  3. 改前存 `.bak-p3-2026-12-08` 备份并经人 confirm 后按 `realpath` 归组写入共享 `~/.claude/CLAUDE.md`（`~/.zcode/AGENTS.md` 与 `~/.gemini/GEMINI.md` 软链完好不断）、独立 `~/.codex/AGENTS.md`（程序断言围栏外 0 字节改动）及本仓 `AGENTS.md`（`- 治理档位: 严格`）；同步 `host-bootstrap` 至 4 宿主，`skills-sync-check` 0 / `audit` 0 / `i18n` 0 / 脱敏 0
+- F085 / P2(毕,单原子提交,c50e13b):
   1. `git mv docs/{CONTEXT,OPEN-DECISIONS}.md` → `harness/` 与 `en/docs/{CONTEXT,OPEN-DECISIONS}.md` → `en/harness/`；将 `CLAUDE.md` 全量规范正文、协作图、铁律与 `psm:`/`hb:` 围栏合并入唯一治理主锚 `AGENTS.md`(133 行)，`CLAUDE.md` 缩为 4 行 `@AGENTS.md` + 非 `@` 语法显式降级读取指针
   2. 脚本机械重写四搬迁文件自身相对路径、zh 正典 23 行(24 处)/ en 正典 26 行(27 处)相对路径(经程序字符断言 + 人审确认 0 语义改动)、19+ 份 `en/` 头部 Translation Notice、设计套 7 处与全仓活文档链；收口 `OD-25`(中英)、勾销 `TODO.md` 挂账 c、在 `ADR-0018/0033` 补特例注记并在中英 `README`/`CHANGELOG` 公告迁移与 `harness/questionnaires/archive/` 只读豁免
   3. 同步更新 `i18n-check.py` `TRANSLATABLE`、`audit-check.py` `COUNT_FILES`、`role-rules.json`、`state.json`(re-import 390 实体)并完成全部改动 `en/` 镜像 `--stamp`(20 件 0 违规)；经人 confirm 后将 3 份 `SKILL.md` 1 行链接更新同步至 4 宿主全局目录(`skills-sync-check` 0)；脱敏 0 / `audit` 0 / `state-check` 0 阻断(仅 1 未跟踪提醒)/ `harness-check` 0 新增违规(仅既有 `_misc/confirm-项目A-reference-w00.md` 经人放行)/ 活链 0 新增断链

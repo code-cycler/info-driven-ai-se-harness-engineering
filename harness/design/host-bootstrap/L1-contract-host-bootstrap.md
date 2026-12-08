@@ -2,6 +2,7 @@
 
 > **导览**:① 位置与职责 = 契约层(跨实现阶段稳定的架构骨架;继承 L0 验收五条,约束 L2 阶段拆分与 DoD)② 覆盖 = 模块边界 / 接口契约 / 全局选型 / 部署运维 / ADR 识别(W00 15/15 全采,⏳ 清零,无 W01)③ 上下游:上游 [L0-vision-host-bootstrap.md](L0-vision-host-bootstrap.md)(验收五条 + 范围四不做 = 硬约束);下游 L2-build(阶段 DoD 硬约束)④ **契约项声明**:本层接口契约(#2–#8)/ 全局选型(#9–#11)/ ADR-0030 = 下层硬约束;部署序(#12)为流程性约束(实现期可微调步骤序,不可省步骤)。
 > 问卷:[L0-W00](../../questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w00.md) / [L0-W01](../../questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w01.md) / [L1-W00](../../questionnaires/archive/host-bootstrap/feature-host-bootstrap-L1-contract-w00.md)。
+> **后续演进指针(2026-12-08,不动历史正文)**:[ADR-0033](../../adr/0033-cross-host-meta-methodology-architecture.md) / [cross-host-meta-methodology L1](../cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md)（§2.3–2.4）对 §2.1 `HOST-MATRIX.json` schema 与 §2.4 全局 `hb` 围栏作后续局部演进——`entry_doc` 拆为 `global_path` + `project_name` + `level` 并新增静态 5 键 `primitives`，全局入口围栏按 `realpath` 归组（单宿主速查 / 多宿主共链对照表），项目级围栏增 `- 治理档位:` 行；动态能力实效权威仍归 `project-state`。
 
 ## 一、模块与边界
 
