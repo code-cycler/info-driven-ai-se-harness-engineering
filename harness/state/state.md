@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **390** 个(时点 = 2026-12-08T19:27:36+08:00)
-- role 分布:归档 137 / 设计套 89 / 代码 60 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
+- 实体 **391** 个(时点 = 2026-12-08T20:46:10+08:00)
+- role 分布:归档 137 / 设计套 89 / 代码 60 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 8 / 核心状态 5 / 问卷 2
 - 状态树:节点 6,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -337,6 +337,7 @@
 | scripts/desensitize.py | 脚本 | 生效 |
 | scripts/harness-check.py | 脚本 | 生效 |
 | scripts/i18n-check.py | 脚本 | 生效 |
+| scripts/skill-budget-check.py | 脚本 | 生效(P4a 新建 11 skill 预算与纯度门禁脚本(8 组自测通过)) |
 | scripts/skills-sync-check.py | 脚本 | 生效 |
 | scripts/state-check.py | 脚本 | 生效 |
 | scripts/state-db.py | 脚本 | 生效 |

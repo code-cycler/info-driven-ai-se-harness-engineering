@@ -1313,9 +1313,9 @@
         "编写并跑通 --selftest(覆盖 21 KiB 短行阻断、行内反引号命中、围栏代码块豁免、scripts/*.py 排除等 8 组正反用例)",
         "在当前基线运行核实可准确拦截 design-Q 20.5 KiB 与现存工具硬编码且不误报示例 JSON"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "依赖 F086;为后续 F088/F089 提供机械门禁护栏",
+      "passes": true,
+      "last_tested": "2026-12-08T20:46:10+08:00",
+      "notes": "毕(feat/cross-host-batch1-2,P4a):scripts/skill-budget-check.py 已落地并 register(391 实体,role=脚本);--selftest 8 组 10 项断言全过(含 21 KiB 短行阻断/行内反引号命中/```与~~~围栏豁免/CHANGELOG·DESIGN·scripts·json 排除/compat 注释仅剥注释本身不豁免同行脏后缀);基线实测 accurate 拦截 5575/2500 字、design-Q 20.52 KiB 阻断、4 份 >10 KiB 警戒及 163 处硬编码/日期/编号/父链且示例 JSON 与 ENTRY-TEMPLATES 0 误报",
       "created_at": "2026-12-08T00:00:00+08:00"
     },
     {

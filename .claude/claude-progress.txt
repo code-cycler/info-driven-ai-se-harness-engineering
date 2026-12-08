@@ -4,7 +4,10 @@ SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cr
 ================================================================================
 
 ## 完成的任务
-- F086 / P3(毕):
+- F087 / P4a(毕):
+  1. 新建独立纯标准库静态脚本 `scripts/skill-budget-check.py`（`--repo-root`/`--json`/`--strict`/`--verbose`/`--selftest`，退出码 0/1/2），实现四硬规则（`description` 单条 ≤250 / 合计 ≤2,500 且禁 ADR 与相对链；正文 >10 KiB 警 / >15 KiB 阻；分发 `.md` 仅剥围栏代码块、禁剥行内反引号跑 8 类纯度正则；顶部集中白名单 `<!-- compat: ... -->` 且仅剥注释标签自身）
+  2. `--selftest` 8 组 10 项断言全绿（含 21 KiB 短行阻断、行内反引号命中、围栏豁免、`CHANGELOG`/`DESIGN`/`scripts`/`json` 排除、`compat` 仅剥注释）；基线实测准确拦截 5,575 字、design-Q 20.52 KiB 阻断、4 份 >10 KiB 警戒与 163 处纯度违规，示例 JSON 与 `ENTRY-TEMPLATES.md` 0 误报；已 `state-db.py register`（391 实体，0 阻断）
+- F086 / P3(毕,6197c85):
   1. 本机逐宿主实测 4 宿主静态原语：`zcode`(`AskUserQuestion`/`Agent`/`SendMessage`/`/compact`/`.zcode/config.json`)、`claude-code`(`AskUserQuestion`/`Agent`/`SendMessage`/`/compact`/`~/.claude/settings.json (.claude/settings.json)`)、`codex`(`request_user_input`/`spawn_agent`/`send_input`/`/compact`/未实证 `hooks_config_dir=null`)、`antigravity`(`ask_question`/`invoke_subagent`/`send_message`/`/compact`/`.agents/hooks.json`)
   2. 升级 `skills/host-bootstrap/HOST-MATRIX.json`（`entry_doc` 拆 `global_path`/`project_name`/`level`，新增 `primitives` 5 键）与 `ENTRY-TEMPLATES.md`（4 组抽象短句单源、脚本双锚约定、`realpath` 归组模板 1A/1B、项目级 `- 治理档位:` 行且围栏外纯度 0 违规），并记入 `skills/host-bootstrap/CHANGELOG.md`；在 `ADR-0030` 与旧 `host-bootstrap` L1 头部补局部演进指针
   3. 改前存 `.bak-p3-2026-12-08` 备份并经人 confirm 后按 `realpath` 归组写入共享 `~/.claude/CLAUDE.md`（`~/.zcode/AGENTS.md` 与 `~/.gemini/GEMINI.md` 软链完好不断）、独立 `~/.codex/AGENTS.md`（程序断言围栏外 0 字节改动）及本仓 `AGENTS.md`（`- 治理档位: 严格`）；同步 `host-bootstrap` 至 4 宿主，`skills-sync-check` 0 / `audit` 0 / `i18n` 0 / 脱敏 0
