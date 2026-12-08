@@ -685,6 +685,16 @@
       "role": "设计套",
       "lifecycle": "生效"
     },
+    "harness/design/retro-questionnaire/VISION.md": {
+      "role": "设计套",
+      "lifecycle": "生效",
+      "freshness_note": "2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入(历史只读)"
+    },
+    "harness/design/retro-questionnaire/hld_v1.md": {
+      "role": "设计套",
+      "lifecycle": "生效",
+      "freshness_note": "2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入(历史只读)"
+    },
     "harness/design/skill-audit/01-report-questionnaire-skills.md": {
       "role": "设计套",
       "lifecycle": "生效"
@@ -959,6 +969,11 @@
       "role": "归档",
       "lifecycle": "已收口"
     },
+    "harness/questionnaires/archive/grill-questionnaire/grill-own-design-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口",
+      "freshness_note": "2026-12-08 P0-1 从 skills/grill-questionnaire/docs/ 保史迁入"
+    },
     "harness/questionnaires/archive/harness-file-mgmt/grill-harness-file-mgmt-w01.md": {
       "role": "归档",
       "lifecycle": "已收口"
@@ -1217,6 +1232,21 @@
       "role": "归档",
       "lifecycle": "已收口"
     },
+    "harness/questionnaires/archive/retro-questionnaire/hld-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口",
+      "freshness_note": "2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入"
+    },
+    "harness/questionnaires/archive/retro-questionnaire/vision-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口",
+      "freshness_note": "2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入"
+    },
+    "harness/questionnaires/archive/retro-questionnaire/vision-w02.md": {
+      "role": "归档",
+      "lifecycle": "已收口",
+      "freshness_note": "2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入"
+    },
     "harness/questionnaires/archive/skill-spec-revamp/feature-skill-spec-revamp-hld-w00.md": {
       "role": "归档",
       "lifecycle": "已收口"
@@ -1425,10 +1455,6 @@
       "role": "代码",
       "lifecycle": "生效"
     },
-    "skills/grill-questionnaire/docs/questionnaires/archive/grill-own-design-w01.md": {
-      "role": "代码",
-      "lifecycle": "生效"
-    },
     "skills/grill-with-docs/ADR-FORMAT.md": {
       "role": "代码",
       "lifecycle": "生效"
@@ -1538,26 +1564,6 @@
       "lifecycle": "生效"
     },
     "skills/retro-questionnaire/SKILL.md": {
-      "role": "代码",
-      "lifecycle": "生效"
-    },
-    "skills/retro-questionnaire/docs/VISION.md": {
-      "role": "代码",
-      "lifecycle": "生效"
-    },
-    "skills/retro-questionnaire/docs/design/hld_v1.md": {
-      "role": "代码",
-      "lifecycle": "生效"
-    },
-    "skills/retro-questionnaire/docs/questionnaires/archive/hld-w01.md": {
-      "role": "代码",
-      "lifecycle": "生效"
-    },
-    "skills/retro-questionnaire/docs/questionnaires/archive/vision-w01.md": {
-      "role": "代码",
-      "lifecycle": "生效"
-    },
-    "skills/retro-questionnaire/docs/questionnaires/archive/vision-w02.md": {
       "role": "代码",
       "lifecycle": "生效"
     },

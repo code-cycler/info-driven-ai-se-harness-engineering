@@ -36,3 +36,5 @@
 
 | 2026-12-08 | D2 问卷归档 | cross-host-meta-methodology grill-W01 追加顶部归档摘要与尾部处理报告全文后移入 archive/cross-host-meta-methodology/,同步更新 archive/README.md 份数 8→9 | 用户已通过 grill-Q 分层授权面板确认 R1–R8 修订并无异议,启动面板已整包启用 D1–D3 白名单;D2 白名单内操作,只移不删并同步 README 索引 | 高(文件可移回) | 第二十二条;D2 第八例;设计+压测 9 份问卷全归档 |
 | 2026-12-08 | D3 TODO 条目化 | TODO.md cross-host-meta-methodology 块勾销 grill-Q 压测项并追加 long-running 规划段落盘记录(F081–F090,未增删/重排原四批次项) | 用户已批准压测修订与收尾面板 A4 衔接规划段,D3 白名单内写入对应块 | 高(TODO 行可撤) | 第二十三条;D3 第八例 |
+
+| 2026-12-08 | D1 常规本地 commit 与 message 措辞 | docs(design): 落盘 cross-host-meta-methodology 三层设计套、压测修订与 F081–F090 规划(主题行,全文见 git log 0a55390) | 用户于 §5.4 实施停点与提交确认面板显式授权本地提交本批 19 文件(设计套 3 件/归档问卷 9 件/archive README/feature_list/状态机 2 件/CLAUDE/TODO/既往 delegation-log)并排除历史未跟踪文件 grill-questionnaire-readability-engine-w01.md;写前 R8② 脚本化自查脱敏词表 7 非空顶层键(12 词条)0 命中;脱敏/audit/i18n/skills-sync/state 五门前置全绿 | 高(git commit 可 amend/revert) | 第二十四条;未 push(禁区);log 本条自身留工作树随下批入库(沿 F076 先例) |

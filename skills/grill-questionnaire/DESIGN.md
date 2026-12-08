@@ -30,7 +30,7 @@ grill / grill-with-docs 的压测用途(找漏洞、找盲点、找单向门、�
 
 ## 关键决策记录(D22–D23 · dogfood 修订,自压测 DESIGN.md)
 
-用 grill-Q 压测自己的 DESIGN.md(8 维度套 G1–G8)。问卷归档于 [grill-own-design-w01.md](./docs/questionnaires/archive/grill-own-design-w01.md)。
+用 grill-Q 压测自己的 DESIGN.md(8 维度套 G1–G8)。问卷归档于 [grill-own-design-w01.md](../../harness/questionnaires/archive/grill-questionnaire/grill-own-design-w01.md)。
 
 | # | 决策 | 结论 |
 |---|---|---|

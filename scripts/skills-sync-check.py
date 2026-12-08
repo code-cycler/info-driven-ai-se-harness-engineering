@@ -78,12 +78,27 @@ EXCEPTIONS = {
 }
 
 
+# 缓存/临时产物过滤(2026-12-08 cross-host P0-1):防止 scripts/ 运行生成 __pycache__ 等触发误报
+IGNORE_DIRS = {"__pycache__", ".pytest_cache"}
+IGNORE_FILES = {".DS_Store"}
+IGNORE_SUFFIXES = (".pyc", ".pyo", ".swp")
+
+
+def is_ignored_artifact(rel: Path) -> bool:
+    """判定相对路径是否属编译缓存/编辑器交换/系统元数据等应忽略产物。"""
+    return (
+        any(part in IGNORE_DIRS for part in rel.parts)
+        or rel.name in IGNORE_FILES
+        or rel.name.endswith(IGNORE_SUFFIXES)
+    )
+
+
 def collect_files(root: Path) -> set[str]:
-    """收集目录下全部文件的相对路径集合(POSIX 风格)。"""
+    """收集目录下全部文件的相对路径集合(POSIX 风格,过滤缓存与临时产物)。"""
     return {
         p.relative_to(root).as_posix()
         for p in root.rglob("*")
-        if p.is_file()
+        if p.is_file() and not is_ignored_artifact(p.relative_to(root))
     }
 
 
@@ -133,14 +148,17 @@ def check_side(repo_skills: Path, global_skills: Path, side: str):
     # 双向扫描(Q5④,2026-09-27):补「全局侧独有 skill」方向盲区。
     # 分流:含家族特征文件 → 疑似家族 skill 漂移(违规);否则个人无关 skill(提示);
     # 已登记 GLOBAL_SKILL_EXEMPT → 不输出。
-    repo_skill_names = {p.name for p in repo_skills.iterdir() if p.is_dir()}
-    global_skill_names = {p.name for p in global_skills.iterdir() if p.is_dir()}
+    repo_skill_names = {p.name for p in repo_skills.iterdir() if p.is_dir() and p.name not in IGNORE_DIRS}
+    global_skill_names = {p.name for p in global_skills.iterdir() if p.is_dir() and p.name not in IGNORE_DIRS}
     unrelated: list[str] = []
     for gname in sorted(global_skill_names - repo_skill_names):
         if gname in GLOBAL_SKILL_EXEMPT:
             continue
         gdir = global_skills / gname
-        gfiles = {p.name for p in gdir.rglob("*") if p.is_file()}
+        gfiles = {
+            p.name for p in gdir.rglob("*")
+            if p.is_file() and not is_ignored_artifact(p.relative_to(gdir))
+        }
         if gfiles & set(FAMILY_MARKERS):
             violations.append(f"[{side}] {gname}: 全局侧独有且含家族特征文件,疑似家族 skill 项目侧缺失——入库或在 GLOBAL_SKILL_EXEMPT 登记出处")
         else:

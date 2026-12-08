@@ -3,7 +3,7 @@ name: retro-questionnaire
 description: Batch-questionnaire retrospective for projects / stages. Generates a Markdown retrospective questionnaire per the methodology's four sections (what went well / problems and cause hypotheses / architecture deviations / lessons learned) + a harness health-check section + Action Items; after the user answers offline, results land in the host project's docs/retro/<topic>_vN.md and TODO.md, and used questionnaires are archived. Proactively proposed after a stage's DoD verification; can also be manually triggered anytime (record promptly, like memory). Triggers: stage retrospective, project retrospective, "retro this", "do a retro", retro, DoD verification passed. Use when a development stage or project is done and a structured retrospective questionnaire should be generated, answered, and sedimented.
 lang: en
 en-source: skills/retro-questionnaire/SKILL.md
-zh-hash: 090591cfee9e
+zh-hash: 73af7d44b56f
 ---
 
 [中文](../../../skills/retro-questionnaire/SKILL.md) · **English**
@@ -63,6 +63,6 @@ Turn retrospectives from "relying on self-discipline" into "triggered, structure
 
 - Retro skeleton template (four sections + harness health-check section + Action Items): [RETRO-SKELETONS.md](../../../skills/retro-questionnaire/RETRO-SKELETONS.md)
 - Engine copies (drift must be declared): [QUESTIONNAIRE-FORMAT.md](../../../skills/retro-questionnaire/QUESTIONNAIRE-FORMAT.md), [PROCESSING-RULES.md](../../../skills/retro-questionnaire/PROCESSING-RULES.md)
-- This skill's design documents (project side only): the project repository's skills/retro-questionnaire/docs/ (VISION / hld_v1), decision index DESIGN.md
+- This skill's design documents (project side only): the project repository's harness/design/retro-questionnaire/ (VISION / hld_v1), decision index DESIGN.md
 
 </supporting-info>

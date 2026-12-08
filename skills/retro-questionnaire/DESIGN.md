@@ -1,7 +1,7 @@
 # retro-questionnaire · DESIGN(决策索引)
 
 > 本 skill 的设计决策索引;治理历史(创建起源/引擎同步与漂移时间线)见 [CHANGELOG.md](./CHANGELOG.md);有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
-> 由 design-questionnaire 设计(vision W1/W2 + hld W1 三波问卷,两道闸门通过,坍缩 LLD 直接实现);问卷归档于 [docs/questionnaires/archive/](./docs/questionnaires/archive/),完整论证见 [docs/VISION.md](./docs/VISION.md) 与 [docs/design/hld_v1.md](./docs/design/hld_v1.md)。
+> 由 design-questionnaire 设计(vision W1/W2 + hld W1 三波问卷,两道闸门通过,坍缩 LLD 直接实现);问卷归档于 [harness/questionnaires/archive/retro-questionnaire/](../../harness/questionnaires/archive/retro-questionnaire/),完整论证见 [VISION.md](../../harness/design/retro-questionnaire/VISION.md) 与 [hld_v1.md](../../harness/design/retro-questionnaire/hld_v1.md)。
 
 ## 决策索引
 

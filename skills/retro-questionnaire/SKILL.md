@@ -56,6 +56,6 @@ description: 项目/阶段复盘的批量问卷式回顾。按方法论四节(�
 
 - retro 骨架模板(四节 + harness 体检节 + Action Items):[RETRO-SKELETONS.md](./RETRO-SKELETONS.md)
 - 引擎副本(漂移需声明):[QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md)、[PROCESSING-RULES.md](./PROCESSING-RULES.md)
-- 本 skill 设计文档(仅项目侧):项目仓库 skills/retro-questionnaire/docs/(VISION / hld_v1)、决策索引 DESIGN.md
+- 本 skill 设计文档(仅项目侧):项目仓库 harness/design/retro-questionnaire/(VISION / hld_v1)、决策索引 DESIGN.md
 
 </supporting-info>

@@ -5,7 +5,7 @@
 ## 概览
 
 - 实体 **387** 个(时点 = 2026-12-08T17:11:48+08:00)
-- role 分布:归档 133 / 设计套 87 / 代码 63 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
+- role 分布:归档 137 / 设计套 89 / 代码 57 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 7 / 核心状态 5 / 问卷 2
 - 状态树:节点 6,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -179,6 +179,8 @@
 | harness/design/repo/L0-vision-repo-design.md | 设计套 | 生效 |
 | harness/design/repo/L1-contract-repo-architecture.md | 设计套 | 生效 |
 | harness/design/repo/L2-build-repo-phases-dod.md | 设计套 | 生效 |
+| harness/design/retro-questionnaire/VISION.md | 设计套 | 生效(2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入(历史只读)) |
+| harness/design/retro-questionnaire/hld_v1.md | 设计套 | 生效(2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入(历史只读)) |
 | harness/design/skill-audit/01-report-questionnaire-skills.md | 设计套 | 生效 |
 | harness/design/skill-audit/02-report-impl-governance-skills.md | 设计套 | 生效 |
 | harness/design/skill-audit/03-report-global-docs.md | 设计套 | 生效 |
@@ -247,6 +249,7 @@
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L0-vision-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L1-contract-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/grill-gov-history-split-w01.md | 归档 | 已收口 |
+| harness/questionnaires/archive/grill-questionnaire/grill-own-design-w01.md | 归档 | 已收口(2026-12-08 P0-1 从 skills/grill-questionnaire/docs/ 保史迁入) |
 | harness/questionnaires/archive/harness-file-mgmt/grill-harness-file-mgmt-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w00.md | 归档 | 生效 |
 | harness/questionnaires/archive/host-bootstrap/feature-host-bootstrap-L0-vision-w01.md | 归档 | 生效 |
@@ -311,6 +314,9 @@
 | harness/questionnaires/archive/repo-design/feature-repo-design-vision-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/repo-design/feature-repo-design-vision-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/repo-design/grill-repo-design-w01.md | 归档 | 已收口 |
+| harness/questionnaires/archive/retro-questionnaire/hld-w01.md | 归档 | 已收口(2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入) |
+| harness/questionnaires/archive/retro-questionnaire/vision-w01.md | 归档 | 已收口(2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入) |
+| harness/questionnaires/archive/retro-questionnaire/vision-w02.md | 归档 | 已收口(2026-12-08 P0-1 从 skills/retro-questionnaire/docs/ 保史迁入) |
 | harness/questionnaires/archive/skill-spec-revamp/feature-skill-spec-revamp-hld-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/skill-spec-revamp/feature-skill-spec-revamp-hld-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/skill-spec-revamp/feature-skill-spec-revamp-lld-w00.md | 归档 | 已收口 |
@@ -363,7 +369,6 @@
 | skills/grill-questionnaire/PROCESSING-RULES.md | 代码 | 生效 |
 | skills/grill-questionnaire/QUESTIONNAIRE-FORMAT.md | 代码 | 生效 |
 | skills/grill-questionnaire/SKILL.md | 代码 | 生效 |
-| skills/grill-questionnaire/docs/questionnaires/archive/grill-own-design-w01.md | 代码 | 生效 |
 | skills/grill-with-docs/ADR-FORMAT.md | 代码 | 生效 |
 | skills/grill-with-docs/CHANGELOG.md | 代码 | 生效 |
 | skills/grill-with-docs/CONTEXT-FORMAT.md | 代码 | 生效 |
@@ -392,11 +397,6 @@
 | skills/retro-questionnaire/QUESTIONNAIRE-FORMAT.md | 代码 | 生效 |
 | skills/retro-questionnaire/RETRO-SKELETONS.md | 代码 | 生效 |
 | skills/retro-questionnaire/SKILL.md | 代码 | 生效 |
-| skills/retro-questionnaire/docs/VISION.md | 代码 | 生效 |
-| skills/retro-questionnaire/docs/design/hld_v1.md | 代码 | 生效 |
-| skills/retro-questionnaire/docs/questionnaires/archive/hld-w01.md | 代码 | 生效 |
-| skills/retro-questionnaire/docs/questionnaires/archive/vision-w01.md | 代码 | 生效 |
-| skills/retro-questionnaire/docs/questionnaires/archive/vision-w02.md | 代码 | 生效 |
 | waste/skills/grill/SKILL.md | 归档 | 已退役 |
 | waste/waste.log | 治理 | 生效 |
 
