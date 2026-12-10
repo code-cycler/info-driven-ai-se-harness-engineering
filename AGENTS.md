@@ -117,9 +117,9 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-12-08T21:14:22+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;cross-host-meta-methodology 批次 1–2(F081–F090)于 feat/cross-host-batch1-2 实现并验毕:11 skill 抽象解耦与预算瘦身(desc 1961/正文字节 ≤8.16 KiB)/4 宿主同步与 realpath hb 围栏/3 脚本自包含+5 组仓外实测全绿(树节点保持活跃待批次 3–4)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:人审决定 feat/cross-host-batch1-2 合入 main → 销项 H1(选真实多模块业务仓与基线)/H2(双宿主原生 Agent Hooks 实测)/跨宿主连通冒烟解锁 L2-build-batch3-4 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤
+<!-- 自声明:生成于 2026-12-11T00:30:29+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;cross-host 批次 1–2(F081–F090)已合入 main;两份可读性 grill W01 结算归档并完成全局入口/4 套引擎/en 镜像/audit-check 60 字扫描与 4 宿主同步(398 实体)——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:cross-host-meta-methodology 解锁批次 3–4(销项 H1 靶仓与基线/H2 双宿主 Agent Hooks 实测/跨宿主连通冒烟) / dogfood 验收 6 与形态 #B7 采集 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。

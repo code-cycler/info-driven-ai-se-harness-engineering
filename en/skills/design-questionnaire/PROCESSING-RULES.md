@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: skills/design-questionnaire/PROCESSING-RULES.md
-zh-hash: 65c0c3be934d
+zh-hash: 856e58f4a708
 ---
 
 [中文](../../../skills/design-questionnaire/PROCESSING-RULES.md) · **English**
@@ -41,7 +41,7 @@ After the user announces "done answering":
 
 **Low-risk batch-zone parsing (per-layer W00)**: package `[x]` + no pick-outs → all batch defaults land (`Source = batch zone`); package `[x]` + pick-outs (e.g., `挑出:#B2`) → picked-out items route to W01 (counted in batch pick-out rate), rest land; un-ticked package = entire batch routes to W01; nonexistent pick-out ID = anomaly (treated as unanswered). Only low-risk two-way doors and pure-execution items qualify; any misfiled one-way door falls back to explicit review (+1 misjudgment counter).
 
-**Shadow questionnaire & diff adjudication (dual-entry incremental interaction; timing = parallel + hard deadline)**: deliver main questionnaire immediately ("shadow in progress"), while launching de-biased shadow generation and read-only subagent reply concurrently in the background (or isolated main-session pass when unavailable); **diff check = substantive stance comparison** (different recommendation/stance or new unlisted argument = divergence; wording difference ignored). Append diff + un-ticked incremental adoption + missed blind spots (`[ ]` by default) to the **main questionnaire tail**; **hard deadline = must arrive before pre-landing confirmation**:
+**Shadow questionnaire & diff adjudication (dual-entry incremental interaction; timing = parallel + hard deadline)**: deliver main questionnaire immediately ("shadow in progress"), while launching de-biased shadow generation and read-only subagent reply concurrently in the background (or isolated main-session pass when unavailable); **diff check = substantive stance comparison** (different recommendation/stance or new unlisted argument = divergence; wording difference ignored). Append diff + un-ticked incremental adoption + missed blind spots (`[ ]` by default) to the **main questionnaire tail**; **hard deadline = must arrive before pre-landing confirmation (on 10-min timeout, run 1 synchronous retry; if still unavailable, log "shadow absent" and proceed without blocking)**:
 
 ```markdown
 ## Shadow Divergences (second-opinion diff, read before finalizing)
@@ -98,7 +98,7 @@ ADR three conditions (all required): hard to reverse + confusing without context
 
 1. **Default-cancel rate metric**: report `default-cancel rate` (`W00` and `W01+` separately) and merge **batch-zone pick-out rate** side-by-side (guarding against whole-package rubber-stamping).
 2. **Pre-landing explicit confirmation point**: list all "Default-Adopted Items" (including whole-package batch items) for human approval before landing.
-3. **3 consecutive zero-cancel waves → warning + suggest revert**: when cancel rate = 0 AND pick-out rate = 0 AND zero custom edits for 3 waves straight, warn of ritualized confirmation and suggest disabling pre-ticks or reviewing question quality.
+3. **3 consecutive zero-cancel waves → warning + mandatory contrast wave**: when cancel rate = 0 AND pick-out rate = 0 AND zero custom edits for 3 waves straight, warn of ritualized confirmation, review question quality, and **mandatorily disable pre-ticks for one contrast wave if the next wave is again zero-cancel** (elevated from suggestion to mandatory).
 4. **One-way-door safeguard**: require individual manual confirmation before landing any one-way-door item still in a default state.
 
 When disabled (`不预勾`), still track **full-adoption rate** across W00 waves as a guardrail signal (`≥3` consecutive waves → warn of fatigue-ticking) without conflating it with pre-tick mechanism evaluation.
@@ -116,6 +116,7 @@ When disabled (`不预勾`), still track **full-adoption rate** across W00 waves
 - Pre-tick stats (when default-on): default-adopted X (cancel rate Y% / batch pick-out W%) / one-way doors confirmed N / default list ready for confirmation
 - Next-wave candidates: <new questions / deep branches>
 - Stage coverage: skeleton X/Y covered; dynamic blind spots N remaining
+- Quality signals: X Chinese prose sentences >60 chars / Y sentences >2 IDs (pre-delivery/pre-report self-check counts); shadow agreement rate Z% (if run)
 ```
 
 ## Archiving

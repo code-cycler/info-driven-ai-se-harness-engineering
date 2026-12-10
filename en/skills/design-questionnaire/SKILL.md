@@ -3,7 +3,7 @@ name: design-questionnaire
 description: Batched questionnaire design for project init and major features. Produces multi-wave Markdown questionnaires (ticks + escape hatch + custom) and lands answers by LN layer into harness/design/, ADRs, OPEN-DECISIONS, and CONTEXT. Triggers: "init design", "new feature design", "create questionnaire".
 lang: en
 en-source: skills/design-questionnaire/SKILL.md
-zh-hash: e2034ae1bb98
+zh-hash: 0782e4058c8e
 ---
 
 [中文](../../../skills/design-questionnaire/SKILL.md) · **English**
@@ -47,7 +47,7 @@ Convert "one-by-one Q&A" into multi-wave Markdown questionnaires: each wave emit
 - **W00 preview (mandatory per layer, never combined with W01)**: emit `<layer>-w00.md` first (main high/medium-risk list + low-risk batch zone, except single-file multi-section form); pre-tick `[x]` defaults on by default unless user specifies「不预勾」, **never pre-ticking one-way doors** (publish/delete/spend/desensitize/canonical revision/skill-family change); leave blank or picked-out items route into W01; omit 🤔 in W00; keep supplementary box; process W00 before authoring W01.
 - **Pre-delegation check & parallel shadow review**: inspect `<project-root>/delegation.md` (3 branches) and spawn parallel de-biased shadow review (hard deadline before write-to-disk confirmation) — **load [WORKFLOW-DETAILS.md](../../../skills/design-questionnaire/WORKFLOW-DETAILS.md) §4–5**; format & resolution specs in [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) and [PROCESSING-RULES.md](./PROCESSING-RULES.md).
 - **Three-tier governance trimming**: `strict` runs full workflow (W00 + shadow + ledger + state machine); `standard` runs normal pipeline; `lightweight` permits L0 single-layer, skips shadow & file archive (summary in chat) and skips mandatory state-machine registration, while keeping Iron rule 5 & dependency verification.
-- **Conflict self-check & landing**: cross-check default recommendations against OD/ADR cited in this wave; compose from [STAGE-SKELETONS.md](../../../skills/design-questionnaire/STAGE-SKELETONS.md) + blind spots using [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) to `harness/questionnaires/<stage>-w<NN>.md` (`feature-<slug>-` prefix in feature mode, layout per `doctor-harness` `HARNESS-RULES.md`).
+- **Conflict self-check & landing**: cross-check default recommendations against current OD/ADR cited in this wave, then grep `OPEN-DECISIONS.md` by wave topic keywords to include relevant entries in the self-check scope (omit default and flag conflicts for human ruling); compose from [STAGE-SKELETONS.md](../../../skills/design-questionnaire/STAGE-SKELETONS.md) + blind spots using [QUESTIONNAIRE-FORMAT.md](./QUESTIONNAIRE-FORMAT.md) to `harness/questionnaires/<stage>-w<NN>.md` (`feature-<slug>-` prefix in feature mode, layout per `doctor-harness` `HARNESS-RULES.md`).
 - **Question cap & small-wave threshold**: max 10 questions/wave (`a`/`b` splits); if **≤ 3 questions**, skip file creation and ask inline via structured-questioning primitive (keeping ★ + 🤔), recording summary in processing report and latest archived questionnaire tail.
 
 ### 3. User answers
@@ -57,7 +57,7 @@ Convert "one-by-one Q&A" into multi-wave Markdown questionnaires: each wave emit
 ### 4. Process & land
 
 - Parse via [PROCESSING-RULES.md](./PROCESSING-RULES.md) and write immediately: LN docs to `harness/design/<feature>/`, ADRs to `harness/adr/`, `CONTEXT.md`, `OPEN-DECISIONS.md`, and `<project-root>/TODO.md`; read `TODO.md` before each wave/gate.
-- Route 🤔 to de-risking without re-asking; report W00 cancel/pick-out metrics and verify W00 presence.
+- Route 🤔 to de-risking without re-asking; self-check readability rules before outputting the processing report and log W00 cancel/pick-out metrics, W00 presence verification, and quality-signal counts.
 - Archive processed questionnaire (`status: archived` → `harness/questionnaires/archive/`); register artifacts and merge tree node in `harness/state/state.json` if enabled (exempt in `lightweight`).
 
 ### 5. Loop & termination (LN layer gates)

@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """skill 体系内容真实性断言脚本(audit-check.py · OD-30 单源防线)。
 
-检查两类真实性断言:
+检查三类内容真实性/可读性信号:
   A. skill 计数一致性:全仓计数表述(COUNT_FILES)vs 状态机 state.json 实体统计(缺省回退 skills/ 实数)
      ——由 state-check.py 断言②回迁本脚本统一承担(保留 TODO 头部与各文档计数同步防线)
   B. TODO 主线 vs feature_list:双路径探测(harness/ > .claude/,共存直接 exit 2);
      passes=true 的 feature 仍列于 TODO 未勾 `- [ ]` → 违规;TODO 已勾 `- [x]` 而 passes 未 true → 提示
+  C. 可读性超长句提示(非门禁 · 永不阻断):
+     - 活跃问卷(harness/questionnaires/*.md,不含 -shadow.md):中文正文段落按 `。；;` 切分后 >60 字
+       (表格单元格/列表项/代码块/en 镜像豁免,global Q4-D / engine Q2-A / engine Q9-A)
+     - 对外件集(README / CHANGELOG / docs/methodology/*.md / skills/*/SKILL.md):>120 字连续句
+       (排除含分号与括注的结构句,CONTEXT Q4-D)
 
 用法:
   python3 scripts/audit-check.py [--repo-root PATH | REPO_POS] [--verbose]
 
-EXIT 码:0 = 无违规;1 = 有违规;2 = 参数错或双路径 feature_list.json 冲突。
+EXIT 码:0 = 无违规(含可读性提示);1 = 有违规;2 = 参数错或双路径 feature_list.json 冲突。
 """
 import argparse
 import json
@@ -36,6 +41,79 @@ RE_FRANGE = re.compile(r"F(\d+)\s*[-–]\s*F(\d+)")
 RE_FONE = re.compile(r"F(\d{3,4})")
 RE_TODO_OPEN = re.compile(r"^\s*-\s*\[\s\]\s")
 RE_TODO_DONE = re.compile(r"^\s*-\s*\[x\]\s", re.IGNORECASE)
+RE_CJK = re.compile(r"[\u4e00-\u9fff]")
+RE_MD_LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+RE_LIST_ITEM = re.compile(r"^(?:[-*+]|\d+\.)\s")
+
+
+def iter_prose_lines(text: str):
+    """产出正文段落行 (lineno, stripped_line),跳过 frontmatter/代码块/标题/引用/表格/列表/注释。"""
+    in_fm = False
+    in_code = False
+    for idx, line in enumerate(text.splitlines(), 1):
+        s = line.strip()
+        if idx == 1 and s == "---":
+            in_fm = True
+            continue
+        if in_fm:
+            if s == "---":
+                in_fm = False
+            continue
+        if s.startswith("```") or s.startswith("~~~"):
+            in_code = not in_code
+            continue
+        if in_code or not s:
+            continue
+        if s.startswith(("#", ">", "|", "---", "***", "<!--")) or RE_LIST_ITEM.match(s):
+            continue
+        yield idx, s
+
+
+def check_readability(repo: Path) -> tuple[list[str], list[str], int, int]:
+    """扫描活跃问卷 >60 字中文段落句与对外件 >120 字连续句;仅提示,永不计入违规。"""
+    q_advisories: list[str] = []
+    ext_notes: list[str] = []
+
+    q_dir = repo / "harness" / "questionnaires"
+    if q_dir.is_dir():
+        for p in sorted(q_dir.glob("*.md")):
+            if not p.is_file() or p.name.endswith("-shadow.md"):
+                continue
+            rel = p.relative_to(repo)
+            text = p.read_text(encoding="utf-8", errors="replace")
+            for idx, s in iter_prose_lines(text):
+                clean = RE_MD_LINK.sub(r"\1", s)
+                for seg in re.split(r"[。；;]", clean):
+                    seg = seg.strip()
+                    if len(seg) > 60 and RE_CJK.search(seg):
+                        q_advisories.append(
+                            f"[readability-60] {rel}:{idx}: {len(seg)}字 —— {seg[:50]}..."
+                        )
+
+    ext_files = [
+        p
+        for p in (
+            [repo / "README.md", repo / "CHANGELOG.md"]
+            + sorted((repo / "docs" / "methodology").glob("*.md"))
+            + sorted((repo / "skills").glob("*/SKILL.md"))
+        )
+        if p.is_file()
+    ]
+    for p in ext_files:
+        rel = p.relative_to(repo)
+        text = p.read_text(encoding="utf-8", errors="replace")
+        for idx, s in iter_prose_lines(text):
+            clean = RE_MD_LINK.sub(r"\1", s)
+            for seg in clean.split("。"):
+                seg = seg.strip()
+                if "；" in seg or ";" in seg or "（" in seg or "(" in seg:
+                    continue
+                if len(seg) > 120 and RE_CJK.search(seg):
+                    ext_notes.append(
+                        f"[readability-120] {rel}:{idx}: {len(seg)}字 —— {seg[:50]}..."
+                    )
+
+    return q_advisories, ext_notes, len(q_advisories), len(ext_notes)
 
 
 def to_int(tok: str) -> int | None:
@@ -193,13 +271,17 @@ def main(argv=None) -> int:
     actual, src = actual_skill_count(repo)
     v1, n1 = check_counts(repo, actual)
     v2, n2, conflict = check_todo_vs_features(repo)
+    q_adv, ext_notes, q_hits, ext_hits = check_readability(repo)
     violations = v1 + v2
-    notes = n1 + n2
+    notes = n1 + n2 + q_adv + ext_notes
 
     print(f"内容真实性检查(计数源={src}:{actual} / 双路径 feature_list + TODO):")
     for line in violations:
         print(line)
-    print(f"-- 提示 {len(notes)} 条(OK 行/跳过/非违规提示,从略;--verbose 可看)--")
+    print(f"可读性提示(非门禁): 活跃问卷 >60 字中文段落句 {q_hits} 条 / 对外件 >120 字连续句 {ext_hits} 条")
+    for line in q_adv:
+        print(line)
+    print(f"-- 提示 {len(notes)} 条(OK 行/跳过/非违规与可读性明细;--verbose 可看)--")
     if args.verbose:
         for line in notes:
             print(line)

@@ -47,7 +47,7 @@ description: 非正式行动前的批量细节确认。将 AI 对行动细节的
 ### 4. 处理与落盘
 
 - 按 [PROCESSING-RULES.md](./PROCESSING-RULES.md) 解析并即时落盘:常规确认归档 `harness/questionnaires/archive/`(分层见 HARNESS-RULES.md);ADR 三条件 → `harness/adr/`;单向门/风险 → `OPEN-DECISIONS.md`;术语冲突 → `CONTEXT.md`;🤔 逃生舱 → 降风险协议。
-- 对话内输出**处理报告**(每条去向、异常、confirm-list 确认/纠正统计、六要素覆盖度)。
+- 对话内输出**处理报告**(输出前对照三规则自查超长句与代号密度,含每条去向、异常、confirm-list 确认/纠正统计、六要素覆盖度与质量信号计数)。
 
 ### 5. 循环与终止
 

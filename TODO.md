@@ -4,9 +4,9 @@
 > 维护纪律(2026-10-18,howtospeak W01 Q3-D/Q9-C):① **验证拖欠治理**——验收类条目(带时间窗的测试/验收)超窗 >30 天 → 条目标注「已超窗 N 天」并降级记 OD;② **已完成块滚动归档**——✅ 块满 5 条(默认,可调)即压缩入 STATUS-LOG/归档,主文件只留活动项与索引。
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-12-08T21:14:22+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;cross-host-meta-methodology 批次 1–2(F081–F090)于 feat/cross-host-batch1-2 实现并验毕:11 skill 抽象解耦与预算瘦身(desc 1961/正文字节 ≤8.16 KiB)/4 宿主同步与 realpath hb 围栏/3 脚本自包含+5 组仓外实测全绿(树节点保持活跃待批次 3–4)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:人审决定 feat/cross-host-batch1-2 合入 main → 销项 H1(选真实多模块业务仓与基线)/H2(双宿主原生 Agent Hooks 实测)/跨宿主连通冒烟解锁 L2-build-batch3-4 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤
+<!-- 自声明:生成于 2026-12-11T00:30:29+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;cross-host 批次 1–2(F081–F090)已合入 main;两份可读性 grill W01 结算归档并完成全局入口/4 套引擎/en 镜像/audit-check 60 字扫描与 4 宿主同步(398 实体)——历史状态时间线见 harness/STATUS-LOG.md
+- 下一步:cross-host-meta-methodology 解锁批次 3–4(销项 H1 靶仓与基线/H2 双宿主 Agent Hooks 实测/跨宿主连通冒烟) / dogfood 验收 6 与形态 #B7 采集 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤
 <!-- psm:end -->
 
 ## 已完成(2026-07-28 建仓)
@@ -41,7 +41,8 @@
 > 来源:用户发起「全局 AGENTS.md 优化方向,痛点 = skill 生成文档 AI 不说人话,反馈看不懂后改大白话才好转」。= OD-32 触发②的正式立项(全局侧,闸门裁定「全局为主 + OD-32 联动注记」)。L0-W00 18/18 全采(主清单 11 + 批量区 7 整包;影子一致率 8/13≈62%,3 条框架新论点采纳并入);层闸门无补充,单层定稿。[L0 层文件](harness/design/global-agents-language/L0-vision-global-agents-language.md) 含新节全文草稿(唯一措辞权威)。**与 external-benchmark 块「问卷引擎可读性更新批·立项候选」的关系 = 互补不重复**:本批落全局底线(读者用途制分档 + skill 输出同受约束),该候选①(CONTEXT 可读性基线增补)立项时引用本批结论对齐,勿另立冲突表述。
 
 - [x] **实施批(顺序执行毕,2026-12-08 P0-2 / grill R5 按 realpath 独立落地)**:①备份 `` `~/.claude/CLAUDE.md` ``（`~/.zcode/AGENTS.md` 与 `~/.gemini/GEMINI.md` 软链共用）与 `` `~/.codex/AGENTS.md` `` → `.bak-2026-12-08` ②两文件均于首行后写入「AI 写作语言规范」新节全文 ③按实态条件顺改仅存在 `# skill 触发边界` 的 `` `~/.claude/CLAUDE.md` `` 两处滞后（`harness/questionnaires/archive/` ×2 + `L0-vision → L1-contract → L2-build` LN 制，不越权搬运至 Codex） → 核验:✅ L0 验收 1–5 全绿（hb 围栏字节 0 改动）;待下方 dogfood 验收 6
-- [ ] **dogfood 验证(验收 6)**:下次任一 skill 产出问卷/层文件/处理报告按新规范自检后交付 → 核验:工件过三条规则 + 用户未再喊「说人话」;若触发失效信号(用户再看不懂)→ 复审并记 OD-32
+- [x] **grill W01 压测落盘与全局入口更新毕**(2026-12-11:人裁 TODO 按用途切分 / 全量修订 / 仅 L1·L2 写被否决替代方案 / 归档;L0 与 CONTEXT 中英更新;全局两实体存 `.bak-2026-12-11` 并经人确认 diff 写入;问卷归档 `archive/global-agents-language/`) → 核验:✅ 压测 10 题闭环 + 4 宿主软链不断 + 问卷入 archive
+- [ ] **dogfood 验证(验收 6)**:下次任一 skill 产出问卷/层文件/处理报告按新规范自检后交付 → 核验:工件过三条规则 + 报告含质量信号计数 + 用户未再喊「说人话」(失效信号未触发则闭环)
 
 ### 🟣 external-benchmark:外部基准调研改进批(2026-11-07 W00 批量区整包采纳落盘;主清单 A1–A4 按补充声明「暂不决策」待人重呈现)
 
@@ -59,8 +60,9 @@
 > 来源:external-benchmark retro 范式级裁决(Q3/Q4 大白话范式 + 补充声明三条)+ 影子整体批评(影子三家缺位)。[L0 层文件](harness/design/questionnaire-readability/L0-vision-questionnaire-readability.md) 含全部修订条文草稿(唯一措辞权威)。影子一致率 9/12=75%,3 条分歧全吸收(影子时序第三方案胜出);补充声明格式反馈 = dogfood 首个形态数据点(长文本表格观感不佳 → 后续主清单改分段)。
 
 - [x] **实施批(照 L0 实施清单 1–8 执行毕)**(2026-11-20 提交 2a4f104 实已落地、2026-12-08 P0-1 逐条复核补勾):CONTEXT 分档制 / design-Q 三件(文风三规则+自包含+解析两条+出题自核+影子时序并行版) / retro-Q 预勾翻转+影子接入 / action+grill 共享修订+观察项 / 四家 CHANGELOG / OD-32·OD-14 注记 / state / 4 宿主分发 / 归档 → 核验:✅ L0 验收 9 条全中 + skills-sync-check 0 违规
+- [x] **readability-engine W01 压测与引擎同步毕**(2026-12-11:引擎两件入不强制档 / `en/` 豁免 60 字上限并修正英文误写 / 影子 10 分钟超时补跑与缺席兜底 / 出题自核加关键词 grep OD / 表格仅「来源」列豁免代号上限 / `audit-check.py` 增 60 字与 120 字非门禁扫描 / 四家引擎与 `en/` 同步 4 宿主 / 问卷归档 `archive/questionnaire-readability/`) → 核验:✅ sync-check 0 / budget-check --strict 0 / i18n-check 0 / audit-check exit 0
 - [ ] **dogfood 形态验证(#B7,持续采集)**:「并列信息优先表格」暂不写死 FORMAT;采集「看不懂/太绕」反馈按形态计数——已录 4 数据点(L0「dogfood 形态数据」节:短条目表格正反馈 ×2 / 长段落决策卡失败 / 长文本塞表格观感差);下次 design-Q 问卷主清单改**分段形态**采集 → 核验:数据够人裁决时
-- [ ] **预勾设防观察(连续 3 波零取消警告已发,记 OD-14)**:下波起若再零取消 → 建议关闭预勾一轮对照 → 核验:下波处理报告
+- [ ] **预勾设防观察(连续 3 波零取消警告已发,记 OD-14;2026-12-11 Q5-D 升格必做)**:`cross-host` L0-W01 已完成一次不预勾对照轮,后续下波再零取消则**强制**关闭预勾一轮对照,`retro-Q` 运行 3 次复盘后强制再评 → 核验:下次 `retro-Q`/`design-Q` 处理报告与第 3 次复盘日落节点
 
 
 

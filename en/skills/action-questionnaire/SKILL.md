@@ -3,7 +3,7 @@ name: action-questionnaire
 description: Batch detail-confirmation before informal actions. Extracts AI's understanding into a confirm-list questionnaire; parses and archives offline answers to block hallucination-driven rework. Escalates to design/stress skills at feature scale. Triggers: "align before we start", "confirm details", "preflight", multi-file/external-dep writes.
 lang: en
 en-source: skills/action-questionnaire/SKILL.md
-zh-hash: 6c09b3459f82
+zh-hash: 9b4a7bdc9cf3
 ---
 
 [中文](../../../skills/action-questionnaire/SKILL.md) · **English**
@@ -54,7 +54,7 @@ Turn "confirming a few details by feel before acting" into structured multi-wave
 ### 4. Process & land
 
 - Parse per [PROCESSING-RULES.md](../../../skills/action-questionnaire/PROCESSING-RULES.md) and write immediately: archive normal confirmations in `harness/questionnaires/archive/` (`HARNESS-RULES.md` layering), ADR (3 conditions) → `harness/adr/`, one-way doors / risks → `OPEN-DECISIONS.md`, glossary conflicts → `CONTEXT.md`, 🤔 → de-risking protocol.
-- Output the **processing report** in conversation (dispositions, anomalies, confirm/correction stats, six-element coverage).
+- Output the **processing report** in conversation (before outputting, self-check overlong sentences and ID density against the three rules; include dispositions, anomalies, confirm/correction stats, six-element coverage, and quality-signal counts).
 
 ### 5. Loop & termination
 

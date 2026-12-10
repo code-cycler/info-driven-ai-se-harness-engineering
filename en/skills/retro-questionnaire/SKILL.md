@@ -3,7 +3,7 @@ name: retro-questionnaire
 description: Batch-questionnaire retrospective engine reading five sources to generate methodology 4 sections + harness health-check + Action Items questionnaire, landing into host docs/retro/ and TODO.md before archiving. Triggers: "do a retro", "retro this", stage DoD passed.
 lang: en
 en-source: skills/retro-questionnaire/SKILL.md
-zh-hash: d2fc029b5ba6
+zh-hash: 01ab2e6278db
 ---
 
 [中文](../../../skills/retro-questionnaire/SKILL.md) · **English**
@@ -35,12 +35,12 @@ Turn retrospectives from ad-hoc self-discipline into a triggered, structured loo
 1. **Five-source reading (strict contract)**: ① stage design docs (`HLD`/`LLD`/`DoD`); ② `git log` (skip explicitly with note in non-git repos — never fabricate); ③ unfinished `TODO.md` items; ④ prior retro Action Items; ⑤ valuable user interactions/insights.
    - Run the pre-probe loop before authoring questions: read current status (`progress`/`feature_list`/commits), verify factual claims against git/code/docs, capture additional discrepancies, and persist discoveries immediately.
 2. **Generate retro questionnaire**: apply [RETRO-SKELETONS.md](../../../skills/retro-questionnaire/RETRO-SKELETONS.md) and [QUESTIONNAIRE-FORMAT.md](../../../skills/retro-questionnaire/QUESTIONNAIRE-FORMAT.md) into host `harness/questionnaires/retro-<topic>-w<NN>.md` (`HARNESS-RULES.md` layering). For ≤ 3 questions, skip file creation and ask inline via host's structured-questioning primitive (or numbered plain-text list + escape hatch). Gather objective stats for the harness health-check section (skip entire section cleanly if host lacks `harness/` or uses `lightweight` governance tier).
-   - **Shadow generation & dispatch (per wave; three-tier scaled)**: **default off in `lightweight` tier (run only if requested); in `standard`/`strict`, run parallel + hard deadline** — deliver main questionnaire immediately ("shadow in progress"), generate de-biased shadow version, and dispatch an independent read-only subagent (or isolated main-session pass when unavailable); diff list, tail incremental adoption / blind-spot checkboxes, and 3-level resolution priority obey `PROCESSING-RULES.md` (**hard deadline = before write-to-disk confirmation**; single consolidated confirmation if late). Quote exact prompt (`"你是独立评审,零主会话上下文..."`). Archive shadow alongside main questionnaire.
+   - **Shadow generation & dispatch (per wave; three-tier scaled)**: **default off in `lightweight` tier (run only if requested); in `standard`/`strict`, run parallel + hard deadline** — deliver main questionnaire immediately ("shadow in progress"), generate de-biased shadow version, and dispatch an independent read-only subagent (or isolated main-session pass when unavailable); diff list, tail incremental adoption / blind-spot checkboxes, and 3-level resolution priority obey `PROCESSING-RULES.md` (**hard deadline = before write-to-disk confirmation**; on 10-min timeout run 1 synchronous retry, else mark "shadow absent" and proceed; single consolidated confirmation if late). Quote exact prompt (`"你是独立评审,零主会话上下文..."`). Archive shadow alongside main questionnaire.
 3. **User answers**: offline edit or verbatim-transcribed chat reply; wait until user announces "done answering".
 4. **Process & land** ([PROCESSING-RULES.md](../../../skills/retro-questionnaire/PROCESSING-RULES.md)):
    - Write `docs/retro/<topic>_vN.md` (`_vN` increments; 4 sections + optional health-check + Action Items);
    - Append action items to host `TODO.md` (`problem → action → verification timing`) and `register` wave artifacts when `project-state` is enabled in non-lightweight tiers;
-   - Present processing report and archive questionnaire in `harness/questionnaires/archive/` with full report appended.
+   - Present processing report (self-check readability rules and record quality-signal counts beforehand) and archive questionnaire in `harness/questionnaires/archive/` with full report appended.
 5. **Termination & handoff**: normally 1 wave (add supplementary wave only if unresolved threads remain). New feature-grade Action Items feed back into `design-questionnaire`, `grill-questionnaire`, or `action-questionnaire`.
 
 </what-to-do>

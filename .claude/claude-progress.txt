@@ -1,4 +1,43 @@
 ================================================================================
+SESSION: 双份 readability grill-Q 压测 Step 5 授权全量落地与归档收口(main)
+时间: 2026-12-11T00:46:00+08:00
+================================================================================
+
+## 完成的任务
+1. 通过 `ask_question` 完成 Step 5 四项冲突与授权裁决:
+   - A1(TODO 档位冲突):采 `global Q5-C` 按用途切分(`TODO.md` 勾选/核验行强制,`STATUS-LOG.md` 等纯回溯不强制)
+   - A2(执行范围):全量执行已确认修订(改全局入口前先展示 diff 确认)
+   - A3(`global Q10` 触发阈值):按设计层级——仅 L0 愿景小任务免加「被否决替代方案」小节,进 L1 或 L2 设计必加
+   - A4(归档):写入顶部速览与尾部完整处理报告后归档至 `archive/` 对应子目录,同步 `archive/README.md` (`2→3`)
+2. 文档与词表更新:更新 `L0-vision-global-agents-language.md`、`L0-vision-questionnaire-readability.md`、中英 `harness/CONTEXT.md`(与 `global` 一句一论断对齐、`en/` 豁免 60 字、audit-check 60 字扩展)与 `harness/OPEN-DECISIONS.md`(`OD-14`/`OD-32` 落地注记),`en/` 镜像全部 `--stamp` 通过
+3. 全局入口更新:展示 exact diff 获用户「确认」后,按 `realpath` 备份 `.bak-2026-12-11` 并更新 `~/.claude/CLAUDE.md`(保留 `~/.zcode/AGENTS.md`/`~/.gemini/GEMINI.md` 软链指向)与 `~/.codex/AGENTS.md`
+4. 四套问卷引擎与脚本同步:更新 `design-Q`/`retro-Q`/`grill-Q`/`action-Q`(`SKILL.md`/`QUESTIONNAIRE-FORMAT.md`/`PROCESSING-RULES.md`/`WORKFLOW-DETAILS.md`/`STAGE-SKELETONS.md`/`GRILL-DETAILS.md`/`FORK-NOTES.md`/`CHANGELOG.md`)与 `en/skills/` 5 件(清除 `en/.../QUESTIONNAIRE-FORMAT.md` 旧 `≤60-char` 误约束),全量同步 4 宿主技能目录;扩展 `scripts/audit-check.py` `check_readability()` 扫描活跃问卷 >60 字中文段落句与对外件 >120 字连续句(提示非门禁)
+5. 归档与治理留痕:附完整处理报告后归档 `grill-global-agents-language-w01.md` 与 `grill-questionnaire-readability-engine-w01.md`,更新 `archive/README.md`、`TODO.md`、`harness/STATUS-LOG.md`、`delegation-log.md` 与 `harness/state/state.json`(`re-import` 投影)
+
+## 下一步(主线继承)
+- `cross-host-meta-methodology` 批次 3–4 实测解锁(H1/H2/跨宿主冒烟)、`global-agents-language` dogfood 验收 6、`questionnaire-readability` 形态 #B7 与预勾日落观察、`OD-14`/`OD-23`/`OD-34` 与 `F073`
+
+================================================================================
+SESSION: 双份 readability grill-Q 压测处理与收口(基于 main @ a09ad54,待 /compact 后继续)
+时间: 2026-12-11T00:32:00+08:00
+================================================================================
+
+## 完成的任务
+- 双份压测问卷解析与即时沉淀(毕,工作树未提交):
+  1. 已读完并解析 `harness/questionnaires/grill-global-agents-language-w01.md`(10 题全答:Q1–Q8/Q9-B/Q10 ✍️ `A + 区分feature大小，小的不加`;❌ 0/10,🤔 0/10)与 `harness/questionnaires/grill-questionnaire-readability-engine-w01.md`(10 题全答:Q1-D/Q2-A/Q3-D/Q4-D/Q5-D/Q6-A/Q7-D/Q8-D/Q9-A/Q10-D;❌ 0/10,🤔 0/10),两份 `status` 已改 `answered` 并 `state-db.py register` 入库(实体 398)
+  2. 已即时沉淀入 [harness/CONTEXT.md](harness/CONTEXT.md) + `en/` 并 `--stamp`:新增 `交互工件`/`读者与用途制`/`强制档·不强制档` 词条;明定引擎两件(`QUESTIONNAIRE-FORMAT.md`/`PROCESSING-RULES.md`)属不强制档;将 `硬时限`/`落盘前确认点`/`落盘前复核项` 并入 `影子增量采纳` 词条(注「影子进行中」不入表)
+  3. 已即时沉淀入 [harness/OPEN-DECISIONS.md](harness/OPEN-DECISIONS.md) + `en/` 并 `--stamp`:`OD-14` 补齐 `Q7-D` 两项观察转入触发条件与 `Q5-D` 日落诉求;`OD-32` 记入两卷裁决、`en/` 豁免(Q2-A)与 `TODO` 口径待裁冲突
+  4. 已在对话输出两份完整处理报告;用户回复「确认，但是该压缩上下文了，压缩上下文后继续」
+
+## 遇到的问题
+- 跨卷直接冲突(必由人裁决):`global Q5-C`(仅 TODO 勾选/核验行属强制档) vs `engine Q6-A`(TODO 整档强制)
+- 工具缺口:上次汇报未调用 `ask_question` 面板,压缩后须第一时间通过 `ask_question` 一次确认 4 项(不可静默自裁)
+
+## 下一步计划(压缩恢复后即刻执行)
+1. 用 `ask_question` 向用户一次确认:① `TODO` 强制范围(`Q5-C` 仅勾选·核验行 vs `Q6-A` 整档) ② Step 5 修订执行范围(全部推荐联动 vs 仅 L0 非 ⚠ vs 暂不改只入 TODO) ③ `global Q10` feature 大小门槛 ④ 处理报告无异议后按 D2 归档两份问卷(`archive/global-agents-language/`、`archive/questionnaire-readability/` + 更新 `archive/README.md`)
+2. 若用户授权修改全局入口(`~/.claude/CLAUDE.md` 共链 `~/.zcode/AGENTS.md`/`~/.gemini/GEMINI.md` 及独立 `~/.codex/AGENTS.md`),改前必按 `realpath` 备份 `.bak-2026-12-11` 并先出完整 `diff` 请人确认;若改 `skills/` 4 副本 + 4 宿主 + `en/`,提交前必跑 `skill-budget-check --strict`、`skills-sync-check`、`i18n-check --stamp`、`audit-check`、`desensitize`、`state-check`
+
+================================================================================
 SESSION: cross-host-meta-methodology 批次 1–2 实现期会话(分支 feat/cross-host-batch1-2,单线程串行 F081→F090)
 时间: 2026-12-08T19:19:30+08:00(自 main @ 0a55390 切出)
 ================================================================================

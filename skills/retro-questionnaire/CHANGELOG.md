@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移时间线)。追加式,只增不改;设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-11 · 影子超时兜底 + 预勾 3 次复盘日落 + 规则 15 文风粒度同步(OD-8)
+
+- **变更**:① `SKILL.md` / `QUESTIONNAIRE-FORMAT.md` / `PROCESSING-RULES.md` 影子时序补齐「超时 10 分钟先同步补跑一次,再失败记『影子缺席』继续落盘」兜底;② `PROCESSING-RULES.md`「预勾设防」增第 5 条「运行 3 次复盘后强制再评日落条款」,第 3 条下波再零取消强制关预勾一轮对照由建议升格必做,处理报告新增 `质量信号` 行;③ 规则 15「出题文风三规则」同步 canonical 粒度(60 字仅限中文正文段落、`en/` 豁免、表格仅「来源」列豁免 ≤2 代号、防过度拆碎与 `audit-check` 60 字提示扫描);`FORK-NOTES.md` 与 `en/skills/retro-questionnaire/SKILL.md` 同步。
+- **原因**:`readability-engine W01` Q3-D / Q5-D / Q2-A / Q8-D / Q9-A 与 `global-agents-language W01` Q2-C / Q4-D / Q6-C / Q7-C 经 `OD-8` 四方同步落地。
+- **出处**:`OD-14` / `OD-32` / `OD-8` / 双压测归档问卷(2026-12-11)。
+
 ## 2026-12-08 · 跨宿主纯度迁移与抽象短句适配(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:自 [SKILL.md](SKILL.md)、[QUESTIONNAIRE-FORMAT.md](QUESTIONNAIRE-FORMAT.md)、[PROCESSING-RULES.md](PROCESSING-RULES.md)、[RETRO-SKELETONS.md](RETRO-SKELETONS.md) 与 [FORK-NOTES.md](FORK-NOTES.md) 剥离历史日期(`2026-09-27`/`10-28`/`11-02`/`11-05`/`11-20`)与 `F075` 编号(历史证据均保留在本 CHANGELOG 既往条目与 DESIGN.md);同步压缩 `SKILL.md` `description` 至 ≤220 字并将 `AskUserQuestion` 改写为跨宿主抽象提问能力短句,接入三档治理提示。

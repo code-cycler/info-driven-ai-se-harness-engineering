@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/裁决时间线/引擎同步/压测修订)。追加式,只增不改;规则现值见 SKILL.md 与各引擎文件,设计决策见 [DESIGN.md](./DESIGN.md)。
 
+## 2026-12-11 · 双压测裁决同步(文风粒度/en 豁免/影子超时兜底/同主题 OD 检索/预勾对照必做)
+
+- **变更**:① `SKILL.md` §2 出题默认自核补第二步「按本波主题关键词检索 `OPEN-DECISIONS.md` 纳入命中条」,§4 处理报告前固定自查并记质量信号计数;② `WORKFLOW-DETAILS.md` / `QUESTIONNAIRE-FORMAT.md` / `PROCESSING-RULES.md` 影子时序补齐「10 分钟超时先同步补跑一次,再失败记『影子缺席』继续落盘」兜底;③ `QUESTIONNAIRE-FORMAT.md` 规则 17 明确 60 字软上限仅限中文正文段落(表格/列表/代码注释/`en/` 镜像豁免)、表格仅「来源」列豁免 ≤2 代号制限、拆解不损逻辑连贯,并挂 `audit-check` 活跃问卷 60 字提示扫描(提示非门禁);④ `PROCESSING-RULES.md` 预勾设防第 3 条将「下波零取消关预勾一轮对照」由建议升格必做,处理报告模板新增 `质量信号` 行;⑤ `STAGE-SKELETONS.md` L1/L2 与自声明层明确进入 L1/L2 分层设计必含「被否决替代方案」,仅 L0 愿景小任务免加。同步更新 `en/` 三件(`SKILL.md`/`QUESTIONNAIRE-FORMAT.md`/`PROCESSING-RULES.md` 移除旧 `≤60-char` 误约束)与其余三副本(`OD-8` 四方同步)。
+- **原因**:`grill-global-agents-language-w01` 与 `grill-questionnaire-readability-engine-w01` 双压测裁决及人批 Step 5 冲突/授权裁决落地。
+- **出处**:`harness/questionnaires/archive/global-agents-language/grill-global-agents-language-w01.md` / `harness/questionnaires/archive/questionnaire-readability/grill-questionnaire-readability-engine-w01.md` / `OD-14` / `OD-32` / `OD-8`。
+
 ## 2026-12-08 · P4b 正文瘦身拆 WORKFLOW-DETAILS.md 与引擎纯度清理(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:① 剥离 `SKILL.md`、`QUESTIONNAIRE-FORMAT.md`、`PROCESSING-RULES.md` 中的历史日期(`2026-10-28`/`2026-11-20`)、`F078` 编号、`../../` 仓外链接与硬编码工具词(`AskUserQuestion`/`CLAUDE.md`)，既往裁决时间线均留存于本 CHANGELOG 既有条目与 [DESIGN.md](./DESIGN.md)；② `SKILL.md` 压缩 `description` 并外拆 [WORKFLOW-DETAILS.md](./WORKFLOW-DETAILS.md)(前置放权详规/实测前置与未验证假设台账细则/影子生成详规/收尾面板详解)，主文件完整保留铁律节、主流程骨架、全部硬停点/单向门条款与按需加载条件，接入三档治理裁剪(轻量档影子默认关)与 4 组抽象能力短句。

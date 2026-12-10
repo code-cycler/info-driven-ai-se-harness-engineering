@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-08T21:14:22+08:00",
+    "generated_at": "2026-12-11T00:30:29+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "人审决定 feat/cross-host-batch1-2 合入 main → 销项 H1(选真实多模块业务仓与基线)/H2(双宿主原生 Agent Hooks 实测)/跨宿主连通冒烟解锁 L2-build-batch3-4 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤",
-    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;cross-host-meta-methodology 批次 1–2(F081–F090)于 feat/cross-host-batch1-2 实现并验毕:11 skill 抽象解耦与预算瘦身(desc 1961/正文字节 ≤8.16 KiB)/4 宿主同步与 realpath hb 围栏/3 脚本自包含+5 组仓外实测全绿(树节点保持活跃待批次 3–4)——历史状态时间线见 harness/STATUS-LOG.md"
+    "next": "cross-host-meta-methodology 解锁批次 3–4(销项 H1 靶仓与基线/H2 双宿主 Agent Hooks 实测/跨宿主连通冒烟) / dogfood 验收 6 与形态 #B7 采集 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤",
+    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;cross-host 批次 1–2(F081–F090)已合入 main;两份可读性 grill W01 结算归档并完成全局入口/4 套引擎/en 镜像/audit-check 60 字扫描与 4 宿主同步(398 实体)——历史状态时间线见 harness/STATUS-LOG.md"
   },
   "entities": {
     ".claude/claude-progress.txt": {
@@ -954,6 +954,11 @@
       "role": "归档",
       "lifecycle": "生效"
     },
+    "harness/questionnaires/archive/global-agents-language/grill-global-agents-language-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口",
+      "freshness_note": "2026-12-11 grill W01 10题全采/自定义Q10并入archive(A1 TODO按用途/A2全量/A3 L1·L2才加替代方案节/A4归档)"
+    },
     "harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L0-vision-w00.md": {
       "role": "归档",
       "lifecycle": "已收口"
@@ -1200,6 +1205,11 @@
       "role": "问卷",
       "lifecycle": "已收口",
       "freshness_note": "questionnaire-readability W00(2026-11-20 答毕处理中);表格形态首测,补充声明格式反馈=B7 首个数据点"
+    },
+    "harness/questionnaires/archive/questionnaire-readability/grill-questionnaire-readability-engine-w01.md": {
+      "role": "归档",
+      "lifecycle": "已收口",
+      "freshness_note": "2026-12-11 grill W01 10题结算入archive(引擎两件不强制/en豁免60字/影子超时兜底/同主题OD检索/日落必做/60字扫描;Q6依A1采global Q5-C)"
     },
     "harness/questionnaires/archive/readme-revamp/feature-readme-revamp-L0-vision-w00.md": {
       "role": "归档",

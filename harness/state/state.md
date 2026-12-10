@@ -4,8 +4,8 @@
 
 ## 概览
 
-- 实体 **396** 个(时点 = 2026-12-08T21:14:22+08:00)
-- role 分布:归档 137 / 设计套 89 / 代码 65 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 8 / 核心状态 5 / 问卷 2
+- 实体 **398** 个(时点 = 2026-12-11T00:30:29+08:00)
+- role 分布:归档 139 / 设计套 89 / 代码 65 / 治理 43 / 镜像 23 / 其他 15 / 方法论 canonical 9 / 脚本 8 / 核心状态 5 / 问卷 2
 - 状态树:节点 6,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 实体状态表
@@ -245,6 +245,7 @@
 | harness/questionnaires/archive/external-benchmark/retro-external-benchmark-dogfood-w01.md | 归档 | 生效 |
 | harness/questionnaires/archive/global-agents-language/feature-global-agents-language-L0-vision-w00-shadow.md | 归档 | 生效 |
 | harness/questionnaires/archive/global-agents-language/feature-global-agents-language-L0-vision-w00.md | 归档 | 生效 |
+| harness/questionnaires/archive/global-agents-language/grill-global-agents-language-w01.md | 归档 | 已收口(2026-12-11 grill W01 10题全采/自定义Q10并入archive(A1 TODO按用途/A2全量/A3 L1·L2才加替代方案节/A4归档)) |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L0-vision-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L0-vision-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/governance-history-split/feature-governance-history-split-L1-contract-w00.md | 归档 | 已收口 |
@@ -306,6 +307,7 @@
 | harness/questionnaires/archive/project-state-machine/grill-project-state-machine-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/questionnaire-readability/feature-questionnaire-readability-L0-vision-w00-shadow.md | 问卷 | 已收口(questionnaire-readability W00 影子卷+影子答卷(一致率 75%,3 分歧全吸收,时序第三方案胜出)) |
 | harness/questionnaires/archive/questionnaire-readability/feature-questionnaire-readability-L0-vision-w00.md | 问卷 | 已收口(questionnaire-readability W00(2026-11-20 答毕处理中);表格形态首测,补充声明格式反馈=B7 首个数据点) |
+| harness/questionnaires/archive/questionnaire-readability/grill-questionnaire-readability-engine-w01.md | 归档 | 已收口(2026-12-11 grill W01 10题结算入archive(引擎两件不强制/en豁免60字/影子超时兜底/同主题OD检索/日落必做/60字扫描;Q6依A1采global Q5-C)) |
 | harness/questionnaires/archive/readme-revamp/feature-readme-revamp-L0-vision-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/readme-revamp/grill-readme-revamp-l0-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/repo-design/feature-repo-design-hld-w00.md | 归档 | 已收口 |

@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md
-zh-hash: bafde5b66a08
+zh-hash: f6729044b61f
 ---
 
 [中文](../../../skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md) · **English**
@@ -155,7 +155,7 @@ status: pending
 
 Dual readers per wave: human reads the standard questionnaire; an independent read-only subagent (or isolated main-session pass when unavailable) answers the de-biased `<main>-shadow.md` copy as an **independent second opinion** (human keeps final authority).
 
-- **Timing = parallel + hard deadline**: deliver main questionnaire immediately ("shadow in progress"), launch de-biased shadow generation + reply concurrently in the background (default off in `lightweight` tier); hard deadline before pre-landing confirmation ([PROCESSING-RULES.md](./PROCESSING-RULES.md)).
+- **Timing = parallel + hard deadline**: deliver main questionnaire immediately ("shadow in progress"), launch de-biased shadow generation + reply concurrently in the background (default off in `lightweight` tier); hard deadline before pre-landing confirmation — if timed out at 10 min, run 1 synchronous retry and on second failure mark "shadow absent" to proceed without blocking ([PROCESSING-RULES.md](./PROCESSING-RULES.md)).
 - **Two-layer de-biasing definition**:
   - **Strip structural cues**: omit ★, recommendation rationale, and recommendation-last ordering (list options in natural semantic order);
   - **Keep informational material**: preserve option tradeoff notes and question grounds (the subagent prompt explicitly warns that grounds reflect the questioner's framing and may be challenged).
@@ -183,4 +183,4 @@ Dual readers per wave: human reads the standard questionnaire; an independent re
 14. Option ordering: non-recommended → `🤔` → `★recommended` (always active regardless of pre-tick switch).
 15. Question-level ordering: place "missing info / empirically unverifiable" questions **at the very front** while user attention is highest.
 16. One-way-door items (publish / delete / spend / desensitize / canonical / skill-family) never pre-tick under any switch state.
-17. Three writing-style rules (self-checked before delivery): ≤60-char plain-language soft limit per human-facing sentence (one claim per sentence); explain project jargon/abbreviations on first appearance or in header table; ≤2 internal IDs (`OD-xx` / `F0xx`) per sentence in stems/options.
+17. Three writing-style rules (self-checked before delivery, aided by `audit-check`'s advisory 60-char active-questionnaire scan): 60-char soft sentence limit applies only to **Chinese prose paragraphs** (one claim per sentence; table cells, list items, code comments, and `en/` mirrors exempt from the char cap, without over-splitting cohesive tables/enums); explain project jargon/abbreviations on first appearance or in header table; ≤2 internal IDs (`OD-xx` / `F0xx`) per sentence in stems/options (`Source` table columns exempt; reasoning/default columns still count).

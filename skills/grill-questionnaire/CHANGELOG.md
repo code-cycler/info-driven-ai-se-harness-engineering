@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移/分叉裁决时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-11 · 规则 16 文风粒度同步 + 质量信号计数 + OD-14 试跑触发器(OD-8)
+
+- **变更**:① `QUESTIONNAIRE-FORMAT.md` 规则 16「出题文风三规则」同步 canonical 粒度(60 字仅限中文正文段落、`en/` 豁免、表格仅「来源」列豁免 ≤2 代号、防过度拆碎与 `audit-check` 60 字提示扫描);② `PROCESSING-RULES.md` 与 `GRILL-DETAILS.md` 质量信号行补「超 60 字中文段落句 / 超 2 代号句自查计数」;③ `FORK-NOTES.md` 补齐 OD-14 观察边界实证动作(下次真实压测带跑一次影子试跑采样实证)。
+- **原因**:`global-agents-language W01` 与 `readability-engine W01` 共享修订经 `OD-8` 同步及 `Q7-D` 裁决落地。
+- **出处**:`OD-14` / `OD-32` / `OD-8` / 双压测归档问卷(2026-12-11)。
+
 ## 2026-12-08 · P4b 瘦身拆 GRILL-DETAILS.md 与全文件纯度清理(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:① 将 `SKILL.md`、引擎两件与 `FORK-NOTES.md` 中的历史日期(`2026-09-27`/`11-05`/`11-20`)、`F075` 编号、`../../` 仓外链接与工具硬编码(`AskUserQuestion`/`CLAUDE.md`)迁存本 CHANGELOG 既往条目及 DESIGN.md 后从分发文档移除;② `SKILL.md` 压缩 `description` 并外拆 [GRILL-DETAILS.md](./GRILL-DETAILS.md)(实测前置/分块校准/阻塞分流/分层授权详情),主文件完整保留铁律、五步主流程与入口校准闸门/人审停点，并接入 4 组抽象能力短句与三档提醒。

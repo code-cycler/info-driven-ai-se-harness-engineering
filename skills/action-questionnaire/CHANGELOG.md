@@ -2,6 +2,12 @@
 
 > 本 skill 治理历史(创建起源/dogfood 案例/引擎同步时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-11 · 规则 16 文风粒度同步 + 质量信号计数 + OD-14 W01+ 触发器(OD-8)
+
+- **变更**:① `QUESTIONNAIRE-FORMAT.md` 规则 16「出题文风三规则」同步 canonical 粒度(60 字仅限中文正文段落、`en/` 豁免、表格仅「来源」列豁免 ≤2 代号、防过度拆碎与 `audit-check` 60 字提示扫描);② `SKILL.md` / `en/skills/action-questionnaire/SKILL.md` / `PROCESSING-RULES.md` 处理报告补充「出题与处理报告前自查」及 `质量信号` 计数行;③ `FORK-NOTES.md` 修正影子观察期论据并明确重议触发器(「以小波直问为主、W01+ 频率极低;首次正式产出 W01+ 文件即重议接入影子」)。
+- **原因**:`global-agents-language W01` 与 `readability-engine W01` 共享修订经 `OD-8` 同步及 `Q7-D` 裁决落地。
+- **出处**:`OD-14` / `OD-32` / `OD-8` / 双压测归档问卷(2026-12-11)。
+
 ## 2026-12-08 · P4b 瘦身拆 ACTION-DETAILS.md 与全文件纯度清理(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:① 将 `SKILL.md`、引擎两件与 `FORK-NOTES.md` 中的历史日期(`2026-11-05`/`11-20`)、`F075` 编号、`../../` 仓外链接与工具硬编码(`AskUserQuestion`/`CLAUDE.md`)保留在本 CHANGELOG 既往条目及 DESIGN.md 后从分发文档剥离;② `SKILL.md` 压缩 `description` 并外拆 [ACTION-DETAILS.md](./ACTION-DETAILS.md)(实测前置与复用重验细则/confirm-list 样例细节),主文件完整保留铁律节、三步主流程与小波阈值/升级提醒门禁,接入 4 组抽象能力短句。
