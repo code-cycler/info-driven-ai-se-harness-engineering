@@ -1,5 +1,9 @@
 # STATUS-LOG · 仓库内部工作状态史
 
+## 本仓 Git Hooks 实装与脱敏脚本假绿前滚修复(2026-12-12,main)
+
+完成 `f93ed55` 推送至 `origin/main` 并于本仓装入 `.git/hooks/{pre-commit,pre-push}`(原 `.git/hooks/commit-msg` 校验和不变)。实测新装 `pre-commit` 输出暴露两个隐性问题:① [h2-hooks-probe-evidence.md](design/cross-host-meta-methodology/h2-hooks-probe-evidence.md) 第 13 行留有 1 处本地家目录绝对路径;② [scripts/desensitize.py](../scripts/desensitize.py) 检查模式命中后仍返回 `0`,致使 `gate.py check` 误报 `[PASS]`。经人授权 A1 前滚修复后:改写探查文档为波浪线路径 `` `~/.local/bin/claude` ``,修复 `desensitize.py` 检查模式命中退出 `1` 并新增 `--selftest`(4/4 绿)、空键过滤与最长优先匹配;先以未改文档反测验证 `pre-commit`、`gate.py` 与 `pre-push` 均真实阻断(`rc=1`),修复后 8 门与双钩子全绿通过。
+
 ## 推送 main 与 cross-host 批次 3(双层门禁模板 + H2 四宿主 Hooks 探测)(2026-12-11,main)
 
 完成 `df2cbf4` 经 `OD-1` 人审推送至 `origin/main` 后，按用户指示先行推进 `cross-host-meta-methodology` 批次 3 模板与 `H2` 多宿主探针：① [h2-hooks-probe-evidence.md](design/cross-host-meta-methodology/h2-hooks-probe-evidence.md) 记录 Claude Code `2.1.281`(`settings.json` 8 事件 `verified`)、Antigravity(核实应用内置 `agy-customizations/docs/hooks.md` 顶层具名 hook 键 + camelCase + `exit 0 deny JSON` 契约，标 `unverified` 待新会话触发)、ZCode(`verified`)与 Codex(`null`)实测结果并同步 `state.json` `host` 档案；② 落地 `skills/host-bootstrap/hook-templates/git/{pre-commit,pre-push}`、无损安装器 `scripts/install-git-hooks.py`(`--selftest` 3/3 全绿)、原生增强目录 `hook-templates/agents/`(`guard_common.py` + 三宿主适配器自测全过)与按需文档 `HOOKS-GUIDE.md`，同步接入 `SKILL.md`/`HOST-MATRIX.json`、`en/` 并分发至 4 宿主；③ 隔离 `/tmp` 跨宿主仓实测 `git hooks` 拦截与放行生效，待人提供真实业务靶仓接入 `H1` 与本仓 `.git/hooks/` 安装确认后推进批次 4。

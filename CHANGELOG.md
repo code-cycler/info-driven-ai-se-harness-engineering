@@ -4,6 +4,10 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## 脱敏门禁非零退出修复与自测补强(2026-12-12)
+
+- **修复 [scripts/desensitize.py](scripts/desensitize.py) 检查模式退出码漏洞**:检查模式(`--check` 或默认无参)命中敏感词时由原先返回 `0` 改为返回退出码 `1`,消除 `gate.py check` 仅凭进程退出码误判 `[PASS]` 的假绿隐患;同步过滤映射表空键、按词条长度降序构造正则并新增 `--selftest`(4/4 用例)与 `--check` 互斥参数。
+
 ## 跨宿主双层确定性门禁与多宿主原生 Hooks 模板(2026-12-11,cross-host 批次 3)
 
 - **`host-bootstrap` 新增跨工具 Git Hooks 底线与无损安装器([HOOKS-GUIDE.md](skills/host-bootstrap/HOOKS-GUIDE.md))**:在 `skills/host-bootstrap/` 下新增 `hook-templates/git/{pre-commit,pre-push}` 与自包含安装脚本 `scripts/install-git-hooks.py`。按项目治理档位自动裁切快检与全检,安装前强守护 `core.hooksPath` 并支持既有钩子 `.local` 链式接管及 `--uninstall` 还原,明确底线脚本绝不替代 `OD-1` 人工语义复审。

@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: 24b33514d7a0
+zh-hash: 8f78bf945681
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,10 @@ zh-hash: 24b33514d7a0
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## Fix non-zero exit code and selftests in desensitize gate (2026-12-12)
+
+- **Fixed check-mode exit status in [scripts/desensitize.py](../scripts/desensitize.py)**: check mode (default or explicit `--check`) now exits `1` whenever sensitive matches are found instead of returning `0`, eliminating false `[PASS]` results inside `gate.py check`; also strips empty mapping keys, sorts regex keys longest-first, and adds `--selftest` (4/4 cases).
 
 ## Cross-host two-layer deterministic gates & native Agent Hooks templates (2026-12-11, cross-host Batch 3)
 
