@@ -1,5 +1,10 @@
 # host-bootstrap · CHANGELOG(项目侧历史层)
 
+## 2026-12-11 · 批次 3：双层确定性门禁模板、无损安装器与 H2 多宿主 Hooks 适配(cross-host 批次 3)
+
+- **变更**：① 新增跨工具 Git Hooks 底线模板 `hook-templates/git/{pre-commit,pre-push}` 与无损安装器 `scripts/install-git-hooks.py`（支持 `--dry-run`、`core.hooksPath` 保护阻断、既有钩子 `.local` 链式共存透传退出码、`--uninstall` 还原及 `--selftest` 3 组隔离仓自测）；② 新增可选原生 Agent Hooks 模板 `hook-templates/agents/`（抽离 `guard_common.py` 共用拦截规则，适配 Claude Code `exit 2`、ZCode `hooks.events` 与 Antigravity `camelCase + exit 0 deny JSON` 协议，诚实标注 `verified` / `unverified` 状态）；③ 新增按需参考文档 [HOOKS-GUIDE.md](HOOKS-GUIDE.md) 并接入 [SKILL.md](SKILL.md) 第 5 步，微调 [HOST-MATRIX.json](HOST-MATRIX.json) Antigravity hooks 路径与 `last_probed`；④ 留存实测证据 [h2-hooks-probe-evidence.md](../../harness/design/cross-host-meta-methodology/h2-hooks-probe-evidence.md)。
+- **出处**：[L1 §2.9](../../harness/design/cross-host-meta-methodology/L1-contract-cross-host-meta-methodology.md) + `cross-host` 批次 3。
+
 ## 2026-12-08 · P4b description 压缩、去仓外链接与三档写入接入(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:[SKILL.md](SKILL.md) 压缩 `description` 至 ≤220 字（去除 `ADR-0030` 与仓外相对链接）、将 `ENTRY-TEMPLATES` 契约中的 `realpath` 归组写全局 `hb` 围栏与项目级 `- 治理档位: 轻量 | 标准 | 严格` 写入/保留逻辑同步至主流程第 5 步，保持 0 违规。

@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# >>> hb-hook:begin pre-commit
+# 仅机械底线，绝不替代 OD-1 人工语义复审与脱敏报告
+set -uo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "$REPO_ROOT"
+
+detect_tier() {
+  local line=""
+  for f in "$REPO_ROOT/AGENTS.md" "$REPO_ROOT/CLAUDE.md" "$REPO_ROOT/GEMINI.md"; do
+    if [ -f "$f" ]; then
+      line="$(grep -E '^[[:space:]]*-[[:space:]]*治理档位:' "$f" 2>/dev/null | head -n 1 || true)"
+      if [ -n "$line" ]; then
+        case "$line" in
+          *轻量*) echo "轻量"; return ;;
+          *标准*) echo "标准"; return ;;
+          *严格*) echo "严格"; return ;;
+        esac
+      fi
+    fi
+  done
+  if [ -f "$REPO_ROOT/harness/state/state.json" ] || [ -f "$REPO_ROOT/delegation.md" ]; then
+    echo "严格"
+  elif [ -d "$REPO_ROOT/harness/design" ] || [ -f "$REPO_ROOT/harness/feature_list.json" ] || [ -f "$REPO_ROOT/.claude/feature_list.json" ]; then
+    echo "标准"
+  else
+    echo "轻量"
+  fi
+}
+
+find_skill_script() {
+  local pkg="$1"
+  local script="$2"
+  local cand
+  for cand in \
+    "$REPO_ROOT/skills/$pkg/scripts/$script" \
+    "$REPO_ROOT/.agents/skills/$pkg/scripts/$script" \
+    "$REPO_ROOT/.claude/skills/$pkg/scripts/$script" \
+    "$REPO_ROOT/.zcode/skills/$pkg/scripts/$script" \
+    "$HOME/.claude/skills/$pkg/scripts/$script" \
+    "$HOME/.agents/skills/$pkg/scripts/$script" \
+    "$HOME/.zcode/skills/$pkg/scripts/$script" \
+    "$HOME/.codex/skills/$pkg/scripts/$script"; do
+    if [ -f "$cand" ]; then
+      echo "$cand"
+      return 0
+    fi
+  done
+  return 1
+}
+
+TIER="$(detect_tier)"
+echo "[hb pre-commit] 治理档位=$TIER"
+
+# 1. 脱敏检查（三档均执行：只要仓库存在 scripts/desensitize.py）
+if [ -f "$REPO_ROOT/scripts/desensitize.py" ]; then
+  python3 "$REPO_ROOT/scripts/desensitize.py" "$REPO_ROOT" || {
+    echo "[hb pre-commit] 阻断：脱敏检查未通过" >&2
+    exit 1
+  }
+fi
+
+# 2. Skill 预算与纯度检查（标准/严格档且仓库含 skills/）
+if [ "$TIER" != "轻量" ] && [ -d "$REPO_ROOT/skills" ] && [ -f "$REPO_ROOT/scripts/skill-budget-check.py" ]; then
+  python3 "$REPO_ROOT/scripts/skill-budget-check.py" --repo-root "$REPO_ROOT" --strict || {
+    echo "[hb pre-commit] 阻断：skill 预算或纯度门禁未通过" >&2
+    exit 1
+  }
+fi
+
+# 3. harness 布局合规检查（标准/严格档且存在 harness/）
+if [ "$TIER" != "轻量" ] && [ -d "$REPO_ROOT/harness" ]; then
+  HC_SCRIPT="$(find_skill_script doctor-harness harness-check.py || true)"
+  if [ -n "$HC_SCRIPT" ]; then
+    python3 "$HC_SCRIPT" --repo-root "$REPO_ROOT" --strict || {
+      echo "[hb pre-commit] 阻断：harness 布局检查未通过" >&2
+      exit 1
+    }
+  fi
+fi
+
+# 4. 状态机阻断级断言（严格档且启用 state.json）
+if [ "$TIER" = "严格" ] && [ -f "$REPO_ROOT/harness/state/state.json" ]; then
+  SC_SCRIPT="$(find_skill_script project-state state-check.py || true)"
+  if [ -n "$SC_SCRIPT" ]; then
+    python3 "$SC_SCRIPT" --repo-root "$REPO_ROOT"
+    sc_rc=$?
+    if [ "$sc_rc" -eq 2 ]; then
+      echo "[hb pre-commit] 阻断：状态机断言存在阻断级错误(exit 2)" >&2
+      exit 2
+    fi
+  fi
+fi
+
+exit 0
+# <<< hb-hook:end pre-commit

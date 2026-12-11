@@ -1,4 +1,21 @@
 ================================================================================
+SESSION: 推送 df2cbf4 与 cross-host 批次 3(双层确定性门禁模板 + H2 四宿主探测)
+时间: 2026-12-11T23:58:00+08:00
+================================================================================
+
+## 完成的任务
+1. **推送 `origin/main`**：`df2cbf4` 经用户 `OD-1` 语义人审批准后成功推送至 `origin/main`。
+2. **`H2` 多宿主原生 Hooks 实测**：
+   - 核实 Claude Code `2.1.281`（`~/.claude/settings.json` 实跑 8 事件，`verified`）、Antigravity（内置 `agy-customizations/docs/hooks.md` 顶层具名 hook + camelCase + `exit 0 deny JSON` 契约，标 `unverified`）、ZCode（`verified`）与 Codex（`hooks_config_dir: null`），留痕 [h2-hooks-probe-evidence.md](harness/design/cross-host-meta-methodology/h2-hooks-probe-evidence.md) 并更新 `state.json` `host` 档案。
+3. **批次 3 双层确定性门禁模板与安装器**：
+   - 落地 `skills/host-bootstrap/hook-templates/git/{pre-commit,pre-push}`（三档分级检查 + 全局 skill 脚本自动发现 + `OD-1` 人工复审提醒）与 `scripts/install-git-hooks.py`（`core.hooksPath` 护栏、`.local` 链式共存、`--uninstall` 还原、`--selftest` 3/3 全绿）。
+   - 落地可选原生 `hook-templates/agents/`（共用 `guard_common.py` + `claude-code`/`zcode`/`antigravity` 三适配器 `--selftest` 全绿）及 `HOOKS-GUIDE.md`、`SKILL.md`、`HOST-MATRIX.json`、`en/` 并同步 4 宿主。
+   - 在 `/tmp` 隔离仓模拟下游宿主完成安装与错误拦截实测。
+
+## 下一步(主线继承)
+- 等待用户提供真实业务靶仓解锁 `H1` 并确认是否在本仓装入 `.git/hooks/{pre-commit,pre-push}`，随后解锁 `L2-build-batch3-4` 与批次 4（棕地反提 + `verification` + 真实多宿主实战收口 `OD-2`）。
+
+================================================================================
 SESSION: 全局批判与三路线(ADR-0034 / 0035 / 0036)顺序全量落地
 时间: 2026-12-11T15:15:00+08:00
 ================================================================================

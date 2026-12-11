@@ -83,11 +83,11 @@
         "subagent": "invoke_subagent",
         "agent_messaging": "send_message",
         "context_compact": "/compact",
-        "hooks_config_dir": ".agents/hooks.json"
+        "hooks_config_dir": ".agents/hooks.json (~/.gemini/config/hooks.json)"
       },
       "status": "verified",
-      "evidence": "本机实测(2026-12-08):当前运行态工具声明实证 ask_question/invoke_subagent/send_message,斜杠命令文档含 /compact;内置 agy-customizations/docs/hooks.md 实证 .agents/hooks.json(插件为 <plugin_dir>/hooks.json,全局配置根 ~/.gemini/config/);全局 ~/.gemini/GEMINI.md 软链至 ~/.claude/CLAUDE.md,项目根读 AGENTS.md,skills 路径 ~/.agents/skills/",
-      "last_probed": "2026-12-08"
+      "evidence": "本机实测(2026-12-08/11):当前运行态工具声明实证 ask_question/invoke_subagent/send_message,斜杠命令文档含 /compact;内置 agy-customizations/docs/hooks.md 实证 .agents/hooks.json 与全局 ~/.gemini/config/hooks.json(插件为 <plugin_dir>/hooks.json,顶层具名 hook 键 + camelCase protojson + exit 0 deny JSON 契约);全局 ~/.gemini/GEMINI.md 软链至 ~/.claude/CLAUDE.md,项目根读 AGENTS.md,skills 路径 ~/.agents/skills/",
+      "last_probed": "2026-12-11"
     }
   ]
 }

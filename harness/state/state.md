@@ -4,9 +4,9 @@
 
 ## 概览
 
-- 实体 **404** 个(时点 = 2026-12-11T23:03:46+08:00)
-- role 分布:归档 139 / 设计套 89 / 代码 65 / 治理 47 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
-- lifecycle 分布:生效 280 / 已收口 120 / 已退役 4
+- 实体 **417** 个(时点 = 2026-12-12T00:04:10+08:00)
+- role 分布:归档 139 / 设计套 90 / 代码 77 / 治理 47 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
+- lifecycle 分布:生效 293 / 已收口 120 / 已退役 4
 - 状态树:节点 6,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 需关注与特别注记实体(共 137 个;常态无注记实体已折叠归 state.json)
@@ -178,6 +178,8 @@ flowchart TD
 
 | 宿主 | hooks | subagent | skill | 证据 |
 |---|---|---|---|---|
+| antigravity | {'events_documented': ['SessionStart', 'PreToolUse', 'PostToolUse', 'PreInvocation', 'PostInvocation', 'Stop'], 'runner': 'unverified(2026-12-11 核实应用内置 agy-customizations/docs/hooks.md 顶层具名 hook 键 + camelCase protojson + exit 0 deny JSON 契约,模板已通过沙盒契约自测,待新会话实战加载触发)', 'config_path': '.agents/hooks.json (~/.gemini/config/hooks.json)'} | True | True | harness/design/cross-host-meta-methodology/h2-hooks-probe-evidence.md |
+| claude-code | {'events': '超集(含 PreToolUse/PostToolUse/Stop/SessionStart/SessionEnd/SubagentStop/Notification/PermissionRequest/UserPromptSubmit)', 'runner': '已生效(2026-12-11 复验:CLI 2.1.281 在位,~/.claude/settings.json 现配 8 类事件运行中,guard.py 4/4 自测通过)'} | True | True | harness/design/cross-host-meta-methodology/h2-hooks-probe-evidence.md |
+| codex | None | True | True | harness/design/cross-host-meta-methodology/h2-hooks-probe-evidence.md |
 | zcode | {'events_documented': ['SessionStart', 'UserPromptSubmit', 'PreToolUse', 'PermissionRequest', 'PostToolUse', 'PostToolUseFailure', 'Stop'], 'runner': '已生效(2026-11-01 复验:10-29 15:10 起 /tmp/zcode-stop-hook.log 出现真实 Stop 触发记录,11-01 09:36 起 PreToolUse 亦触发——宿主更新后 runner 上线;10-28 P0 实测「未生效」结论已被新事实取代)', 'has_SessionEnd': False, 'has_SubagentStop': False} | True | True | harness/design/project-state-machine/p0-hooks-evidence.md |
-| claude-code | {'events': '超集(含 SessionEnd/SubagentStop/Notification/PreCompact 等,2026-10-28 官方文档核对)', 'runner': '在用(用户全局 settings.json 现配 Notification/PermissionRequest)'} | True | True | harness/design/project-state-machine/p0-hooks-evidence.md |
 | unknown | 全降级:DoD 三问承载(L1 降级矩阵) | — | — | — |

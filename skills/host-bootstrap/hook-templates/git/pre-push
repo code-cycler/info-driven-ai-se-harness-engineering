@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# >>> hb-hook:begin pre-push
+# 仅机械底线，绝不替代 OD-1 人工语义复审与脱敏报告
+set -uo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "$REPO_ROOT"
+
+detect_tier() {
+  local line=""
+  for f in "$REPO_ROOT/AGENTS.md" "$REPO_ROOT/CLAUDE.md" "$REPO_ROOT/GEMINI.md"; do
+    if [ -f "$f" ]; then
+      line="$(grep -E '^[[:space:]]*-[[:space:]]*治理档位:' "$f" 2>/dev/null | head -n 1 || true)"
+      if [ -n "$line" ]; then
+        case "$line" in
+          *轻量*) echo "轻量"; return ;;
+          *标准*) echo "标准"; return ;;
+          *严格*) echo "严格"; return ;;
+        esac
+      fi
+    fi
+  done
+  if [ -f "$REPO_ROOT/harness/state/state.json" ] || [ -f "$REPO_ROOT/delegation.md" ]; then
+    echo "严格"
+  elif [ -d "$REPO_ROOT/harness/design" ] || [ -f "$REPO_ROOT/harness/feature_list.json" ] || [ -f "$REPO_ROOT/.claude/feature_list.json" ]; then
+    echo "标准"
+  else
+    echo "轻量"
+  fi
+}
+
+find_skill_script() {
+  local pkg="$1"
+  local script="$2"
+  local cand
+  for cand in \
+    "$REPO_ROOT/skills/$pkg/scripts/$script" \
+    "$REPO_ROOT/.agents/skills/$pkg/scripts/$script" \
+    "$REPO_ROOT/.claude/skills/$pkg/scripts/$script" \
+    "$REPO_ROOT/.zcode/skills/$pkg/scripts/$script" \
+    "$HOME/.claude/skills/$pkg/scripts/$script" \
+    "$HOME/.agents/skills/$pkg/scripts/$script" \
+    "$HOME/.zcode/skills/$pkg/scripts/$script" \
+    "$HOME/.codex/skills/$pkg/scripts/$script"; do
+    if [ -f "$cand" ]; then
+      echo "$cand"
+      return 0
+    fi
+  done
+  return 1
+}
+
+TIER="$(detect_tier)"
+echo "[hb pre-push] 治理档位=$TIER"
+
+# 若仓库存在统一总管 scripts/gate.py，直接执行全量校验
+if [ -f "$REPO_ROOT/scripts/gate.py" ]; then
+  python3 "$REPO_ROOT/scripts/gate.py" check --repo-root "$REPO_ROOT" || {
+    echo "[hb pre-push] 阻断：统一门禁 gate.py check 未通过" >&2
+    exit 1
+  }
+else
+  if [ -f "$REPO_ROOT/scripts/desensitize.py" ]; then
+    python3 "$REPO_ROOT/scripts/desensitize.py" "$REPO_ROOT" || exit 1
+  fi
+  if [ "$TIER" != "轻量" ] && [ -d "$REPO_ROOT/harness" ]; then
+    HC_SCRIPT="$(find_skill_script doctor-harness harness-check.py || true)"
+    if [ -n "$HC_SCRIPT" ]; then
+      python3 "$HC_SCRIPT" --repo-root "$REPO_ROOT" --strict || exit 1
+    fi
+  fi
+  if [ "$TIER" = "严格" ] && [ -f "$REPO_ROOT/harness/state/state.json" ]; then
+    SC_SCRIPT="$(find_skill_script project-state state-check.py || true)"
+    if [ -n "$SC_SCRIPT" ]; then
+      python3 "$SC_SCRIPT" --repo-root "$REPO_ROOT" || {
+        rc=$?
+        [ "$rc" -ne 2 ] || exit 2
+      }
+    fi
+  fi
+  # 下游代码仓基础测试自动探测（未设 HB_SKIP_TESTS=1 时按存在性触发）
+  if [ "${HB_SKIP_TESTS:-0}" != "1" ]; then
+    if [ -f "$REPO_ROOT/pyproject.toml" ] || [ -d "$REPO_ROOT/tests" ]; then
+      if command -v pytest >/dev/null 2>&1; then
+        pytest -q || exit 1
+      fi
+    elif [ -f "$REPO_ROOT/package.json" ] && command -v npm >/dev/null 2>&1; then
+      if python3 -c 'import json; d=json.load(open("package.json")); t=d.get("scripts",{}).get("test",""); exit(0 if t and "no test specified" not in t else 1)' 2>/dev/null; then
+        npm test || exit 1
+      fi
+    elif [ -f "$REPO_ROOT/Cargo.toml" ] && command -v cargo >/dev/null 2>&1; then
+      cargo test || exit 1
+    elif [ -f "$REPO_ROOT/go.mod" ] && command -v go >/dev/null 2>&1; then
+      go test ./... || exit 1
+    fi
+  fi
+fi
+
+echo "[hb pre-push · OD-1 提醒] 机械检查已通过；若涉公开推送，请确认已完成提交信息、delegation-log.md 与脱敏报告人工语义复审。"
+exit 0
+# <<< hb-hook:end pre-push

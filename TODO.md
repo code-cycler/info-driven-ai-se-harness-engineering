@@ -6,9 +6,9 @@
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-12-11T23:03:46+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;cross-host 批次 1–2(F081–F090)已合入 main;完成路线 A/B/C(ADR-0034–0036)全量落地——冷热双模剥离、proj-overview v3 双视图(MD/HTML)、四认知护栏与四意图导览、gate.py 统一门禁、harness 收拢、i18n 对外收口与引擎围栏(404 实体)——历史见 harness/STATUS-LOG.md
-- 下一步:cross-host-meta-methodology 解锁批次 3–4(git hooks + 双宿主 Agent Hooks 实测 + 真实代码仓跨宿主闭环推进 OD-2 收口) / proj-overview v3 双视图隔期失忆自验 / dogfood 验收 6 与形态 #B7 采集 / OD-14、OD-23 与 OD-34 观察窗口持续采集 / F073 试点挂起待 b 级实锤
+<!-- 自声明:生成于 2026-12-12T00:04:10+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;df2cbf4 已推 main(ADR-0034–0036);cross-host 批次 3(git hooks 底线+无损安装器+多宿主原生 Hooks 模板+H2 四宿主实测)落地同步 4 宿主(417 实体)——历史见 harness/STATUS-LOG.md
+- 下一步:cross-host-meta-methodology 接入真实业务靶仓解锁 H1(含本仓 .git/hooks 安装确认)并推进批次 4 实战收口 OD-2 / proj-overview v3 双视图隔期失忆自验 / dogfood 验收 6 与形态 #B7 采集 / OD-14、OD-23 与 OD-34 观察窗口持续采集 / F073 试点挂起待 b 级实锤
 <!-- psm:end -->
 
 ## 一、当前主线 · 跨工具元方法架构收官([ADR-0033](harness/adr/0033-cross-host-meta-methodology-architecture.md))

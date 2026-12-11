@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: b980595d9be2
+zh-hash: 24b33514d7a0
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,11 @@ zh-hash: b980595d9be2
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## Cross-host two-layer deterministic gates & native Agent Hooks templates (2026-12-11, cross-host Batch 3)
+
+- **`host-bootstrap` cross-tool Git Hooks baseline & non-destructive installer ([HOOKS-GUIDE.md](../skills/host-bootstrap/HOOKS-GUIDE.md))**: added `hook-templates/git/{pre-commit,pre-push}` and `scripts/install-git-hooks.py` under `skills/host-bootstrap/`. Fast and full checks scale automatically by project governance tier while strictly guarding `core.hooksPath`, offering `--chain-existing` `.local` co-existence with exit-code passthrough and `--uninstall` restoration without ever replacing `OD-1` human semantic review.
+- **Optional native Agent Hooks enhancement templates & `H2` honest status tiering**: added `skills/host-bootstrap/hook-templates/agents/` (`guard_common.py` shared rules + Claude Code `verified`, ZCode `verified`, and Antigravity `unverified` schema-verified adapters; Codex stays `hooks_config_dir: null` on the Git baseline); refined Antigravity's hooks path in `HOST-MATRIX.json` and wired `--dry-run` preview guidance into `SKILL.md` Step 5.
 
 ## Dual-modality information architecture, four epistemic guardrails & governance slimming (2026-12-11, ADR-0034–0036)
 

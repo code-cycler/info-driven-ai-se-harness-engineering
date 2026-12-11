@@ -1,0 +1,24 @@
+{
+  "harness-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"skills/host-bootstrap/hook-templates/agents/antigravity/guard.py\" pretooluse",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 \"skills/host-bootstrap/hook-templates/agents/antigravity/guard.py\" stop",
+        "timeout": 5
+      }
+    ]
+  }
+}

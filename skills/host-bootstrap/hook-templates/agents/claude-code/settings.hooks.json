@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"skills/host-bootstrap/hook-templates/agents/claude-code/guard.py\" pretooluse",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"skills/host-bootstrap/hook-templates/agents/claude-code/guard.py\" stop",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

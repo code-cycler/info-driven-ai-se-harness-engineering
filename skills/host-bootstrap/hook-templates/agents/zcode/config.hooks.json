@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "enabled": true,
+    "events": {
+      "PreToolUse": [
+        {
+          "matcher": "Bash|Write|Edit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python3 \"${ZCODE_PROJECT_DIR}/skills/host-bootstrap/hook-templates/agents/zcode/guard.py\" pretooluse",
+              "timeout": 5
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python3 \"${ZCODE_PROJECT_DIR}/skills/host-bootstrap/hook-templates/agents/zcode/guard.py\" stop",
+              "timeout": 5
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
