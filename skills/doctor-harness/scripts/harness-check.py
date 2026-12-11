@@ -42,8 +42,8 @@ NAME_PATTERNS = {
     ),
 }
 
-# 已知豁免(存量已偏离,不清扫;HARNESS-RULES.md 三节豁免清单)
-EXEMPT_PREFIXES = ("feature-skill-", "feature-skills-")
+# 已知豁免(存量已偏离,不清扫;HARNESS-RULES.md 三节豁免清单;含脱敏替换后的 confirm-项目A-reference-w00.md)
+EXEMPT_PREFIXES = ("feature-skill-", "feature-skills-", "confirm-项目A-reference-")
 
 ADR_RE = re.compile(r"^(\d{4})-[a-z0-9-]+\.md$")
 

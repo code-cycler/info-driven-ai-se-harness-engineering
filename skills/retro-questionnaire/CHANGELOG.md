@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移时间线)。追加式,只增不改;设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-11 · 影子子代理指令升级为有据反方红队评审(ADR-0035)
+
+- **变更(裁决/修订)**:[SKILL.md](SKILL.md#主流程) 第 2 步影子子代理指令同步升级为「有据反方红队评审」(先假设主流归因或行动方案治标不治本,站最强反对者与极简派寻找反例、二阶维护代价与减法替代方案,再重评给出立场;禁无据为反而反)。
+- **出处**:`grill-with-docs` 路线 B Q3 用户裁决 + [ADR-0035](../../harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md)。
+
 ## 2026-12-11 · 影子超时兜底 + 预勾 3 次复盘日落 + 规则 15 文风粒度同步(OD-8)
 
 - **变更**:① `SKILL.md` / `QUESTIONNAIRE-FORMAT.md` / `PROCESSING-RULES.md` 影子时序补齐「超时 10 分钟先同步补跑一次,再失败记『影子缺席』继续落盘」兜底;② `PROCESSING-RULES.md`「预勾设防」增第 5 条「运行 3 次复盘后强制再评日落条款」,第 3 条下波再零取消强制关预勾一轮对照由建议升格必做,处理报告新增 `质量信号` 行;③ 规则 15「出题文风三规则」同步 canonical 粒度(60 字仅限中文正文段落、`en/` 豁免、表格仅「来源」列豁免 ≤2 代号、防过度拆碎与 `audit-check` 60 字提示扫描);`FORK-NOTES.md` 与 `en/skills/retro-questionnaire/SKILL.md` 同步。

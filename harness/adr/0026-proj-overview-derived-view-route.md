@@ -4,6 +4,7 @@
 - 日期:2026-09-23
 - 来源:grill-human-project-view-w01 Q8(压测裁决;先例 = ADR-0011 可逆决策立 ADR)
 - 修订注记(2026-09-26,版本内修订,grill-proj-overview-v2 W01):受众扩展为**任何开发者**(原 = 项目掌控者本人单一受众);行数硬上限 ≤250 **废除**(替代 = 派生性质即约束——行数随源文件面线性增长,分型自检:事实段溯源/结构段对规格);新增**治理文件 summary 职责**(ADR/OD 全量每条一行,派生转述不承接活职责);产物定位升级为「**认读第一入口**」(人重载上下文从此开始;CONTEXT 词条)。路线本体(不删文件、只读派生、宽松漂移、失忆测试锚)不变;v2 设计套 [harness/design/proj-overview-v2/](../design/proj-overview-v2/)。产物落点由 `harness/` 改**项目根** `PROJECT-OVERVIEW.md`(2026-09-26 同日再修订:认读第一入口可发现性优先,与 README/CLAUDE/TODO 同级;HARNESS-RULES §六落点同步修订)。**状态快照源变更(2026-10-28,project-state-machine P4 集成)**:§主流程第 2 步快照取数由「TODO.md 头部直引」改为「项目状态机 `harness/state/state.json` 生成时取数」——TODO 头部自该 feature P3 起为状态机投影区(围栏内),直引投影等价于直引主档且断言①兜底;只读派生路线本体不变。
+- **v3 局部修订注记(2026-12-11,[ADR-0034](0034-dual-modality-info-architecture-and-overview-v3.md))**:① 启用项目根 `PROJECT-OVERVIEW.md` + `PROJECT-OVERVIEW.html` 双格式入库(废止下文「HTML 双格式首期否决」条款,脱敏脚本同步扩扫 `.html`);② 废除每图 30 节点、3–5 链、12 图等一切固定数字上限,纠偏 BFS 为分层系统架构拓扑、DFS 为端到端运行机制穿透链,并以有源结构化提炼 + `<details>` 渐进折叠替代「只抄首句」;③ 纯手动无提醒升级为里程碑收口必刷 + 滞后非阻断提醒。只读派生、不新增权威源路线本体不变。
 
 ## 背景
 

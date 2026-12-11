@@ -20,7 +20,7 @@ description: 项目状态机(横切基础设施)。以 harness/state/state.json 
 
 - `state.json` 机读主档:四顶层 `meta`(schema_version/生成时间/status_line/next)/ `entities`(键 = 文件相对路径,**路径序**)/ `tree`(nodes 按 id 序 + mainline 主线指针)/ `host`(三能力位档案)。**键序稳定为硬约束**(降 git 合并冲突面)。
 - `state.db` SQLite 写介质(可选轨,ADR-0029):CRUD 唯一写入口——写入口结合 `harness/state/role-rules.json` 动态校验合法 `role` 集合、CHECK 枚举(`lifecycle`/`type`/`status`)、主键唯一与悬空引用校验**机械拒幻觉值**(兼容自定义角色);state.json 由 `state-db.py` 机械导出(覆盖式,唯一主档与三重契约全部保持)。命令恒在、无显式开关:采用度由使用行为表达;`.gitignore` 承载(二进制不进 git,可从 state.json `init [--rebuild]` 重建)。
-- `state.md` 人读派生:覆盖式生成(实体表 + 树 mermaid + host 表);`role-rules.json` role 推断规则表(顺序 = 优先级,人可改)。db 轨下 state.md/围栏的重生成由 export 写后投影承担。
+- `state.md` 人读派生:覆盖式生成(概览分布 + 需关注/非标准实体表 + 树 mermaid + host 表;全量常态实体留 `state.json` 按需查询);`role-rules.json` role 推断规则表(顺序 = 优先级,人可改)。db 轨下 state.md/围栏的重生成由 export 写后投影承担。
 - freshness 不入档:机械状态从 git 实时派生;语义覆盖声明(如 PROJECT-OVERVIEW 以源文件为准)记实体 `freshness_note`。
 
 ## CRUD 原语(操作即状态迁移)

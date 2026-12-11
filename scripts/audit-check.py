@@ -133,15 +133,18 @@ def to_int(tok: str) -> int | None:
 
 
 def feature_ids_in(line: str) -> set[str]:
-    """提取该行引用的 feature id 集合(展开 F039-F043 区间形态)。"""
+    """仅提取显式未完待办行中的追踪 F 编号(跳过括号补充注记与冷回溯文本,避免正文写编号触发误判)。"""
+    # 剥离括号/括注中的补充引用(如 `（含 F075–F080）` / `(F081)`)与行尾「核验:」后文字
+    core = line.split("→ 核验:", 1)[0]
+    core = re.sub(r"[（(][^（）()]*[）)]", "", core)
     ids: set[str] = set()
     consumed: list[tuple[int, int]] = []
-    for m in RE_FRANGE.finditer(line):
+    for m in RE_FRANGE.finditer(core):
         a, b = int(m.group(1)), int(m.group(2))
         if a < b and b - a < 60:
             ids.update(f"F{n:03d}" for n in range(a, b + 1))
             consumed.append(m.span())
-    for m in RE_FONE.finditer(line):
+    for m in RE_FONE.finditer(core):
         if any(s <= m.start() < e for s, e in consumed):
             continue
         ids.add(f"F{int(m.group(1)):03d}")
@@ -227,27 +230,38 @@ def check_todo_vs_features(repo: Path) -> tuple[list[str], list[str], bool]:
         if isinstance(fid, str) and isinstance(ok, bool):
             passes[fid] = ok
     open_lines: list[tuple[int, set[str]]] = []
-    done_ids: set[str] = set()
     for i, line in enumerate(todo_path.read_text(encoding="utf-8").splitlines(), 1):
-        ids = feature_ids_in(line)
-        if not ids:
+        if not RE_TODO_OPEN.match(line):
             continue
-        if RE_TODO_OPEN.match(line):
+        ids = feature_ids_in(line)
+        if ids:
             open_lines.append((i, ids))
-        elif RE_TODO_DONE.match(line):
-            done_ids.update(ids)
     for i, ids in open_lines:
         passed = {fid for fid in ids if passes.get(fid) is True}
         if passed and passed == ids:
             violations.append(
-                f"[todo] TODO.md:{i}: 行内 {len(passed)}/{len(ids)} feature 全部 passes=true 但 TODO 仍为未勾 `- [ ]` —— 主线状态滞后"
+                f"[todo] TODO.md:{i}: 未完待办中 {len(passed)}/{len(ids)} feature 全部 passes=true 但仍为 `- [ ]` —— 主线状态滞后"
             )
         elif passed:
             notes.append(f"[todo] TODO.md:{i}: 行内 {len(passed)}/{len(ids)} 已 passes(部分完成,父条目未勾合法,提示)")
-    for fid in sorted(done_ids):
-        if passes.get(fid) is False:
-            notes.append(f"[todo] {fid}: TODO 已勾但 feature_list passes=false(非 passes=true 校验口径,提示)")
     return violations, notes, False
+
+
+def check_overview_freshness(repo: Path) -> list[str]:
+    """里程碑保鲜非阻断提醒:对比 PROJECT-OVERVIEW.{md,html} 与 ADR/状态机时间点(ADR-0034)。"""
+    advisories: list[str] = []
+    po_md = repo / "PROJECT-OVERVIEW.md"
+    po_html = repo / "PROJECT-OVERVIEW.html"
+    if not po_md.is_file() or not po_html.is_file():
+        missing = [n for n, p in (("PROJECT-OVERVIEW.md", po_md), ("PROJECT-OVERVIEW.html", po_html)) if not p.is_file()]
+        advisories.append(f"[overview] 缺少掌控视图双件({', '.join(missing)}),里程碑收口时请运行 proj-overview 刷新")
+        return advisories
+    po_mtime = min(po_md.stat().st_mtime, po_html.stat().st_mtime)
+    adr_dir = repo / "harness" / "adr"
+    newer_adrs = sorted(p.name for p in adr_dir.glob("*.md") if p.stat().st_mtime > po_mtime + 60) if adr_dir.is_dir() else []
+    if newer_adrs:
+        advisories.append(f"[overview] 检测到 {len(newer_adrs)} 份新 ADR 晚于双视图刷新({newer_adrs[0]} 等),建议里程碑收口时重刷双视图(非阻断)")
+    return advisories
 
 
 def main(argv=None) -> int:
@@ -272,14 +286,17 @@ def main(argv=None) -> int:
     v1, n1 = check_counts(repo, actual)
     v2, n2, conflict = check_todo_vs_features(repo)
     q_adv, ext_notes, q_hits, ext_hits = check_readability(repo)
+    ov_adv = check_overview_freshness(repo)
     violations = v1 + v2
-    notes = n1 + n2 + q_adv + ext_notes
+    notes = n1 + n2 + q_adv + ext_notes + ov_adv
 
     print(f"内容真实性检查(计数源={src}:{actual} / 双路径 feature_list + TODO):")
     for line in violations:
         print(line)
     print(f"可读性提示(非门禁): 活跃问卷 >60 字中文段落句 {q_hits} 条 / 对外件 >120 字连续句 {ext_hits} 条")
     for line in q_adv:
+        print(line)
+    for line in ov_adv:
         print(line)
     print(f"-- 提示 {len(notes)} 条(OK 行/跳过/非违规与可读性明细;--verbose 可看)--")
     if args.verbose:

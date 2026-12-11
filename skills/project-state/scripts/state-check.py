@@ -209,7 +209,12 @@ def assert3(repo: Path, state: dict, changes=None) -> tuple:
         "harness/feature_list.json", "harness/progress.txt",
         ".claude/progress.txt", ".claude/claude-progress.txt",
     }
-    unreg = [p for p in paths if p not in state["entities"]]
+    unreg = [
+        p for p in paths
+        if p not in state["entities"]
+        and not p.startswith("waste/")
+        and (repo / p).exists()
+    ]
     if unreg:
         pct = round((len(paths) - len(unreg)) / len(paths) * 100)
         core_miss = [p for p in unreg if p in core_files]

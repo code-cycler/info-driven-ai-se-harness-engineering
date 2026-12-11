@@ -3,7 +3,7 @@ name: long-running-agent
 description: Constraint system for multi-session engineering tasks: incremental delivery, harness/feature_list.json and progress.txt persistence, end-to-end test gates (passes:true), clean Git commits, and design-Q plan-first handoff. Supports single-agent and multi-worktree (MULTI-WORKTREE.md).
 lang: en
 en-source: skills/long-running-agent/SKILL.md
-zh-hash: f10157cea86a
+zh-hash: a9f7e8d45d16
 ---
 
 [中文](../../../skills/long-running-agent/SKILL.md) · **English**
@@ -66,7 +66,7 @@ Every session follows one checklist (creating `feature_list.json` & initial comm
 
 ## 6. End-to-end gating & prohibitions
 
-Code → write tests → unit/integration/E2E → manual spot check → mark `passes: true` only if all pass (otherwise keep `false` + `notes`). Prohibited: weakening `steps`, marking `passes: true` untested, skipping failing tests, deleting features, or mixing multiple features in one single-worktree session. Detailed failure recovery lives in [MULTI-WORKTREE.md](../../../skills/long-running-agent/MULTI-WORKTREE.md) §3.
+Code → write tests → unit/integration/E2E → manual spot check → mark `passes: true` only if all pass (otherwise keep `false` + `notes`). **First-Principles root-cause troubleshooting iron rule**: when encountering test failures, regressions, or environment faults, trace down the causal chain from first principles to locate and fix the deepest mechanistic gap; masking surface symptoms, hardcoding bypasses, or weakening test assertions to fake green runs is strictly forbidden. Prohibited: weakening `steps`, marking `passes: true` untested, skipping failing tests, deleting features, or mixing multiple features in one single-worktree session. Detailed failure recovery lives in [MULTI-WORKTREE.md](../../../skills/long-running-agent/MULTI-WORKTREE.md) §3.
 
 ## 7. Quick checklists & three-tier closeout governance
 

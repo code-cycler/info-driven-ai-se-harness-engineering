@@ -410,20 +410,26 @@ def build_state_md(conn: sqlite3.Connection) -> str:
                               "FROM tree_nodes ORDER BY id"))
     mainline = meta["mainline"]
     role_dist: dict = {}
-    for _, role, _, _ in rows:
+    lc_dist: dict = {}
+    for _, role, lc, _ in rows:
         role_dist[role] = role_dist.get(role, 0) + 1
+        lc_dist[lc] = lc_dist.get(lc, 0) + 1
+    attention_rows = [(p, r, lc, fn) for p, r, lc, fn in rows if lc != "生效" or fn is not None]
     parts = [
         "# 项目状态机 · 人读派生视图(state.md)",
         "",
         "> **派生声明**:本文件由 [state.json](state.json) 覆盖式生成(生成器 = project-state state-db.py export,"
-        "写后投影),以 state.json 为准;批间时序以 git 提交序为准。机械状态(最后提交距今)不入档,"
-        "查询时从 git 实时派生——本表不展示。规格依据 = project-state 规格;role 推断规则见 [role-rules.json](role-rules.json)(人可改)。",
+        "写后投影),以 state.json 为准;批间时序以 git 提交序为准。全量常态「生效」实体存储于 [state.json](state.json)"
+        "(或经 `state-db.py query --sql` 按需检索),本视图仅展示状态树、宿主档案与需关注/非标准状态实体;"
+        "role 推断规则见 [role-rules.json](role-rules.json)(人可改)。",
         "",
         "## 概览",
         "",
         f"- 实体 **{len(rows)}** 个(时点 = {meta['generated_at']})",
         "- role 分布:" + " / ".join(f"{r} {n}" for r, n in
                                     sorted(role_dist.items(), key=lambda kv: -kv[1])),
+        "- lifecycle 分布:" + " / ".join(f"{lc} {n}" for lc, n in
+                                         sorted(lc_dist.items(), key=lambda kv: -kv[1])),
     ]
     merged = [n for n in nodes if n[3] == "合并"]
     active = [n for n in nodes if n[3] == "活跃"]
@@ -431,10 +437,14 @@ def build_state_md(conn: sqlite3.Connection) -> str:
     parts.append(f"- 状态树:节点 {len(nodes)},主线指针 = `{mainline}`({main_status})"
                  + (f";活跃:{'/'.join(n[0] for n in active)}" if active else "")
                  + (f";前链 {'/'.join(n[0] for n in merged)} 已合并" if merged else ""))
-    parts += ["", "## 实体状态表", "", "| 路径 | role | lifecycle |", "|---|---|---|"]
-    for path, role, lc, fn in rows:
-        parts.append(f"| {path} | {role} | {lc}({fn}) |" if fn is not None
-                     else f"| {path} | {role} | {lc} |")
+    parts += ["", f"## 需关注与特别注记实体(共 {len(attention_rows)} 个;常态无注记实体已折叠归 state.json)", ""]
+    if attention_rows:
+        parts += ["| 路径 | role | lifecycle / 注记 |", "|---|---|---|"]
+        for path, role, lc, fn in attention_rows:
+            parts.append(f"| {path} | {role} | {lc}({fn}) |" if fn is not None
+                         else f"| {path} | {role} | {lc} |")
+    else:
+        parts.append("当前全部实体均为常态「生效」且无特别注记。")
     parts += ["", "## 演进状态树", "", "```mermaid", "flowchart TD"]
     for nid, ntype, title, status, started, ended, links, note, merged_into in nodes:
         gid = re.sub(r"[^A-Za-z0-9]", "_", nid).upper()

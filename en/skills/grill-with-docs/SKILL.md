@@ -3,7 +3,7 @@ name: grill-with-docs
 description: One-by-one deep-dive for dependency-chained, unformed decisions. Default codebase-bound mode updates glossary/ADR/OD inline; general mode runs zero-trace dialogue; escape hatch triggers reversible de-risking.
 lang: en
 en-source: skills/grill-with-docs/SKILL.md
-zh-hash: eb0a22c06a97
+zh-hash: e13397931dd7
 ---
 
 [中文](../../../skills/grill-with-docs/SKILL.md) · **English**
@@ -41,6 +41,7 @@ For EVERY question, invoke the host's structured-questioning primitive (or list 
   - **label**: `"🤔 Can't decide — defer/de-risk"` (Chinese: `"🤔 我定不了 → 推迟/降风险"`)
   - **description**: `"I don't have the knowledge/experience to pick now — defer it or pick something reversible, don't force me to commit."`
 - **Free-text uncertainty triggers**: treat `"我不知道"`, `"你决定"`, `"不确定"`, `"推迟"`, `"不清楚"`, `"看你"`, `"难说"` (and `"I don't know"`, `"not sure"`, `"you decide"`, `"defer"`, `"depends"`) as firing the escape hatch. Never re-ask the same question; enter the de-risk protocol below.
+- **`D0` problem-reframing & First-Principles pre-check (mandatory before Q1)**: never assume the user's initial problem framing is accurate; before asking Question 1, trace from first principles what underlying need the user is solving and test whether symptoms are mistaken for root cause or preset means for goals (`XY Problem`). If a more fundamental problem or subtractive alternative exists, present both side-by-side in Q1 for human decision (challenging flawed framing is the AI's fiduciary duty; final choice remains human).
 - **Workflow**: ask ONE question at a time and wait → process response → update `CONTEXT.md` / propose ADR / log `OPEN-DECISIONS.md` inline → ask next question. Always inspect the codebase directly instead of asking verifiable facts.
 
 ## When the user can't decide — the de-risk protocol

@@ -45,19 +45,15 @@ from pathlib import Path
 # 当前进度:P5 完成 = 首期收官(README + docs 五件 + 8 个 SKILL.md + CHANGELOG,15 件全集)。
 TRANSLATABLE = [
     "README.md",
-    # P3 扩容(2026-08-25,F046 交付,出处 L1 §2.3 + L2 §2 P3;2026-12-08 P2 迁入 harness/):
-    "harness/CONTEXT.md", "harness/OPEN-DECISIONS.md",
+    # P3 扩容(2026-08-25,F046;2026-12-08 P2 迁入 harness/;2026-12-11 ADR-0036 移出高频内部 OD):
+    "harness/CONTEXT.md",
     "docs/methodology/methodology_v5.md",
     "docs/methodology/philosophy_v7.md",
     "docs/methodology/practical_v1.md",
-    # P4 扩容(2026-08-26,F047 交付,出处 L1 §2.3 + L2 §2 P4):
+    # P4 扩容(2026-08-26,F047 交付,出处 L1 §2.3 + L2 P4):
     "skills/*/SKILL.md",
-    # P5 扩容(2026-08-26,F048 交付,出处 L1 §2.3 + L2 §2 P5;首期收官 = 全集 15 件):
+    # P5 扩容(2026-12-11 ADR-0036 收敛至纯对外阅读面,内部高频引擎与 OD 移出提交级强阻断):
     "CHANGELOG.md",
-    # P6 扩容(2026-11-05,decision-unburden F075 交付,出处 L1 §部署运维 en 镜像清单(R7 文件级 DoD):
-    # design-Q 引擎两件随决策分级/预勾翻转/批量区修订入翻译义务;随交付扩容模式):
-    "skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md",
-    "skills/design-questionnaire/PROCESSING-RULES.md",
 ]
 
 # EN_NATIVE:en/ 下原生声明件(相对 en/ 的路径),无 zh 源,豁免孤儿/缺标记/过期。

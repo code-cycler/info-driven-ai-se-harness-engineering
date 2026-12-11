@@ -2,6 +2,12 @@
 
 > harness 组织变更(迁移/规则修订)记录于此,可回溯「harness 为什么长这样」。追加式,只增不改。
 
+## 2026-12-11 · §六冷热分离归档位与人读掌控双视图规格同步(ADR-0034)
+
+- **变更(裁决/修订)**:更新 [HARNESS-RULES.md](HARNESS-RULES.md#六治理文件归属open-decisions--todo--context--adr) 第六节:① 明确热入口 `OPEN-DECISIONS.md` / `TODO.md` 与冷台账 `OPEN-DECISIONS-ARCHIVE.md` / `STATUS-LOG.md` 的冷热职责分野;② 将「人读派生视图」升级为项目根 `PROJECT-OVERVIEW.md` + `PROJECT-OVERVIEW.html` 双格式无上限派生双视图及里程碑保鲜规则。
+- **影响**:[HARNESS-RULES.md](HARNESS-RULES.md#六治理文件归属open-decisions--todo--context--adr)。
+- **出处**:[ADR-0034](../../harness/adr/0034-dual-modality-info-architecture-and-overview-v3.md)。
+
 ## 2026-12-08 · 跨宿主纯度迁移与脚本双锚适配(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:① 将 [HARNESS-RULES.md](HARNESS-RULES.md) 与 [MIGRATION-FLOW.md](MIGRATION-FLOW.md) 中的历史裁决日期(2026-08-05/08-08/08-14/08-16/08-17/08-20/09-25/10-28/11-02)、`F066` 编号、仓外 `../../harness/` 相对路径及硬编码 `CLAUDE.md` 词条迁入本治理史并自文档本体剥离(§6 保留 `<!-- compat: 兼容读既有 .claude/feature_list.json 与 .claude/claude-progress.txt -->` 白名单注记;§2 归属判据改写为「子模块有独立项目入口文档 / 独立 git / 独立发布边界」);② 同步更新 [SKILL.md](SKILL.md) 精简 `description`、抽象入口文档措辞与 `python3 <当前 skill 所在目录>/scripts/harness-check.py` 双锚调用契约。

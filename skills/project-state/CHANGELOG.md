@@ -1,5 +1,11 @@
 # project-state · CHANGELOG(项目侧历史层)
 
+## 2026-12-11 · state.md 去全量裸表瘦身(双模信息架构 · ADR-0034)
+
+- **变更(裁决/修订)**:升级 [scripts/state-db.py](scripts/state-db.py) 的 `build_state_md()` 与 [SKILL.md](SKILL.md#主档结构harnessstate-双轨) 描述——移除 `state.md` 中近 400 行全量常态「生效」文件路径裸表(归 `state.json` 与 `query --sql` 承载),`state.md` 聚焦展示概览分布(含 `role` 与 `lifecycle` 统计)、需关注/非标准或带特别注记实体表、演进状态树与宿主能力档案。
+- **影响**:[SKILL.md](SKILL.md#主档结构harnessstate-双轨) / [scripts/state-db.py](scripts/state-db.py)。
+- **出处**:`grill-with-docs` 路线 A Q1 用户裁决 + [ADR-0034](../../harness/adr/0034-dual-modality-info-architecture-and-overview-v3.md)。
+
 ## 2026-12-08 · 跨宿主纯度迁移、双锚脚本调用与三档裁剪(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:① 将 [SKILL.md](SKILL.md) 中历史实测日期(`2026-10-28`)、`../../` 仓外链接及硬编码 `CLAUDE.md` 留存于本 CHANGELOG 既有条目及 DESIGN.md 后从分发正文移除；② 压缩 `description` 至 ≤220 字（剔除 ADR 编号与相对链接），将脚本调用统一改为 `python3 <当前 skill 所在目录>/scripts/{state-db,state-check}.py`（双锚定位），更新 `psm:` 投影描述为动态非指针入口与三档治理裁剪（轻量跳过 / 标准可选 / 严格强制 + 断言）。

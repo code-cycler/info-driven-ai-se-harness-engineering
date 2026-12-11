@@ -4,6 +4,12 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## 双模信息架构、四认知护栏与治理瘦身(2026-12-11,ADR-0034–0036)
+
+- **冷热与双模三分野 + `proj-overview` v3 双视图([ADR-0034](harness/adr/0034-dual-modality-info-architecture-and-overview-v3.md))**:`TODO.md` 收口为仅保留未完 `- [ ]` 与观察项的热入口(完成历史滚动沉入 `STATUS-LOG.md`),`OPEN-DECISIONS.md` 拆分为 20 条活项与 16 条已收口冷归档(`OPEN-DECISIONS-ARCHIVE.md`),`state.md` 仅印分布与需关注实体;重写 `proj-overview` 取消节点/链条/行数硬上限,纠偏 BFS(抽象分层与横向耦合)与 DFS(端到端机制穿透链),新增有源提炼与 `<details>` 折叠,并同源生成 `PROJECT-OVERVIEW.md` 与离线交互单页看板 `PROJECT-OVERVIEW.html`(`desensitize.py` 扩展扫描 `*.html`)。
+- **认知与压测四护栏入核 + 四自然意图导览([ADR-0035](harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md))**:在 `design-questionnaire`、`grill-with-docs` 与 `action-questionnaire` 零额外轮次内嵌 `D0 问题重定义检视`(拦截 XY Problem 与症状误认);`long-running-agent` 与 `methodology_v5` 补齐第一性原理排障;`grill-questionnaire` 增设首波全案反方证伪与 `D9 二阶及长期演化影响`,并向 `design-questionnaire`/`philosophy_v7` 引入复杂度对冲原则;影子子代理转向有据反方红队;`README.md` 与 `practical_v1.md` 上线「想清楚 / 挑毛病 / 动手干 / 看全局」四意图导览。
+- **统一门禁、路径收拢与公共引擎围栏([ADR-0036](harness/adr/0036-governance-slimming-gate-and-engine-fences.md))**:新增统一协调器 `scripts/gate.py`(`check` 8 项总检 / `sync-engine` / `sync-skills --from-repo`);将 `feature_list.json` 与 `progress.txt` 迁出 `.claude/` 收拢至 `harness/`;英文强阻断聚焦对外文档(`OPEN-DECISIONS` 与底层引擎译本按硬遗忘规程迁 `waste/en/` 并记录 `waste.log`);四家问卷引擎公共段接入 `<!-- engine-common:* -->` 单向围栏同步。
+
 ## 跨宿主元方法改造 P0–P5(批次 1–2 毕):抽象意图解耦、脚本自包含、预算门禁与影子增量交互(2026-12-08,cross-host-meta-methodology)
 
 - **11 个 Skill 原语解耦、预算瘦身与三档裁剪([ADR-0033](harness/adr/0033-cross-host-meta-methodology-architecture.md))**:全部 11 个分发版 `SKILL.md` 剔除单一宿主工具硬编码与历史叙事(`description` 合计由 5,575 字压至 1,961 字,单条 ≤213 字;超 10 KiB 的 5 份 `SKILL.md` 拆出同目录按需参考文件,全员正文 ≤8.16 KiB),统一嵌入 4 组宿主抽象能力短句并接入「轻量 / 标准 / 严格」三档治理裁剪;`long-running-agent` 默认进度文件改为 `harness/progress.txt`(以 `<!-- compat: ... -->` 单行兼容旧 `.claude/` 路径),`delegate` 顶部增 5 行文卷速查索引;历史出处先迁仅项目侧 `skills/<name>/CHANGELOG.md`。

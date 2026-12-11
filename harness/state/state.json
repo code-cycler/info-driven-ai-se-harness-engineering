@@ -1,22 +1,14 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-11T00:30:29+08:00",
+    "generated_at": "2026-12-11T23:03:46+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "cross-host-meta-methodology 解锁批次 3–4(销项 H1 靶仓与基线/H2 双宿主 Agent Hooks 实测/跨宿主连通冒烟) / dogfood 验收 6 与形态 #B7 采集 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤",
-    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;cross-host 批次 1–2(F081–F090)已合入 main;两份可读性 grill W01 结算归档并完成全局入口/4 套引擎/en 镜像/audit-check 60 字扫描与 4 宿主同步(398 实体)——历史状态时间线见 harness/STATUS-LOG.md"
+    "next": "cross-host-meta-methodology 解锁批次 3–4(git hooks + 双宿主 Agent Hooks 实测 + 真实代码仓跨宿主闭环推进 OD-2 收口) / proj-overview v3 双视图隔期失忆自验 / dogfood 验收 6 与形态 #B7 采集 / OD-14、OD-23 与 OD-34 观察窗口持续采集 / F073 试点挂起待 b 级实锤",
+    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;cross-host 批次 1–2(F081–F090)已合入 main;完成路线 A/B/C(ADR-0034–0036)全量落地——冷热双模剥离、proj-overview v3 双视图(MD/HTML)、四认知护栏与四意图导览、gate.py 统一门禁、harness 收拢、i18n 对外收口与引擎围栏(404 实体)——历史见 harness/STATUS-LOG.md"
   },
   "entities": {
-    ".claude/claude-progress.txt": {
-      "role": "其他",
-      "lifecycle": "生效"
-    },
-    ".claude/feature_list.json": {
-      "role": "核心状态",
-      "lifecycle": "生效"
-    },
     ".gitignore": {
       "role": "其他",
       "lifecycle": "生效"
@@ -45,6 +37,11 @@
     "LICENSE": {
       "role": "其他",
       "lifecycle": "生效"
+    },
+    "PROJECT-OVERVIEW.html": {
+      "role": "核心状态",
+      "lifecycle": "生效",
+      "freshness_note": "以源文件为准(只读派生交互看板,ADR-0034)"
     },
     "PROJECT-OVERVIEW.md": {
       "role": "核心状态",
@@ -151,7 +148,7 @@
     },
     "en/harness/OPEN-DECISIONS.md": {
       "role": "镜像",
-      "lifecycle": "生效"
+      "lifecycle": "已退役"
     },
     "en/skills/action-questionnaire/SKILL.md": {
       "role": "镜像",
@@ -163,12 +160,12 @@
     },
     "en/skills/design-questionnaire/PROCESSING-RULES.md": {
       "role": "镜像",
-      "lifecycle": "生效",
+      "lifecycle": "已退役",
       "freshness_note": "F075 en 镜像新建入 TRANSLATABLE(P6 扩容)"
     },
     "en/skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md": {
       "role": "镜像",
-      "lifecycle": "生效",
+      "lifecycle": "已退役",
       "freshness_note": "F075 en 镜像新建入 TRANSLATABLE(P6 扩容)"
     },
     "en/skills/design-questionnaire/SKILL.md": {
@@ -216,6 +213,10 @@
       "lifecycle": "生效"
     },
     "harness/CONTEXT.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/OPEN-DECISIONS-ARCHIVE.md": {
       "role": "治理",
       "lifecycle": "生效"
     },
@@ -356,6 +357,18 @@
       "lifecycle": "生效"
     },
     "harness/adr/0033-cross-host-meta-methodology-architecture.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/adr/0034-dual-modality-info-architecture-and-overview-v3.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md": {
+      "role": "治理",
+      "lifecycle": "生效"
+    },
+    "harness/adr/0036-governance-slimming-gate-and-engine-fences.md": {
       "role": "治理",
       "lifecycle": "生效"
     },
@@ -735,6 +748,16 @@
     "harness/design/state-sqlite/L1-contract-state-sqlite.md": {
       "role": "设计套",
       "lifecycle": "生效"
+    },
+    "harness/feature_list.json": {
+      "role": "核心状态",
+      "lifecycle": "生效",
+      "freshness_note": "ADR-0036 由 .claude/feature_list.json 原子迁入 harness/"
+    },
+    "harness/progress.txt": {
+      "role": "核心状态",
+      "lifecycle": "生效",
+      "freshness_note": "ADR-0036 由 .claude/claude-progress.txt 原子迁入 harness/"
     },
     "harness/questionnaires/archive/README.md": {
       "role": "归档",
@@ -1327,6 +1350,10 @@
       "lifecycle": "生效"
     },
     "scripts/desensitize.py": {
+      "role": "脚本",
+      "lifecycle": "生效"
+    },
+    "scripts/gate.py": {
       "role": "脚本",
       "lifecycle": "生效"
     },

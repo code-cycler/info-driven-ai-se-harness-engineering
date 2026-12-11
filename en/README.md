@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: README.md
-zh-hash: 334fc061cf6d
+zh-hash: d0105017c98f
 ---
 [中文](../README.md) · **English**
 
@@ -60,8 +60,8 @@ Install: copy (or symlink) `skills/<skill-name>/` into `~/.claude/skills/` (user
 
 ```mermaid
 flowchart TD
-    A["💡 An idea"] --> B["🏗️ /design-questionnaire<br/>multi-wave questionnaire → design<br/>→ LN layered design (L0-vision first, layers on demand) / ADRs"]
-    B --> C["🔍 /grill-questionnaire<br/>8-dimension adversarial stress test, find the holes"]
+    A["💡 An idea"] --> B["🏗️ /design-questionnaire<br/>D0 reframing + multi-wave questionnaire → design<br/>→ LN layered design (L0-vision first, layers on demand) / ADRs"]
+    B --> C["🔍 /grill-questionnaire<br/>Wave-1 falsification + 9-dimension stress test"]
     C --> D["🐶 dogfood self-verification<br/>(not a skill · built-in mechanism, tool/process products, embedded at each stage's close)"]
     D --> E["⚡ /long-running-agent<br/>cross-session implementation → feature_list all green"]
     E --> F["📊 /retro-questionnaire<br/>retrospective sedimentation + Action Items"]
@@ -73,7 +73,7 @@ flowchart TD
     H -.-> E
     I["📋 /action-questionnaire<br/>detail confirmation before actions<br/>(lightweight prelude + standalone small-action entry)"] -.->|before implementation| E
     J["🩺 /doctor-harness<br/>harness evolution governance (layering/migration/validation/traceability)"] -.->|governance of design products| B
-    K["🗺️ /proj-overview<br/>human-readable project-mastery view<br/>(read-only derived, cross-cutting)"] -.->|lost-and-recover / re-orient| A
+    K["🗺️ /proj-overview<br/>human-readable dual mastery views<br/>(collapsible MD + zoomable HTML)"] -.->|lost-and-recover / re-orient| A
     L["⚙️ /project-state<br/>project state machine (entities + tree + projection + assertions)<br/>(state infrastructure, cross-cutting)"] -.->|state update / drift repair| E
     M["🚀 /host-bootstrap<br/>environment bootstrap (install / health-check / guide)<br/>(cross-cutting tool type, outward)"] -.->|new environment adopts the family| N["🌐 target host environment"]
 ```
@@ -89,6 +89,17 @@ Handoff protocol: design-Q proactively proposes a grill-Q stress test at its clo
 > What you get after running your first loop: the full path from idea to delivery (design → stress test → implementation → retrospective) genuinely walked through once, with every decision leaving a trace.
 
 To run your first loop on a new project from zero, you only need 3 things — ① this README (two pillars and the main path) ② [practical_v1.md §8.3](../docs/methodology/practical_v1.md) (skill timing table) ③ `skills/` (copy into `~/.claude/skills/` and go; or say "host-bootstrap environment bootstrap" to the AI and let it guide installation and health-checks). The methodology / philosophy / practice trio is for deeper reading on demand, not a prerequisite for adoption; this repository's governance system (ADRs / ODs / archived questionnaires / CONTEXT) is the production workshop of the methodology — adopters do not need to replicate it.
+
+### Four natural intents at a glance (minimal human entry)
+
+Pick the entry by what you want to do right now — no need to memorize all 11 names:
+
+| What you want | Trigger first | Core output |
+|---|---|---|
+| **Think clearly** | `design-questionnaire` / `action-questionnaire` / `grill-with-docs` | D0 problem reframing check, LN layered designs, glossary & decision records |
+| **Poke holes** | `grill-questionnaire` | Wave-1 strongest counter-case falsification + D1–D9 gap report (never edits artifacts) |
+| **Get it built** | `long-running-agent` / `delegate` | `harness/{feature_list.json,progress.txt}` + `delegation-log.md` |
+| **See the whole board** | `proj-overview` / `project-state` / `doctor-harness` / `host-bootstrap` / `retro-questionnaire` | Dual MD/HTML overviews, `state.json` assertions, health-checks & retro improvements |
 
 ## The 11 core skills
 
@@ -106,11 +117,11 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 - **Products**: LN layered design files (L0-vision goal layer always present, L1+ added on demand; legacy VISION/HLD/LLD accepted as aliases) + ADRs + OPEN-DECISIONS + CONTEXT
 - **Core dimensions**: layered skeletons (L0-vision always + L1+/L2 on demand) + real-environment verification + unverified-assumption ledger
 
-### /grill-questionnaire — stress-test existing artifacts, 8 adversarial dimensions to find holes
+### /grill-questionnaire — stress-test existing artifacts, Wave-1 falsification + 9 adversarial dimensions
 
 - **Triggers**: "stress-test", "review this", "find the holes"; stress-testing plans / ADRs / design drafts
 - **Products**: findings → processing report (artifact revisions require human authorization — never edits artifacts directly); decisions / risks / terms worth sedimenting → ADR / OPEN-DECISIONS / CONTEXT
-- **Core dimensions**: fixed 8 stress dimensions — D1 unstated assumptions / D2 one-way doors / D3 alternatives / D4 failure modes / D5 blind spots / D6 verifiability / D7 contradictions with reality / D8 terminology consistency
+- **Core dimensions**: Wave-1 strongest counter-case falsification upfront + fixed 9 dimensions — D1 unstated assumptions / D2 one-way doors / D3 alternatives / D4 failure modes / D5 blind spots / D6 verifiability / D7 contradictions with reality / D8 terminology consistency / D9 second-order & long-term evolution effects
 
 ### /grill-with-docs — deep-dive on single ambiguities during implementation (one question at a time)
 
@@ -142,11 +153,11 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 - **Products**: harness/ zone organization + [HARNESS-RULES.md](../skills/doctor-harness/HARNESS-RULES.md) (rules authority) + [harness-check.py](../skills/doctor-harness/scripts/harness-check.py) validation (repo-root [scripts/harness-check.py](../scripts/harness-check.py) is a thin `stderr` compatibility forwarder)
 - **Core mechanism**: layering rules as the authority + migration tools / flows + layout compliance validation + evolution traceability
 
-### /proj-overview — human-readable project-mastery view (cross-cutting tool type, read-only derived)
+### /proj-overview — human-readable dual project-mastery views (cross-cutting tool type, read-only derived)
 
 - **Triggers**: "project map", "project panorama", "I'm lost", "re-orient", "regenerate project view"
-- **Products**: `PROJECT-OVERVIEW.md` (repo root, alongside README/CLAUDE/TODO; a single read-only derived view, the first-reading entry: eight sections + a governance-file summary (every ADR/OD entry) + all-vertical BFS/DFS graphs; overwrite-style regeneration)
-- **Core mechanism**: splitting the dual duty of harness files, human-read vs AI-read — AI context rebuilding relies on the source files; human mastery recovery relies on the derived view. The snapshot = fetched from the project state machine at generation time (the AI never ghost-writes; via project-state since 2026-10-28); adds no source of authority; the source files govern
+- **Products**: `PROJECT-OVERVIEW.md` (progressive folding) and `PROJECT-OVERVIEW.html` (self-contained interactive zoomable board) at project root; expands by true complexity (no artificial node/chain/line caps): layered architecture topology BFS + end-to-end mechanism penetration DFS + source-anchored decision synthesis; overwrite regeneration
+- **Core mechanism**: dual-modality information architecture — separating human-read hot entries from AI audit ledgers; snapshot = fetched from project-state at generation time (never ghost-written by AI); milestone refresh required + non-blocking staleness advisory; source files govern
 
 ### /project-state — project state machine (cross-cutting infrastructure type, unified state model)
 
@@ -167,20 +178,20 @@ Dimensions = the angles at which each skill questions or confirms with you; name
 > **Authority = [CONTEXT "提问维度速查"](../harness/CONTEXT.md); this table is an overview — on drift, CONTEXT governs.**
 
 
-| skill                                    | core dimensions                                                                                                                                                                              | skeleton source                                                         |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| design-questionnaire                     | layered skeletons (L0-vision always + L1+/L2 on demand) + real-environment verification + unverified-assumption ledger                                                                       | [STAGE-SKELETONS.md](../skills/design-questionnaire/STAGE-SKELETONS.md) |
-| grill-questionnaire                      | fixed 8 stress dimensions D1–D8 (unstated assumptions / one-way doors / alternatives / failure modes / blind spots / verifiability / contradictions with reality / terminology consistency) | [GRILL-SKELETON.md](../skills/grill-questionnaire/GRILL-SKELETON.md)    |
-| action-questionnaire                     | implicit six-element skeleton (goal / input / output / constraints / boundaries / dependencies) + real-environment verification                                                              | each SKILL.md, "提取与核实" section                                     |
-| retro-questionnaire                      | methodology's four sections (what went well / what went wrong and hypothesized causes / architectural drift / what was learned) + Action Items                                               | [RETRO-SKELETONS.md](../skills/retro-questionnaire/RETRO-SKELETONS.md)  |
-| grill-with-docs                          | no fixed skeleton (pure follow-up questioning, single-point deep dive); codebase-bound mode adds domain-vocabulary challenge / code cross-verification; general mode is pure dialogue        | [SKILL.md](../skills/grill-with-docs/SKILL.md)                          |
-| long-running / delegate / doctor-harness / proj-overview / project-state / host-bootstrap | non-questioning (constraint system / delegation governance / harness governance / human-readable view generation / state machine / environment bootstrap)                                         | each SKILL.md                                                           |
+| skill | core dimensions | skeleton source |
+| --- | --- | --- |
+| design-questionnaire | D0 problem reframing check + layered skeletons (L0 includes complexity offset) + real-environment verification + unverified-assumption ledger + evidence-backed red-team shadow | [STAGE-SKELETONS.md](../skills/design-questionnaire/STAGE-SKELETONS.md) |
+| grill-questionnaire | Wave-1 falsification upfront + fixed 9 stress dimensions D1–D9 (incl. second-order & long-term evolution effects) | [GRILL-SKELETON.md](../skills/grill-questionnaire/GRILL-SKELETON.md) |
+| action-questionnaire | lightweight D0 symptom/means check + implicit six-element skeleton (goal / input / output / constraints / boundaries / dependencies) + real-environment verification | each SKILL.md, "提取与核实" section |
+| retro-questionnaire | methodology's four sections + harness health-check + Action Items + evidence-backed red-team shadow | [RETRO-SKELETONS.md](../skills/retro-questionnaire/RETRO-SKELETONS.md) |
+| grill-with-docs | first-question D0 problem reframing check + no fixed skeleton (pure follow-up, single-point deep dive); codebase-bound mode adds domain-vocabulary challenge / code cross-verification; general mode leaves no trace | [SKILL.md](../skills/grill-with-docs/SKILL.md) |
+| long-running / delegate / doctor-harness / proj-overview / project-state / host-bootstrap | non-questioning (constraint system / delegation governance / harness governance / human-readable view generation / state machine / environment bootstrap) | each SKILL.md |
 
 ## Tool boundaries (read this first)
 
 - The **methodology's ideas** (two pillars / five-stage loop / the Grill decision method) are tool-agnostic and **portable** to any AI programming workflow.
 - The **skills' cross-host architecture ([ADR-0033](../harness/adr/0033-cross-host-meta-methodology-architecture.md), decoupled in Batches 1–2)**: all 11 distributable `SKILL.md` files strip tool-specific names (`AskUserQuestion`, `SendMessage`, `/compact`, hardcoded `CLAUDE.md`) in favor of host-agnostic capability intents and plain-text fallbacks; per-host primitive mappings live in `host-bootstrap`'s seed matrix ([HOST-MATRIX.json](../skills/host-bootstrap/HOST-MATRIX.json)) and are injected into global `hb` fences, while state/validation scripts are self-contained inside `skills/*/scripts/`.
-- **Empirical cross-host boundary**: verified across Claude Code / ZCode / Codex / Antigravity for `realpath`-grouped bootstrap installation, global/project `hb`-fence injection, byte-identical `skills-sync-check` parity, and 5 `/tmp` out-of-repo isolated script tests; full closed-loop execution on a real multi-module business codebase across multiple hosts (the closing condition for [OD-2](harness/OPEN-DECISIONS.md)) runs in Batches 3–4, and external adaptation feedback is welcome.
+- **Empirical cross-host boundary**: verified across Claude Code / ZCode / Codex / Antigravity for `realpath`-grouped bootstrap installation, global/project `hb`-fence injection, byte-identical `skills-sync-check` parity, and 5 `/tmp` out-of-repo isolated script tests; full closed-loop execution on a real multi-module business codebase across multiple hosts (the closing condition for [OD-2](../harness/OPEN-DECISIONS.md)) runs in Batches 3–4, and external adaptation feedback is welcome.
 
 ## Repository structure (three-zone model)
 
@@ -221,9 +232,9 @@ Repository-level external changes: see [CHANGELOG.md](../CHANGELOG.md) (Chinese)
 English translations live under `en/`, mirroring the Chinese paths one-to-one (`en/<path>` ↔ `<path>`). The Chinese originals are canonical; each mirror file records the source fingerprint (`zh-hash`) checked by [scripts/i18n-check.py](../scripts/i18n-check.py). Current coverage (expanding per phase, [ADR-0025](../harness/adr/0025-english-mirror-drift-governance-integration.md)):
 
 - ✅ `en/README.md` — this file
-- ✅ `en/harness/CONTEXT.md`, `en/harness/OPEN-DECISIONS.md`, `en/docs/methodology/` (methodology_v5 / philosophy_v7 / practical_v1) — done (2026-08-25; CONTEXT / OPEN-DECISIONS migrated from `en/docs/` to `en/harness/` on 2026-12-08)
-- ✅ `en/skills/*/SKILL.md` (8 files; grill-with-docs = special case, English body carried verbatim + residual Chinese translated) — done (2026-08-26)
-- ✅ `en/CHANGELOG.md` — done (2026-08-26) — first phase complete: 15 files, full set
+- ✅ `en/harness/CONTEXT.md`, `en/docs/methodology/` (methodology_v5 / philosophy_v7 / practical_v1) — external reading surfaces kept synced (internal `OPEN-DECISIONS.md` and engine spec mirrors retired to `waste/en/` per [ADR-0036](../harness/adr/0036-governance-slimming-gate-and-engine-fences.md))
+- ✅ `en/skills/*/SKILL.md` (8 translated skill guides; `grill-with-docs` carries English body verbatim + residual Chinese translated)
+- ✅ `en/CHANGELOG.md` — external release log mirror
 
 ## Epilogue: a question never asked aloud (2026-10-18)
 

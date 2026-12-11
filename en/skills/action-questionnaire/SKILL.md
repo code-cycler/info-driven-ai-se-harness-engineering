@@ -3,7 +3,7 @@ name: action-questionnaire
 description: Batch detail-confirmation before informal actions. Extracts AI's understanding into a confirm-list questionnaire; parses and archives offline answers to block hallucination-driven rework. Escalates to design/stress skills at feature scale. Triggers: "align before we start", "confirm details", "preflight", multi-file/external-dep writes.
 lang: en
 en-source: skills/action-questionnaire/SKILL.md
-zh-hash: 9b4a7bdc9cf3
+zh-hash: a002825e2082
 ---
 
 [中文](../../../skills/action-questionnaire/SKILL.md) · **English**
@@ -37,7 +37,7 @@ Turn "confirming a few details by feel before acting" into structured multi-wave
 
 ### 1. Extraction & verification
 
-- **Inspect current reality**: read the project's primary entry doc (`AGENTS.md` or host-convention entry doc) / `CONTEXT.md` / ADR / `OPEN-DECISIONS.md` / `TODO.md` / relevant code; extract detail points + AI understanding + source (user quote / code / doc / labeled inference) along the six implicit skeleton elements: **goal / input / output / constraints / boundaries / dependencies**.
+- **Inspect current reality & `D0` symptom/means check**: read the project's primary entry doc (`AGENTS.md` or host-convention entry doc) / `CONTEXT.md` / ADR / `OPEN-DECISIONS.md` / `TODO.md` / relevant code; first check from first principles whether the planned change merely patches a symptom or mistakes means for goals (if a deeper root-cause fix exists, highlight it as the top confirm-list item for human check); extract detail points + AI understanding + source (user quote / code / doc / labeled inference) along the six implicit skeleton elements: **goal / input / output / constraints / boundaries / dependencies**.
 - **Verify (Iron rule 2) & dynamic blind spots**: verify code facts and external dependencies directly; route discovered conflicts or undefined boundaries into the confirm-list or formal questions.
 - **On-demand loading**: whenever external dependencies require multi-step probing, unverified past assumptions are reused, or lightweight mode applies, load [ACTION-DETAILS.md](../../../skills/action-questionnaire/ACTION-DETAILS.md) (5-step probe closure, draft-first lightweight pipeline, and pre-reuse re-verification).
 
@@ -66,7 +66,7 @@ Turn "confirming a few details by feel before acting" into structured multi-wave
 | | action-questionnaire | design-questionnaire | grill-questionnaire | grill-with-docs | delegate |
 |---|---|---|---|---|---|
 | Scenario | Detail confirmation **before informal actions** | Generative layered design | Adversarial stress-test of artifacts | Implementation single-point deep dive | Execution decision delegation |
-| Interaction | confirm-list + small wave (≤3) | preview + formal waves | Multi-wave (D1–D8) | One-by-one Q&A | Silent inside whitelist |
+| Interaction | confirm-list + small wave (≤3) | preview + formal waves | Multi-wave (D1–D9) | One-by-one Q&A | Silent inside whitelist |
 | Boundary | Feature-scale → hand off | Feature-scale design | Challenges existing artifacts | Single-point deep dive | **Exempt only if explicitly inherited** |
 
 **Known limitation**: user confirmation aligns background in the user's head; real code/env accuracy still depends on Iron rule 2 verification. Lacks content skeletons and adversarial dimensions — cannot replace design or stress-testing.

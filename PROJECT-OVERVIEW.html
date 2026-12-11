@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PROJECT-OVERVIEW · 项目掌控交互看板</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #dbe3ef;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    --zoom: 1;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1220;
+    --surface: #111a2e;
+    --surface-2: #17233d;
+    --border: #253456;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-soft: #172554;
+    --ok: #34d399;
+    --ok-soft: #064e3b;
+    --warn: #fbbf24;
+    --warn-soft: #451a03;
+    --danger: #f87171;
+    --danger-soft: #450a0a;
+    --purple: #a78bfa;
+    --purple-soft: #2e1065;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.86em;
+  }
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 0.9rem 1.4rem;
+  }
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand .meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .search-box {
+    padding: 0.42rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--text);
+    min-width: 240px;
+    font-size: 0.88rem;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.38rem 0.7rem;
+    font-size: 0.83rem;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .notice-banner {
+    margin: 1rem auto 0;
+    padding: 0.7rem 1rem;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    max-width: 1280px;
+  }
+  nav.tabs {
+    max-width: 1280px;
+    margin: 0.9rem auto 0;
+    padding: 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 0.5rem 0.9rem;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  main {
+    max-width: 1280px;
+    margin: 1rem auto 3rem;
+    padding: 0 1rem;
+    transform: scale(var(--zoom));
+    transform-origin: top center;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0.95rem;
+    margin-bottom: 1rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.15rem;
+    box-shadow: var(--shadow);
+  }
+  .card h2, .card h3 {
+    margin: 0 0 0.55rem;
+    font-size: 1rem;
+  }
+  .kpi {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.14rem 0.52rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    border: 1px solid var(--border);
+  }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); }
+  .badge.warn { background: var(--warn-soft); color: var(--warn); }
+  .badge.open { background: var(--danger-soft); color: var(--danger); }
+  .badge.accent { background: var(--accent-soft); color: var(--accent); }
+  .badge.purple { background: var(--purple-soft); color: var(--purple); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+    background: var(--surface);
+  }
+  th, td {
+    text-align: left;
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+  }
+  .layer-box {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 0.95rem;
+    margin-bottom: 1rem;
+    background: var(--surface);
+  }
+  .layer-title {
+    font-weight: 800;
+    font-size: 0.96rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .coupling-arrows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0.65rem;
+    margin: 0.7rem 0;
+  }
+  .edge-pill {
+    background: var(--surface-2);
+    border: 1px dashed var(--accent);
+    border-radius: 8px;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.82rem;
+  }
+  .dfs-chain {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .dfs-step {
+    background: var(--surface-2);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.55rem 0.8rem;
+  }
+  .dfs-arrow {
+    text-align: center;
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 0.9rem;
+    user-select: none;
+  }
+  details.item-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    margin-bottom: 0.55rem;
+    padding: 0.55rem 0.85rem;
+  }
+  details.item-card summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+  details.item-card summary::-webkit-details-marker { display: none; }
+  .detail-body {
+    margin-top: 0.55rem;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.86rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.8rem;
+    align-items: center;
+  }
+  .muted { color: var(--muted); }
+  .search-hit-banner {
+    margin-bottom: 0.8rem;
+    padding: 0.55rem 0.85rem;
+    background: var(--warn-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <h1>PROJECT-OVERVIEW · 人读项目掌控交互看板（v3）</h1>
+      <div class="meta">生成时间：<code>2026-12-11T15:10:00+08:00</code> · 覆盖 <code>36 ADR</code> / <code>20 活体 OD</code>（<code>16 已收口归档</code>）/ <code>11 Skill</code> / <code>9 脚本</code> · 同源文档：<a href="PROJECT-OVERVIEW.md">PROJECT-OVERVIEW.md</a></div>
+    </div>
+    <div class="controls">
+      <input id="globalSearch" class="search-box" type="search" placeholder="瞬时检索 ADR / OD / Skill / 机制 / 约束…" />
+      <button class="btn" onclick="setZoom(0.88)">88%</button>
+      <button class="btn active" onclick="setZoom(1)" id="z100">100%</button>
+      <button class="btn" onclick="setZoom(1.12)">112%</button>
+      <button class="btn" onclick="toggleTheme()" id="themeBtn">夜间模式</button>
+    </div>
+  </div>
+</header>
+
+<div class="notice-banner">
+  <strong>权威声明（只读派生视图）：</strong>本看板一切信息均从仓库源文件实时归纳，<strong>不新增权威源、不参与规范优先级裁决</strong>；执行删除、发布、改正典等单向门动作前务必回原文件核对。
+  规范优先级：<code>方法论正典（methodology_v5 + philosophy_v7） &gt; ADR &gt; CONTEXT &gt; skill 规格 &gt; 实操</code>。
+</div>
+
+<nav class="tabs" id="tabNav">
+  <button class="tab-btn active" data-tab="cockpit">① 驾驶舱与核心灵魂</button>
+  <button class="tab-btn" data-tab="bfs">② BFS 系统分层拓扑</button>
+  <button class="tab-btn" data-tab="dfs">③ DFS 端到端机制链（4 条）</button>
+  <button class="tab-btn" data-tab="adr">④ 架构决策 ADR（36）</button>
+  <button class="tab-btn" data-tab="od">⑤ 活体待决 OD（20）</button>
+  <button class="tab-btn" data-tab="lookup">⑥ 里程碑与问题检索</button>
+</nav>
+
+<main>
+  <div id="searchBanner" class="search-hit-banner"></div>
+
+  <!-- TAB 1: COCKPIT -->
+  <section class="panel active" id="panel-cockpit">
+    <div class="grid">
+      <div class="card">
+        <h3>当前主线状态</h3>
+        <div class="kpi">cross-host-meta-methodology</div>
+        <p style="margin:0.4rem 0 0"><span class="badge ok">批次 1–2（F081–F090）已合入 main</span> <span class="badge accent">演进树：1 活跃 / 5 已合并</span></p>
+        <p class="muted" style="font-size:0.84rem;margin:0.45rem 0 0">今日已落地 ADR-0034（冷热双模+总览 v3）、ADR-0035（四认知护栏+四意图）、ADR-0036（gate.py+引擎围栏）。</p>
+      </div>
+      <div class="card">
+        <h3>关键定量快照</h3>
+        <div class="kpi">11 Skill · 36 ADR · 85/90</div>
+        <p style="margin:0.45rem 0 0;font-size:0.86rem">
+          活体待决：<a href="harness/OPEN-DECISIONS.md">20 条（open / 观察中）</a> · 冷归档：<a href="harness/OPEN-DECISIONS-ARCHIVE.md">16 条</a><br/>
+          未通过 5 项：3 项为已放弃方案 R 遗留，<code>F006</code> 待发布门，<code>F073</code> 试点待实锤。
+        </p>
+      </div>
+      <div class="card">
+        <h3>授权与安全水位（delegation.md）</h3>
+        <div class="kpi">strict 模式 · enabled: true</div>
+        <p style="margin:0.45rem 0 0;font-size:0.86rem">
+          白名单放行：<code>D1</code>（单批提交与措辞）/ <code>D2</code>（问卷归档）/ <code>D3</code>（记入 TODO）<br/>
+          永不下放：<code>push</code> / 删除 / 花钱 / 脱敏 / 改正典 / 增减 skill
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1rem">
+      <h2>此刻下一步第一动作（直接对齐 TODO.md 热入口）</h2>
+      <ol style="margin:0.3rem 0;padding-left:1.3rem">
+        <li><strong>推进批次 3 · 双层确定性门禁</strong>：落地全工具通用 <code>git hooks</code>（串联 <code>python3 scripts/gate.py check</code>），并在 ≥2 个宿主实测原生 Agent Hooks 可选增强模板（<a href="TODO.md">TODO.md</a>）。</li>
+        <li><strong>推进批次 4 · 真实业务代码仓多宿主闭环</strong>：引入「棕地源码反提」并入流程，补齐 <code>long-running-agent</code> 真实退出码证据条款，在真实仓用 ≥2 个宿主跑通闭环以关闭 <a href="harness/OPEN-DECISIONS.md">OD-2</a>。</li>
+        <li><strong>窗口观察自验</strong>：隔 ≥3 天做本总览失忆测试（≤15 分钟讲清全局），持续收集写作规范自检、<code>OD-14</code> / <code>OD-23</code> / <code>OD-34</code> 实证反馈。</li>
+      </ol>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>第一支柱 × 第二支柱（核心哲学）</h2>
+        <ul style="margin:0;padding-left:1.2rem;font-size:0.88rem">
+          <li><strong>以信息为核心（第一支柱）</strong>：开发瓶颈在于有效上下文的质与量；机制内核是对抗 AI 在信息真空中产生幻觉式自作主张决策（<a href="docs/methodology/methodology_v5.md">methodology_v5.md</a>）。</li>
+          <li><strong>驾驭工程 = AI × 软件工程（第二支柱）</strong>：AI 负责高速加速，工程护栏守住骨架；缺少护栏时产出会在表面顺滑中悄悄劣化（<a href="docs/methodology/philosophy_v7.md">philosophy_v7.md</a>）。</li>
+          <li><strong>四项不可裁剪底线（ADR-0019）</strong>：判断权归人 / 核心决策留痕 / 结果独立验证 / 遇矛盾或单向门先停。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>冷热与双模信息分工（ADR-0034）</h2>
+        <table>
+          <thead><tr><th>入口文件</th><th>面向读者</th><th>只装什么 / 不装什么</th></tr></thead>
+          <tbody>
+            <tr><td><code>PROJECT-OVERVIEW.{md,html}</code></td><td>人（全局掌控）</td><td>分层拓扑 BFS、穿透 DFS、全部 ADR/OD 折叠精炼；只读派生</td></tr>
+            <tr><td><code>AGENTS.md</code></td><td>AI 会话热锚</td><td>规范优先级、铁律、决策协议与状态围栏；禁止抄录大段正文</td></tr>
+            <tr><td><code>TODO.md</code> / <code>OPEN-DECISIONS.md</code></td><td>人 + AI 热加载</td><td>只留未完待办 <code>- [ ]</code> 与 20 条活项；已完成与已收口沉冷库</td></tr>
+            <tr><td><code>STATUS-LOG.md</code> / <code>OD-ARCHIVE</code> / <code>state.json</code></td><td>AI 检索冷库</td><td>全量流水、历史归档与实体字典，不占日常对话注意力</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BFS -->
+  <section class="panel" id="panel-bfs">
+    <div class="card" style="margin-bottom:1rem">
+      <h2>BFS · 按系统抽象高度的空间架构拓扑（非物理目录树）</h2>
+      <p class="muted" style="margin:0;font-size:0.86rem">自 <code>L0 核心不变层</code> 向 <code>L1 四大子系统功能域与横向耦合</code> 铺开，再展开至 <code>L2 十一个 skill 与门禁基础设施能力组</code>。</p>
+    </div>
+
+    <div class="layer-box" style="border-color:var(--accent)">
+      <div class="layer-title"><span>L0 核心不变层 · 思想底座与裁决最高准则</span><span class="badge accent">全系统约束源</span></div>
+      <div style="font-size:0.88rem">
+        双支柱乘法原理（信息核心 × 驾驭工程） + 四项不可裁剪底线（ADR-0019） + 规范裁决链（正典 &gt; ADR &gt; CONTEXT &gt; skill 规格 &gt; 实操）。
+      </div>
+    </div>
+
+    <div class="layer-box">
+      <div class="layer-title"><span>L1 四大子系统功能域（横向协同与制约关系）</span><span class="badge purple">横向耦合拓扑</span></div>
+      <div class="grid" style="margin-bottom:0.6rem">
+        <div class="card">
+          <h3>SUB1 · 思想与语义正典域</h3>
+          <p class="muted" style="font-size:0.83rem;margin:0"><a href="docs/methodology/philosophy_v7.md">哲学 v7</a> · <a href="docs/methodology/methodology_v5.md">方法论 v5</a> · <a href="docs/methodology/practical_v1.md">实操 v1</a> · <a href="harness/CONTEXT.md">CONTEXT 术语表</a></p>
+        </div>
+        <div class="card">
+          <h3>SUB2 · 认知防呆与决策工作流域</h3>
+          <p class="muted" style="font-size:0.83rem;margin:0">D0 重定义 / 第一性原理 / 四自然意图导览 + 5 环节闭环与红队压测</p>
+        </div>
+        <div class="card">
+          <h3>SUB3 · 工程护栏与状态治理域</h3>
+          <p class="muted" style="font-size:0.83rem;margin:0">三区物理隔离 + delegation 白名单 + SQLite 写锚与 state.json 单向投影</p>
+        </div>
+        <div class="card">
+          <h3>SUB4 · 跨宿主分发与门禁验证域</h3>
+          <p class="muted" style="font-size:0.83rem;margin:0">HOST-MATRIX 四宿主矩阵 + 公共引擎围栏 + en/ 镜像 + gate.py 8 项总检</p>
+        </div>
+      </div>
+      <div class="coupling-arrows">
+        <div class="edge-pill"><strong>SUB1 → SUB2：</strong>提供双支柱立论、生态位边界与统一术语词典</div>
+        <div class="edge-pill"><strong>SUB2 → SUB3：</strong>产出分层设计（LN）、ADR、OD 活项与问卷归档</div>
+        <div class="edge-pill"><strong>SUB3 → SUB2：</strong>用 delegation 权限与 harness 规则约束写盘越界</div>
+        <div class="edge-pill"><strong>SUB4 → SUB1/2：</strong>通过预算检查（字数/纯净度）反推正典与 skill 瘦身</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>L2 十一核心 Skill 与基础域模块清单（按四大意图聚类）</h2>
+      <div id="skillTableWrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: DFS -->
+  <section class="panel" id="panel-dfs">
+    <div class="card" style="margin-bottom:1rem">
+      <h2>DFS · 四条端到端运行机制深链（从顶层触发穿透至底层文件与脚本断言）</h2>
+      <p class="muted" style="margin:0;font-size:0.86rem">每条链路展示真实系统运转时依次经过的判断关卡、修改工件与脚本防线，而非历史开发流水账。</p>
+    </div>
+    <div class="grid" id="dfsGrid"></div>
+  </section>
+
+  <!-- TAB 4: ADR -->
+  <section class="panel" id="panel-adr">
+    <div class="filter-bar">
+      <button class="btn active" onclick="filterAdr('all', this)">全部 (36)</button>
+      <button class="btn" onclick="filterAdr('立论', this)">立论与正典</button>
+      <button class="btn" onclick="filterAdr('结构', this)">三区与布局</button>
+      <button class="btn" onclick="filterAdr('家族', this)">Skill 与层级</button>
+      <button class="btn" onclick="filterAdr('状态', this)">状态与生命周期</button>
+      <button class="btn" onclick="filterAdr('跨宿主', this)">减负与跨宿主</button>
+      <button class="btn" onclick="toggleAll('#adrList', true)">全部展开</button>
+      <button class="btn" onclick="toggleAll('#adrList', false)">全部收起</button>
+    </div>
+    <div id="adrList"></div>
+  </section>
+
+  <!-- TAB 5: OD -->
+  <section class="panel" id="panel-od">
+    <div class="filter-bar">
+      <button class="btn active" onclick="filterOd('all', this)">全部活项 (20)</button>
+      <button class="btn" onclick="filterOd('open', this)">仅 open</button>
+      <button class="btn" onclick="filterOd('观察中', this)">仅 观察中</button>
+      <button class="btn" onclick="toggleAll('#odList', true)">全部展开</button>
+      <button class="btn" onclick="toggleAll('#odList', false)">全部收起</button>
+      <span class="muted" style="font-size:0.84rem;margin-left:auto">16 条已收口项见 <a href="harness/OPEN-DECISIONS-ARCHIVE.md">OPEN-DECISIONS-ARCHIVE.md</a></span>
+    </div>
+    <div id="odList"></div>
+  </section>
+
+  <!-- TAB 6: LOOKUP -->
+  <section class="panel" id="panel-lookup">
+    <div class="grid">
+      <div class="card">
+        <h2>问题导向检索（「我想做 X → 去 Y」）</h2>
+        <table>
+          <thead><tr><th>我的意图 / 问题</th><th>去哪里 / 跑什么</th></tr></thead>
+          <tbody>
+            <tr><td>快速挑选合适的 workflow</td><td>读 <a href="README.md">README.md</a> 或 <a href="docs/methodology/practical_v1.md">practical_v1.md</a> 四大自然意图卡片</td></tr>
+            <tr><td>核对术语定义与学科依据</td><td>读 <a href="harness/CONTEXT.md">harness/CONTEXT.md</a> 与 <a href="docs/methodology/philosophy_v7.md">philosophy_v7.md</a></td></tr>
+            <tr><td>查看未完待办与目前卡点</td><td>读 <a href="TODO.md">TODO.md</a> 与 <a href="harness/OPEN-DECISIONS.md">OPEN-DECISIONS.md</a></td></tr>
+            <tr><td>修改任一问卷公共引擎段</td><td>只改 <code>skills/design-questionnaire/</code> 公共围栏内文字，再跑 <code>python3 scripts/gate.py sync-engine</code></td></tr>
+            <tr><td>同步 skill 到本机四款工具</td><td>跑 <code>python3 scripts/gate.py sync-skills --from-repo</code></td></tr>
+            <tr><td>登记新文件或推进实体状态</td><td>调 <code>python3 skills/project-state/scripts/state-db.py</code>（禁手改 <code>state.md</code> / <code>psm</code> 围栏）</td></tr>
+            <tr><td>提交或发布前一键全仓总检</td><td>跑 <code>python3 scripts/gate.py check --verbose</code> 并执行脱敏人工语义审阅</td></tr>
+            <tr><td>翻查历史批次记录或已收口 OD</td><td>读冷台账 <a href="harness/STATUS-LOG.md">STATUS-LOG.md</a> 与 <a href="harness/OPEN-DECISIONS-ARCHIVE.md">OPEN-DECISIONS-ARCHIVE.md</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2>演化转折里程碑（精炼版）</h2>
+        <ul style="padding-left:1.2rem;font-size:0.87rem;margin:0">
+          <li><strong>2026-07 · 建仓与幻觉立论补核</strong>：确立单仓事实源与混合 License（ADR-0001–0003）；v3 把对抗 AI 幻觉确立为第一支柱核心机制。</li>
+          <li><strong>2026-08 上旬 · 三块独立与三区隔离</strong>：拆出哲学/方法论/实操（ADR-0007），受众收窄至个人（ADR-0008），建立 <code>docs/</code> 与 <code>harness/</code> 物理隔离（ADR-0009），安全科学去黑盒入核（ADR-0015）。</li>
+          <li><strong>2026-08 中下旬 · 层级制与洁净分发</strong>：<code>LN</code> 数字层级取代僵化三段论（ADR-0022）；<code>SKILL.md</code> 精简分层与双侧同构分工（ADR-0023–0024），新增英文镜像线（ADR-0025）。</li>
+          <li><strong>2026-09–11 · 基础设施与放权破冰</strong>：诞生人读总览（ADR-0026）、状态机 + SQLite 写锚（ADR-0027–0029）、第 11 skill 宿主适配（ADR-0030）、铁律 3 分层退役（ADR-0031）、分级预勾与白名单破冰（ADR-0032）。</li>
+          <li><strong>2026-12-08–11 · 跨宿主底座与双模重构</strong>：跨工具批次 1–2 收官（ADR-0033），随后完成冷热三分野 + 无上限双视图（ADR-0034）、四认知护栏 + 四意图（ADR-0035）、<code>gate.py</code> 总管与引擎共享围栏（ADR-0036）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const SKILLS = [
+  { name: "design-questionnaire", intent: "想清楚", role: "入口 D0 问题重定义 + L0–L2 分层设计问卷 + 红队影子挑战", out: "harness/design/<slug>/LN-*.md、ADR、OD", limit: "未得人裁决前禁写实现代码；不跳过 L0 自检", href: "skills/design-questionnaire/SKILL.md" },
+  { name: "action-questionnaire", intent: "想清楚", role: "多文件/涉外写操作前轻量 confirm-list 细节确认与 1 句 D0 反偏检视", out: "确认单归档 archive/", limit: "涉架构契约必须立即升级 design-questionnaire", href: "skills/action-questionnaire/SKILL.md" },
+  { name: "grill-questionnaire", intent: "挑毛病", role: "首波置顶全案最强反方证伪 + D1–D9（含二阶长期演化）批量对抗压测", out: "归档问卷 + 尾部处理报告", limit: "绝不替改被测设计原件，漏洞只进处理报告", href: "skills/grill-questionnaire/SKILL.md" },
+  { name: "grill-with-docs", intent: "挑毛病", role: "实现期单点深钻（Q1 前先检 D0 问题框架），分绑库与零痕通用模式", out: "绑库更新 CONTEXT/ADR/OD", limit: "不承载可离线处理的批量决策，只钻强因果链", href: "skills/grill-with-docs/SKILL.md" },
+  { name: "long-running-agent", intent: "动手干", role: "跨会话增量推进、第一性原理排障与端到端 passes 门控", out: "harness/feature_list.json + harness/progress.txt", limit: "仅真实端到端测试通过方可置 passes=true；禁改断言凑绿", href: "skills/long-running-agent/SKILL.md" },
+  { name: "delegate", intent: "动手干", role: "按白名单自主执行日常动作并逐条留痕，白名单外记账升级", out: "delegation.md + delegation-log.md", limit: "禁止自扩白名单；判断权与单向门清单永不下放", href: "skills/delegate/SKILL.md" },
+  { name: "proj-overview", intent: "看全局", role: "无上限读取全仓生成人读双视图（MD 折叠 + HTML 交互看板）", out: "PROJECT-OVERVIEW.md + PROJECT-OVERVIEW.html", limit: "只读派生视图，严禁脱离源文件证据凭空总结", href: "skills/proj-overview/SKILL.md" },
+  { name: "project-state", intent: "看全局", role: "SQLite 写信任锚、state.json 唯一主档、psm 单向投影与六断言", out: "harness/state/{state.json,state.md,state.db}", limit: "禁止手改投影围栏；不重复存储 git 可派生字段", href: "skills/project-state/SKILL.md" },
+  { name: "retro-questionnaire", intent: "闭环收尾", role: "阶段复盘、harness 体检与红队质询行动项抽取", out: "docs/retro/<主题>_vN.md + TODO.md", limit: "复盘建议不直接越权篡改正典或已决 ADR", href: "skills/retro-questionnaire/SKILL.md" },
+  { name: "doctor-harness", intent: "横切基建", role: "治理三区目录隔离、LN 结构迁移、退役规程与布局检查脚本", out: "harness/STATUS-LOG.md + harness-check.py 校验", limit: "专注仓库内布局规则，不接管宿主环境部署", href: "skills/doctor-harness/SKILL.md" },
+  { name: "host-bootstrap", intent: "横切基建", role: "多工具原语探测、安全分发 11 skill 与维护入口 hb 围栏", out: "harness/bootstrap/ + HOST-MATRIX.json + 宿主 hb 围栏", limit: "仅改写围栏内提示，未知宿主必须探测后交人确认", href: "skills/host-bootstrap/SKILL.md" }
+];
+
+const DFS_CHAINS = [
+  {
+    title: "链 1 · 认知防呆与决策形成链路（想清楚 + 挑毛病）",
+    tag: "D0 → L0–L2 → D1–D9",
+    steps: [
+      { title: "1. 触发「想清楚」并过 D0 问题重定义", desc: "在设计起点检验是否把症状当原因、手段当目标（反 XY Problem），零额外交互轮次。" },
+      { title: "2. 按体量与风险分流执行器", desc: "≤2 文件小改走 action-Q 确认清单；单点迷雾走 grill-with-docs；跨层/契约设计走 design-Q（L0 目标验收 + kill 出口）。" },
+      { title: "3. 有据反方红队影子 + 复杂度对冲", desc: "后台影子先从最强反方视角挑战并审查复杂度净增，结果交人定夺，绝不替人裁决。" },
+      { title: "4. 立即落盘与 D1–D9 对抗压测", desc: "问卷移入 archive/，决定落盘 LN/ADR/OD/CONTEXT；grill-Q 首波置顶整案反方证伪 + D9 长期演化压测，只出报告不篡改原件。" }
+    ]
+  },
+  {
+    title: "链 2 · 运行期权限控制、白名单下放与脱敏安全链路",
+    tag: "delegation.md → log → 脱敏三道门",
+    steps: [
+      { title: "1. 遇到执行决策点先查 delegation.md", desc: "文件缺失或 enabled:false 一律停手问人；仅 strict 激活白名单内事项可直接流转。" },
+      { title: "2. 白名单（D1–D3）自主执行并追加日志", desc: "D1 仅限本批常规本地提交、D2 问卷归档、D3 TODO 记账，逐例立即追加写入 delegation-log.md（只增不改）。" },
+      { title: "3. 禁区拦截与待放权记账", desc: "遇 push、删除、花钱、脱敏或改写正典等单向门立即阻断交人；重复非禁区事项入待放权队列不打断当前工作流。" },
+      { title: "4. 公开推送前三道脱敏门", desc: "scripts/desensitize.py 扫描全仓 *.md 与 *.html（0 命中） → 人工复核提交信息与 delegation-log.md 语义 → 报告放行。" }
+    ]
+  },
+  {
+    title: "链 3 · 状态机写保护、单向投影与六断言校验链路",
+    tag: "state-db.py → SQLite → state.json → 六断言",
+    steps: [
+      { title: "1. 通过 CRUD 原语提交实体/树节点变更", desc: "调用 skills/project-state/scripts/state-db.py（register / update / retire / batch-scan）作为唯一写入口。" },
+      { title: "2. SQLite 写介质信任锚即时截断幻觉", desc: "state.db CHECK 枚举、唯一键与外键约束在写入当下直接拒绝非法角色或悬空引用。" },
+      { title: "3. 稳定导出并单向覆盖三处人/AI 视图", desc: "确定性导出 state.json（按路径排键降合并冲突） → 生成精简版 state.md，覆盖 TODO.md 与 AGENTS.md 的 psm 围栏。" },
+      { title: "4. state-check.py 执行六大机械断言", desc: "校验导出一致、git 未登记变更（跳过 waste/）、演进树单活跃、db 双向一致性以及退役实体↔waste.log 双向台账闭环。" }
+    ]
+  },
+  {
+    title: "链 4 · 跨宿主分发、引擎围栏同步与统一门禁发布链路",
+    tag: "sync-engine → sync-skills → gate.py check",
+    steps: [
+      { title: "1. 问卷共享引擎单源围栏同步", desc: "仅修改 design-questionnaire 的 <!-- engine-common:* --> 公共块，运行 gate.py sync-engine 同步至其余 3 家自包含引擎。" },
+      { title: "2. 四宿主安全单向同步分发", desc: "运行 gate.py sync-skills --from-repo 按 HOST-MATRIX.json 覆盖 4 宿主（realpath 去重软链，过滤历史文档，保护全局新改动）。" },
+      { title: "3. 对外英文镜像精准同步并打标", desc: "更新 README / CHANGELOG / docs / SKILL.md 后同步修改 en/ 镜像并跑 i18n-check.py --stamp；内部引擎与 OD 已移出强阻断。" },
+      { title: "4. python3 scripts/gate.py check 八项一表总检", desc: "串行运行脱敏、预算纯度、宿主同步、英文镜像、布局合规、内容真实与保鲜提醒、状态机六断言与公共引擎围栏校验。" }
+    ]
+  }
+];
+
+const ADRS = [
+  { id: "ADR-0001", cat: "立论", title: "本仓库为方法论与 skill 唯一事实源", href: "harness/adr/0001-source-of-truth.md", conflict: "历史多地副本易漂移；定本仓为唯一 canonical，他处只算开发副本", rejected: "并行多官方、混入旧项目或仅做 fork 标注", constraint: "一切正典修改与发布口径只从本仓库产生" },
+  { id: "ADR-0002", cat: "结构", title: "License 混合协议（CC-BY 4.0 + MIT）", href: "harness/adr/0002-license-choice.md", conflict: "文章与脚本复用属性不同；定 docs/ 用 CC-BY 4.0，skills/scripts 用 MIT", rejected: "全仓 MIT、全仓 CC-BY 4.0 或 Apache 协议", constraint: "文章保留署名转载约束，代码/skill 可自由复用，分区不混用" },
+  { id: "ADR-0003", cat: "结构", title: "发布形态为独立完整仓库", href: "harness/adr/0003-release-form.md", conflict: "只发文章缺可用执行体；打包文章 + 11 个 skill + 脱敏归档例", rejected: "只发文章、拆双仓库或先发文章探路再放 skill", constraint: "对外交付必须兼顾理论阐释与开箱即用体验" },
+  { id: "ADR-0004", cat: "立论", title: "methodology 升 v3 确立对抗幻觉机制层", href: "harness/adr/0004-methodology-v3-hallucination-thesis.md", conflict: "v2 把对抗 AI 幻觉缩成小注；升 v3 拔高为第一支柱核心机制层", rejected: "原地微调 v2 或另添外挂章节", constraint: "问答交互的核心正当性就是逼出盲区、阻断 AI 擅自拍板" },
+  { id: "ADR-0005", cat: "立论", title: "第一支柱标准措辞双版本锁定", href: "harness/adr/0005-pillar-standard-wording.md", conflict: "多文件引用口径易散架；拆出词典定义版与推导完整版", rejected: "四处生搬长句或全用缩写定义版", constraint: "CONTEXT 保持纯定义语义，正文保留「故用问答」因果闭环" },
+  { id: "ADR-0006", cat: "立论", title: "v3 章节按因果主线彻底重排", href: "harness/adr/0006-v3-chapter-restructure.md", conflict: "保旧章节号阻碍新主线阅读；直接按新立论重排章节并重写锚点", rejected: "强保 v2 编号硬插小节或半重排", constraint: "下游引用跟随新编号锚点，不再迁就历史章节顺序" },
+  { id: "ADR-0007", cat: "立论", title: "方法论 / 哲学 / 实操三块拆分", href: "harness/adr/0007-methodology-three-way-split.md", conflict: "改操作细节反复惊动正典同步；三文物理并列且实操脱离正典锁", rejected: "单文件分栏或只分双文件", constraint: "改实操免走母本重审，哲学与方法论同享 canonical 保护" },
+  { id: "ADR-0008", cat: "立论", title: "v4 受众收窄至个人并对称化第二支柱", href: "harness/adr/0008-methodology-v4-thesis-revision.md", conflict: "受众泛化与第二支柱缺机制层；v4 锁定个人开发者并补护栏机制", rejected: "不升版微调或硬凑伪量化度量指标", constraint: "全体系专为高杠杆个人设计，拒绝对接重型团队官僚流程" },
+  { id: "ADR-0009", cat: "结构", title: "入口收敛与三区物理分离模型", href: "harness/adr/0009-repo-entry-and-spec-priority.md", conflict: "入口文件与产品文档混杂；划定项目区/过程区/分发区与五级优先级", rejected: "只作口头分层不物理挪文件、单文件全抄内容", constraint: "主锚严禁抄正典全文，跨文档规则冲突须按五级链显式裁决" },
+  { id: "ADR-0010", cat: "立论", title: "术语治理：保留核心术语与新词三门槛", href: "harness/adr/0010-term-governance-strategy.md", conflict: "自造新词抬高理解门槛；现存核心词附学科对照，新词必过三道槛", rejected: "放任造新词或推倒全部重构原有术语", constraint: "新造专有名词须先证实老词/标准学科词无法无损表达" },
+  { id: "ADR-0011", cat: "结构", title: "放弃方案 R 配置化，回归硬编码 harness/", href: "harness/adr/0011-abandon-plan-r-hardcode-harness.md", conflict: "配置落盘根增加读取摩擦且双套漂移；一刀切硬编码项目根 harness/", rejected: "继续完善并双侧维护方案 R 解析配置", constraint: "问卷、设计与状态产物一律硬编码落在宿主 项目根/harness/" },
+  { id: "ADR-0012", cat: "结构", title: "harness 内部分层：全局裸放、feature 入子目录", href: "harness/adr/0012-harness-layering-rule.md", conflict: "平铺文件导致多特性期碎片难找；定 feature 聚合进 design/<slug>/", rejected: "继续全平铺或禁止根目录放全局总设", constraint: "所有独立特性设计必建专属子目录聚合读写" },
+  { id: "ADR-0013", cat: "结构", title: "harness 分层迁移两档策略", href: "harness/adr/0013-harness-layering-migration.md", conflict: "存量文件混乱但强改 ADR 分层收益未证；设计必迁移、归档/ADR 按需", rejected: "一次性重排全库目录（含全部 ADR）或冻结现状", constraint: "archive 已按主题建目录，adr/ 待阈值超过后再重评" },
+  { id: "ADR-0014", cat: "立论", title: "学科挂接分层（核心立论 vs 词典全景）", href: "harness/adr/0014-discipline-mapping-strategy.md", conflict: "哲学正文挂漏学科或无节制铺陈；核心四科进正文，其余进学科地图", rejected: "死守老三科或全盘堆砌十余泛学科", constraint: "哲学正文保持极简核心学科，完整外延见 CONTEXT 学科地图" },
+  { id: "ADR-0015", cat: "立论", title: "安全科学「去 AI 黑盒」作独立第四视角", href: "harness/adr/0015-deblackbox-anchor.md", conflict: "黑盒风险缺独立锚点；定为与第一支柱正交的第四学科视角", rejected: "塞进信息缺失子集或强行拆出第三支柱", constraint: "审计日志、人工把关与独立验证统归去黑盒风险防线" },
+  { id: "ADR-0016", cat: "立论", title: "核心方法主张验证与变更合同", href: "harness/adr/0016-method-claim-assurance-contract.md", conflict: "原则论述缺少证伪边界；建不变量清单 + 最小验证卡机制", rejected: "为每句话强上编号矩阵或高门槛实证统计", constraint: "核心主张须配违反症状、最小独立证据与例外条件" },
+  { id: "ADR-0017", cat: "立论", title: "哲学 v7 章节连续化与历史兼容映射", href: "harness/adr/0017-philosophy-section-compatibility.md", conflict: "拆分残留缺号影响独立阅读；v7 启用连续章号并立新旧对照锚点", rejected: "永久带着缺号或改写所有已归档历史文件", constraint: "历史档案只读不动，living 文档全面切换连续新编号" },
+  { id: "ADR-0018", cat: "立论", title: "哲学与方法论双正典对等交叉挑战", href: "harness/adr/0018-canonical-dual-challenge-governance.md", conflict: "双核心文档各自迭代易脱节；版本号不锁步但强制更改前互相质询", rejected: "并回实操文件或锁死双正典同时升版本号", constraint: "任一正典重要修订必触发另一份文件的一致性复查" },
+  { id: "ADR-0019", cat: "立论", title: "方法论不可裁剪治理底线（四条）", href: "harness/adr/0019-methodology-nonnegotiable-guardrails.md", conflict: "「按需裁剪」易被曲解为跳过核心护栏；锁定四条不可裁红线", rejected: "全盘自由裁剪或要求所有流程一步不落强制执行", constraint: "无论多轻量，人拍板、决策留痕、独立验证、单向门止步皆不可缺" },
+  { id: "ADR-0020", cat: "家族", title: "跨 skill 最小生态位契约", href: "harness/adr/0020-cross-skill-minimum-governance-contract.md", conflict: "多个相近入口边界分散；暂不立总控 skill，而是在 §3.3.1 立生态位卡", rejected: "另造中枢调度 skill 叠床架屋或维持零契约散装", constraint: "每个 skill 明确定义输入、输出、越界禁区与交接触发点" },
+  { id: "ADR-0021", cat: "家族", title: "设计与实现偏差分类治理", href: "harness/adr/0021-design-implementation-deviation-governance.md", conflict: "编码发现更优路时不知该服从还是改文档；二分局部优化与治理偏差", rejected: "代码绝对服从陈旧文档或直接无视设计约束", constraint: "改动目标、风险或接口时必须停下先行更新设计规范" },
+  { id: "ADR-0022", cat: "家族", title: "design-Q 改革为 LN 数字层级制", href: "harness/adr/0022-design-questionnaire-digital-levels.md", conflict: "僵化 VISION/HLD/LLD 三件逼小任务过度设计；改 L0 恒在 + L1+ 按需", rejected: "保底两层强制模板、全无结构或再发明第 4 阶段名", constraint: "每条决策唯一归属一层，L0 目标范围与验收决不许坍缩" },
+  { id: "ADR-0023", cat: "家族", title: "SKILL.md 精简分层与教训升格", href: "harness/adr/0023-skill-md-layered-slimming.md", conflict: "SKILL.md 塞入太多出处叙事消耗常驻 token；本体/出处分文件隔离", rejected: "全部历史故事塞在 SKILL.md 或只修辞压字数", constraint: "只有同一种错误反复出现 ≥2 次，教训才晋升常驻 SKILL.md" },
+  { id: "ADR-0024", cat: "家族", title: "治理历史与分发规格双侧分工", href: "harness/adr/0024-governance-history-split-dual-form.md", conflict: "项目仓 CHANGELOG 污染全局技能安装区；定规则本体 N 侧同构、历史留仓内", rejected: "建立庞杂生成管道或无限拉长白名单例外表", constraint: "发布给四宿主工具的目录始终保持开箱洁净、不含历史史料" },
+  { id: "ADR-0025", cat: "跨宿主", title: "英文镜像独立第三轴与防漂协议", href: "harness/adr/0025-english-mirror-drift-governance-integration.md", conflict: "英文翻译不能复用代码同构同步脚本；在 en/ 建独立单向镜像配哈希校验", rejected: "把 en/ 塞回 skills/ 目录或强改双侧同步脚本逻辑", constraint: "中文永远是唯一真源；改对外中文后须同步翻译并 --stamp" },
+  { id: "ADR-0026", cat: "状态", title: "proj-overview 视图派生路线", href: "harness/adr/0026-proj-overview-derived-view-route.md", conflict: "文件增多让人失控；选择只读派生人读视图而非删除原始文档", rejected: "直接删并文档引爆断链，或杂糅进 doctor-harness", constraint: "总览绝不上升为权威来源，任何争执以源文件为准" },
+  { id: "ADR-0027", cat: "状态", title: "统一状态模型与单向投影（psm）", href: "harness/adr/0027-unified-state-model-projection-oneway.md", conflict: "五处手动计数必然失步；建立单一机读主档并单向覆盖投影围栏", rejected: "把 TODO/CHANGELOG 等载体合并为一整块巨型文件", constraint: "AI 以 state.json 为状态总账，绝不在 psm 围栏内手写修改" },
+  { id: "ADR-0028", cat: "家族", title: "第 10 个 skill：project-state 入库", href: "harness/adr/0028-project-state-skill-family-tenth.md", conflict: "状态模型需要可执行基础设施载体；单独立项第 10 skill 与四邻解耦", rejected: "合并给 doctor-harness 或停在纸面约束无脚手架脚本", constraint: "实体生命周期流转与六大断言全部封装入 project-state 包" },
+  { id: "ADR-0029", cat: "状态", title: "SQLite 作写介质信任锚", href: "harness/adr/0029-sqlite-write-medium-trust-anchor.md", conflict: "手编 JSON 易混入 AI 幻觉枚举；经 SQLite 强制约束后再机械导出 JSON", rejected: "长期靠人工和事后扫描检查直接编辑 JSON", constraint: "状态登记/退役全部走 state-db.py，违法参数写入即报错拦截" },
+  { id: "ADR-0030", cat: "家族", title: "第 11 个 skill：host-bootstrap 入库", href: "harness/adr/0030-host-bootstrap-skill-family-eleventh.md", conflict: "多宿主工具安装、入口与原语差异缺统一引导；独立设立对外引导 skill", rejected: "强分安装/引导两个包，或强并入对内治理工具 doctor", constraint: "所有支持工具的原语与安装路径统一由 HOST-MATRIX.json 驱动" },
+  { id: "ADR-0031", cat: "状态", title: "铁律 3 分层：决策永存、载体可退役", href: "harness/adr/0031-iron3-information-loss-layering.md", conflict: "「永不删除」教条造成活区无穷膨胀；切分理由永久追溯与载体可清理", rejected: "永远只增不删或全靠 git 翻找且不做台账索引", constraint: "载体退役必须进 waste/ + 六字段台账 + 人工批准，禁擅自真删" },
+  { id: "ADR-0032", cat: "跨宿主", title: "决策减负：分级标签、预勾与放权破冰", href: "harness/adr/0032-decision-tiering-default-delegation.md", conflict: "事无巨细都问导致人审批疲劳失效；分级凸显高风险+默认预勾+白名单破冰", rejected: "继续默认关并全量平等展示每道确认题", constraint: "单向门与广影响改动强制加文字风险标记且必经人审" },
+  { id: "ADR-0033", cat: "跨宿主", title: "跨工具元方法架构四线九锚点", href: "harness/adr/0033-cross-host-meta-methodology-architecture.md", conflict: "skill 重度绑定单个宿主专有工具名；彻底抽离抽象意图、自包含脚本与预算卡点", rejected: "按工具用编译脚本构建多个版本破坏软链与逐字节一致", constraint: "所有分发文件不得夹带单工具硬编码、过时日期或臃肿体积" },
+  { id: "ADR-0034", cat: "状态", title: "冷热双模信息架构与总览 v3", href: "harness/adr/0034-dual-modality-info-architecture-and-overview-v3.md", conflict: "热入口混杂千行流水且总览设硬上限缩成目录树；剥离冷史+无上限双格式视图", rejected: "平行复制全套人读/AI 读双写文档，或仅原位做折叠", constraint: "TODO 与 OD 只留未完/活项；总览严格还原分层 BFS 与机制 DFS" },
+  { id: "ADR-0035", cat: "立论", title: "认知与压测四护栏入核 + 四自然意图", href: "harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md", conflict: "AI 顺从偏差前提、少二阶推演、缺主动找反例；四护栏内嵌既有门禁", rejected: "专门加一轮打断弹窗查问题定义，或把二阶并入技术风险稀释", constraint: "设计起点必过 D0、L0 设复杂度对冲、压测加 D9 与红队影子挑战" },
+  { id: "ADR-0036", cat: "跨宿主", title: "治理瘦身：gate.py、状态迁入 harness 与围栏同步", href: "harness/adr/0036-governance-slimming-gate-and-engine-fences.md", conflict: "七个碎片脚本+正则误判+内部英文税+四份手同步负担；合入 gate.py 并收窄 i18n", rejected: "强行合并所有私有小脚本进单文件，或保留全仓强阻断翻译", constraint: "统一经 gate.py check 验收，内部引擎不强译，共享引擎走围栏同步" }
+];
+
+const ODS = [
+  { id: "OD-1", status: "open", topic: "脱敏发布门槛（单向门 · 需人工逐行审）", blocker: "机械脚本无法发现行文与 commit message 中的上下文语义泄露，push 不可逆", placeholder: "desensitize.py 0 命中（含 .html）+ 提交前 AI 自查本地词表 + 人工逐行审计", trigger: "每次公开 push 或发布大版本前" },
+  { id: "OD-2", status: "open", topic: "方法论可迁移至通用工具为未验证假设", blocker: "批次 1–2 已解耦单宿主，但尚缺真实外部代码仓跨 ≥2 工具跑通完整闭环实证", placeholder: "4 宿主本机同步落装与 5 组仓外测试已过，对外声明保留跨仓待验证边界", trigger: "批次 4 在真实业务仓跨 ≥2 宿主走通全链路时重估收口" },
+  { id: "OD-3", status: "open", topic: "维护承诺对冲（单向门）", blocker: "个人开发者精力难承受高响应 SLA，开源容易变成滞后墓地", placeholder: "README 显式标注 experimental 个人维护，必要时退回纯文章形态", trigger: "Issue 积压失控或连续 >3 个月无更新" },
+  { id: "OD-4", status: "open", topic: "方法论文章历史副本的母本同步", blocker: "建仓前分散在外的文章草稿可能与当前 canonical 产生口径分歧", placeholder: "锁定本仓 methodology_v5 + philosophy_v7 为唯一对外正典", trigger: "正典重大升版或他处副本彻底退场/同步改注" },
+  { id: "OD-6", status: "open", topic: "差异化主张待市场真实反馈检验", blocker: "「理念 + 可运行 skill 一体」是否比纯文章更能提升采用尚缺外部证据", placeholder: "首页直接呈现定位并与四大自然意图入口绑定降低上手摩擦", trigger: "发布后观察采用反馈与冷读者 5 分钟试用表现" },
+  { id: "OD-7", status: "open", topic: "早期他仓未脱敏副本的既成暴露面", blocker: "另一更早期公开项目留下的旧版归档含历史项目名称，公开难撤回", placeholder: "原处保留不动，在本仓库 README 明确解释历史边界", trigger: "决定回头重构历史项目或出现明确隐私顾虑时" },
+  { id: "OD-10", status: "观察中", topic: "skill 家族分发洁净 vs 自举期保留历史", blocker: "外部安装包需无历史包袱，本仓演进还需追溯出处", placeholder: "ADR-0024 达成全局侧洁净分布 + 项目侧保留 CHANGELOG/DESIGN 分层", trigger: "准备打包独立发行版或与发布前脱敏审核合并评估" },
+  { id: "OD-16", status: "观察中", topic: "harness/adr/ 是否需要按主题再分目录", blocker: "ADR 已累计至 36 份，全部平铺随继续增长可能降低人读定位效率", placeholder: "归档问卷已按 feature 分目录，adr/ 暂维持平铺序号文件", trigger: "检索定位明显吃力或配合大规模目录重构发起" },
+  { id: "OD-17", status: "观察中", topic: "doctor-harness「演进是常态」假设检验", blocker: "低频变动仓库中布局治理想必不像高频代码那样频繁调用，恐成冷工具", placeholder: "只守规则、迁移、校验与历史记录四项最小职责防膨胀", trigger: "连续 3 个月零调用或收到跨项目真实使用反馈" },
+  { id: "OD-18", status: "观察中", topic: "学科挂接完整性回顾机制", blocker: "新增工程实践时，哲学正典是否有遗漏底层支撑学科需有复核哨", placeholder: "四核心学科守正典，其余学科全收纳入 CONTEXT 学科地图", trigger: "用户主动发起审查，或支撑核心学科扩增超过 6 个" },
+  { id: "OD-19", status: "open", topic: "黑盒「结果可独立验证」缺形式化 V&V", blocker: "缺少形式化覆盖率与机器级验证网，仍主要依赖人工复审与自验兜底", placeholder: "采取风险分层保障：可逆改动跑实测，oracle 与单向门必经人核查", trigger: "AI 生码占比 >50% 或发生人工漏审引起的线上事故" },
+  { id: "OD-20", status: "观察中", topic: "核心文档分层深度：完整三层还是最小切片", blocker: "部分跨文件核心原则仍有少量多点描述，完全三层拆分维护税又重", placeholder: "用验证卡清单与反向引用审计控漂移，维持轻巧结构", trigger: "正典间重复规则爆发冲突或同步工作量超越承受限度" },
+  { id: "OD-22", status: "观察中", topic: "skill 生态位与相似名称防误触发", blocker: "三个带 grill 的名字仍有从字面被误叫的风险", placeholder: "保持稳定命名不破坏旧链接，前端改用四大自然意图导览与生态位卡分流", trigger: "3 个月出现 2 起独立误触发或单次误触发引发错误产物" },
+  { id: "OD-23", status: "观察中", topic: "delegate 授权试点的长期可控性与疲劳度", blocker: "刚刚激活白名单放权，缺多轮运行后的收回频率与省力对比实据", placeholder: "仅启用 strict D1–D3 三类授权，记录全量日志接受发布审计", trigger: "满 3 次批运行或 30 天观察期到由 retro 结算扩权或收回" },
+  { id: "OD-26", status: "观察中", topic: "压测跑偏质量信号存报告内还是单建台账", blocker: "题级跑偏与逃生舱率如果独立建台账恐成新官僚文件，嵌报告又难统计", placeholder: "先随尾部处理报告记录，同一归因出现 ≥2 次直接升级规则", trigger: "跨波复盘手工统计受挫或压测频次暴涨无法肉眼汇聚" },
+  { id: "OD-28", status: "观察中", topic: "引擎规则修订防互相打架的回归自检表", blocker: "修改多段问卷约束时仅靠人工留意，尚缺修改后机械自洽回归单", placeholder: "用公共引擎围栏消减大段重复，其余局部漂移人工复查", trigger: "实跑再次抓住第 2 起引擎条款相互矛盾实锤事件" },
+  { id: "OD-29", status: "open", topic: "信息生命周期保鲜 / 压缩 / 退役试点验证", blocker: "硬遗忘规则虽建且已退役 3 份镜像，尚缺大型陈旧文档清理全链演练", placeholder: "完成冷热切分，F073 真实业务清理试点待真实 b 级实锤解锁", trigger: "走通 1–2 例含找回演练在内的清理试点并校验阈值" },
+  { id: "OD-34", status: "观察中", topic: "SQLite 写锚在实战中防幻觉 vs 误拒摩擦", blocker: "强硬数据库 CHECK 是否真拦截了 AI 编造枚举而非频繁拦错正常操作", placeholder: "state.json 维持随时一键切回通道作为零损回退垫底", trigger: "连续 2 次误拒合法写入或 30 天 SQL 查询功能无人调用" },
+  { id: "OD-35", status: "open", topic: "design-Q 中途显式宣布终止（kill）的出口缺失", blocker: "发现方案不值做时缺体面的正规终止收口，沉没成本拖着走到底", placeholder: "先于 L0 校检嵌入重定义质疑，待第 2 次明确想直接终止的实例", trigger: "再发生 1 起中途想 kill 整个 feature 却无出口可走的实证" },
+  { id: "OD-36", status: "open", topic: "方法论提效主张的客观生产力证据边界", blocker: "采纳率/取消率只能说明使用顺滑，无法证明相比基线的真实开发耗时更短", placeholder: "对外严格标注「行为顺畅指标不等于客观提效证明」边界声明", trigger: "文章效果章节正式定稿前，或拿到外部对照计时试验数据时" }
+];
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function renderSkills() {
+  const rows = SKILLS.map(s => `
+    <tr>
+      <td><a href="${s.href}"><strong>${escapeHtml(s.name)}</strong></a></td>
+      <td><span class="badge accent">${escapeHtml(s.intent)}</span></td>
+      <td>${escapeHtml(s.role)}</td>
+      <td><code>${escapeHtml(s.out)}</code></td>
+      <td class="muted">${escapeHtml(s.limit)}</td>
+    </tr>
+  `).join("");
+  document.getElementById("skillTableWrap").innerHTML = `
+    <table>
+      <thead><tr><th>Skill 名称</th><th>自然意图</th><th>核心能力</th><th>权威落盘产物</th><th>越界红线</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+function renderDfs() {
+  document.getElementById("dfsGrid").innerHTML = DFS_CHAINS.map(c => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;margin-bottom:0.65rem">
+        <h3 style="margin:0">${escapeHtml(c.title)}</h3>
+        <span class="badge purple">${escapeHtml(c.tag)}</span>
+      </div>
+      <div class="dfs-chain">
+        ${c.steps.map((st, idx) => `
+          <div class="dfs-step">
+            <div style="font-weight:700;font-size:0.88rem">${escapeHtml(st.title)}</div>
+            <div class="muted" style="font-size:0.83rem">${escapeHtml(st.desc)}</div>
+          </div>
+          ${idx < c.steps.length - 1 ? '<div class="dfs-arrow">↓</div>' : ''}
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+let activeAdrCat = "all";
+function renderAdrs(q = "") {
+  const term = q.trim().toLowerCase();
+  const filtered = ADRS.filter(a => {
+    const catOk = activeAdrCat === "all" || a.cat === activeAdrCat;
+    const text = (a.id + " " + a.title + " " + a.conflict + " " + a.rejected + " " + a.constraint).toLowerCase();
+    return catOk && (!term || text.includes(term));
+  });
+  document.getElementById("adrList").innerHTML = filtered.map(a => `
+    <details class="item-card" ${term ? "open" : ""}>
+      <summary>
+        <span class="badge accent">${escapeHtml(a.id)}</span>
+        <span class="badge">${escapeHtml(a.cat)}</span>
+        <span>${escapeHtml(a.title)}</span>
+        <a href="${a.href}" style="margin-left:auto;font-size:0.8rem" onclick="event.stopPropagation()">查看原件 ↗</a>
+      </summary>
+      <div class="detail-body">
+        <div><strong>核心冲突与裁决：</strong>${escapeHtml(a.conflict)}</div>
+        <div><strong>被否决替代路径：</strong>${escapeHtml(a.rejected)}</div>
+        <div><strong>对当前构建硬约束：</strong>${escapeHtml(a.constraint)}</div>
+      </div>
+    </details>
+  `).join("") || '<p class="muted">没有匹配的 ADR 记录。</p>';
+}
+
+let activeOdStatus = "all";
+function renderOds(q = "") {
+  const term = q.trim().toLowerCase();
+  const filtered = ODS.filter(o => {
+    const stOk = activeOdStatus === "all" || o.status === activeOdStatus;
+    const text = (o.id + " " + o.topic + " " + o.blocker + " " + o.placeholder + " " + o.trigger).toLowerCase();
+    return stOk && (!term || text.includes(term));
+  });
+  document.getElementById("odList").innerHTML = filtered.map(o => `
+    <details class="item-card" ${term ? "open" : ""}>
+      <summary>
+        <span class="badge ${o.status === 'open' ? 'open' : 'warn'}">${escapeHtml(o.id)} · ${escapeHtml(o.status)}</span>
+        <span>${escapeHtml(o.topic)}</span>
+      </summary>
+      <div class="detail-body">
+        <div><strong>当前核心卡点：</strong>${escapeHtml(o.blocker)}</div>
+        <div><strong>可逆占位方案：</strong>${escapeHtml(o.placeholder)}</div>
+        <div><strong>重访触发条件：</strong>${escapeHtml(o.trigger)}</div>
+      </div>
+    </details>
+  `).join("") || '<p class="muted">没有匹配的活体 OD 记录。</p>';
+}
+
+function filterAdr(cat, btn) {
+  activeAdrCat = cat;
+  btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderAdrs(document.getElementById("globalSearch").value);
+}
+
+function filterOd(st, btn) {
+  activeOdStatus = st;
+  btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderOds(document.getElementById("globalSearch").value);
+}
+
+function toggleAll(containerSel, open) {
+  document.querySelectorAll(containerSel + " details.item-card").forEach(d => { d.open = open; });
+}
+
+function setZoom(z) {
+  document.documentElement.style.setProperty("--zoom", z);
+  document.querySelectorAll(".controls .btn").forEach(b => {
+    if (b.textContent.includes("%")) b.classList.toggle("active", b.textContent.includes(Math.round(z*100)));
+  });
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const dark = root.getAttribute("data-theme") === "dark";
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = dark ? "夜间模式" : "日间模式";
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.getElementById("globalSearch").addEventListener("input", (e) => {
+  const q = e.target.value;
+  renderAdrs(q);
+  renderOds(q);
+  const banner = document.getElementById("searchBanner");
+  if (!q.trim()) {
+    banner.style.display = "none";
+    return;
+  }
+  const adrCount = document.querySelectorAll("#adrList details.item-card").length;
+  const odCount = document.querySelectorAll("#odList details.item-card").length;
+  const skillHits = SKILLS.filter(s => (s.name + s.role + s.intent + s.limit).toLowerCase().includes(q.trim().toLowerCase())).length;
+  banner.style.display = "block";
+  banner.innerHTML = `关键词 <code>${escapeHtml(q)}</code> 瞬时命中：<strong>${adrCount}</strong> 份 ADR、<strong>${odCount}</strong> 条活体 OD、<strong>${skillHits}</strong> 个 Skill（切换到对应标签即可浏览高亮展开条目）。`;
+});
+
+renderSkills();
+renderDfs();
+renderAdrs();
+renderOds();
+</script>
+</body>
+</html>

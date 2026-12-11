@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/dogfood 案例/引擎同步时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-11 · 提取核实步内嵌轻量 D0 症状/手段自检(ADR-0035)
+
+- **变更(裁决/修订)**:[SKILL.md](SKILL.md#1-提取与核实) 第 1 步补入第一性原理轻量 D0 自检——若拟执行动作仅在缝补表象症状或把手段当目标,于 `confirm-list` 首条高亮提示更本质的根因修法供人核对。
+- **出处**:`grill-with-docs` 路线 B Q1 用户裁决 + [ADR-0035](../../harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md)。
+
 ## 2026-12-11 · 规则 16 文风粒度同步 + 质量信号计数 + OD-14 W01+ 触发器(OD-8)
 
 - **变更**:① `QUESTIONNAIRE-FORMAT.md` 规则 16「出题文风三规则」同步 canonical 粒度(60 字仅限中文正文段落、`en/` 豁免、表格仅「来源」列豁免 ≤2 代号、防过度拆碎与 `audit-check` 60 字提示扫描);② `SKILL.md` / `en/skills/action-questionnaire/SKILL.md` / `PROCESSING-RULES.md` 处理报告补充「出题与处理报告前自查」及 `质量信号` 计数行;③ `FORK-NOTES.md` 修正影子观察期论据并明确重议触发器(「以小波直问为主、W01+ 频率极低;首次正式产出 W01+ 文件即重议接入影子」)。

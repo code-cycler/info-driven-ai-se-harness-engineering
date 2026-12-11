@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """脱敏检查/替换脚本(OD-1 DoD ①)。
 
-扫描 .md 文件中的敏感词(项目名 / 路径 / 人名):
+扫描 .md 与 .html 文件中的敏感词(项目名 / 路径 / 人名):
   --check   只报告命中,不改文件(发布前 DoD:要求 0 命中)
   --apply   按映射表执行替换
 
@@ -39,13 +39,16 @@ def build_pattern(replacements):
 
 
 def iter_files(roots, exclude):
+    seen = set()
     for root in roots:
-        for p in Path(root).rglob("*.md"):
-            if not p.is_file():
-                continue
-            if exclude and any(e in str(p) for e in exclude):
-                continue
-            yield p
+        for ext in ("*.md", "*.html"):
+            for p in Path(root).rglob(ext):
+                if not p.is_file() or p in seen:
+                    continue
+                if exclude and any(e in str(p) for e in exclude):
+                    continue
+                seen.add(p)
+                yield p
 
 
 def main():

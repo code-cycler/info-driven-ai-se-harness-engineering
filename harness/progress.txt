@@ -1,4 +1,25 @@
 ================================================================================
+SESSION: 全局批判与三路线(ADR-0034 / 0035 / 0036)顺序全量落地
+时间: 2026-12-11T15:15:00+08:00
+================================================================================
+
+## 完成的任务
+1. **路线 A · 双模冷热架构与掌控双视图(ADR-0034)**:
+   - 确立人读热入口(`PROJECT-OVERVIEW.md/.html`、`TODO.md`、`OPEN-DECISIONS.md`)与冷/AI 检索库(`STATUS-LOG.md`、`OPEN-DECISIONS-ARCHIVE.md`、`state.json`)三分野;同步下沉正典头部修订表至文末。
+   - 重写 `skills/proj-overview/SKILL.md`(v3):取消人为硬上限、纠偏抽象分层 BFS 与穿透机制 DFS、改有源提炼 + `<details>` 折叠,生成全仓 `PROJECT-OVERVIEW.md` 与自包含交互 `PROJECT-OVERVIEW.html`(`scripts/desensitize.py` 扩展扫 `*.html`)。
+   - 更新 `skills/project-state/scripts/state-db.py` `build_state_md()`,移除冗余全量实体表(`8/8` 自测通过)。
+2. **路线 B · 四认知护栏与四意图导览(ADR-0035)**:
+   - 在 `design-questionnaire`、`grill-with-docs` 与 `action-questionnaire` 零额外轮次内嵌 `D0 问题重定义检视`;`long-running-agent` 与 `methodology_v5` 补第一性原理排障;`grill-questionnaire` 增 `D9 二阶及长期演化影响` 与首波反方证伪;`design-Q`/`retro-Q` 影子转向有据红队并纳入复杂度对冲;`practical_v1.md` 与 `README.md` 补齐「想清楚/挑毛病/动手干/看全局」四意图导览。
+3. **路线 C · 治理瘦身与引擎围栏(ADR-0036)**:
+   - 新建统一总管 `scripts/gate.py`(`check`/`sync-engine`/`sync-skills`),修复 `scripts/audit-check.py` `F` 编号提取误报并加视图保鲜提醒。
+   - 将 `.claude/{feature_list.json,claude-progress.txt}` 迁入 `harness/{feature_list.json,progress.txt}`;收窄 `i18n-check.py` 仅校验对外文件,将 3 份内部英文译本按硬遗忘迁入 `waste/en/` 并记录 `waste.log` 与 `state-db.py retire`;4 套问卷引擎共享段接入 `<!-- engine-common:* -->` 围栏并同步至 4 宿主全局目录。
+4. **文档、镜像与门禁总验收**:
+   - 更新 `AGENTS.md`、`CHANGELOG.md`、`STATUS-LOG.md` 与全部 14 份对外 `en/` 镜像(`--stamp`),同步 `state.json` + 投影围栏并经 `gate.py check` 全绿收口。
+
+## 下一步(主线继承)
+- 解锁 `cross-host-meta-methodology` 批次 3–4(git hooks + 双宿主 Agent Hooks 模板 + 真实业务仓多宿主闭环推进 OD-2 收口);隔期完成 `PROJECT-OVERVIEW.{md,html}` 失忆检验与各项观察窗口收集。
+
+================================================================================
 SESSION: 双份 readability grill-Q 压测 Step 5 授权全量落地与归档收口(main)
 时间: 2026-12-11T00:46:00+08:00
 ================================================================================

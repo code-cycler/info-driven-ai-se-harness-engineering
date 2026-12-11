@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移/分叉裁决时间线)。追加式,只增不改;规则现值见 SKILL.md 与引擎文件,设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-11 · 首波置顶最强反方证伪 + 新增第 9 通用维度 D9「二阶与长期演化影响」(ADR-0035)
+
+- **变更(裁决/修订)**:① [SKILL.md](SKILL.md#2-生成问卷) 与 [GRILL-SKELETON.md](GRILL-SKELETON.md) 新增「首波置顶最强反方证伪(事前验尸)」——出细节补丁题前先假设方案整体错误,站最强反对者/极简派找致命反例与少做/不做替代解法并置顶 Q1;② `GRILL-SKELETON.md` 扩充第 9 个通用维度 `D9 二阶与长期演化影响`(跨模块耦合涟漪/人行为异化/复杂度净增/半年维护成本,代码库模式开 `D1–D9`,纯逻辑模式开 `D1–D6 与 D9`),同步更新 `description`。
+- **出处**:`grill-with-docs` 路线 B Q2–Q3 用户裁决 + [ADR-0035](../../harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md)。
+
 ## 2026-12-11 · 规则 16 文风粒度同步 + 质量信号计数 + OD-14 试跑触发器(OD-8)
 
 - **变更**:① `QUESTIONNAIRE-FORMAT.md` 规则 16「出题文风三规则」同步 canonical 粒度(60 字仅限中文正文段落、`en/` 豁免、表格仅「来源」列豁免 ≤2 代号、防过度拆碎与 `audit-check` 60 字提示扫描);② `PROCESSING-RULES.md` 与 `GRILL-DETAILS.md` 质量信号行补「超 60 字中文段落句 / 超 2 代号句自查计数」;③ `FORK-NOTES.md` 补齐 OD-14 观察边界实证动作(下次真实压测带跑一次影子试跑采样实证)。

@@ -28,10 +28,10 @@
 
 - 方法论三块(ADR-0007):[methodology_v5.md](docs/methodology/methodology_v5.md)(怎么做,canonical)+ [philosophy_v7.md](docs/methodology/philosophy_v7.md)(为什么,canonical;v7 连续章节、历史编号兼容与双文件交叉治理)+ [practical_v1.md](docs/methodology/practical_v1.md)(怎么用,非 canonical 轻量修订);[methodology_v3/v2](docs/methodology/archive/) 与 [philosophy_v4/v5/v6](docs/methodology/archive/) 为历史母本。
 - [harness/CONTEXT.md](harness/CONTEXT.md) —— 纯术语表(双支柱 / 第一支柱术语分层 / 术语治理 / **项目学科地图 + AI 黑盒(v7 第四学科视角锚点)** / Grill 家族 / skill 家族)。
-- [harness/OPEN-DECISIONS.md](harness/OPEN-DECISIONS.md) —— 待决事项 + 重访触发。改"已决"事项前先查这里与 `harness/adr/`。
-- [harness/adr/](harness/adr/) —— ADR-0001 source of truth / 0002 License / 0003 发布形态 / 0007 三块拆分 / 0008–0010 v4 落地 / 0011 硬编码 harness / 0012–0013 doctor-harness 分层 / **0014 学科挂接分层策略 / 0015 去黑盒第四学科视角独立锚点(v5) / 0033 跨工具元方法架构**。
+- [harness/OPEN-DECISIONS.md](harness/OPEN-DECISIONS.md) —— 活体待决与观察项([已收口归档](harness/OPEN-DECISIONS-ARCHIVE.md),豁免 i18n)。改"已决"事项前先查这里与 `harness/adr/`。
+- [harness/adr/](harness/adr/) —— ADR-0001 source of truth / 0002 License / 0003 发布形态 / 0007 三块拆分 / 0008–0010 v4 落地 / 0011 硬编码 harness / 0012–0013 doctor-harness 分层 / **0014 学科挂接分层策略 / 0015 去黑盒第四学科视角独立锚点(v5) / 0033 跨工具元方法架构 / 0034 双模架构与总览 v3 / 0035 四认知护栏与四自然意图 / 0036 治理瘦身统一门禁与引擎围栏**。
 - [harness/design/](harness/design/) 与 [harness/questionnaires/](harness/questionnaires/) —— **AI 流程产物**(设计文档套 / 归档问卷),与项目文件 docs/ 物理分离(三区模型)。
-- 工具命令(核心校验):① 脱敏检查 `python3 scripts/desensitize.py .`(发布前 DoD 要求 0 命中;映射表本地 gitignored;push 前三道门 = 脚本 0 命中 + 语义人审 + 脱敏报告,见 [OD-1](harness/OPEN-DECISIONS.md);**不要在 .md 中复述映射表里的真实名**);② skill N 侧同步检查 `python3 scripts/skills-sync-check.py`(改任一侧 skill 后提交前跑,0 违规才提交;check-only 不选边,见铁律 8);③ i18n 英文镜像漂移检查 `python3 scripts/i18n-check.py`(涉 `en/` 或可翻中文文件的提交前跑,0 违规才提交;白名单随阶段扩容、en 文件头三字段与 `--stamp` 语义见 [ADR-0025](harness/adr/0025-english-mirror-drift-governance-integration.md),设计套 [harness/design/i18n-support/](harness/design/i18n-support/))。
+- 工具命令(核心校验):总入口 `python3 scripts/gate.py check`(一键跑完 8 项汇总门禁);分项如下:① 脱敏检查 `python3 scripts/desensitize.py .`(扫描 `*.md` 与 `*.html`,发布前 DoD 要求 0 命中;映射表本地 gitignored;push 前三道门 = 脚本 0 命中 + 语义人审 + 脱敏报告,见 [OD-1](harness/OPEN-DECISIONS.md);**不要在 .md 中复述映射表里的真实名**);② skill N 侧同步检查 `python3 scripts/skills-sync-check.py`(改任一侧 skill 后提交前跑,0 违规才提交;推送用 `python3 scripts/gate.py sync-skills --from-repo`,check-only 不选边,见铁律 8);③ i18n 英文镜像漂移检查 `python3 scripts/i18n-check.py`(范围收口为对外文档 + `en/README`/`en/CHANGELOG`/`en/skills/*/SKILL.md`,内部引擎/待决已退役至 `waste/en/`——见 [ADR-0025](harness/adr/0025-english-mirror-drift-governance-integration.md) 与 [ADR-0036](harness/adr/0036-governance-slimming-gate-and-engine-fences.md))。
 
 ## 双 License(编辑前必须知道分区)
 
@@ -48,7 +48,7 @@
 
 ```mermaid
 flowchart LR
-    DQ["design-Q<br/>生成式设计"] -->|收尾提议| GQ["grill-Q<br/>对抗式压测(D1–D8)<br/>①可离线答"]
+    DQ["design-Q<br/>生成式设计"] -->|收尾提议| GQ["grill-Q<br/>对抗式压测(D1–D9)<br/>①可离线答"]
     GQ -->|压测后| DOG["dogfood<br/>产物自验(非 skill·内嵌机制,正交可插入)"]
     DOG -->|自验通过| LR["long-running<br/>跨会话实现"]
     LR --> RETRO["retro<br/>复盘"]
@@ -71,15 +71,15 @@ flowchart LR
 | grill-Q | 发现 → `CONTEXT`/`adr`/`OPEN-DECISIONS`;**工件修订建议只进处理报告,绝不替改工件** |
 | grill-with-docs | 绑库模式:CONTEXT 词条即时更新 / `harness/adr/`(三条件)/ OPEN-DECISIONS(位置按 HARNESS-RULES 第六节);通用模式零留痕(人要求才写) |
 | retro-Q | `docs/retro/<主题>_vN.md` + `TODO.md`;问卷 `harness/questionnaires/retro-<主题>-w<NN>.md` |
-| long-running | `.claude/feature_list.json`(passes 只能端到端测试通过才 true)+ `.claude/claude-progress.txt`(写顶部;跨宿主去工具化迁 `./harness/` 推进中) |
+| long-running | `harness/feature_list.json`(passes 只能端到端测试通过才 true)+ `harness/progress.txt`(写顶部;跨宿主统一路径) |
 | delegate | `<项目根>/delegation.md`(白名单·禁区·开关·defer_counters·待放权清单)+ `delegation-log.md`(追加式,只增不改) |
 | doctor-harness | 组织 harness/ 区(分层/迁移/校验/留痕)+ **治理历史载体维护**(CHANGELOG/FORK-NOTES/STATUS-LOG 布局与增量记录,ADR-0024);规则权威 `skills/doctor-harness/HARNESS-RULES.md`(第九节 = 治理历史布局);校验 `skills/doctor-harness/scripts/harness-check.py` |
-| proj-overview | 人读掌控视图(认读第一入口)→ 项目根 `PROJECT-OVERVIEW.md`(只读派生,八段式 + 治理文件 summary + 竖向 BFS/DFS 图,覆盖式重生成;以源文件为准,不新增权威源——[ADR-0026](harness/adr/0026-proj-overview-derived-view-route.md)) |
+| proj-overview | 人读掌控双视图(认读第一入口)→ 项目根 `PROJECT-OVERVIEW.md` + `PROJECT-OVERVIEW.html`(只读派生,八段式不设人为数量上限 + 架构分层 BFS + 机制穿透 DFS + 原文锚定综合摘要;覆盖式重生成——[ADR-0026](harness/adr/0026-proj-overview-derived-view-route.md) / [ADR-0034](harness/adr/0034-dual-modality-info-architecture-and-overview-v3.md)) |
 | project-state | 状态机主档 `harness/state/`(state.json 机读 + state.md 人读 + role-rules.json + state.db);投影 → TODO 头部 + 入口文档状态节(psm 围栏);断言 `skills/project-state/scripts/state-check.py`(exit 0/1/2);CRUD 原语 `skills/project-state/scripts/state-db.py`——[ADR-0028](harness/adr/0028-project-state-skill-family-tenth.md) / [ADR-0029](harness/adr/0029-sqlite-write-medium-trust-anchor.md) |
 
 两族分流判据锚 = **认知状态三态**(① 知道·可离线 → 批量;② 未成形·需即时反馈 → 单点;③ 不知道自己不知道 → 对抗维度逼出),详见 [CONTEXT](harness/CONTEXT.md)「Grill 家族」节(2026-08-19,复压 grill-boundary-canonical-w01 Q8)。
 
-**引擎副本漂移(OD-8,编辑 skill 时必读)**:`QUESTIONNAIRE-FORMAT.md` / `PROCESSING-RULES.md` 在 design-Q / grill-Q / retro-Q / **action-Q** 各持一份副本(已漂移)——改一方考量**四方**,在对应 `DESIGN.md` 声明漂移关系;**禁止擅自统一 / 抽取共享文件**(已决项)。
+**引擎副本与公共围栏(OD-8 + ADR-0036,编辑 skill 时必读)**:`QUESTIONNAIRE-FORMAT.md` / `PROCESSING-RULES.md` 在 4 家问卷 skill 保持自包含分发副本(遵循 ADR-0033,不抽跨目录运行时共享文件);其中完全公共段落纳入 `<!-- engine-common:<name>:begin/end -->` 命名围栏,以 `design-questionnaire` 为唯一母本,改后跑 `python3 scripts/gate.py sync-engine` 单向同步其余三家;围栏外特有段落允许有意识漂移并在对应 `DESIGN.md` 声明。
 
 ## 决策点协议(通用治理,decision-unburden F077)
 
@@ -111,15 +111,15 @@ flowchart LR
 ## Codex 专属约束
 
 - 发布前脱敏门:`python3 scripts/desensitize.py .` 必须 0 命中(映射表在本地 gitignored,不提交;不要在 .md 中复述映射表真实名)
-- 本仓库无应用 build / test 工具链,验证以断链检查 / 状态机与预算校验 / 脱敏为主
+- 本仓库无应用 build / test 工具链,验证以统一门禁 `python3 scripts/gate.py check`(含脱敏/预算/同步/镜像/布局/内容真实与保鲜/状态机/引擎围栏)为主
 
 ## 仓库状态
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-12-11T00:30:29+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;cross-host 批次 1–2(F081–F090)已合入 main;两份可读性 grill W01 结算归档并完成全局入口/4 套引擎/en 镜像/audit-check 60 字扫描与 4 宿主同步(398 实体)——历史状态时间线见 harness/STATUS-LOG.md
-- 下一步:cross-host-meta-methodology 解锁批次 3–4(销项 H1 靶仓与基线/H2 双宿主 Agent Hooks 实测/跨宿主连通冒烟) / dogfood 验收 6 与形态 #B7 采集 / OD-14 与 OD-23 观察窗口持续采集 / OD-34 state.db 观察 / F073 试点挂起待 b 级实锤
+<!-- 自声明:生成于 2026-12-11T23:03:46+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;cross-host 批次 1–2(F081–F090)已合入 main;完成路线 A/B/C(ADR-0034–0036)全量落地——冷热双模剥离、proj-overview v3 双视图(MD/HTML)、四认知护栏与四意图导览、gate.py 统一门禁、harness 收拢、i18n 对外收口与引擎围栏(404 实体)——历史见 harness/STATUS-LOG.md
+- 下一步:cross-host-meta-methodology 解锁批次 3–4(git hooks + 双宿主 Agent Hooks 实测 + 真实代码仓跨宿主闭环推进 OD-2 收口) / proj-overview v3 双视图隔期失忆自验 / dogfood 验收 6 与形态 #B7 采集 / OD-14、OD-23 与 OD-34 观察窗口持续采集 / F073 试点挂起待 b 级实锤
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。

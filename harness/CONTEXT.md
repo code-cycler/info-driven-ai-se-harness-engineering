@@ -108,6 +108,18 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 - **超长句信号**(Q4-D;2026-12-11 engine Q9-A 扩充):`audit-check` 对对外件集报告 >120 字连续句、对活跃问卷(`harness/questionnaires/*.md`)报告 >60 字中文段落句(按句号/分号切分,表格与列表项豁免),均为提示非门禁。
 - 文风三原则与定义前置硬规则见「术语治理」节;skill 输出文风锚见 proj-overview(试点中)。
 
+## 双模信息架构(2026-12-11,grill-with-docs 路线 A 深钻结晶)
+
+- **冷热与模态三分野** = 按消费端硬约束(人脑工作记忆 vs 模型有效上下文窗口)划分文件形态与冷热边界,根治人读与 AI 审计台账混装:**① 人读热入口**(只留全局架构与未完活项:`PROJECT-OVERVIEW.md` 掌控全景、`TODO.md` 未完待办、`OPEN-DECISIONS.md` 未收口活项);**② AI/审计冷台账**(按需冷查、移出热加载面:`state.json`/`state.db`、`STATUS-LOG.md` 承接已完成批次流水、`OPEN-DECISIONS-ARCHIVE.md` 承接已收口旧账、`delegation-log.md`、`waste.log`、归档问卷;`state.md` 砍掉全量路径裸表,仅保留状态树与异常摘要);**③ 人机共读契约面**(`AGENTS.md`、`SKILL.md`、层契约、`ADR`、`CONTEXT.md`、正典正文——顶部给结论速览,历史修订流水下沉文末或独立 `CHANGELOG`)。与可读性基线互补:可读性管句级表达,本架构管文件级负载与冷热物理分离。
+
+## 认知与压测四护栏(2026-12-11,grill-with-docs 路线 B 深钻结晶,ADR-0035)
+
+- **D0 问题重定义检视(质疑问题本身)** = 设计与深钻入口校准时的前置穿透动作:先拆解用户表述中的「预设手段 / 表象症状」与「底层真实需求」,排查 `XY Problem`(把手段误当目标);若存在更本质的问题或减法解法,在同一校准交互中并列呈现供人拍板(挑战问题框架属 AI 受托义务,不违背决策权在人)。
+- **第一性原理根因穿透** = 修复治理痛点或排障实现时的底层约束:剥离历史补丁与表象,回到物理/认知硬约束或代码因果链最底层定位机制断层;治理改进优先删合旧规则而非叠新补丁,代码排障严禁掩盖症状或篡改断言凑绿。
+- **D9 二阶与长期演化影响 + 复杂度对冲原则** = `grill-questionnaire` 第 9 个通用压测维度(与 `D4` 一阶技术故障互补),专门推演改动成功落地后的跨模块耦合涟漪、用户/维护者行为异化、系统复杂度净增与长期维护成本;配套 `L0` 与哲学层的**复杂度对冲原则**——凡新增常态文件、规则或校验门,必交代日常摩擦增量及拟删合对冲的旧机制。
+- **有据反方红队(事前验尸)** = 对抗同源模型顺从回音室的压测与影子姿态:`grill-Q` 首波先假设方案整体错误,站最强反对者/极简派角度寻找致命反例与少做解法并置顶;`design-Q`/`retro-Q` 影子子代理升级为「先找反例、边界失效与更简解,再重新评估给出立场」(须凭实据提分歧,禁无据为反而反)。
+- **四大自然意图导览** = 面向人类使用者的 11 个 skill 顶层认知收纳视图(底层 11 个独立自包含包不变):**想清楚**(design-Q / action-Q / grill-with-docs)、**挑毛病**(grill-Q)、**动手干**(long-running / delegate)、**看全局**(proj-overview / project-state / doctor-harness / host-bootstrap / retro-Q)。
+
 ## 项目学科地图(2026-08-10 grill-Q discipline-mapping W01 产出)
 
 
@@ -192,11 +204,11 @@ repo 级设计 P2 术语折中审计(2026-08-05):按判定方向(替换有学科
 
 | skill | 提问 / 确认维度 | 骨架出处 |
 |---|---|---|
-| design-questionnaire | 分层骨架(L0-vision 目标层恒在 + L1+/L2 按需)+ 环境现实验证 + 未验证假设台账 | [STAGE-SKELETONS.md](../skills/design-questionnaire/STAGE-SKELETONS.md) |
-| grill-questionnaire | 固定压测 8 维 D1–D8(未言明假设/单向门/替代方案/失败模式/盲点/可验证性/与现实矛盾/术语一致性) | [GRILL-SKELETON.md](../skills/grill-questionnaire/GRILL-SKELETON.md) |
-| action-questionnaire | 隐式骨架六要素(目标/输入/输出/约束/边界/依赖)+ 环境现实核实 | 各 SKILL.md「提取与核实」节 |
-| retro-questionnaire | 方法论四节(进展顺利/出问题与原因假设/架构偏离/学到什么)+ Action Items | [RETRO-SKELETONS.md](../skills/retro-questionnaire/RETRO-SKELETONS.md) |
-| grill-with-docs | 无固定骨架(纯追问,单点深钻);绑库模式叠加领域词汇表挑战 / 代码交叉核验,通用模式零留痕纯对话 | [SKILL.md](../skills/grill-with-docs/SKILL.md) |
+| design-questionnaire | D0 问题重定义检视 + 分层骨架(L0-vision 恒在含二阶复杂度对冲 + L1+/L2 按需)+ 环境现实验证 + 未验证假设台账 + 有据反方红队影子 | [STAGE-SKELETONS.md](../skills/design-questionnaire/STAGE-SKELETONS.md) |
+| grill-questionnaire | 首波最强反方证伪置顶 + 固定压测 9 维 D1–D9(未言明假设/单向门/替代方案/失败模式/盲点/可验证性/与现实矛盾/术语一致性/二阶与长期演化影响) | [GRILL-SKELETON.md](../skills/grill-questionnaire/GRILL-SKELETON.md) |
+| action-questionnaire | 轻量 D0 症状/手段自检 + 隐式骨架六要素(目标/输入/输出/约束/边界/依赖)+ 环境现实核实 | 各 SKILL.md「提取与核实」节 |
+| retro-questionnaire | 方法论四节(进展顺利/出问题与原因假设/架构偏离/学到什么)+ harness 体检节 + Action Items + 有据反方红队影子 | [RETRO-SKELETONS.md](../skills/retro-questionnaire/RETRO-SKELETONS.md) |
+| grill-with-docs | 首问 D0 问题重定义与第一性原理检视 + 无固定骨架追问(绑库模式叠加词汇表挑战 / 代码交叉核验,通用模式零留痕) | [SKILL.md](../skills/grill-with-docs/SKILL.md) |
 | long-running / delegate / doctor-harness | 非提问类(约束系统 / 下放治理 / harness 治理) | 各 SKILL.md |
 | proj-overview | 非提问类(只读派生人读视图生成;无问卷无对抗维度) | [SKILL.md](../skills/proj-overview/SKILL.md) |
 | project-state | 非提问类(状态机:CRUD + 投影 + 断言;无问卷无对抗维度) | [SKILL.md](../skills/project-state/SKILL.md) |
@@ -284,7 +296,7 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 5 环节闭环 | five-stage loop | 本文件「5 环节闭环」节 |
 | skill 家族 | skill family | 本文件「skill 家族」节 |
 | 横切 | cross-cutting | 本文件「5 环节闭环」节 |
-| 对抗压测 | adversarial stress test | 本文件「Grill 家族」节(grill-Q D1–D8) |
+| 对抗压测 | adversarial stress test | 本文件「Grill 家族」节(grill-Q D1–D9) |
 | 逃生舱 | escape hatch | 各 SKILL.md 作答规则(🤔 降风险协议) |
 | 单点深钻 | single-point deep dive | 本文件「Grill 家族」节(单点深钻族) |
 | 单向门 | one-way door | 各问卷「单向门要点永不预勾」规则 |
@@ -334,7 +346,7 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 处理报告 | processing report | 各 SKILL.md 第 4 步 |
 | 小波阈值 | small-wave threshold | design-Q / grill-Q / action-Q / retro-Q SKILL.md |
 | 落盘 | land (write to disk) | 全 SKILL.md 高频(与「即时沉淀」配套) |
-| 压测 | stress test | grill-Q SKILL.md(D1–D8) |
+| 压测 | stress test | grill-Q SKILL.md(D1–D9) |
 | 关键声明清单 | key-claim list | grill-Q SKILL.md 第 1 步 |
 | 绿地子模式 | greenfield submode | grill-Q SKILL.md 第 0 步 |
 | 代码库绑定模式 | codebase-bound mode | grill-Q / grill-with-docs SKILL.md |
@@ -382,6 +394,12 @@ methodology_v3 单文件拆分为三块独立文件,各块可独立修订(拆分
 | 交互工件 | interactive artifact | 本文件「可读性基线·两档适用面」节 + `global-agents-language` L0——用户在场要读懂并据此决策/勾选的 AI 产出(如问卷、确认清单、层文件、待确认处理报告),不受项目记录档豁免穿透(2026-12-11 global W01 Q9-B 入表) |
 | 读者与用途制 | audience-and-purpose tiering | 本文件「可读性基线·两档适用面」节——按交付那一刻「读者是谁、用来做什么」划分可读性强制边界的分档原则,取代旧「按文件类型分档」(2026-12-11 global W01 Q9-B 入表) |
 | 强制档 / 不强制档 | mandatory tier / non-mandatory tier | 本文件「可读性基线·两档适用面」节——人要读懂并据此决策或行动的产出属强制档;纯记录、给机器读或操作规范类(如状态文件、日志、台账、引擎两件、已归档问卷)属不强制档(2026-12-11 global W01 Q9-B + engine Q1-D 入表) |
+| 双模信息架构(冷热与模态三分野) | dual-modality information architecture (hot/cold and three-modality split) | 本文件「双模信息架构」节 + [ADR-0034](adr/0034-dual-modality-info-architecture-and-overview-v3.md)——按人脑工作记忆与模型有效上下文分离人读热入口、AI/审计冷台账与人机共读契约面(2026-12-11 入表) |
+| D0 问题重定义检视 | D0 problem-reframing check | 本文件「认知与压测四护栏」节 + [ADR-0035](adr/0035-four-epistemic-guardrails-and-intent-routing.md)——入口校准先拆解预设手段/症状与底层需求,排查 XY Problem(2026-12-11 入表) |
+| D9 二阶与长期演化影响 | D9 second-order and long-term evolution effects | 本文件「认知与压测四护栏」节 + [ADR-0035](adr/0035-four-epistemic-guardrails-and-intent-routing.md)——推演改动落地后的跨模块耦合、行为异化、复杂度净增与长期维护成本(2026-12-11 入表) |
+| 复杂度对冲原则 | complexity-offset principle | 本文件「认知与压测四护栏」节 + [ADR-0035](adr/0035-four-epistemic-guardrails-and-intent-routing.md)——新增常态文件/规则/门禁必交代日常摩擦增量与删合对冲的旧机制(2026-12-11 入表) |
+| 有据反方红队(事前验尸) | evidence-backed adversarial red team (pre-mortem) | 本文件「认知与压测四护栏」节 + [ADR-0035](adr/0035-four-epistemic-guardrails-and-intent-routing.md)——先假设主流方案错误找反例与更简解,再有据重评(2026-12-11 入表) |
+| 四大自然意图导览 | four-intent human navigation | 本文件「认知与压测四护栏」节 + [ADR-0035](adr/0035-four-epistemic-guardrails-and-intent-routing.md)——想清楚 / 挑毛病 / 动手干 / 看全局(2026-12-11 入表) |
 
 > 首批 18 条(上表第 3–20 行)随 P2 README 翻译提取,人审通过(2026-08-23);第二批 31 条随 P3 四件翻译批量提名,人审通过(2026-08-25);第三批 28 条随 P4 八件 SKILL.md 翻译批量提名,人审通过(2026-08-26,免抽查直收),累计 80 条;第四批 4 条随 host-bootstrap 入库(en SKILL.md 首译)批量提名、棕地 1 条销注,待人审(2026-11-02 F067);第五批 3 条随 destructive-update canonical 修订批入表(三档遗忘 / 判定级 / 不可破坏清单,成对消歧),人审通过(2026-11-02 F071);后续文件翻译时随翻随补(七步流程第②步,按文件批量)。
 

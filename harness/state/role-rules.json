@@ -2,7 +2,7 @@
   "meta": {
     "description": "role 推断规则表(文件路径 → 实体角色)。顺序 = 优先级,先中先用(先 exact 后 prefix,归档前缀先于所属目录前缀)。人可改:改后影响新登记与批量回填,存量实体 role 以 state.json 为准(显式 update 才迁移)。",
     "source": "L2-build P1 第 3 条(规格 = L1 契约「状态 schema 三维最小集」)",
-    "updated": "2026-11-02(F069:waste/ 前缀由「归档」改排除——永不登记,防状态机自身只增;ADR-0031/HARNESS-RULES 第十节③)"
+    "updated": "2026-12-11(ADR-0034/0036: feature_list与progress迁harness/,加OPEN-DECISIONS-ARCHIVE.md)"
   },
   "rules": [
     {
@@ -32,13 +32,28 @@
     },
     {
       "match": "exact",
+      "path": "PROJECT-OVERVIEW.html",
+      "role": "核心状态"
+    },
+    {
+      "match": "exact",
       "path": "harness/STATUS-LOG.md",
       "role": "核心状态"
     },
     {
       "match": "exact",
-      "path": ".claude/feature_list.json",
+      "path": "harness/feature_list.json",
       "role": "核心状态"
+    },
+    {
+      "match": "exact",
+      "path": "harness/progress.txt",
+      "role": "核心状态"
+    },
+    {
+      "match": "exact",
+      "path": "harness/OPEN-DECISIONS-ARCHIVE.md",
+      "role": "治理"
     },
     {
       "match": "exact",

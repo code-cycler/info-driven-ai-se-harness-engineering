@@ -52,8 +52,8 @@
 
 ```mermaid
 flowchart TD
-    A["💡 一个想法"] --> B["🏗️ /design-questionnaire<br/>多波次问卷生成设计<br/>→ LN 层级设计(L0-vision 起,按需增层)/ ADR"]
-    B --> C["🔍 /grill-questionnaire<br/>8 维度对抗压测,找漏洞"]
+    A["💡 一个想法"] --> B["🏗️ /design-questionnaire<br/>D0 重定义 + 多波次问卷生成设计<br/>→ LN 层级设计(L0-vision 起,按需增层)/ ADR"]
+    B --> C["🔍 /grill-questionnaire<br/>首波反方置顶 + 9 维度对抗压测"]
     C --> D["🐶 dogfood 自验<br/>(非 skill·内嵌机制,工具/流程类产物,嵌于各环节收尾)"]
     D --> E["⚡ /long-running-agent<br/>跨会话实现 → feature_list 全绿"]
     E --> F["📊 /retro-questionnaire<br/>复盘沉淀 + Action Items"]
@@ -65,7 +65,7 @@ flowchart TD
     H -.-> E
     I["📋 /action-questionnaire<br/>行动前细节确认<br/>(大流程轻量前奏 + 独立小行动入口)"] -.->|进入实现前| E
     J["🩺 /doctor-harness<br/>harness 演进治理(分层/迁移/校验/留痕)"] -.->|设计产物落盘治理| B
-    K["🗺️ /proj-overview<br/>人读项目掌控视图<br/>(只读派生,横切)"] -.->|迷失恢复 / 重新定向| A
+    K["🗺️ /proj-overview<br/>人读项目掌控双视图<br/>(MD 折叠 + HTML 缩放看板)"] -.->|迷失恢复 / 重新定向| A
     L["⚙️ /project-state<br/>项目状态机(实体+树+投影+断言)<br/>(状态基础设施,横切)"] -.->|状态更新 / 漂移修复| E
     M["🚀 /host-bootstrap<br/>环境落地引导(落装/体检/引导)<br/>(横切工具型,向外)"] -.->|新环境采用本家族| N["🌐 目标宿主环境"]
 ```
@@ -81,6 +81,17 @@ flowchart TD
 > 跑通第一个闭环后你将得到:从念头到交付的完整路径(设计 → 压测 → 实现 → 复盘)第一次真实走通,且全程决策留痕。
 
 新项目从 0 跑通第一个闭环只需 3 个文件起步——① 本 README(双支柱与主路径)② [practical_v1.md §8.3](docs/methodology/practical_v1.md)(skill 使用时机表)③ `skills/`(拷入 `~/.claude/skills/` 即用;或对 AI 说「host-bootstrap 环境落地」,由它引导落装与体检)。方法论 / 哲学 / 实操三件套按需深读,不是采用前置;本仓库的治理体系(ADR / OD / 归档问卷 / CONTEXT)是方法论的生产车间,采用者无需复制。
+
+### 四大自然意图速览(人用极简入口)
+
+日常只需按意图对号入座,不必背诵 11 个名字:
+
+| 想干嘛 | 优先唤起 | 核心产出 |
+|---|---|---|
+| **想清楚** | `design-questionnaire` / `action-questionnaire` / `grill-with-docs` | D0 问题重定义确认、LN 层级设计、术语与决策落盘 |
+| **挑毛病** | `grill-questionnaire` | 首波最强反方证伪 + D1–D9 漏洞报告(不替改工件) |
+| **动手干** | `long-running-agent` / `delegate` | `harness/{feature_list.json,progress.txt}` + `delegation-log.md` |
+| **看全局** | `proj-overview` / `project-state` / `doctor-harness` / `host-bootstrap` / `retro-questionnaire` | MD/HTML 双视图、`state.json` 断言、体检与复盘改进 |
 
 ## 11 个核心 skill
 
@@ -98,11 +109,11 @@ flowchart TD
 - **产物**:LN 层级设计文件(L0-vision 目标层恒在,L1+ 按需增层;旧 VISION/HLD/LLD 为别名兼容)+ ADR + OPEN-DECISIONS + CONTEXT
 - **核心维度**:分层骨架(L0-vision 恒在 + L1+/L2 按需)+ 环境现实验证 + 未验证假设台账
 
-### /grill-questionnaire —— 压测已有工件,8 维度对抗找漏洞
+### /grill-questionnaire —— 压测已有工件,首波反方证伪 + 9 维度对抗找漏洞
 
 - **触发**:「压测」「审一下」「找漏洞」;压测计划 / ADR / 设计草稿
 - **产物**:发现 → 处理报告(工件修订须人授权,不替改);可沉淀的决策 / 风险 / 术语 → ADR / OPEN-DECISIONS / CONTEXT
-- **核心维度**:固定压测 8 维——D1 未言明假设 / D2 单向门 / D3 替代方案 / D4 失败模式 / D5 盲点 / D6 可验证性 / D7 与现实矛盾 / D8 术语一致性
+- **核心维度**:首波最强反方证伪置顶 + 固定压测 9 维——D1 未言明假设 / D2 单向门 / D3 替代方案 / D4 失败模式 / D5 盲点 / D6 可验证性 / D7 与现实矛盾 / D8 术语一致性 / D9 二阶与长期演化影响
 
 ### /grill-with-docs —— 实现期单点二义性深钻(一问一答)
 
@@ -134,11 +145,11 @@ flowchart TD
 - **产物**:harness/ 区组织 + [HARNESS-RULES.md](skills/doctor-harness/HARNESS-RULES.md)(规则权威)+ [harness-check.py](skills/doctor-harness/scripts/harness-check.py) 校验(仓根 [scripts/harness-check.py](scripts/harness-check.py) 为 `stderr` 兼容薄转发)
 - **核心机制**:分层规则权威化 + 迁移工具 / 流程 + 布局合规校验 + 演进留痕
 
-### /proj-overview —— 人读项目掌控视图(横切工具型,只读派生)
+### /proj-overview —— 人读项目掌控双视图(横切工具型,只读派生)
 
 - **触发**:「项目地图」「项目全景」「我迷失了」「重新定向」「重新生成项目视图」
-- **产物**:`PROJECT-OVERVIEW.md`(项目根,与 README/CLAUDE/TODO 同级;单份只读派生视图,认读第一入口:八段式 + 治理文件 summary(ADR/OD 全量)+ 全竖向 BFS/DFS 图;覆盖式重生成)
-- **核心机制**:harness 文件人读 / AI 读职责分野——AI 重建上下文靠源文件,人恢复掌控靠派生视图;快照 = 项目状态机生成时取数(AI 不代写;2026-10-28 起经 project-state);不新增权威源、以源文件为准
+- **产物**:`PROJECT-OVERVIEW.md`(渐进折叠)与 `PROJECT-OVERVIEW.html`(自包含交互缩放看板),同落项目根;按真实复杂度展开(无节点/链数硬上限):真分层架构拓扑 BFS + 端到端机制穿透 DFS + 有源结构化决策提炼;覆盖式重生成
+- **核心机制**:双模信息架构——人读热入口与 AI 审计台账分离;快照 = 项目状态机生成时取数(AI 不代写;经 project-state);里程碑必刷 + 滞后非阻断提醒;以源文件为准
 
 ### /project-state —— 项目状态机(横切基础设施型,统一状态模型)
 
@@ -160,11 +171,11 @@ flowchart TD
 
 | skill | 核心维度 | 骨架出处 |
 |---|---|---|
-| design-questionnaire | 分层骨架(L0-vision 目标层恒在 + L1+/L2 按需)+ 环境现实验证 + 未验证假设台账 | [STAGE-SKELETONS.md](skills/design-questionnaire/STAGE-SKELETONS.md) |
-| grill-questionnaire | 固定压测 8 维 D1–D8(未言明假设/单向门/替代方案/失败模式/盲点/可验证性/与现实矛盾/术语一致性) | [GRILL-SKELETON.md](skills/grill-questionnaire/GRILL-SKELETON.md) |
-| action-questionnaire | 隐式骨架六要素(目标/输入/输出/约束/边界/依赖)+ 环境现实核实 | 各 SKILL.md「提取与核实」节 |
-| retro-questionnaire | 方法论四节(进展顺利/出问题与原因假设/架构偏离/学到什么)+ Action Items | [RETRO-SKELETONS.md](skills/retro-questionnaire/RETRO-SKELETONS.md) |
-| grill-with-docs | 无固定骨架(纯追问,单点深钻);绑库模式叠加领域词汇表挑战 / 代码交叉核验,通用模式零留痕纯对话 | [SKILL.md](skills/grill-with-docs/SKILL.md) |
+| design-questionnaire | D0 问题重定义检视 + 分层骨架(L0 含复杂度对冲)+ 现实验证 + 未验证假设台账 + 有据反方红队影子 | [STAGE-SKELETONS.md](skills/design-questionnaire/STAGE-SKELETONS.md) |
+| grill-questionnaire | 首波反方证伪置顶 + 固定压测 9 维 D1–D9(含二阶与长期演化影响) | [GRILL-SKELETON.md](skills/grill-questionnaire/GRILL-SKELETON.md) |
+| action-questionnaire | 轻量 D0 症状/手段自检 + 隐式骨架六要素(目标/输入/输出/约束/边界/依赖)+ 环境现实核实 | 各 SKILL.md「提取与核实」节 |
+| retro-questionnaire | 方法论四节 + harness 体检节 + Action Items + 有据反方红队影子 | [RETRO-SKELETONS.md](skills/retro-questionnaire/RETRO-SKELETONS.md) |
+| grill-with-docs | 首问 D0 问题重定义检视 + 无固定骨架(纯追问);绑库模式叠加词汇表挑战 / 代码交叉核验,通用模式零留痕 | [SKILL.md](skills/grill-with-docs/SKILL.md) |
 | long-running / delegate / doctor-harness / proj-overview / project-state / host-bootstrap | 非提问类(约束系统 / 下放治理 / harness 治理 / 人读视图生成 / 状态机 / 环境落地引导) | 各 SKILL.md |
 
 ## 工具边界(请先读)
@@ -177,7 +188,7 @@ flowchart TD
 
 ```
 docs/methodology/    方法论文章(CC-BY 4.0)——methodology_v5 + philosophy_v7 为 current
-harness/CONTEXT.md   术语表 / harness/adr/ 架构决策记录 / harness/OPEN-DECISIONS.md 待决事项
+harness/CONTEXT.md   术语表 / harness/adr/ 架构决策记录 / harness/OPEN-DECISIONS.md 活项(+ ARCHIVE 冷归档)
 harness/design/      AI 流程产物:设计文档套(按 feature/主题子目录:repo/ doctor-harness/ skill-spec-revamp/ 等)
 harness/questionnaires/ 已用问卷归档区(archive/ 按 feature/主题子目录 + README 索引)
 skills/              11 个核心方法论 skill(MIT)

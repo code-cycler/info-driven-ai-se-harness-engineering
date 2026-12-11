@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史。本 skill 无 DESIGN.md;无规则本体级双侧分叉,故无 FORK-NOTES。追加式,只增不改。
 
+## 2026-12-11 · 第 6 节植入第一性原理根因穿透排障铁律(ADR-0035)
+
+- **变更(裁决/修订)**:[SKILL.md](SKILL.md#6-端到端测试门控与禁止行为) 新增「第一性原理排障铁律」——遇测试失败、回归或异常时必须顺因果链定位底层机制断层并修复根因,严禁掩盖表象症状、硬编码绕过或弱化断言凑绿。
+- **出处**:`grill-with-docs` 路线 B Q1 用户裁决 + [ADR-0035](../../harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md)。
+
 ## 2026-12-08 · P4b 正文瘦身拆 MULTI-WORKTREE.md、progress 去前缀与三档裁剪接入(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:① 将原 `SKILL.md`（14.38 KiB → ≤9.5 KiB）中历史日期(`2026-10-28`)、`F001`/`F052` 事故编号与过往时间线保留在本 CHANGELOG 既有条目后从分发正文剥离，`description` 从 709 字压至 ≤220 字；② §5.5 多 worktree 准备/执行模式细则与恢复剧本外拆至 [MULTI-WORKTREE.md](./MULTI-WORKTREE.md)，主文件完整保留铁律（一次一个功能 / passes 门禁）、规划段先行与实现停点四选项、治理收尾固定项及按需加载条件；③ 按 L1 §2.8 接入项目三档治理裁剪（轻量跳过 `STATUS-LOG`/skill CHANGELOG/状态机；标准保留 `feature_list`+`progress` 并跳过 `STATUS-LOG`/强制状态机；严格全量）；④ 按 L1 §2.10 将 `.claude/claude-progress.txt` 与 `.claude/feature_list.json` 默认表述改写为 `harness/progress.txt` 与 `harness/feature_list.json` + `<!-- compat: 兼容读旧 .claude/feature_list.json 与 .claude/claude-progress.txt -->`（`verification` 字段与实仓 dogfood 留批次 4）；⑤ 全部 `AskUserQuestion`/`SendMessage`/`/compact`/`CLAUDE.md` 改写为 4 组抽象能力短句。

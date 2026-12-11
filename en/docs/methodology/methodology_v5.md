@@ -1,30 +1,18 @@
 ---
 lang: en
 en-source: docs/methodology/methodology_v5.md
-zh-hash: a495f4157cca
+zh-hash: 9ec71f070ffd
 ---
 [中文](../../../docs/methodology/methodology_v5.md) · **English**
 
 > **Translation notice** — This is a translation of the Chinese original. The Chinese text is canonical; in case of conflict, the Chinese version governs ([ADR-0025](../../../harness/adr/0025-english-mirror-drift-governance-integration.md)). Terms follow the English Glossary in [CONTEXT](../../harness/CONTEXT.md).
 
-# Information as the Core: Claude Code AI-Native Development Experience v5
+# Information as the Core: Cross-Tool AI-Native Development Experience v5
 
-> **Version lineage**: v1 single pillar (Information as the Core) → v2 dual pillars (+ Engineering Mastery = AI × Software Engineering) → v3 completed the first pillar's mechanism layer (elevating "countering AI's hallucinated self-directed decisions" from an implicit aside to an explicit thesis) → v4 narrowed the audience + symmetrized the second pillar's mechanism layer + terminology governance (referencing human factors engineering / software engineering / operations research perspectives) → **v5 continuous section numbering + contract-first adjudication + action-Q joins the family** (2026-08-14, grill-Q methodology-improvement W01; following philosophy v7's ADR-0017 compatibility strategy and the peer-benchmark repo's inter-layer adjudication).
->
-> **Revision log** (committed or released versions only, one line per level; added 2026-08-19, aligned with philosophy v7's traceability pattern): **2026-08-19 in-version revision: §4.1 cognitive-state wiring sentence + §4.3 criterion-conflict priority sentence + §3.3.1 criterion-anchor pointer note + §8 failure mode #25 (grill boundary deep dive + grill-boundary-canonical-w01 re-stress; content revision, not structural change — per the canonical version-bump criteria, no version bump)**.
-> **2026-09-25 in-version revision: §3.3.1 routing table gains a proj-overview row + family count 8→9 (member-set sync, same pattern as the grill-retirement precedent, [ADR-0026](../../../harness/adr/0026-proj-overview-derived-view-route.md); content revision, not structural change, no version bump)**.
-> **2026-09-26 in-version revision: §3.3.1 proj-overview row description synced to the v2 spec (trigger column gains "first-reading entry (human context reload)"; output column becomes "eight sections + governance-file summary + BFS/DFS graphs"; member-description sync, grill-proj-overview-v2 W01 Q1; content revision, not structural change, no version bump)**.
-> **2026-09-26 in-version revision (second, same day): §3.3.1 proj-overview row artifact path changed to the repo root `PROJECT-OVERVIEW.md` (first-reading-entry discoverability first, user adjudication; HARNESS-RULES §6 category landing spot synced; no version bump)**.> **2026-09-26 in-version revision (second, same day): §3.3.1 proj-overview row artifact path changed to the repo root `PROJECT-OVERVIEW.md` (first-reading-entry discoverability first, user adjudication; HARNESS-RULES §6 category landing spot synced; no version bump)**.
-> **2026-10-28 in-version revision: §3.3.1 routing table gains a project-state row + family count 9→10 (member set synced, ADR-0028; content revision, not structural; no bump)**.
-> **2026-11-02 in-version revision: §3.3.1 routing table gains a host-bootstrap row + family count 10→11 (member set synced, ADR-0030; content revision, not structural; no bump)**.
->
-> **Section numbering (v5)**: the body uses continuous numbering "§0–§9 + Appendix C/D". Mapping from old v4 numbers: §二→§一, §三→§二, §四→§三, §五→§四, §七→§五, §九→§六, §十→§七, §十一→§八, §十二→§九 (subsections follow: e.g. §4.3.1→§3.3.1, §5.3→§4.3, §7.3→§5.3; §7.4–7.6 belong to the practice file, numbering unchanged). Missing numbers §一/§六/§八 (v4 and earlier) moved into the philosophy file (§一/§六 → philosophy §1/§2) and the practice file (§8) respectively. Historical documents and archived questionnaires keep their original numbering; compatibility strategy follows [ADR-0017](../../../harness/adr/0017-philosophy-section-compatibility.md).
->
-> **v4 evolution derivation chain**: using the methodology on itself exposed — audience positioning too broad (writing for both 1–5-person teams and individuals), terminology inflation (too many coined words), second pillar underweighted (under "balanced dual pillars" phrasing, "Engineering Mastery" lacked a mechanism-layer thesis) → v4 narrowed the audience to **individual developers**, gave the second pillar its mechanism layer (guardrail mechanisms made explicit, symmetric with the first pillar), audited terminology (all 8 terms retained + three-condition gate for new words; discipline-reference annotations in the [CONTEXT terminology governance section](../../harness/CONTEXT.md)). v4 is retained as a historical parent (archive/); this file, v5, is current.
->
+> **Version lineage**: v1 single pillar → v2 dual pillars → v3 first pillar's mechanism layer → v4 audience narrowing + second pillar symmetrization + terminology governance → **v5 continuous section numbering + contract-first adjudication + cross-host & four epistemic guardrails** (full revision log sunk to the bottom "Appendix: Version revision log" under the dual-modality architecture, [ADR-0034](../../../harness/adr/0034-dual-modality-info-architecture-and-overview-v3.md)).
 > **This document is self-contained** — the methodology's core is complete here and depends on no external document. The skill family is the methodology's execution body (it automates the process), but the methodology itself is fully expounded in this document; reading it does not require reading the skill specs first.
->
 > **Three-way split** (2026-08-04, [ADR-0007](../../../harness/adr/0007-methodology-three-way-split.md)): this file is the **methodology file** — the complete exposition of "how", self-contained; "why" (failure modes / human-machine division of labor / meta-principles) is in the [philosophy file](philosophy_v7.md) (canonical member); "how to use" (skill timing / tool conventions / context operation chains) is in the [practice file](practical_v1.md) (non-canonical, lightweight revisions).
+> **Section numbering (v5)**: continuous numbering "§0–§9 + Appendices C/D"; legacy mappings are preserved in the bottom appendix and [ADR-0017](../../../harness/adr/0017-philosophy-section-compatibility.md).
 
 ---
 
@@ -54,8 +42,8 @@ This document's **five-stage loop** (design-Q → grill-Q → dogfood → long-r
 
 | Task type | Suggested process |
 | --- | --- |
-| **Feature development** | full five-stage loop |
-| **Bug fix** | locate → write reproduction test → fix → verify → retro (skip design-Q) |
+| **Feature development** | full five-stage loop (including entry `D0` problem reframing check) |
+| **Bug fix** | locate (First-Principles root-cause trace; patching symptoms forbidden) → write reproduction test → fix → verify → retro (skip design-Q) |
 | **Small changes / config tweaks** (copy edits, style adjustments, parameter tuning) | action-Q confirmation (when external dependencies are involved) → execute → verify → commit (skip design-Q / grill-Q) |
 | **Refactoring** | clarify refactor goal → grill-Q stress-test the target architecture → write protective tests → refactor → verify tests pass |
 | **Dependency upgrade** | read changelog → upgrade → run tests → fix breaking changes |
@@ -220,14 +208,14 @@ Changes "one-question-one-answer grill design" into "multi-wave questionnaires".
 
 **Key mechanisms**:
 
-- **Preview pre-answer layer (W00)**: before each layer's formal wave, an independent decision-defaults list is generated, one item per line (decision point + AI default lean + source). The user answers item by item: check = adopt the default; leave blank = escalate to a formal question for deep interrogation. The "obvious decisions" pass quickly in batch; effort concentrates on points of real disagreement.
+- **Entry `D0` problem-reframing check + preview pre-answer layer (W00)**: before drafting questions, trace from underlying needs whether preset means are confused with goals (`XY Problem`) or new patches are stacked on old patches, presenting alternatives side-by-side at entry calibration for human decision; `L0` risks & constraints must include the **complexity-offset check** (state daily friction added and which legacy mechanism is removed/merged to offset it); each layer outputs a decision-defaults list (W00) paired with an **evidence-backed red-team shadow review** (hunt counterexamples and simpler options before re-evaluating) so "obvious decisions" clear quickly in batch.
 - **Layer gate** (formerly stage gate): within-layer termination is the agent's judgment (showing a coverage checklist); crossing layers requires explicit user confirmation.
 - **Real-environment verification**: wherever external dependencies are involved (libraries, toolchains, paths, versions), compile-and-link tests must actually run before questions are posed — not just "is it installed". A library existing ≠ usable.
 - **Sedimentation**: L0-vision / L1+ layer files / ADRs / OPEN-DECISIONS / CONTEXT — written the moment each wave is processed, never batched up.
 
 #### Stage 2: grill-questionnaire (after design · adversarial stress test)
 
-Changes "one-question-one-answer grill stress-testing" into "multi-wave questionnaires". After design-Q produces a design draft, eight fixed stress dimensions are applied to every key claim, hunting for holes, blind spots, and one-way doors:
+Changes "one-question-one-answer grill stress-testing" into "multi-wave questionnaires". After design-Q produces a design draft, **Wave 1 prioritizes assuming the whole plan is flawed from the strongest minimalist/adversarial opponent's stance to expose counterexamples and less-work alternatives upfront at Q1**, then applies nine fixed stress dimensions to every key claim:
 
 | Dimension | What it stress-tests |
 | --- | --- |
@@ -239,12 +227,13 @@ Changes "one-question-one-answer grill stress-testing" into "multi-wave question
 | **D6 verifiability** | Are acceptance criteria checkable, or empty words? |
 | **D7 contradictions with reality** | The design says X, but the code/CONTEXT/ADR says Y (the most valuable check) |
 | **D8 terminology consistency** | Do word choices conflict with CONTEXT definitions / overload / blur? |
+| **D9 second-order & long-term evolution effects** | Cross-module coupling ripples after landing, human behavior distortion (rubber-stamping/fatigue), net complexity growth, and 6-month maintenance cost |
 
 **Iron rule**: **only produce findings; never edit the artifact**. Holes found go into a processing report; artifact revision is initiated by the human (actively asked about at close). Sedimentable items (decisions meeting the ADR three conditions, one-way-door risks, terminology conflicts) are written to disk immediately.
 
 **When to use**: proactively proposed once at design-Q close; can also be manually triggered anytime to stress-test any existing artifact (ADR draft, architecture proposal, plan).
 
-**Layer position and handoff** (80/20 judgment-cost principle, see §4.2): grill-Q is the batch layer for "the 80% of foreseeable basic questions" — D1–D8 are essentially distilled knowledge of a known attack surface; the 20% critical deep-water points found under stress (deep dependency chains, needing immediate feedback) transfer to grill-with-docs for one-question-one-answer deep diving; once a dive's crystallization becomes an artifact, grill-Q can re-stress it — a bidirectional 80% ↔ 20% handoff.
+**Layer position and handoff** (80/20 judgment-cost principle, see §4.2): grill-Q is the batch layer for "the 80% of foreseeable basic questions" — D1–D9 are essentially distilled knowledge of a known attack surface; the 20% critical deep-water points found under stress (deep dependency chains, needing immediate feedback) transfer to grill-with-docs for one-question-one-answer deep diving; once a dive's crystallization becomes an artifact, grill-Q can re-stress it — a bidirectional 80% ↔ 20% handoff.
 
 #### Stage 3: dogfood (any stage · product self-verification)
 
@@ -323,7 +312,7 @@ Where v1 locked retrospectives to the end and Grill to the vision and implementa
 
 #### 3.3.1 Skill niche routing and the minimal cross-skill contract (v7 W02)
 
-The eleven skills stay independent; no umbrella-control skill for now. The single authoritative routing table follows; it answers "when to enter, what is produced, who holds decision power, where the hard boundaries are, when to hand off". Every time a real case reveals repeated mis-triggering or handoff ambiguity, update the routing evidence first — do not rush to merge entry points or rename things. (2026-08-19: grill retired and merged into grill-with-docs general mode; the family shrank from 9 to 8, see [OD-12](../../harness/OPEN-DECISIONS.md); 2026-09-25: proj-overview admitted, the family grew from 8 to 9, see [ADR-0026](../../../harness/adr/0026-proj-overview-derived-view-route.md); 2026-10-28: project-state admitted, family 9→10, see [ADR-0028](../../../harness/adr/0028-project-state-skill-family-tenth.md); 2026-11-02: host-bootstrap admitted, family 10→11, see [ADR-0030](../../../harness/adr/0030-host-bootstrap-skill-family-eleventh.md))
+The eleven skills stay independent; no umbrella-control skill for now. The single authoritative routing table follows; it answers "when to enter, what is produced, who holds decision power, where the hard boundaries are, when to hand off". Every time a real case reveals repeated mis-triggering or handoff ambiguity, update the routing evidence first — do not rush to merge entry points or rename things. (2026-08-19: grill retired and merged into grill-with-docs general mode; the family shrank from 9 to 8, see [OD-12](../../../harness/OPEN-DECISIONS.md); 2026-09-25: proj-overview admitted, the family grew from 8 to 9, see [ADR-0026](../../../harness/adr/0026-proj-overview-derived-view-route.md); 2026-10-28: project-state admitted, family 9→10, see [ADR-0028](../../../harness/adr/0028-project-state-skill-family-tenth.md); 2026-11-02: host-bootstrap admitted, family 10→11, see [ADR-0030](../../../harness/adr/0030-host-bootstrap-skill-family-eleventh.md))
 
 | Entry | Trigger / input | Minimal output | Decision power | Must not overstep | Handoff condition |
 |---|---|---|---|---|---|
@@ -335,7 +324,7 @@ The eleven skills stay independent; no umbrella-control skill for now. The singl
 | `delegate` | explicitly enabled whitelist of pure-execution decisions | delegation-log, revocable execution results | the human reviews whitelist, forbidden zones, revocation conditions | never make judgment-type decisions, one-way doors, or self-classify | anomaly → global off / per-class revoke → `retro-questionnaire` |
 | `action-questionnaire` | an informal action about to run; action details unconfirmed | confirm-list, user confirmation record | the user confirms action details and one-way doors | never replace architecture design, risk trade-offs, or authorization | confirmed → execute; design change found → back to `design-questionnaire` / `grill-questionnaire` |
 | `doctor-harness` | harness layout, migration, archiving, or compliance validation | rules, migration records, validation results | rules and canonical authority confirmed by the human | never replace methodology-claim judgment or business design | content conflict found → the corresponding canonical / ADR; layout done → return to the invoking skill |
-| `proj-overview` | mastery recovery / re-orientation / first-reading entry (human context reload); the project's structural, governance, and status file surfaces | `PROJECT-OVERVIEW.md` (repo root; human-readable derived view: eight sections + governance-file summary + BFS/DFS graphs) | the human decides whether to update the status-tracking file and the view; the AI never ghost-writes the snapshot | adds no source of authority, does not participate in norm-priority adjudication, never proxies one-way-door decisions | view stale and a one-way door involved → verify against the source files; view misleading → revise the artifact spec |
+| `proj-overview` | mastery recovery / re-orientation / first-reading entry (human context reload); the project's structural, governance, and status file surfaces | `PROJECT-OVERVIEW.md` + `PROJECT-OVERVIEW.html` (project root; dual human-read views: true layered-architecture topology BFS + end-to-end mechanism-penetration DFS + source-anchored decision synthesis, zero arbitrary caps) | the human decides whether to refresh the dual views; the AI never ghost-writes the snapshot | adds no source of authority, does not participate in norm-priority adjudication, never proxies one-way-door decisions | view stale and a one-way door involved → verify against the source files; view misleading → revise the artifact spec |
 | `project-state` | state-machine update / backfill / drift repair; entity & tree CRUD, projection, assertions (2026-10-28, ADR-0028) | `harness/state/` master updates + projection refresh + state-check assertion results | state is factual record; judgment-bearing transitions (merge/kill) adjudicated by process events or the human | no view rendering / layout governance / execution orchestration (four-neighbor boundary); never touches outside the fences | file-to-file drift → auto-repair the carrier; file-to-reality drift → ADR-0016 human adjudication |
 | `host-bootstrap` | environment bootstrap / install onto a host / new-environment onboarding / host adaptation / reinstall health-check — installing the family onto a target host environment (2026-11-02, ADR-0030) | three artifacts in the target project root `harness/bootstrap/` (probing report / installation list / usage guide) + entry-doc injection inside hb fences | one-way doors (writing the global entry doc / overwrite upgrades / unknown-host matrix entries) always require confirm; granularity three tiers ask-the-human | outward-facing — no in-repo governance (doctor-harness domain) / never writes the state machine directly (project-state is the probing authority); never touches outside entry-doc fences | capability probing via project-state; projects without a state machine degrade to direct probing (results go into the report only) |
 
@@ -424,7 +413,7 @@ The human's job is judgment; the AI's job is to probe blind spots, present optio
 | **Interaction** | multi-wave questionnaires, answered offline | one question one answer, waiting each round |
 | **Judgment-cost layer** | the 80% foreseeable basic questions (20% of human time) | the 20% critical questions (80% of human time, §4.2) |
 | **Scenarios** | generative design / adversarial stress test / retro | implementation-phase single-point ambiguity, plan review |
-| **Skeleton** | yes (vision/hld/lld; or D1–D8; or four sections) | no (pure follow-up questioning) |
+| **Skeleton** | yes (LN templates; or D1–D9; or four sections) | no (pure follow-up questioning) |
 | **Sedimentation** | stage docs / ADR / OD / CONTEXT | grill-with-docs bound mode: CONTEXT / ADR / OD; general mode: pure dialogue, zero persistence (AI proposes sedimentation when a decision crystallizes; the human decides) |
 | **When to use** | decision-dense, offline, batchable | deep dependency chains, decisions unformed, need instant feedback |
 
@@ -532,7 +521,7 @@ Missing any one → no ADR. Most decisions don't deserve an ADR.
 
 **Media awareness: different media get different repetition strategies** (2026-10-18, howtospeak W01 Q7-B) — how information is consumed in a medium decides its repetition strategy:
 
-- **Random-access medium (documents)**: readers can re-read → single source of truth per fact + derived views; no multi-place duplication (synchronization-drift hard evidence in [methodology-audit_v1](../../../harness/design/methodology-audit_v1.md));
+- **Random-access medium (documents) & dual-modality information architecture ([ADR-0034](../../../harness/adr/0034-dual-modality-info-architecture-and-overview-v3.md))**: readers can re-read → single source of truth per fact + derived views with zero multi-place duplication; physically split into **human-read hot entries** (only open tasks, active ODs & dual overviews), **AI/audit cold ledgers** (state machine, batch history, closed ODs, logs & archived questionnaires kept off hot loading), and **human-AI shared contracts** (conclusions on top, revision logs sunk to bottom);
 - **Linear medium (conversation / sessions)**: information decays with context compression → restate key constraints and decisions at long-session checkpoints (the engineered form of cycling: say the important thing three times, at checkpoints);
 - **Derived medium (views)**: snapshots go stale → source files are authoritative; regenerate rather than hand-edit.
 
@@ -630,7 +619,7 @@ Passing tests only proves the assertions within the tests' scope; it cannot auto
 | Ordinary, reversible code | objective tests + explicit test scope and uncovered boundaries | cannot conclude correctness for all scenarios, production, or causal effects | counterexamples, boundary failures, risk growth |
 | AI-written oracle | human review of the oracle's assertions, scope, and blind spots | cannot treat AI self-assessment as independent proof | oracle inconsistent with requirements, or circular self-verification |
 | User-playable artifact | human play-through / confirmed actually usable by a human | cannot infer intent-fit from "it runs" | play-through failure, misleading experience, acceptance disputes |
-| One-way-door or high-risk action | human confirmation, traceable records; coverage matrix / assurance case when needed | cannot infer safety authorization from green low-risk tests | incidents, repeated corrections, AI-code ratio or risk exceeding [OD-19](../../harness/OPEN-DECISIONS.md) triggers |
+| One-way-door or high-risk action | human confirmation, traceable records; coverage matrix / assurance case when needed | cannot infer safety authorization from green low-risk tests | incidents, repeated corrections, AI-code ratio or risk exceeding [OD-19](../../../harness/OPEN-DECISIONS.md) triggers |
 
 When the corresponding assurance is not reached, the status stays "unverified / known gap" — test results are not expanded into conclusions.
 
@@ -805,4 +794,6 @@ v4 → v5 terminology evolution (v5 continuous section numbering + contract-firs
 
 > **v4 change summary**: §0 audience narrowed to individual developers (team scenarios one passing sentence; mechanism content retained, restated from the individual × AI perspective); §1.2 adds the second pillar's mechanism-layer thesis ("no guardrails → AI output quietly degrades", symmetric with the first pillar's, building only the mechanism layer); Appendix C continues v3→v4 terminology evolution; §3.2 design-artifact path updated (harness/design/); terminology governance audit (all 8 terms retained + three-condition gate for new words, see [CONTEXT](../../harness/CONTEXT.md)). The philosophy file simultaneously bumped to v4 (§1 human-factors perspective, §6 software-engineering perspective, new operations-research section). Full lineage: v1 single pillar → v2 dual pillars → v3 mechanism layer → v4 audience narrowing + second-pillar symmetrization + terminology governance. v3 retained as historical parent.
 
-> **v5 change summary** (2026-08-14, grill-Q methodology-improvement W01 Q5-A/Q6-A/Q10④, user authorized "execute all immediately"): ① continuous section numbering (§0–§9 + appendices, mapping at top; subsections follow; practice §7.4–7.6 numbering unchanged) + repository-wide citation review (living-file anchors/text synced; ADRs and archived questionnaires keep historical originals); ② §4.3 (old §5.3) two-family table's batch family adds action-Q (aligning with CONTEXT / philosophy §3.1's four-member wording; fixes the philosophy-v5 W02 Q3 omission); ③ §5.3 (old §7.3) adds "sequencing discipline" — contract-layer changes must update the canonical design before continuing irreversible actions (ADR-0021 generalized; design-suite tier adjudication = contract-first, see the [CONTEXT normative navigation](../../harness/CONTEXT.md)). Full lineage continues: v4 → v5 continuous numbering + contract-first + action-Q joins. v4 retained as historical parent (archive/).
+> **v5 change summary** (from 2026-08-14, incl. in-version revisions): ① continuous section numbering (§0–§9 + appendices) and repo-wide citation review; ② §4.3 adds action-Q; ③ §5.3 adds sequencing discipline. **In-version v5 revision log (sunk from top header, ADR-0034)**:
+> - **2026-08-19 / 09-25–26 / 10-28 / 11-02**: §3.3.1 / §4.1 / §4.3 / §8 updates as skill family evolved across `grill` retirement and admissions of `proj-overview`, `project-state`, and `host-bootstrap` (see Chinese source for per-date notes; no version bump).
+> - **2026-12-11 (ADR-0034 / ADR-0035)**: ① stripped single-host `CLAUDE.md` hardcoding and sunk revision log here; ② embedded `D0` problem reframing, First-Principles root-cause troubleshooting, `L0` complexity offset, Wave-1 falsification & `D9` second-order effects across §0 / §3.2 / §4.3; ③ wired dual-modality cold/hot separation and `proj-overview` v3 dual views in §3.3.1 and §5.

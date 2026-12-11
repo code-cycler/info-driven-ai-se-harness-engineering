@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/裁决时间线/引擎同步/压测修订)。追加式,只增不改;规则现值见 SKILL.md 与各引擎文件,设计决策见 [DESIGN.md](./DESIGN.md)。
 
+## 2026-12-11 · 认知四护栏入核:D0 问题重定义、L0 复杂度对冲与有据反方红队影子(ADR-0035)
+
+- **变更(裁决/修订)**:① [SKILL.md](SKILL.md#2-生成问卷) 入口校准闸门内嵌「D0 问题重定义检视」(先拆解预设手段/症状 vs 底层真实需求,排查 XY Problem,若有更本质问题或减法解法同屏并列请人拍板,零额外轮次);② [STAGE-SKELETONS.md](STAGE-SKELETONS.md#第二部分--最小必含总览置顶核对表) L0-vision 风险与约束补入二阶影响与「复杂度对冲」(新增常态文件/规则/门禁必答日常摩擦增量及拟删合对冲的旧机制);③ [WORKFLOW-DETAILS.md](WORKFLOW-DETAILS.md#5-影子卷并行生成与独立子代理评审详规) 独立评审子代理指令升级为「有据反方红队评审」(先站最强反对者/极简派找推翻反例、边界失效与二阶代价,再重评更简解,须凭实据提分歧)。
+- **出处**:`grill-with-docs` 路线 B Q1–Q4 用户裁决 + [ADR-0035](../../harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md)。
+
 ## 2026-12-11 · 双压测裁决同步(文风粒度/en 豁免/影子超时兜底/同主题 OD 检索/预勾对照必做)
 
 - **变更**:① `SKILL.md` §2 出题默认自核补第二步「按本波主题关键词检索 `OPEN-DECISIONS.md` 纳入命中条」,§4 处理报告前固定自查并记质量信号计数;② `WORKFLOW-DETAILS.md` / `QUESTIONNAIRE-FORMAT.md` / `PROCESSING-RULES.md` 影子时序补齐「10 分钟超时先同步补跑一次,再失败记『影子缺席』继续落盘」兜底;③ `QUESTIONNAIRE-FORMAT.md` 规则 17 明确 60 字软上限仅限中文正文段落(表格/列表/代码注释/`en/` 镜像豁免)、表格仅「来源」列豁免 ≤2 代号制限、拆解不损逻辑连贯,并挂 `audit-check` 活跃问卷 60 字提示扫描(提示非门禁);④ `PROCESSING-RULES.md` 预勾设防第 3 条将「下波零取消关预勾一轮对照」由建议升格必做,处理报告模板新增 `质量信号` 行;⑤ `STAGE-SKELETONS.md` L1/L2 与自声明层明确进入 L1/L2 分层设计必含「被否决替代方案」,仅 L0 愿景小任务免加。同步更新 `en/` 三件(`SKILL.md`/`QUESTIONNAIRE-FORMAT.md`/`PROCESSING-RULES.md` 移除旧 `≤60-char` 误约束)与其余三副本(`OD-8` 四方同步)。

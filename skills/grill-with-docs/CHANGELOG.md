@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史。本 skill 无 DESIGN.md(决策直接进 SKILL.md 规则本体与 CONTEXT/ADR/OD);无规则本体级双侧分叉(非引擎副本),故无 FORK-NOTES。追加式,只增不改。
 
+## 2026-12-11 · 首问前内嵌 D0 问题重定义与第一性原理检视(ADR-0035)
+
+- **变更(裁决/修订)**:[SKILL.md](SKILL.md#how-to-ask-questions) 工作流首问前新增「D0 问题重定义与第一性原理前置检视」——不默认用户初始问题定义正确,先穿透底层需求排查症状当原因或手段当目标(XY Problem),若有更值得解决的本质问题或减法解法于首问并列亮出供人拍板。
+- **出处**:`grill-with-docs` 路线 B Q1 用户裁决 + [ADR-0035](../../harness/adr/0035-four-epistemic-guardrails-and-intent-routing.md)。
+
 ## 2026-12-08 · P4b 正文瘦身拆 EXAMPLES.md 与抽象短句适配(cross-host P4b / F089)
 
 - **变更(先迁后删 · ADR-0024)**:① 将 [SKILL.md](SKILL.md)（13.11 KiB → ≤9.5 KiB）与 `description`（842 字 → ≤220 字）压缩，把单点追问示例对话与长操作细节外拆至同目录 [EXAMPLES.md](./EXAMPLES.md)，主文件保留定位铁律、绑库/通用双模式规则、de-risk 四步与按需加载条件；② 将 `CLAUDE.md` 与 `AskUserQuestion` 改写为跨宿主抽象能力短句，保持 0 违规。

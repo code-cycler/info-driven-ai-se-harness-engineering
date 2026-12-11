@@ -34,6 +34,7 @@ For EVERY question, invoke the host's structured-questioning primitive (or list 
   - **label**: `"🤔 Can't decide — defer/de-risk"` (Chinese: `"🤔 我定不了 → 推迟/降风险"`)
   - **description**: `"I don't have the knowledge/experience to pick now — defer it or pick something reversible, don't force me to commit."`
 - **Free-text uncertainty triggers**: Treat `"我不知道"`, `"你决定"`, `"不确定"`, `"推迟"`, `"不清楚"`, `"看你"`, `"难说"` (and `"I don't know"`, `"not sure"`, `"you decide"`, `"defer"`, `"depends"`) as firing the escape hatch. Never re-ask the same question; enter the de-risk protocol below.
+- **D0 问题重定义与第一性原理前置检视（首问必做）**：不默认用户提出的初始问题定义就是正确的；发出第 1 问前，先从第一性原理分析用户真正想解决的底层需求，判断是否把表象症状误认为根本原因、或把预设手段误认为目标（XY Problem）。若存在更值得解决的本质问题或减法解法，在首问中直接并列指出供人拍板（挑战问题前提属 AI 受托义务，最终选择权仍在人）。
 - **Workflow**: Ask ONE question at a time and wait for the answer → process response → update `CONTEXT.md` / propose ADR / log `OPEN-DECISIONS.md` inline → ask next question. Always check the codebase directly instead of asking facts that can be verified from files.
 
 ## When the user can't decide — the de-risk protocol

@@ -44,7 +44,7 @@
 
 **活跃区子目录**:活跃问卷默认可按 feature/主题建 `questionnaires/<feature>/` 子目录(与 `archive/<feature>/` 对称,便于同 feature 多份活跃问卷归拢);归档时移入对应 `archive/<feature>/`,子目录空了即删。
 
-**豁免清单**(存量已偏离,不清扫,作已知项):`feature-skill-*` vs `feature-skills-*` 近似前缀(历史遗留,读文件时注意区分)。
+**豁免清单**(存量已偏离或脱敏替换产物,不清扫,作已知项):`feature-skill-*` vs `feature-skills-*` 近似前缀、`confirm-项目A-reference-*`(脱敏占位改名产物,读文件时注意区分)。
 
 ## 四、归档规则(archive/)
 
@@ -62,8 +62,8 @@
 
 ## 六、治理文件归属(OPEN-DECISIONS / TODO / CONTEXT / ADR)
 
-- 项目已建 `harness/` 的:**OPEN-DECISIONS.md / TODO.md / CONTEXT.md 归 `harness/` 根**;ADR 归 `harness/adr/`(懒创建,0001 起编号)。治理文件是 harness 内部组织形态,不污染项目根 `docs/`(与 ADR-0011/0012 同一精神)。
-- **人读派生视图**(ADR-0026;归项目根——认读第一入口可发现性优先,与 README/主入口文档/TODO 同级):`PROJECT-OVERVIEW.md` 归项目根。特性四条:只读派生(以源文件为准,不新增权威源)/ 手动重生成(覆盖式,git 历史即版本)/ 宽松漂移(不进 harness-check 校验、无强制同步义务)/ 新鲜度三件套自声明(生成时间戳 + 源清单 + 派生声明)。
+- 项目已建 `harness/` 的:**OPEN-DECISIONS.md / TODO.md / CONTEXT.md 归 `harness/` 根**(其中 `OPEN-DECISIONS.md` 与项目根 `TODO.md` 作为人读与 AI 热加载入口仅保留未决/未完活项,已完成批次流水归 `harness/STATUS-LOG.md`、已收口待决项归冷归档 `harness/OPEN-DECISIONS-ARCHIVE.md`);ADR 归 `harness/adr/`(懒创建,0001 起编号)。治理文件是 harness 内部组织形态,不污染项目根 `docs/`(与 ADR-0011/0012 同一精神)。
+- **人读派生双视图**(ADR-0026 / ADR-0034;归项目根——认读第一入口可发现性优先,与 README/主入口文档/TODO 同级):`PROJECT-OVERVIEW.md`(渐进折叠 Markdown)与 `PROJECT-OVERVIEW.html`(自包含离线交互看板)同归项目根并纳入版本控制(脱敏脚本同步覆盖 `.md` 与 `.html`)。特性四条:只读派生(以源文件为准,不新增权威源,按真实复杂度展开不设人为节点/链数上限)/ 同源重生成(覆盖式,git 历史即版本)/ 里程碑保鲜(阶段收口、ADR 或模块增减时刷新,日常小提交仅做非阻断滞后提醒)/ 新鲜度三件套自声明(生成时间戳 + 源清单 + 派生声明)。
 - **项目状态机主档**(ADR-0027/0029):`harness/state/` 归 `harness/` 根下(不污染项目根)。内容:`state.json`(机读主档,AI 读事实源:实体状态 + 演进状态树 + 宿主档案)+ `state.db`(SQLite 写介质,可选轨:CRUD 唯一写入口,CHECK 枚举/主键/悬空引用在写入口机械拒幻觉值;**db 是写介质非派生物**——state.json 由其机械导出,主档地位不变;gitignore 理由 = 二进制不进 git + 可从 git 里 state.json `init` 重建,恢复源恒在)+ `state.md`(人读派生,覆盖式生成)+ `role-rules.json`(role 推断规则表,人可改)。特性:覆盖式更新、git 即版本(同 `feature_list.json` 先例,不适用 `_vN`)/ 不进 i18n TRANSLATABLE(内部工作文件,同 STATUS-LOG 定位)/ harness-check 不校验其内部结构(状态断言归 `state-check.py`,含⑤ db↔json 一致性;本目录存在性本身合法)。
 - **实现期追踪文件**:`long-running-agent` 新建项目默认落 `harness/feature_list.json` 与 `harness/progress.txt`（<!-- compat: 兼容读既有 .claude/feature_list.json 与 .claude/claude-progress.txt -->;两处 `feature_list.json` 共存视为阻断冲突）。
 - 项目无 `harness/` 的:沿用各 skill 原约定(grill-with-docs:`docs/OPEN-DECISIONS.md` 或 CONTEXT 旁)。

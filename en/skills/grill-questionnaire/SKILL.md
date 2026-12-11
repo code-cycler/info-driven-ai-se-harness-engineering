@@ -1,9 +1,9 @@
 ---
 name: grill-questionnaire
-description: Batch-questionnaire stress-testing of existing plans, ADRs, or design drafts across 8 fixed dimensions (assumptions/one-way doors/alternatives/failure modes/blind spots/verifiability/reality conflicts/terminology). Codebase-bound default; findings only, never edits artifacts. Triggers: "stress-test", "review this", "pick holes".
+description: Batch-questionnaire stress-testing of existing plans, ADRs, or design drafts. Leads Wave 1 with strongest opponent falsification upfront, then challenges key claims across 9 fixed dimensions (incl. second-order & long-term evolution). Codebase-bound default; findings only, never edits artifacts. Triggers: "stress-test", "review this", "pick holes".
 lang: en
 en-source: skills/grill-questionnaire/SKILL.md
-zh-hash: e30f23fb3306
+zh-hash: 7d2f5cc1ea62
 ---
 
 [中文](../../../skills/grill-questionnaire/SKILL.md) · **English**
@@ -31,8 +31,8 @@ Convert "one-by-one adversarial grilling" into multi-wave batch questionnaires: 
 
 - **Manual / proactive**: triggered explicitly ("stress-test", "pick holes") or proposed via host's structured-questioning primitive (or numbered plain-text options + escape hatch) at the close of `design-questionnaire`.
 - **Mode selection**:
-  - **Codebase-bound (default)**: checks artifact-vs-reality contradictions (D7) and terminology consistency (D8). **Greenfield submode**: D7 checks against existing design docs/ADRs/constraints (`D1–D8` active; report notes code absent).
-  - **Pure-logic mode**: runs `D1–D6` only into an independent review report without writing `CONTEXT`/`ADR`/`OD`, advising re-test when project context exists.
+  - **Codebase-bound (default)**: checks artifact-vs-reality contradictions (D7) and terminology consistency (D8). **Greenfield submode**: D7 checks against existing design docs/ADRs/constraints (`D1–D9` active; report notes code absent).
+  - **Pure-logic mode**: runs `D1–D6` & `D9` only into an independent review report without writing `CONTEXT`/`ADR`/`OD`, advising re-test when project context exists.
 - **Batch vs single-point check**: if the input is actually one unformed dependency-chained decision, confirm via structured questioning whether to switch to `grill-with-docs`.
 
 ### 1. Read, verify & entry-calibration gate
@@ -44,7 +44,8 @@ Convert "one-by-one adversarial grilling" into multi-wave batch questionnaires: 
 
 ### 2. Generate questionnaire
 
-- **Sources**: fixed 8 dimensions ([GRILL-SKELETON.md](../../../skills/grill-questionnaire/GRILL-SKELETON.md) D1–D8; D1–D6 in pure logic) + artifact challenges + blind spots. Format per [QUESTIONNAIRE-FORMAT.md](../../../skills/grill-questionnaire/QUESTIONNAIRE-FORMAT.md), write to `harness/questionnaires/grill-<slug>-w<NN>.md` (`HARNESS-RULES.md` layering), cap 10 questions/wave.
+- **Strongest adversary falsification upfront (mandatory in Wave 1)**: before writing local patch questions, **first assume the artifact's whole proposal is flawed or over-engineered** from the strongest opponent & minimalist stance, hunting falsifying evidence, fatal counterexamples, edge collapses, and "do-nothing/do-less" alternatives; if any counterexample or simpler path holds, promote it as Wave 1 Q1 (prevents stress-testing from degenerating into surface polishing).
+- **Sources**: fixed 9 dimensions ([GRILL-SKELETON.md](../../../skills/grill-questionnaire/GRILL-SKELETON.md) D1–D9; D1–D6 & D9 in pure logic) + artifact challenges + blind spots. Format per [QUESTIONNAIRE-FORMAT.md](../../../skills/grill-questionnaire/QUESTIONNAIRE-FORMAT.md), write to `harness/questionnaires/grill-<slug>-w<NN>.md` (`HARNESS-RULES.md` layering), cap 10 questions/wave.
 - **Small-wave threshold**: if ≤ 3 questions, skip file creation and ask directly via host's structured-questioning primitive (or numbered plain-text list + escape hatch) keeping ★ + 🤔, appending verbatim summary to the latest archived questionnaire.
 - **Mandatory self-check counters**: verify equal counts of `'🤔 我定不了'`, `'❌ 这题跑偏'`, and `'✍️ 自定义: ____'` equal to total question count before delivery (max 1 ★recommendation per question).
 
@@ -61,7 +62,7 @@ Convert "one-by-one adversarial grilling" into multi-wave batch questionnaires: 
 
 ### 5. Termination & revision-authorization gate (hard stop)
 
-- Stop when `D1–D6/D8` covered + all key claims inspected + blind spots cleared + escape hatches in OD; present coverage matrix and review list.
+- Stop when `D1–D6/D9` covered (plus `D7–D8` in codebase mode) + all key claims inspected + blind spots cleared + escape hatches in OD; present coverage matrix and review list.
 - **Proactive revision authorization (hard stop)**: never wait silently — ask via host's structured-questioning primitive (or numbered plain-text options + escape hatch): ① Execute all non-⚠ revisions (**⚠ items confirmed individually**), ② Selective execution, ③ Defer (logged in TODO/report), ④ 🤔 Unsure → most reversible slice first. Load tiered authorization & optional dogfood details from [GRILL-DETAILS.md](../../../skills/grill-questionnaire/GRILL-DETAILS.md).
 
 ## Division of labor within the family
@@ -79,7 +80,7 @@ Convert "one-by-one adversarial grilling" into multi-wave batch questionnaires: 
 <supporting-info>
 
 - Probing, chunking, triage & tiered authorization (load on demand): [GRILL-DETAILS.md](../../../skills/grill-questionnaire/GRILL-DETAILS.md)
-- Stress-test 8-dimension skeleton: [GRILL-SKELETON.md](../../../skills/grill-questionnaire/GRILL-SKELETON.md)
+- Stress-test 9-dimension skeleton: [GRILL-SKELETON.md](../../../skills/grill-questionnaire/GRILL-SKELETON.md)
 - Questionnaire format (engine copy, intentional forks in `FORK-NOTES.md`): [QUESTIONNAIRE-FORMAT.md](../../../skills/grill-questionnaire/QUESTIONNAIRE-FORMAT.md)
 - Parsing & landing rules (engine copy): [PROCESSING-RULES.md](../../../skills/grill-questionnaire/PROCESSING-RULES.md)
 - Skill design records (project side only): repo `skills/grill-questionnaire/DESIGN.md`
