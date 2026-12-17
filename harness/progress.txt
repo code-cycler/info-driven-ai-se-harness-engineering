@@ -1,4 +1,19 @@
 ================================================================================
+SESSION: human-context-ergonomics 第一批-1 (F091) — 立 ADR-0037 与状态投影白话化
+时间: 2026-12-17T15:06:00+08:00
+================================================================================
+
+## 完成的任务
+1. **立 `ADR-0037` 并补齐 `ADR-0034` 修订指针（F091）**：
+   - 新建 `harness/adr/0037-human-context-ergonomics-and-overview-split.md`，确立 `.md` 快速入门与 `.html` 全覆盖项目字典分家、5 项明文轻量保鲜指纹、两步走节奏与第一批净行数不增门槛，并显式声明 `methodology_v5.md:324` 与 `HARNESS-RULES.md:66` 第一批暂滞至第二批校准；同步在 `ADR-0034` 关联节加后续修订指针。
+2. **状态投影与 `TODO.md` 去黑话（零改 `state-db.py`/`state-check.py`）**：
+   - 将 `ADR-0037` 登记入状态机（426 实体），无尾换行更新 `harness/state/state.json` 的 `meta.status_line`/`meta.next`/`generated_at` 与树节点关联，执行 `state-db.py re-import` 刷新 `TODO.md` 与 `AGENTS.md` `psm` 围栏；清理 `TODO.md` 非围栏区裸内部编号表述并保留批次 3 待真仓核验状态。
+   - 跑通 `python3 scripts/gate.py check --verbose` 全 8 项 `[PASS]`。
+
+## 下一步
+- 按单线程串行执行 `F092`（升级 `scripts/audit-check.py` 5 项明文保鲜指纹与 `--selftest`）。
+
+================================================================================
 SESSION: human-context-ergonomics 设计全链定稿、设计成果提交与 long-running 规划段(F091–F096)
 时间: 2026-12-17T14:35:00+08:00
 ================================================================================

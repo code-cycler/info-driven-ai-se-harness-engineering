@@ -4,9 +4,9 @@
 
 ## 概览
 
-- 实体 **425** 个(时点 = 2026-12-17T14:40:00+08:00)
-- role 分布:归档 145 / 设计套 92 / 代码 77 / 治理 47 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
-- lifecycle 分布:生效 295 / 已收口 126 / 已退役 4
+- 实体 **426** 个(时点 = 2026-12-17T15:05:00+08:00)
+- role 分布:归档 145 / 设计套 92 / 代码 77 / 治理 48 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
+- lifecycle 分布:生效 296 / 已收口 126 / 已退役 4
 - 状态树:节点 7,主线指针 = `human-context-ergonomics`(活跃);活跃:human-context-ergonomics;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
 ## 需关注与特别注记实体(共 143 个;常态无注记实体已折叠归 state.json)
@@ -176,7 +176,7 @@ flowchart TD
 | decision-unburden | feature | 决策减负——分级出题+预勾默认开+delegate 破冰与深化(OD-13/14/23/27 四联承接) | 合并 | 2026-11-04 至 2026-11-05 | [设计套](../design/decision-unburden) · [问卷](../questionnaires/archive/decision-unburden) · [ADR-0032](../adr/0032-decision-tiering-default-delegation.md) · [TODO 块](../../TODO.md) |
 | destructive-update | feature | 破坏式更新/可遗忘能力(OD-29 触发⑤席位承接:三档遗忘×分对象矩阵×触发判定×流程权限) | 合并 | 2026-11-02 至 2026-11-02 | [设计套](../design/destructive-update) · [问卷](../questionnaires/archive/destructive-update) · [ADR-0031](../adr/0031-iron3-information-loss-layering.md) · [TODO 块](../../TODO.md) |
 | host-bootstrap | feature | 类 Claude 工具适配·环境落地引导 skill(家族第 11 成员候选) | 合并 | 2026-11-01 至 2026-11-02 | [设计套](../design/host-bootstrap) · [问卷](../questionnaires/archive/host-bootstrap) · [ADR-0030](../adr/0030-host-bootstrap-skill-family-eleventh.md) · [TODO 块](../../TODO.md) |
-| human-context-ergonomics | feature | 人机双上下文分治与工作流人因减负——.md快速入门/.html字典分家、指纹保鲜、状态去黑话与全局规则纠偏 | 活跃(主线) | 2026-12-17 至 — | [设计套](../design/human-context-ergonomics) · [问卷](../questionnaires/archive/human-context-ergonomics) · [TODO 块](../../TODO.md) |
+| human-context-ergonomics | feature | 人机双上下文分治与工作流人因减负——.md快速入门/.html字典分家、指纹保鲜、状态去黑话与全局规则纠偏 | 活跃(主线) | 2026-12-17 至 — | [设计套](../design/human-context-ergonomics) · [问卷](../questionnaires/archive/human-context-ergonomics) · [ADR-0037](../adr/0037-human-context-ergonomics-and-overview-split.md) · [TODO 块](../../TODO.md) |
 | project-state-machine | feature | 项目状态机(统一状态模型 + 投影单向化,ADR-0027/0028) | 合并 | 2026-10-22 至 2026-10-28 | [设计套](../design/project-state-machine) · [问卷](../questionnaires/archive/project-state-machine) · [ADR-0027](../adr/0027-unified-state-model-projection-oneway.md) · [ADR-0028](../adr/0028-project-state-skill-family-tenth.md) · [TODO 块](../../TODO.md) |
 | state-sqlite | feature | 状态机 SQLite 查询投影(只读派生·按项目规模可选采用) | 合并 | 2026-11-01 至 2026-11-02 | [设计套](../design/state-sqlite) · [问卷](../questionnaires/archive/state-sqlite) · [ADR-0029](../adr/0029-sqlite-write-medium-trust-anchor.md) · [TODO 块](../../TODO.md) |
 

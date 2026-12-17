@@ -44,3 +44,4 @@
 - 来源:2026-12-11 `grill-with-docs` 路线 A 绑库深钻(Q1–Q5 人裁决)。
 - 局部修订:[ADR-0026](0026-proj-overview-derived-view-route.md)(启用 HTML 双格式并废除固定节点/链数上限)、[ADR-0027](0027-unified-state-model-projection-oneway.md)(精简 `state.md` 派生内容)。
 - 相关:[ADR-0031](0031-iron3-information-loss-layering.md)(铁律 3 分层:冷台账迁出不丢原始信息)、[OD-1](../OPEN-DECISIONS.md)(脱敏门扩扫 `.html`)、[CONTEXT.md](../CONTEXT.md)(「双模信息架构·冷热与模态三分野」词条)。
+- 后续修订:[ADR-0037](0037-human-context-ergonomics-and-overview-split.md)(2026-12-17 人机双上下文分治:确立 `.md` 快速入门与 `.html` 全覆盖项目字典分家、5 项明文保鲜指纹与两步走节奏)。
