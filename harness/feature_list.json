@@ -1399,9 +1399,9 @@
         "用 ~25 行零 DOM 破坏脚本升级 #globalSearch(遍历全6页 .card/tr/details 标 .search-hit 外框 + #searchBanner 出可点击命中徽章由人点击切页滚动,禁止打字中跳页)",
         "跑通 audit-check.py、desensitize.py . 与手动全6页检索自验(含本批净行数大幅下降核对)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规划段反推自 L1-contract §2.1 & §2.2(含 W00 补充声明与 L1 补充声明去硬行数上限)",
+      "passes": true,
+      "last_tested": "2026-12-17T15:11:06+08:00",
+      "notes": "规划段反推自 L1-contract §2.1 & §2.2(含 W00 补充声明与 L1 补充声明去硬行数上限);2026-12-17 实测 audit-check 0 提醒、desensitize 0 命中、浏览器全 6 页检索与徽章点击跳转全过(零控制台错误),双视图净减 230 行",
       "created_at": "2026-12-17T14:35:00+08:00"
     },
     {
