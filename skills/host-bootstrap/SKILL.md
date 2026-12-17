@@ -38,7 +38,7 @@ description: 环境落地引导(家族第 11 个,横切工具型)。向目标宿
 2. **能力探测** — 三能力位(hooks/subagent/skill)经 project-state 探测原语取 host 档案;矩阵查无该宿主 → 未知宿主协议(§决策规则);降级矩阵定档(无 hooks → DoD 三问承载;无 subagent → 主 agent 自扫;全无 → 纯 DoD;状态机缺位 → 直接探测三能力位,结果仅入探测报告不落档)。
 3. **粒度问人** — 三档:最小切片(五 skill:design-questionnaire / grill-questionnaire / long-running-agent / retro-questionnaire / action-questionnaire,主路径闭环,**新采纳者推荐**)/ 核心档(加 doctor-harness / project-state / proj-overview)/ 全量(家族全体);人可自定义组合。
 4. **skills 分发** — 按矩阵 skills_paths(user 必有;project 为 null 则跳过并在落地清单留痕);软链优先、失败降级拷贝(清单标注);**首装 vs 升级两分**:目标不存在 = 首装直接装;目标存在 → diff 前置——版本差且源 = 本仓 main → git 可回退原则下正常覆盖,落地清单留 diff 摘要;非版本差语义漂移(手改痕迹)→ 抢救协议:呈现差异问人,不静默覆盖。
-5. **入口文档** — 按矩阵 `entry_doc`(`global_path`/`project_name`/`level`)定位:全局入口先解析 `realpath` 归组渲染单/多宿主 `hb` 围栏(共链宿主绝不拆断软链,写前强制 confirm + diff 预览);项目级入口按三初态分支注入并写入 `- 治理档位: 轻量 | 标准 | 严格`（升级时**必须保留用户既有档位值,绝不覆盖**;若存在薄指针指向主锚则写主锚）。
+5. **入口文档** — 按矩阵 `entry_doc`(`global_path`/`project_name`/`level`)定位:全局入口先解析 `realpath` 归组渲染单/多宿主 `hb` 围栏(含跨新老项目通用四意图自纠偏紧凑提示,共链宿主绝不拆断软链,写前强制 confirm + diff 预览);项目级入口按三初态分支注入并写入 `- 治理档位: 轻量 | 标准 | 严格`（升级时**必须保留用户既有档位值,绝不覆盖**;若存在薄指针指向主锚则写主锚）。
    - **三档默认推演参考(未声明时只降不升)**:有 `harness/state/state.json` 或根 `delegation.md` → `严格`;否则有 `harness/design/` 或 `feature_list.json` → `标准`;皆无 → `轻量`。
    - **可选双层确定性门禁（`git hooks` 底线 + 原生增强）**：若人确认接入提交/推送前确定性检查，按需读取 [HOOKS-GUIDE.md](./HOOKS-GUIDE.md) 并先用 `--dry-run` 预览 `python3 <当前 skill 所在目录>/scripts/install-git-hooks.py --repo-root <项目根>`（严禁未确认覆盖既有 `.git/hooks/*` 或改动 `core.hooksPath`）。
 6. **产物三件落盘** — 探测报告 / 落地清单 / 使用指引 → 目标项目根 `harness/bootstrap/`(已有 harness/ 并入,无则建)。

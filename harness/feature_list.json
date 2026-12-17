@@ -1413,9 +1413,9 @@
         "同步 README.md 与 en/README.md 的 4 意图与 proj-overview 卡片表述,回译变动 SKILL.md 与 CHANGELOG.md 并逐一 --stamp",
         "跑通 skill-budget-check.py --strict、i18n-check.py .、gate.py sync-skills --from-repo 与 skills-sync-check.py 全 0 违规"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规划段反推自 L1-contract §1/§2.4 & 提问波 B2 A2 折中原地精写版",
+      "passes": true,
+      "last_tested": "2026-12-17T15:18:00+08:00",
+      "notes": "规划段反推自 L1-contract §1/§2.4 & 提问波 B2 A2 折中原地精写版;2026-12-17 实测 skill-budget-check --strict=0、i18n-check=0(17文件)、4宿主 sync-skills+skills-sync-check=0、audit-check 对外件>120字=0 且累计净行数为负(-42)",
       "created_at": "2026-12-17T14:35:00+08:00"
     },
     {

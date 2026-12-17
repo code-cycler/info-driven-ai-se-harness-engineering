@@ -3,7 +3,7 @@ name: host-bootstrap
 description: Environment bootstrap guidance (11th skill, cross-cutting tool type). Performs capability probing, skills distribution, hb-fence entry-doc injection, and usage guide for target host environments via greenfield/brownfield modes and HOST-MATRIX.json. Triggers: "environment bootstrap", "install onto a host", "host adaptation".
 lang: en
 en-source: skills/host-bootstrap/SKILL.md
-zh-hash: 7807df3af312
+zh-hash: 8fd2cd1f1337
 ---
 
 [中文](../../../skills/host-bootstrap/SKILL.md) · **English**
@@ -45,7 +45,7 @@ Install this repository's methodology skill family onto a target host environmen
 2. **Capability probing** — query `project-state` for `hooks`/`subagent`/`skill`; if host absent from matrix, run the Unknown-Host Protocol; select fallback tier (no hooks → DoD 3-question check; no subagent → main agent scans alone; absent state machine → report in probing report only).
 3. **Granularity selection** — **Minimal slice** (5 skills: `design-questionnaire` / `grill-questionnaire` / `long-running-agent` / `retro-questionnaire` / `action-questionnaire`, **recommended for new adopters**), **Core tier** (+ `doctor-harness` / `project-state` / `proj-overview`), or **Full tier** (all 11 skills), or custom combination.
 4. **Distribute skills** — per matrix `skills_paths` (symlink preferred, copy fallback logged; `project: null` skipped & recorded); **first-install vs upgrade**: clean diff against repo `main` updates safely with diff summary; hand-edited semantic drift triggers rescue prompt instead of silent overwrite.
-5. **Entry documents** — resolve `entry_doc` (`global_path`/`project_name`/`level`): for globals, resolve `realpath` first to group shared hosts (never break shared symlinks, preview diff + confirm before write); for projects, inject per initial-state branch and emit `- 治理档位: 轻量 | 标准 | 严格` (**preserve existing user tier on upgrade**; target real anchor if `@` thin pointer exists).
+5. **Entry documents** — resolve `entry_doc` (`global_path`/`project_name`/`level`): for globals, resolve `realpath` first to group shared hosts (injecting the cross-project 4-intent self-correction prompt inside `hb` fences without breaking shared symlinks; preview diff + confirm before write); for projects, inject per initial-state branch and emit `- 治理档位: 轻量 | 标准 | 严格` (**preserve existing user tier on upgrade**; target real anchor if `@` thin pointer exists).
    - **Default heuristic when undeclared (downgrade-only)**: `harness/state/state.json` or root `delegation.md` → `strict`; else `harness/design/` or `feature_list.json` → `standard`; else → `lightweight`.
    - **Optional two-layer deterministic gates (`git hooks` baseline + native enhancements)**: when human confirms enabling pre-commit/pre-push checks, read [HOOKS-GUIDE.md](../../../skills/host-bootstrap/HOOKS-GUIDE.md) and preview first with `python3 <this-skill-dir>/scripts/install-git-hooks.py --repo-root <project-root> --dry-run` (never overwrite existing hooks silently or reset `core.hooksPath`).
 6. **Land 3 artifacts** — write probing report / installation list / usage guide to `<project-root>/harness/bootstrap/`.

@@ -42,7 +42,8 @@
 ## 方法论 harness 工程包(落装路由 · <host>)
 - 本机已落装 skills:<N 个,按粒度档> → `<user-skills-dir>`(清单见目标项目 harness/bootstrap/)
 - 宿主原语速查:结构化提问=`<ask_user|无→纯文本>` | 子代理=`<subagent|无→串行>` | 代理通信=`<agent_messaging|无→文件接力>` | 压缩=`<context_compact|无→重开重建>` | hooks=`<hooks_config_dir|null>`
-- 面向与体检:各 skill 触发词与路由见方法论 §3.3.1;体检/升级对 AI 说「host-bootstrap 体检」(棕地模式,基准 = 本仓 main HEAD)
+- 意图路由与自纠偏(跨新老项目通用):想清楚(未敲定先 design-Q/单点深钻,动作已清只 action-Q)/挑毛病(grill-Q)/动手干(long-running+delegate)/看全局(proj-overview/project-state/retro/doctor/host-bootstrap);遇多模块或未想清却直奔开干时先给 1 句反偏提醒再动
+- 体检与升级:对 AI 说「host-bootstrap 体检」(棕地模式,基准 = 本仓 main HEAD)
 <!-- hb:end -->
 ```
 
@@ -60,7 +61,8 @@
   |---|---|---|---|---|---|
   | <host-1> | <ask_user> | <subagent> | <agent_messaging> | <context_compact> | <hooks_config_dir|null> |
   | <host-2> | <ask_user> | <subagent> | <agent_messaging> | <context_compact> | <hooks_config_dir|null> |
-- 面向与体检:各 skill 触发词见方法论 §3.3.1;体检/升级说「host-bootstrap 体检」(基准 = 本仓 main HEAD)
+- 意图路由与自纠偏(跨新老项目通用):想清楚(未敲定先 design-Q/单点深钻,动作已清只 action-Q)/挑毛病(grill-Q)/动手干(long-running+delegate)/看全局(proj-overview/project-state/retro/doctor/host-bootstrap);遇多模块或未想清却直奔开干时先给 1 句反偏提醒再动
+- 体检与升级:说「host-bootstrap 体检」(基准 = 本仓 main HEAD)
 <!-- hb:end -->
 ```
 

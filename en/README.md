@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: README.md
-zh-hash: d0105017c98f
+zh-hash: 7e9ac91cb076
 ---
 [中文](../README.md) · **English**
 
@@ -73,7 +73,7 @@ flowchart TD
     H -.-> E
     I["📋 /action-questionnaire<br/>detail confirmation before actions<br/>(lightweight prelude + standalone small-action entry)"] -.->|before implementation| E
     J["🩺 /doctor-harness<br/>harness evolution governance (layering/migration/validation/traceability)"] -.->|governance of design products| B
-    K["🗺️ /proj-overview<br/>human-readable dual mastery views<br/>(collapsible MD + zoomable HTML)"] -.->|lost-and-recover / re-orient| A
+    K["🗺️ /proj-overview<br/>human mastery view split<br/>(.md quick-starter + .html dictionary)"] -.->|lost-and-recover / re-orient| A
     L["⚙️ /project-state<br/>project state machine (entities + tree + projection + assertions)<br/>(state infrastructure, cross-cutting)"] -.->|state update / drift repair| E
     M["🚀 /host-bootstrap<br/>environment bootstrap (install / health-check / guide)<br/>(cross-cutting tool type, outward)"] -.->|new environment adopts the family| N["🌐 target host environment"]
 ```
@@ -156,8 +156,8 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 ### /proj-overview — human-readable dual project-mastery views (cross-cutting tool type, read-only derived)
 
 - **Triggers**: "project map", "project panorama", "I'm lost", "re-orient", "regenerate project view"
-- **Products**: `PROJECT-OVERVIEW.md` (progressive folding) and `PROJECT-OVERVIEW.html` (self-contained interactive zoomable board) at project root; expands by true complexity (no artificial node/chain/line caps): layered architecture topology BFS + end-to-end mechanism penetration DFS + source-anchored decision synthesis; overwrite regeneration
-- **Core mechanism**: dual-modality information architecture — separating human-read hot entries from AI audit ledgers; snapshot = fetched from project-state at generation time (never ghost-written by AI); milestone refresh required + non-blocking staleness advisory; source files govern
+- **Products**: `PROJECT-OVERVIEW.md` (5-minute minimalist quick-starter with acronym-free 3-tier map & 4-intent cards) and `PROJECT-OVERVIEW.html` (exhaustive offline project dictionary with cross-tab `.search-hit` badge navigation) at project root; expands by real complexity (no artificial node/chain/line caps); overwrite regeneration
+- **Core mechanism**: dual-context split + dual-modality architecture — `.md` rebuilds mental models quickly, `.html` answers full ADR/OD/skill lookups, static next-steps defer to `TODO.md`, and a 5-field plaintext header fingerprint triggers non-blocking advisories on structural/decision shifts; source files govern
 
 ### /project-state — project state machine (cross-cutting infrastructure type, unified state model)
 
@@ -168,7 +168,7 @@ The 11 skills form a five-stage loop plus cross-cutting members (see the diagram
 ### /host-bootstrap — environment bootstrap guidance (cross-cutting tool type, outward)
 
 - **Triggers**: "environment bootstrap", "install onto a host", "new-environment onboarding", "host adaptation", "reinstall health-check", "port the methodology"
-- **Products**: three artifacts in the target project root `harness/bootstrap/` (probing report / installation list / usage guide) + entry-doc injection inside hb fences
+- **Products**: three artifacts in the target project root `harness/bootstrap/` (probing report / installation list / usage guide) + entry-doc injection inside `hb` fences (carrying the compact cross-project 4-intent self-correction prompt)
 - **Core mechanism**: seed-matrix driven (HOST-MATRIX.json; unknown-host probe-and-ask protocol) + dual mode (greenfield full chain / brownfield health-check) + first-install vs upgrade split; outward-facing — doctor-harness governs inward, project-state is the probing authority (ADR-0030)
 
 ### Skill question / confirmation dimensions at a glance
