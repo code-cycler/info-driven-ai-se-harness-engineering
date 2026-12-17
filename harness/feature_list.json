@@ -1426,9 +1426,9 @@
         "向用户逐份呈示完整 diff 并获得显式人工确认:动作 A 原地刷新全局 hb 围栏四意图纠偏紧凑提示,动作 B 单独清理 ~/.claude/CLAUDE.md 围栏外第 34-47 行旧触发边界与按文件数条款",
         "写入后验证两条 symlink 完好未断、围栏外未审正文 0 误改,且跨新老项目场景全局规则均生效"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规划段反推自 L1-contract §2.4(单向门必经人逐份审 diff 确认)",
+      "passes": true,
+      "last_tested": "2026-12-17T15:20:00+08:00",
+      "notes": "规划段反推自 L1-contract §2.4(单向门必经人逐份审 diff 确认);2026-12-17 备份 .bak-2026-12-17 并获用户「确认」后写入,diff 核验围栏外 0 误改且 ~/.zcode/AGENTS.md 与 ~/.gemini/GEMINI.md 软链完好",
       "created_at": "2026-12-17T14:35:00+08:00"
     },
     {
