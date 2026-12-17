@@ -3,7 +3,7 @@ name: host-bootstrap
 description: Environment bootstrap guidance (11th skill, cross-cutting tool type). Performs capability probing, skills distribution, hb-fence entry-doc injection, and usage guide for target host environments via greenfield/brownfield modes and HOST-MATRIX.json. Triggers: "environment bootstrap", "install onto a host", "host adaptation".
 lang: en
 en-source: skills/host-bootstrap/SKILL.md
-zh-hash: 8fd2cd1f1337
+zh-hash: 5d4aa63c3187
 ---
 
 [中文](../../../skills/host-bootstrap/SKILL.md) · **English**
@@ -49,7 +49,7 @@ Install this repository's methodology skill family onto a target host environmen
    - **Default heuristic when undeclared (downgrade-only)**: `harness/state/state.json` or root `delegation.md` → `strict`; else `harness/design/` or `feature_list.json` → `standard`; else → `lightweight`.
    - **Optional two-layer deterministic gates (`git hooks` baseline + native enhancements)**: when human confirms enabling pre-commit/pre-push checks, read [HOOKS-GUIDE.md](../../../skills/host-bootstrap/HOOKS-GUIDE.md) and preview first with `python3 <this-skill-dir>/scripts/install-git-hooks.py --repo-root <project-root> --dry-run` (never overwrite existing hooks silently or reset `core.hooksPath`).
 6. **Land 3 artifacts** — write probing report / installation list / usage guide to `<project-root>/harness/bootstrap/`.
-7. **Usage guide** — tailor per adopter vs migrator in the target user's language.
+7. **Usage guide** — tailor per adopter vs migrator in the target user's language; for brownfield repos with source code but no `harness/design/` or `CONTEXT.md`, point next-step guidance directly to `design-questionnaire` to extract minimum glossary and entry run commands.
 
 ## Decision rules
 

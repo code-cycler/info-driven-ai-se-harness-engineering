@@ -1452,11 +1452,16 @@
         "修订 host-bootstrap/SKILL.md 棕地步 1 句桥接、project-state/SKILL.md 树 merge 1 句微钩（不虚构 state-db merge）、retro-questionnaire/RETRO-SKELETONS.md §5 1 条微钩",
         "先改 zh 后改 en 补译 en/skills/{design-questionnaire,host-bootstrap,project-state}/SKILL.md 并 --stamp，跑通 sync-skills 与 gate.py check --verbose 8/8 PASS 后本地提交"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规划段反推自 L2-build-batch3-4 §2 F097 与 grill W01 R1/R3/R4；待进入实现批执行",
+      "passes": true,
+      "last_tested": "2026-12-18T01:46:38+08:00",
+      "notes": "已按 L2-build-batch3-4 §2 F097 与 grill R1/R3/R4 完成 design-Q/WORKFLOW-DETAILS/host-bootstrap/project-state/RETRO-SKELETONS 修订、3 件 en/ 补译 --stamp 与 4 宿主同步",
       "created_at": "2026-12-18T01:36:00+08:00",
-      "verification": null
+      "verification": {
+        "command": "python3 scripts/gate.py check --verbose",
+        "exit_code": 0,
+        "verified_at": "2026-12-18T01:46:38+08:00",
+        "evidence": "gate.py check --verbose 8/8 PASS (脱敏 0 命中 / 预算纯度 41 分发 md 0 阻断 0 警戒 / N 锚同步 4 verified / i18n 17 en 文件 0 违规 / 布局 / 内容真实与保鲜 / 状态机 430 实体无提醒 / 引擎围栏一致)"
+      }
     },
     {
       "id": "F098",

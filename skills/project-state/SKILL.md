@@ -35,7 +35,7 @@ description: 项目状态机(横切基础设施)。以 harness/state/state.json 
 
 **树组**(对象 = 工作流单元,状态四值 = 活跃/合并/挂起/废弃):
 - `fork`(开分支;worktree 开工 = fork;逻辑分支与 git 物理分支解耦)
-- `merge`(并入主线,记合并点;**层闸门通过 / 阶段收口 = merge**)
+- `merge`(并入主线,记合并点;**层闸门通过 / 阶段收口 = merge**；阶段收口合并时提醒核对 `CONTEXT.md` 词汇表并委托 `proj-overview` 刷新人读总览)
 - `suspend` / `kill`(废弃分支记**死亡快照**:补测式,从 git/TODO 事后可判)
 
 多会话并发:无锁,git 合并;json 冲突本身 = 升人裁决信号(db 轨:合并后 `state-db.py re-import` 回流)。人的写通道双通道:对话发起(正道,AI 执行 update 并留痕)或手编 state.json(透明兜底,工具容忍并重排键序;db 轨经 re-import 回流)。

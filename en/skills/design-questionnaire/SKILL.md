@@ -3,7 +3,7 @@ name: design-questionnaire
 description: Batched questionnaire design for project init and major features. Produces multi-wave Markdown questionnaires (ticks + escape hatch + custom) and lands answers by LN layer into harness/design/, ADRs, OPEN-DECISIONS, and CONTEXT. Triggers: "init design", "new feature design", "create questionnaire".
 lang: en
 en-source: skills/design-questionnaire/SKILL.md
-zh-hash: 9d21b680127b
+zh-hash: 0370ee266260
 ---
 
 [中文](../../../skills/design-questionnaire/SKILL.md) · **English**
@@ -39,11 +39,12 @@ Convert "one-by-one Q&A" into multi-wave Markdown questionnaires: each wave emit
 
 - Read project main entry doc (`AGENTS.md` or host-convention entry doc), `TODO.md` (if present), and existing `harness/` governance files (`CONTEXT.md`, `adr/`, `OPEN-DECISIONS.md`, `design/`).
 - For non-greenfield repos, optionally dispatch 1–3 **independent read-only explorer subagents** (or run isolated main-session passes when native subagents are unavailable) returning structured fact+source tuples; verify every cited fact directly.
+- **Brownfield source extraction** (triggered when source code exists without `harness/design/` and `CONTEXT.md`): read-only extract minimum glossary + entry run commands, confirm merged into Step 2 calibration, and land per 3 tiers (**load [WORKFLOW-DETAILS.md](../../../skills/design-questionnaire/WORKFLOW-DETAILS.md) §7**).
 - **On-demand loading**: whenever external dependencies require compile/call probing, lightweight draft-first mode applies, or unverified assumptions need cross-wave ledger tracking, **load [WORKFLOW-DETAILS.md](../../../skills/design-questionnaire/WORKFLOW-DETAILS.md) §1–3**.
 
 ### 2. Generate questionnaire
 
-- **Entry-calibration gate (incl. `D0` problem-reframing check; exempt in lightweight tier)**: before generating each layer's W00, first run **`D0` underlying-need trace** — separate preset means/symptoms from underlying real needs to catch `XY Problem` or additive patching; then confirm via host structured-questioning primitive (or numbered plain-text fallback) the **project understanding summary + content corpus profile + current-layer design focus** (surface any deeper reframing or subtractive option side-by-side in the same interaction, zero extra turns).
+- **Entry-calibration gate (incl. `D0` problem-reframing check; exempt in lightweight tier)**: before generating each layer's W00, first run **`D0` underlying-need trace** — separate preset means/symptoms from underlying real needs to catch `XY Problem` or additive patching; then confirm via host structured-questioning primitive (or numbered plain-text fallback) the **project understanding summary + content corpus profile + current-layer design focus** (include the brownfield extraction summary if triggered; surface any deeper reframing or subtractive option side-by-side in the same interaction, zero extra turns).
 - **W00 preview (mandatory per layer, never combined with W01)**: emit `<layer>-w00.md` first (main high/medium-risk list + low-risk batch zone, except single-file multi-section form); pre-tick `[x]` defaults on by default unless user specifies「不预勾」, **never pre-ticking one-way doors** (publish/delete/spend/desensitize/canonical revision/skill-family change); leave blank or picked-out items route into W01; omit 🤔 in W00; keep supplementary box; process W00 before authoring W01.
 - **Pre-delegation check & parallel shadow review**: inspect `<project-root>/delegation.md` (3 branches) and spawn parallel de-biased shadow review (hard deadline before write-to-disk confirmation) — **load [WORKFLOW-DETAILS.md](../../../skills/design-questionnaire/WORKFLOW-DETAILS.md) §4–5**; format & resolution specs in [QUESTIONNAIRE-FORMAT.md](../../../skills/design-questionnaire/QUESTIONNAIRE-FORMAT.md) and [PROCESSING-RULES.md](../../../skills/design-questionnaire/PROCESSING-RULES.md).
 - **Three-tier governance trimming**: `strict` runs full workflow (W00 + shadow + ledger + state machine); `standard` runs normal pipeline; `lightweight` permits L0 single-layer, skips shadow & file archive (summary in chat) and skips mandatory state-machine registration, while keeping Iron rule 5 & dependency verification.

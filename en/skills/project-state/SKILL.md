@@ -3,7 +3,7 @@ name: project-state
 description: Project state machine (cross-cutting infrastructure) using harness/state/state.json to manage per-file entity state (role/lifecycle/freshness), evolution tree, and host profiles, with one-way projection to TODO/entry psm fences and assertions. Triggers: "state machine update", "state drift", "register files".
 lang: en
 en-source: skills/project-state/SKILL.md
-zh-hash: 5fd03d3e9eed
+zh-hash: 12457eeabf66
 ---
 
 [中文](../../../skills/project-state/SKILL.md) · **English**
@@ -39,7 +39,7 @@ Maintain the project's unified state model — per-file entity state + evolution
 - `batch-scan` (fills unregistered paths; refusal details reported)
 - `re-import` (flows hand-edited `state.json` back into `state.db`; aborts if unexported db writes exist)
 
-**Tree group** (`活跃`/`合并`/`挂起`/`废弃`): `fork`, `merge` (at layer gate / stage close), `suspend` / `kill` (with post-hoc death snapshot). Concurrency uses git merge (`re-import` afterward).
+**Tree group** (`活跃`/`合并`/`挂起`/`废弃`): `fork`, `merge` (at layer gate / stage close; remind to review `CONTEXT.md` glossary updates and delegate overview refresh to `proj-overview` upon stage merge), `suspend` / `kill` (with post-hoc death snapshot). Concurrency uses git merge (`re-import` afterward).
 
 ## One-way projection protocol (state → carriers)
 

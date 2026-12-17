@@ -1,4 +1,20 @@
 ================================================================================
+SESSION: cross-host-meta-methodology 批次 4 ① — 棕地源码反提与合并刷新微钩 (F097)
+时间: 2026-12-18T01:46:38+08:00
+================================================================================
+
+## 完成的任务
+1. **跨工具棕地源码反提入口与细则落地**：
+   - `skills/design-questionnaire/SKILL.md` 第 1 步新增 1 行棕地源码反提入口，第 2 步入口校准闸门纳入反提摘要合停确认（正文保持 9513 B < 10 KiB）。
+   - `skills/design-questionnaire/WORKFLOW-DETAILS.md` 新增 `§7 棕地源码反提（三档裁剪）`，明确非治理棕地扫描范围、并入校准合停、标准/严格直出 `CONTEXT.md` 并委托 `proj-overview` 刷新双视图、轻量仅进对话与 `L0-vision`、严禁新建 `current/` 且不替代 `doctor-harness` `HARNESS-RULES.md` §8。
+2. **三家联动微钩与英文镜像 / 4 宿主同步**：
+   - `skills/host-bootstrap/SKILL.md` 步 7 `使用指引` 新增 1 句棕地桥接、`skills/project-state/SKILL.md` 树组 `merge` 新增 1 句上下文与总览联动微钩、`skills/retro-questionnaire/RETRO-SKELETONS.md` §5 新增 1 行总览与词表新鲜度核查。
+   - 同步回译 `en/skills/{design-questionnaire,host-bootstrap,project-state}/SKILL.md` 并逐件 `--stamp`，运行 `gate.py sync-skills --from-repo` 写入 zcode/codex 10 文件（claude-code/antigravity 软链共指），`gate.py check --verbose` 8/8 PASS。
+
+## 下一步
+- 串行推进 `F098`（`long-running-agent` 合并升级与 `HOOKS-GUIDE.md` L25 禁跳过旁路句）。
+
+================================================================================
 SESSION: cross-host-meta-methodology 批次 4 ①+② 设计、grill W01 压测与规划段（F097–F099）
 时间: 2026-12-18T01:36:00+08:00
 ================================================================================

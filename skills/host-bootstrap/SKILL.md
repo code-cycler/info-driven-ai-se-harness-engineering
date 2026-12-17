@@ -42,7 +42,7 @@ description: 环境落地引导(家族第 11 个,横切工具型)。向目标宿
    - **三档默认推演参考(未声明时只降不升)**:有 `harness/state/state.json` 或根 `delegation.md` → `严格`;否则有 `harness/design/` 或 `feature_list.json` → `标准`;皆无 → `轻量`。
    - **可选双层确定性门禁（`git hooks` 底线 + 原生增强）**：若人确认接入提交/推送前确定性检查，按需读取 [HOOKS-GUIDE.md](./HOOKS-GUIDE.md) 并先用 `--dry-run` 预览 `python3 <当前 skill 所在目录>/scripts/install-git-hooks.py --repo-root <项目根>`（严禁未确认覆盖既有 `.git/hooks/*` 或改动 `core.hooksPath`）。
 6. **产物三件落盘** — 探测报告 / 落地清单 / 使用指引 → 目标项目根 `harness/bootstrap/`(已有 harness/ 并入,无则建)。
-7. **使用指引** — 双档一体按受众裁剪:新采纳者(触发词 + 最小切片 + 下一步建议)/ 迁移者(与既有配置合并说明);语言跟随目标环境用户。
+7. **使用指引** — 双档一体按受众裁剪:新采纳者(触发词 + 最小切片 + 下一步建议)/ 迁移者(与既有配置合并说明);语言跟随目标环境用户。若目标仓为已有源码却尚无 `harness/design/` 与 `CONTEXT.md` 的棕地项目，下一步建议直接触发 `design-questionnaire` 从源码反提最小词汇表与入口运行命令。
 
 ## 决策规则
 
