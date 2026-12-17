@@ -38,10 +38,12 @@ project/
 | `id` | string | 功能唯一标识符（如 `FEAT-001`，完整 JSON 示例见 [MULTI-WORKTREE.md](./MULTI-WORKTREE.md)） |
 | `category` | string | `functional` / `ui` / `api` / `performance` / `security` |
 | `priority` | string | `high` / `medium` / `low` |
-| `description` | string | 清晰的功能描述 |
+| `name` | string | 清晰的功能名称（兼容旧字段 `description`） |
 | `steps` | array | 端到端验证步骤 |
 | `passes` | boolean | 仅当全部测试通过才可置 `true` |
 | `last_tested` | string | 最后测试时间戳（ISO 8601） |
+| `created_at` | string | 规划写入时间戳（ISO 8601） |
+| `verification` | object\|null | 客观验证记录（含四键：`command` / `exit_code` / `verified_at` / `evidence`） |
 | `notes` | string | 备注或已知问题 |
 
 ### `progress.txt` 顶部追加格式
@@ -75,13 +77,13 @@ project/
 
 ## 6. 端到端测试门控与禁止行为
 
-执行顺序：实现功能 → 补测试 → 跑单元+集成/端到端 → 必要时手验 → 全过才设 `passes: true`；任一失败保留 `passes: false` 并记 `notes`。**第一性原理排障铁律**：遇到测试失败、回归或环境异常时，必须从第一性原理出发顺着因果链定位最底层的机制断层并修复根因；严禁只掩盖表象症状、硬编码绕过或弱化测试断言凑绿。
+执行顺序：实现功能 → 补测试 → 跑单元+集成/端到端 → 必要时手验 → 全过才设 `passes: true`；任一失败保留 `passes: false` 并记 `notes`。**客观验证与提交前审校**：含可执行验证命令的条目在 `passes` 置 `true` 时，必须如实填写 `verification`（`command` 非空且真实跑出 `exit_code == 0`，附 `verified_at` 与 `evidence`）；提交前复核 `git diff`，严禁删改、弱化或跳过既有测试断言（亦禁借 `HB_SKIP_TESTS=1` 绕过）。**第一性原理排障铁律**：遇到测试失败、回归或环境异常时，必须从第一性原理出发顺着因果链定位最底层的机制断层并修复根因；严禁只掩盖表象症状、硬编码绕过或弱化测试断言凑绿。
 
 | 禁止行为 | 原因 |
 |---|---|
-| 删除或弱化验证 `steps` | 掩盖功能缺失或回归 |
-| 未测即标 `passes: true` | 污染机器功能状态真值 |
-| 跳过失败测试直接提交 | 留下隐蔽故障 |
+| 删除或弱化验证 `steps` / 测试断言 | 掩盖功能缺失或回归 |
+| 未测、缺 `verification` 即标 `passes: true` | 污染机器功能状态真值 |
+| 借 `HB_SKIP_TESTS=1` 等旁路跳过失败测试 | 绕过真实测试门控，留下隐蔽故障 |
 | 擅自删减 `feature_list` 条目 | 丢失既定需求范围 |
 | 单 worktree 同时改多个功能 | 导致跨功能半成品难以回滚 |
 
@@ -96,9 +98,9 @@ project/
 
 | 治理档位 | 收尾要求 |
 |---|---|
-| **严格档** | 全量执行：① `TODO.md` 对应项勾销 ② 根 `CHANGELOG.md`(对外可感知变更)与 `STATUS-LOG.md` 追加 ③ skill 自身 `CHANGELOG.md`(若有改) ④ `project-state` 状态机同步(更新树节点与产物登记;`feature_list.json` 与 `progress.txt` 保持兼容) |
-| **标准档** | 保留 `feature_list.json`、`progress.txt` 与 `TODO.md` / 根 `CHANGELOG.md` 更新；跳过 `STATUS-LOG.md` 与强制状态机登记 |
-| **轻量档** | `feature_list.json` 与 `progress.txt` 按任务体积可选；跳过 `STATUS-LOG.md`、skill `CHANGELOG.md` 与状态机登记 |
+| **严格档** | 全量执行：① `TODO.md` 对应项勾销 ② 根 `CHANGELOG.md`(对外可感知变更)与 `STATUS-LOG.md` 追加 ③ skill 自身 `CHANGELOG.md`(若有改) ④ `project-state` 状态机同步(更新树节点与产物登记;`feature_list.json` 与 `progress.txt` 保持兼容) ⑤ 同步 `CONTEXT.md` 并委托 `proj-overview` 刷新人读总览双视图(`PROJECT-OVERVIEW.md`/`.html`) |
+| **标准档** | 保留 `feature_list.json`、`progress.txt` 与 `TODO.md` / 根 `CHANGELOG.md` 更新；建议按需更新 `CONTEXT.md` 并刷新总览双视图；跳过 `STATUS-LOG.md` 与强制状态机登记 |
+| **轻量档** | `feature_list.json` 与 `progress.txt` 按任务体积可选；跳过 `STATUS-LOG.md`、skill `CHANGELOG.md`、总览刷新与状态机登记 |
 
 ### 强制执行
 

@@ -47,10 +47,12 @@
       "id": "FEAT-001",
       "category": "functional",
       "priority": "high",
-      "description": "功能描述",
+      "name": "功能名称（兼容旧字段 description）",
       "steps": ["测试步骤1", "测试步骤2", "测试步骤3"],
       "passes": false,
       "last_tested": null,
+      "created_at": "<ISO-8601>",
+      "verification": null,
       "notes": ""
     }
   ]
@@ -60,14 +62,24 @@
 ### 端到端测试标记示例
 
 ```json
-// [OK] 全部测试通过后才置 true
-{ "passes": true, "last_tested": "<ISO-8601>", "notes": "所有端到端用例通过" }
+// [OK] 全部测试通过且必填客观 verification 后才置 true
+{
+  "passes": true,
+  "last_tested": "<ISO-8601>",
+  "verification": {
+    "command": "<实际运行的测试或门禁命令>",
+    "exit_code": 0,
+    "verified_at": "<ISO-8601>",
+    "evidence": "<实测通过的关键出力摘要>"
+  },
+  "notes": "所有端到端用例通过"
+}
 
-// [X] 禁止未测试或 last_tested 为空就置 true
-{ "passes": true, "last_tested": null }
+// [X] 禁止未测试、last_tested 为空或缺少真实 verification 就置 true
+{ "passes": true, "last_tested": null, "verification": null }
 
 // [OK] 测试失败保持 false 并写明原因
-{ "passes": false, "last_tested": "<ISO-8601>", "notes": "用例 3 边界失败,待修复" }
+{ "passes": false, "last_tested": "<ISO-8601>", "verification": null, "notes": "用例 3 边界失败,待修复" }
 ```
 
 ## 3. 失败模式与异常恢复流程

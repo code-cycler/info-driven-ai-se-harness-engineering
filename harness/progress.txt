@@ -1,4 +1,21 @@
 ================================================================================
+SESSION: cross-host-meta-methodology 批次 4 ② — long-running-agent 与 HOOKS-GUIDE 升级 (F098)
+时间: 2026-12-18T01:47:57+08:00
+================================================================================
+
+## 完成的任务
+1. **一次性合并升级 `skills/long-running-agent/SKILL.md`（8719 B <= 9420 B 硬上限）**：
+   - 复核 §2/§4 已默认 `harness/` 且保留 `compat` 注释；§3 字段表对齐 `name`（兼容 `description`）、`created_at` 与就地括注 `verification` 四键（`command`/`exit_code`/`verified_at`/`evidence`，不扩写 `CONTEXT.md`）。
+   - §6 强制含可执行验证命令条目置 `passes: true` 时必填真实 `verification`（`command` 非空且 `exit_code == 0`），提交前核对 `git diff` 禁删改弱化既有测试断言，并明确禁止 `HB_SKIP_TESTS=1` 等绕过。
+   - §7 严格档新增刷新 `CONTEXT.md` 与 `PROJECT-OVERVIEW.md`/`.html` 双视图义务，标准档加按需刷新建议，轻量档明示跳过。
+2. **同步升级配套示例、旁路禁令与英文镜像 / 4 宿主**：
+   - `skills/long-running-agent/MULTI-WORKTREE.md` §2 JSON 示例与标记例对齐 `name`/`created_at`/`verification`（全占位符，过 `PURITY_PATTERNS`）；`skills/host-bootstrap/HOOKS-GUIDE.md` L25 加入严禁为伪造 `passes: true` 使用 `HB_SKIP_TESTS=1` 旁路句。
+   - 补译 `en/skills/long-running-agent/SKILL.md` 并 `--stamp`，完成 4 宿主同步与 `gate.py check --verbose` 8/8 PASS。
+
+## 下一步
+- 串行推进 `F099`（仅改动 5 家 skill `CHANGELOG.md`、`OD-2`/`STATUS-LOG` Antigravity 四要素实测、中英 `CHANGELOG`、`TODO.md`、`state-db.py batch-scan + re-import`、`F099` 客观自验与全量 `--selftest`）。
+
+================================================================================
 SESSION: cross-host-meta-methodology 批次 4 ① — 棕地源码反提与合并刷新微钩 (F097)
 时间: 2026-12-18T01:46:38+08:00
 ================================================================================

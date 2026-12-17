@@ -1471,11 +1471,16 @@
         "同步升级 skills/long-running-agent/MULTI-WORKTREE.md 第2节 JSON 示例（含 name/created_at/verification 且仅用占位符过 PURITY_PATTERNS）及 skills/host-bootstrap/HOOKS-GUIDE.md L25 禁跳过旁路句",
         "补译 en/skills/long-running-agent/SKILL.md 并 --stamp，跑通 sync-skills 与 gate.py check --verbose 8/8 PASS 后本地提交"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规划段反推自 L2-build-batch3-4 §2 F098 与 grill W01 R5–R8；待 F097 完成后串行执行",
+      "passes": true,
+      "last_tested": "2026-12-18T01:47:57+08:00",
+      "notes": "已按 L2-build-batch3-4 §2 F098 与 grill R5–R8 完成 long-running-agent/SKILL.md (8719 B <= 9420 B)、MULTI-WORKTREE.md、HOOKS-GUIDE.md L25、en/ 补译 --stamp 与 4 宿主同步",
       "created_at": "2026-12-18T01:36:00+08:00",
-      "verification": null
+      "verification": {
+        "command": "python3 scripts/gate.py check --verbose",
+        "exit_code": 0,
+        "verified_at": "2026-12-18T01:47:57+08:00",
+        "evidence": "SKILL.md=8719 B (<=9420 B), gate.py check --verbose 8/8 PASS (脱敏 0 命中 / 预算纯度 41 分发 md 0 阻断 0 警戒 / N 锚同步 4 verified / i18n 17 en 文件 0 违规 / 状态机 430 实体无提醒)"
+      }
     },
     {
       "id": "F099",

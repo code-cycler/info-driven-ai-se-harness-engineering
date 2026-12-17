@@ -22,7 +22,7 @@ python3 <当前 skill 所在目录>/scripts/install-git-hooks.py --repo-root <�
   - `轻量`：仅当项目自带脱敏脚本时运行脱敏快检；
   - `标准`：增加 `harness-check.py --strict`（若存在 `harness/`）与静态预算纯度检查（若为方法论仓）；
   - `严格`：全量快检 + `state-check.py` 阻断级断言（`exit 2` 阻断，`exit 1` 仅提示不卡日常开发提交）。
-- **`pre-push`**：优先运行仓库自带统一门禁脚本（若存在）；否则运行全量门禁、自动探测项目测试套件（可用 `HB_SKIP_TESTS=1` 临时跳过）并打印 `OD-1` 人工语义复审提醒。
+- **`pre-push`**：优先运行仓库自带统一门禁脚本（若存在）；否则运行全量门禁、自动探测项目测试套件（**严禁为将 `feature_list.json` `passes` 置 `true` 或掩盖失败而使用 `HB_SKIP_TESTS=1` 等临时跳过旁路**）并打印 `OD-1` 人工语义复审提醒。
 - **硬声明**：`git hooks` 只负责机械拦截，**绝不替代 `OD-1` 公开推送前对提交信息、决策日志与脱敏报告的人工逐行语义复审**。
 
 ## 二、可选增强层：原生 Agent Hooks
