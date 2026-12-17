@@ -1,5 +1,10 @@
 # host-bootstrap · CHANGELOG(项目侧历史层)
 
+## 2026-12-18 · 棕地桥接提示与禁 HB_SKIP_TESTS=1 伪造通过句(cross-host 批次 4)
+
+- **变更**:① [SKILL.md](SKILL.md#七步主流程) 步 7 `使用指引` 补入 1 句棕地桥接——已有源码但无 `harness/design/` 与 `CONTEXT.md` 时下一步建议触发 `design-questionnaire` 自动反提最小词汇表与入口运行命令;② [HOOKS-GUIDE.md](HOOKS-GUIDE.md) `pre-push` 条明确严禁为将 `feature_list.json` `passes` 置 `true` 或掩盖失败而使用 `HB_SKIP_TESTS=1` 等临时跳过旁路;③ 同步回译 `en/skills/host-bootstrap/SKILL.md` 并分发至 4 宿主。
+- **出处**:[L2-build-batch3-4](../../harness/design/cross-host-meta-methodology/L2-build-batch3-4.md) + [grill W01](../../harness/questionnaires/archive/cross-host-meta-methodology/grill-cross-host-meta-methodology-batch3-4-w01.md)(R5)。
+
 ## 2026-12-17 · 全局 `hb` 围栏写入跨新老项目四意图自纠偏提示([ADR-0037](../../harness/adr/0037-human-context-ergonomics-and-overview-split.md))
 - **变更**:重写 [ENTRY-TEMPLATES.md](ENTRY-TEMPLATES.md) 模板 1A/1B 末行为 2 行「跨新老项目通用四意图自纠偏紧凑提示 + 体检路由」，同步更新 [SKILL.md](SKILL.md) 第 5 步说明并按人逐份确认 diff 刷新本机共链 `~/.claude/CLAUDE.md` 与 `~/.codex/AGENTS.md`（同步拆除前者围栏外旧按文件数条款）。
 - **出处**:`human-context-ergonomics` 第一批（L1 §2.4 + 提问波 B2），并同步至四宿主。

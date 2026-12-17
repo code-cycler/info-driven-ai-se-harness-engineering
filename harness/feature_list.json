@@ -1490,11 +1490,16 @@
         "在 OPEN-DECISIONS.md OD-2（保持 open）与 STATUS-LOG.md 按固定四要素（Antigravity / Google Gemini Hydrogen+extra high / 实测原语与闭环 / 未测 hooks 与外仓边界）记录实测结论；更新 CHANGELOG 中英 --stamp、progress.txt、delegation-log.md 与 TODO.md 批4白话进度（保持 [ ] 且括号外禁裸 F 编号）",
         "更新 state.json（跨宿主树保持活跃不 merge）并跑 batch-scan + re-import，为 F097–F099 首次自填实测 verification 后跑通 gate.py check --verbose 8/8 PASS 与全部 --selftest"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规划段反推自 L2-build-batch3-4 §2 F099 与 grill W01 R2/R8；保持 OD-2 open 与薄转发暂不退役",
+      "passes": true,
+      "last_tested": "2026-12-18T01:50:14+08:00",
+      "notes": "已按 L2-build-batch3-4 §2 F099 与 grill R2/R8 收口；OD-2 保持 open、cross-host-meta-methodology 树保持「活跃」、TODO 批次 3/4 保持 [ ]、薄转发暂不退役",
       "created_at": "2026-12-18T01:36:00+08:00",
-      "verification": null
+      "verification": {
+        "command": "python3 scripts/gate.py check --verbose && python3 scripts/audit-check.py --selftest && python3 scripts/desensitize.py --selftest && python3 skills/project-state/scripts/state-check.py --selftest && python3 skills/doctor-harness/scripts/harness-check.py --selftest && python3 scripts/skill-budget-check.py --selftest",
+        "exit_code": 0,
+        "verified_at": "2026-12-18T01:50:14+08:00",
+        "evidence": "gate.py check --verbose 8/8 PASS + batch-scan 430/0 + audit 7/7 + desensitize 4/4 + state-check 24/24 + harness-check 5/5 + skill-budget 8 组/10 项全绿"
+      }
     }
   ]
 }

@@ -4,6 +4,11 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## 跨工具棕地源码反提、合并刷新微钩与 `verification` 客观验证门控（2026-12-18, cross-host 批次 4 ①+②）
+
+- **`design-questionnaire` / `host-bootstrap` 接入棕地源码反提与联动微钩**:在 `design-questionnaire` 第 1 步与 `WORKFLOW-DETAILS.md §7` 新增非治理棕地源码反提流程(与第 2 步入口校准合停确认,标准/严格档直出最小词汇表与入口运行命令至 `CONTEXT.md` 并委托 `proj-overview` 刷新 `PROJECT-OVERVIEW.md`/`.html`,轻量档仅入对话与 `L0`,严禁新建 `current/` 且不替代 `doctor-harness` 存量结构改造);在 `host-bootstrap` 步 7 `使用指引`、`project-state` 树 `merge` 与 `retro-questionnaire` `RETRO-SKELETONS.md §5` 补齐对应桥接与新鲜度核查微钩,同步更新 `en/` 镜像与四宿主目录。
+- **`long-running-agent` 客观验证门控与 `HB_SKIP_TESTS=1` 防旁路升级**:在 `long-running-agent/SKILL.md`(保持 `≤9.2 KiB`)与 `MULTI-WORKTREE.md` 中将任务记录对齐 `name`/`created_at`/`verification` 四键(`command`/`exit_code`/`verified_at`/`evidence`),强制可执行验证条目置 `passes: true` 前必须真实跑出 `exit_code == 0` 且提交前审校 `git diff` 禁删改弱化测试断言;在 §6 与 `host-bootstrap/HOOKS-GUIDE.md` 禁止借 `HB_SKIP_TESTS=1` 等旁路跳过失败测试凑绿,并在严格/标准档收尾接入 `CONTEXT.md` 与总览双视图刷新,同步更新 `en/` 镜像与四宿主目录。
+
 ## 人机双上下文分治、总览分家与全局四意图纠偏（2026-12-17, ADR-0037）
 
 - **`proj-overview` 双格式职责分家与跨页徽章搜索([ADR-0037](harness/adr/0037-human-context-ergonomics-and-overview-split.md))**:重写 `PROJECT-OVERVIEW.md` 为四段极简快速入门（含五项明文保鲜指纹、去缩写三层图与四意图卡），升级 `PROJECT-OVERVIEW.html` 为全覆盖离线字典（全 6 页 `.search-hit` 外框 + 可点击分页命中徽章，打字绝不跳页，静态下一步直指 `TODO.md` 并统一 11 技能四意图口径）；同步更新 `skills/proj-overview/SKILL.md` 及 `en/` 镜像（总净改动行数下降）。

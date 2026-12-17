@@ -4,7 +4,7 @@
 
 ## 概览
 
-- 实体 **430** 个(时点 = 2026-12-18T01:38:00+08:00)
+- 实体 **430** 个(时点 = 2026-12-18T01:51:00+08:00)
 - role 分布:归档 148 / 设计套 93 / 代码 77 / 治理 48 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
 - lifecycle 分布:生效 297 / 已收口 129 / 已退役 4
 - 状态树:节点 7,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并

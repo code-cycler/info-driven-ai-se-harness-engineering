@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/引擎同步与漂移时间线)。追加式,只增不改;设计决策见 [DESIGN.md](./DESIGN.md),有意分叉见 [FORK-NOTES.md](./FORK-NOTES.md)。
 
+## 2026-12-18 · 第 5 节 harness 体检增总览与词表新鲜度核查微钩(cross-host 批次 4 ①)
+
+- **变更**:[RETRO-SKELETONS.md](RETRO-SKELETONS.md#5-harness-体检规模与衰减宿主未建-harness-区时整节跳过不伪造) §5 新增 1 行新鲜度核查——复盘时对照 `PROJECT-OVERVIEW.md`/`.html` 与 `harness/CONTEXT.md` 是否落后于近期架构或术语变更,落后则列入 Action Items(不替改源码);分发同步至 4 宿主(`SKILL.md` 未改,无须回译)。
+- **出处**:[L2-build-batch3-4](../../harness/design/cross-host-meta-methodology/L2-build-batch3-4.md) + [grill W01](../../harness/questionnaires/archive/cross-host-meta-methodology/grill-cross-host-meta-methodology-batch3-4-w01.md)(R1)。
+
 ## 2026-12-11 · 影子子代理指令升级为有据反方红队评审(ADR-0035)
 
 - **变更(裁决/修订)**:[SKILL.md](SKILL.md#主流程) 第 2 步影子子代理指令同步升级为「有据反方红队评审」(先假设主流归因或行动方案治标不治本,站最强反对者与极简派寻找反例、二阶维护代价与减法替代方案,再重评给出立场;禁无据为反而反)。

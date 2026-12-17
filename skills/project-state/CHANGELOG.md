@@ -1,5 +1,10 @@
 # project-state · CHANGELOG(项目侧历史层)
 
+## 2026-12-18 · 树组 merge 新增 CONTEXT 与总览联动微钩(cross-host 批次 4 ①)
+
+- **变更**:[SKILL.md](SKILL.md#crud-原语) 树组 `merge` 补入 1 句提醒型微钩——阶段收口合并时提醒核对 `CONTEXT.md` 词汇表并委托 `proj-overview` 刷新人读总览(保持单责边界,未引入虚构命令行子命令);同步更新 `en/skills/project-state/SKILL.md` 并分发至 4 宿主。
+- **出处**:[L2-build-batch3-4](../../harness/design/cross-host-meta-methodology/L2-build-batch3-4.md) + [grill W01](../../harness/questionnaires/archive/cross-host-meta-methodology/grill-cross-host-meta-methodology-batch3-4-w01.md)(R1)。
+
 ## 2026-12-11 · state.md 去全量裸表瘦身(双模信息架构 · ADR-0034)
 
 - **变更(裁决/修订)**:升级 [scripts/state-db.py](scripts/state-db.py) 的 `build_state_md()` 与 [SKILL.md](SKILL.md#主档结构harnessstate-双轨) 描述——移除 `state.md` 中近 400 行全量常态「生效」文件路径裸表(归 `state.json` 与 `query --sql` 承载),`state.md` 聚焦展示概览分布(含 `role` 与 `lifecycle` 统计)、需关注/非标准或带特别注记实体表、演进状态树与宿主能力档案。

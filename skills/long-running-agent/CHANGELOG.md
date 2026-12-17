@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史。本 skill 无 DESIGN.md;无规则本体级双侧分叉,故无 FORK-NOTES。追加式,只增不改。
 
+## 2026-12-18 · verification 客观验证、防 HB_SKIP_TESTS=1、字段对齐与收尾总览刷新(cross-host 批次 4 ②)
+
+- **变更**:① [SKILL.md](SKILL.md)(正文控制 8719 B ≤ 9420 B 硬上限)§3 字段表对齐 `name`(兼容 `description`)、`created_at` 与就地括注 `verification` 四键(`command`/`exit_code`/`verified_at`/`evidence`,不扩写 `CONTEXT.md`);② §6 强制含可执行验证命令条目置 `passes: true` 时必填真实 `command` 与 `exit_code == 0`,要求提交前核对 `git diff` 禁删改弱化测试断言,并禁止使用 `HB_SKIP_TESTS=1` 等旁路;③ §7 严格档新增刷新 `CONTEXT.md` 与 `PROJECT-OVERVIEW.md`/`.html` 双视图义务(标准档提示按需刷新、轻量档明示跳过);④ [MULTI-WORKTREE.md](MULTI-WORKTREE.md) 第 2 节 JSON 示例与状态示例同步升级(全占位符,过纯度校验);⑤ 补译 `en/skills/long-running-agent/SKILL.md` 并分发至 4 宿主。
+- **出处**:[L2-build-batch3-4](../../harness/design/cross-host-meta-methodology/L2-build-batch3-4.md) + [grill W01](../../harness/questionnaires/archive/cross-host-meta-methodology/grill-cross-host-meta-methodology-batch3-4-w01.md)(R5–R8)。
+
 ## 2026-12-11 · 第 6 节植入第一性原理根因穿透排障铁律(ADR-0035)
 
 - **变更(裁决/修订)**:[SKILL.md](SKILL.md#6-端到端测试门控与禁止行为) 新增「第一性原理排障铁律」——遇测试失败、回归或异常时必须顺因果链定位底层机制断层并修复根因,严禁掩盖表象症状、硬编码绕过或弱化断言凑绿。

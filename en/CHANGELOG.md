@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: 78551764ccb6
+zh-hash: 57daea355f45
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,11 @@ zh-hash: 78551764ccb6
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## Cross-tool brownfield source extraction, merge-refresh hooks & `verification` objective gating (2026-12-18, cross-host Batch 4 ①+②)
+
+- **`design-questionnaire` / `host-bootstrap` brownfield source extraction & cross-skill refresh hooks**: added non-governed brownfield source extraction in `design-questionnaire` Step 1 and `WORKFLOW-DETAILS.md` §7 (merged with Step 2 entry calibration; `standard`/`strict` emit minimum glossary and entry run commands to `CONTEXT.md` and delegate `PROJECT-OVERVIEW.md`/`.html` refresh to `proj-overview`; `lightweight` stays in chat/`L0`; creating `current/` or overlapping `doctor-harness` layout migration is banned), plus matching bridge/staleness micro-hooks in `host-bootstrap` Step 7, `project-state` `merge`, and `retro-questionnaire` `RETRO-SKELETONS.md` §5, synced to `en/` and all 4 host directories.
+- **`long-running-agent` objective verification gate & `HB_SKIP_TESTS=1` bypass ban**: aligned `long-running-agent/SKILL.md` (kept ≤9.2 KiB) and `MULTI-WORKTREE.md` feature schema with `name`/`created_at` and 4-key `verification` (`command`/`exit_code`/`verified_at`/`evidence`), requiring genuine `exit_code == 0` and pre-commit `git diff` assertion checks before flipping `passes: true`, banning `HB_SKIP_TESTS=1` test-skipping workarounds across §6 and `host-bootstrap/HOOKS-GUIDE.md`, and adding strict/standard closeout refresh for `CONTEXT.md` and overview dual views, synced to `en/` and all 4 hosts.
 
 ## Human-context ergonomics, overview split & global 4-intent routing (2026-12-17, ADR-0037)
 

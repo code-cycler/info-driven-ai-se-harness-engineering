@@ -1,4 +1,22 @@
 ================================================================================
+SESSION: cross-host-meta-methodology 批次 4 ①+② 收口与 Antigravity 单宿主实测闭环 (F099)
+时间: 2026-12-18T01:51:00+08:00
+================================================================================
+
+## 完成的任务
+1. **五家改动技能 CHANGELOG 增补与中英发布日志同步**：
+   - 仅向实际改动的 5 个 skill（`design-questionnaire` / `host-bootstrap` / `project-state` / `retro-questionnaire` / `long-running-agent`）项目侧 `CHANGELOG.md` 追加批次 4 ①+② 修订流水（未碰未改动的 `doctor-harness` / `proj-overview`）。
+   - 更新根目录 `CHANGELOG.md` 与 `en/CHANGELOG.md` 并 `--stamp`（`57daea355f45`）；在 `TODO.md` 第 18 行用白话标明①②已在本仓落地、保持 `[ ]` 且括号外无裸 `F` 编号（第 17 行保持未勾）。
+2. **Antigravity 实测四要素沉淀与状态库重导**：
+   - 在 `harness/OPEN-DECISIONS.md` `OD-2`（保持 `open`）与 `harness/STATUS-LOG.md` 按四要素诚实记录 Antigravity 实测结果与未测边界（本仓无应用测试套件、`.agents/hooks.json` 保持 `unverified`、待外部真实多模块业务仓跨 ≥2 宿主跑通后推收口）。
+   - 更新 `harness/state/state.json` 摘要与 `cross-host-meta-methodology` 注记（树状态保持「活跃」不 `merge`），先 `state-db.py re-import` 回流再跑 `batch-scan`（430 实体 / 0 新漏登），同步刷新 `AGENTS.md`/`TODO.md` 围栏与 `state.md`。
+3. **自验门控与隔离自测全绿**：
+   - `audit-check --selftest` (7/7)、`desensitize --selftest` (4/4)、`state-check --selftest` (24/24)、`harness-check --selftest` (5/5)、`skill-budget-check --selftest` (8 组/10 项) 全部通过，`gate.py check --verbose` 8/8 PASS；为 `F097–F099` 首次自填客观 `verification`。
+
+## 下一步
+- 等待人按 `OD-1` 逐行复审脱敏、提交信息与 `delegation-log.md`（第五十三至五十八条）后推送；随后携 `Antigravity` + `ZCode` 进真实多模块业务代码仓跑通批次 4 ③ 与批次 3 双层钩子实测。
+
+================================================================================
 SESSION: cross-host-meta-methodology 批次 4 ② — long-running-agent 与 HOOKS-GUIDE 升级 (F098)
 时间: 2026-12-18T01:47:57+08:00
 ================================================================================

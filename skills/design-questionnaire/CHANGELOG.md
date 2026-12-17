@@ -2,6 +2,11 @@
 
 > 本 skill 治理历史(创建起源/裁决时间线/引擎同步/压测修订)。追加式,只增不改;规则现值见 SKILL.md 与各引擎文件,设计决策见 [DESIGN.md](./DESIGN.md)。
 
+## 2026-12-18 · 跨工具棕地源码反提接入(cross-host 批次 4 ① / ADR-0033)
+
+- **变更**:① [SKILL.md](SKILL.md#1-探索与验证) 第 1 步新增 1 行棕地源码反提入口,第 2 步入口校准闸门并入反提摘要合停确认(零额外停顿);② [WORKFLOW-DETAILS.md](WORKFLOW-DETAILS.md#7-棕地源码反提三档裁剪) 新增 §7 棕地源码反提三档规则(已有源码但缺 `harness/design/` 与 `CONTEXT.md` 时只读提取最小词汇表与入口运行命令;标准/严格直出 `CONTEXT.md` 并委托 `proj-overview` 刷新 `PROJECT-OVERVIEW.md`/`.html`,轻量仅留对话与 `L0-vision`;严禁新建 `current/` 且不替代 `doctor-harness` `HARNESS-RULES.md` §8);③ 同步回译 `en/skills/design-questionnaire/SKILL.md` 并分发至 4 宿主。
+- **出处**:[L2-build-batch3-4](../../harness/design/cross-host-meta-methodology/L2-build-batch3-4.md) + [grill W01](../../harness/questionnaires/archive/cross-host-meta-methodology/grill-cross-host-meta-methodology-batch3-4-w01.md)(R3/R4)。
+
 ## 2026-12-11 · 认知四护栏入核:D0 问题重定义、L0 复杂度对冲与有据反方红队影子(ADR-0035)
 
 - **变更(裁决/修订)**:① [SKILL.md](SKILL.md#2-生成问卷) 入口校准闸门内嵌「D0 问题重定义检视」(先拆解预设手段/症状 vs 底层真实需求,排查 XY Problem,若有更本质问题或减法解法同屏并列请人拍板,零额外轮次);② [STAGE-SKELETONS.md](STAGE-SKELETONS.md#第二部分--最小必含总览置顶核对表) L0-vision 风险与约束补入二阶影响与「复杂度对冲」(新增常态文件/规则/门禁必答日常摩擦增量及拟删合对冲的旧机制);③ [WORKFLOW-DETAILS.md](WORKFLOW-DETAILS.md#5-影子卷并行生成与独立子代理评审详规) 独立评审子代理指令升级为「有据反方红队评审」(先站最强反对者/极简派找推翻反例、边界失效与二阶代价,再重评更简解,须凭实据提分歧)。

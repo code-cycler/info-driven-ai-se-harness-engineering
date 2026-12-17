@@ -1,5 +1,9 @@
 # STATUS-LOG · 仓库内部工作状态史
 
+## cross-host-meta-methodology 批次 4 ①+② 落地与 Antigravity 实测收口（F097–F099, 2026-12-18, main）
+
+在本仓以 `Antigravity` 为主试宿主完整跑通 `design-Q` → `grill-Q` → `/compact` → `long-running-agent` 闭环并落地批次 4 前半段对象层补位（`F097–F099` 串行提交）：① `design-Q` 第 1–2 步与 `WORKFLOW-DETAILS.md §7` 接入非治理棕地源码反提（与入口校准合停、标准/严格直出 `CONTEXT.md` 并委托 `proj-overview` 刷新双视图、轻量仅进对话与 `L0`、禁建 `current/` 且不碰 `HARNESS-RULES §8`），同步接入 `host-bootstrap` 步 7 桥接与 `project-state`/`RETRO-SKELETONS §5` 微钩（`F097`）；② 一次性合并升级 `long-running-agent/SKILL.md`（控制在 `8719 B ≤ 9420 B`）对齐 `name`/`created_at`/`verification` 四键与 §6 客观验证强制门控及 §7 严格/标准档总览刷新，并联动 `MULTI-WORKTREE.md §2` 与 `HOOKS-GUIDE.md L25` 禁 `HB_SKIP_TESTS=1` 旁路（`F098`）；③ 仅改动的 5 家 skill 追加项目侧 `CHANGELOG.md`，补译 4 件 `en/skills/*/SKILL.md` 并 `--stamp`，完成 4 宿主同步与 5 组脚本 `--selftest` 及 `gate.py check --verbose` 8/8 PASS。**Antigravity 实测四要素**：宿主 = `Antigravity`（`~/.agents/skills/`）、模型与思考强度 = `Google Gemini Hydrogen`（`extra high`）、已验能力 = 原生 `ask_question` + 只读 `research` 子代理红队评审与上下文压缩交接全闭环、诚实边界 = 本仓无外部应用级测试套件，`.agents/hooks.json` 仍标 `unverified` 未实测运行，且尚缺外部真实多模块业务仓多宿主实战（`OD-2` 保持 `open`、`cross-host-meta-methodology` 树保持「活跃」、`TODO` 批次 3/4 保持 `[ ]`）。
+
 ## human-context-ergonomics 第一批热修（F091–F096）收口与准备赴双宿主真仓实战（2026-12-17, main）
 
 基于 2026-12-14 `proj-overview v3` 失忆测试实证完成 L0/L1 设计与 6 卷归档（`e871125`），随后严格串行交付 `F091–F096`（全批净增减行数维持为负）：立 [ADR-0037](adr/0037-human-context-ergonomics-and-overview-split.md) 与正典过渡声明并完成 `state.json`/`TODO.md` 去黑话（`F091`，保留批次 3 待真仓核验）；将 `audit-check.py` 升级为五项明文保鲜指纹配 `--selftest` 7/7 全绿（`F092`）；将 `PROJECT-OVERVIEW.md` 重构为极简快速入门、`.html` 升级为跨 6 页点击徽章高亮字典（`F093`）；同步双 `SKILL`、`ENTRY-TEMPLATES` 1A/1B 四意图自纠偏、`README`/`en/` 与四宿主技能（`F094`）；备份 `.bak-2026-12-17` 并经人逐份确认 diff 刷新共链 `~/.claude/CLAUDE.md` 与 `~/.codex/AGENTS.md`（`F095`）；完成 `batch-scan`、浏览器 Q5 检索实测与新老仓全局规则对照核验，待 `OD-1` 人审推送后立即携 `Antigravity` + `ZCode` 进真实业务仓跑通跨宿主闭环并在第二批凭实证重估 `OD-22` 与正典同步。
