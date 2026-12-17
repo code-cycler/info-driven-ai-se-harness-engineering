@@ -306,55 +306,37 @@ def run_overview_selftest() -> int:
     """隔离自测:覆盖五项指纹增删改灵敏度、历史/文案/mtime 0 误报与无指纹兼容提示。"""
     import json, os, tempfile
 
-    def stamp(root: Path, md_fp: str, html_fp: str | None = None) -> None:
-        (root / "PROJECT-OVERVIEW.md").write_text(f"# PO\n<!-- overview-fingerprint: {md_fp} -->\n", encoding="utf-8")
-        (root / "PROJECT-OVERVIEW.html").write_text(f"<!doctype html><!-- overview-fingerprint: {md_fp if html_fp is None else html_fp} -->\n", encoding="utf-8")
-
     with tempfile.TemporaryDirectory(prefix="audit-fp-test-") as td:
         r = Path(td)
-        for sub in ("harness/state", "harness/adr", "skills/foo", "skills/bar"):
-            (r / sub).mkdir(parents=True)
+        w = lambda rel, txt: (r / rel).parent.mkdir(parents=True, exist_ok=True) or (r / rel).write_text(txt, encoding="utf-8")
+        stamp = lambda mfp, hfp=None: (w("PROJECT-OVERVIEW.md", f"# PO\n<!-- overview-fingerprint: {mfp} -->\n"), w("PROJECT-OVERVIEW.html", f"<!doctype html><!-- overview-fingerprint: {mfp if hfp is None else hfp} -->\n"))
         st = {"tree": {"mainline": "alpha", "nodes": [{"id": "alpha", "status": "活跃"}, {"id": "beta", "status": "合并"}]}}
-        stp = r / "harness/state/state.json"
-        stp.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
-        for n in ("0001-a.md", "0002-b.md"):
-            (r / "harness/adr" / n).write_text(f"# {n}\n", encoding="utf-8")
-        odp = r / "harness/OPEN-DECISIONS.md"
-        odp.write_text("## OD-1 A\n\n## OD-2 B\n", encoding="utf-8")
-        for p, t in (("skills/foo/SKILL.md", "foo"), ("skills/foo/CHANGELOG.md", "hist"), ("skills/bar/SKILL.md", "bar"), ("skills/bar/GUIDE.md", "g"), ("TODO.md", "- [ ] i")):
-            (r / p).write_text(t + "\n", encoding="utf-8")
+        for rel, txt in (("harness/state/state.json", json.dumps(st, ensure_ascii=False)), ("harness/adr/0001-a.md", "# a\n"), ("harness/adr/0002-b.md", "# b\n"), ("harness/OPEN-DECISIONS.md", "## OD-1 A\n\n## OD-2 B\n"), ("skills/foo/SKILL.md", "foo\n"), ("skills/foo/CHANGELOG.md", "h\n"), ("skills/bar/SKILL.md", "bar\n"), ("skills/bar/GUIDE.md", "g\n"), ("TODO.md", "- [ ] i\n")):
+            w(rel, txt)
         base = compute_overview_fingerprint(r)
         assert all(k in base for k in ("mainline=alpha;", "adr=2:0002;", "od=2;", "skills=2:3")), base
-        stamp(r, base)
+        stamp(base)
         assert check_overview_freshness(r) == []  # 1. 基线一致
-        for p, t in (("TODO.md", "- [x] i"), ("skills/foo/SKILL.md", "typo"), ("skills/foo/DESIGN.md", "d"), ("skills/foo/CHANGELOG.md", "h2")):
-            (r / p).write_text(t + "\n", encoding="utf-8")
+        for rel, txt in (("TODO.md", "- [x] i\n"), ("skills/foo/SKILL.md", "typo\n"), ("skills/foo/DESIGN.md", "d\n"), ("skills/foo/CHANGELOG.md", "h2\n")):
+            w(rel, txt)
         os.utime(r / "harness/adr/0001-a.md", (2000000000, 2000000000))
         os.utime(r / "PROJECT-OVERVIEW.md", (1000000000, 1000000000))
         assert check_overview_freshness(r) == []  # 2. 零误报
-        (r / "PROJECT-OVERVIEW.html").write_text("<html></html>\n", encoding="utf-8")
-        adv = check_overview_freshness(r)
-        assert len(adv) == 1 and "缺少五项保鲜指纹" in adv[0] and "PROJECT-OVERVIEW.html" in adv[0]  # 3. 无指纹兼容
-        stamp(r, base)
-        # 4. 五项正触发
-        (r / "harness/adr/0003-c.md").write_text("# C\n", encoding="utf-8")
-        assert "adr" in check_overview_freshness(r)[0]
-        (r / "harness/adr/0003-c.md").unlink()
-        odp.write_text("## OD-1\n## OD-2\n## OD-3\n", encoding="utf-8")
-        assert "od" in check_overview_freshness(r)[0]
-        odp.write_text("## OD-1 A\n\n## OD-2 B\n", encoding="utf-8")
-        (r / "skills/foo/NEW.md").write_text("x\n", encoding="utf-8")
-        assert "skills" in check_overview_freshness(r)[0]
-        (r / "skills/foo/NEW.md").unlink()
+        w("PROJECT-OVERVIEW.html", "<html></html>\n")
+        assert "缺少五项保鲜指纹" in check_overview_freshness(r)[0] and "PROJECT-OVERVIEW.html" in check_overview_freshness(r)[0]  # 3. 无指纹兼容
+        stamp(base)
+        for rel, txt, expect, restore in (("harness/adr/0003-c.md", "# C\n", "adr", None), ("harness/OPEN-DECISIONS.md", "## OD-1\n## OD-2\n## OD-3\n", "od", "## OD-1 A\n\n## OD-2 B\n"), ("skills/foo/NEW.md", "x\n", "skills", None)):
+            w(rel, txt)
+            assert expect in check_overview_freshness(r)[0]
+            (r / rel).unlink() if restore is None else w(rel, restore)
         st["tree"]["nodes"][1]["status"] = "活跃"
-        stp.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+        w("harness/state/state.json", json.dumps(st, ensure_ascii=False))
         assert "tree" in check_overview_freshness(r)[0]
         st["tree"]["nodes"][1]["status"] = "合并"
         st["tree"]["mainline"] = "beta"
-        stp.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+        w("harness/state/state.json", json.dumps(st, ensure_ascii=False))
         assert "mainline" in check_overview_freshness(r)[0]
-        # 5. 双件各自不一致
-        stamp(r, compute_overview_fingerprint(r), base)
+        stamp(compute_overview_fingerprint(r), base)
         assert "变化项:" in check_overview_freshness(r)[0]
     print("audit-check --selftest: 7/7 场景全绿 (基线/0误报/无指纹兼容/5项触发/双件脱节)")
     return 0

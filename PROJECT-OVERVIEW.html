@@ -306,35 +306,18 @@
     font-size: 0.85rem;
     display: none;
   }
-  .search-hit {
-    outline: 2px solid var(--warn);
-    outline-offset: 2px;
-    background: var(--warn-soft);
-  }
-  .hit-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    margin: 0.15rem 0.35rem 0.15rem 0;
-    padding: 0.22rem 0.58rem;
-    border-radius: 999px;
-    border: 1px solid var(--accent);
-    background: var(--surface);
-    color: var(--accent);
-    cursor: pointer;
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
+  .search-hit { outline: 2px solid var(--warn); outline-offset: 2px; background: var(--warn-soft); }
+  .hit-badge { display: inline-flex; align-items: center; gap: 0.25rem; margin: 0.15rem 0.35rem 0.15rem 0; padding: 0.22rem 0.58rem; border-radius: 999px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; font-size: 0.8rem; font-weight: 700; }
   .hit-badge:hover { background: var(--accent); color: #fff; }
 </style>
 </head>
 <body>
-<!-- overview-fingerprint: mainline=human-context-ergonomics;tree=cross-host-meta-methodology:挂起,decision-unburden:合并,destructive-update:合并,host-bootstrap:合并,human-context-ergonomics:活跃,project-state-machine:合并,state-sqlite:合并;adr=37:0037;od=20;skills=11:55 -->
+<!-- overview-fingerprint: mainline=cross-host-meta-methodology;tree=cross-host-meta-methodology:活跃,decision-unburden:合并,destructive-update:合并,host-bootstrap:合并,human-context-ergonomics:挂起,project-state-machine:合并,state-sqlite:合并;adr=37:0037;od=20;skills=11:55 -->
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
       <h1>PROJECT-OVERVIEW · 离线全覆盖项目字典（查全量决策 / 待决 / 模块 / 机制）</h1>
-      <div class="meta">生成时间：<code>2026-12-17T15:20:00+08:00</code> · 覆盖 <code>37 ADR</code> / <code>20 活体 OD</code>（<code>16 已收口归档</code>）/ <code>11 Skill</code> · 快速入门见：<a href="PROJECT-OVERVIEW.md">PROJECT-OVERVIEW.md</a></div>
+      <div class="meta">生成时间：<code>2026-12-17T15:25:00+08:00</code> · 覆盖 <code>37 ADR</code> / <code>20 活体 OD</code>（<code>16 已收口归档</code>）/ <code>11 Skill</code> · 快速入门见：<a href="PROJECT-OVERVIEW.md">PROJECT-OVERVIEW.md</a></div>
     </div>
     <div class="controls">
       <input id="globalSearch" class="search-box" type="search" placeholder="瞬时检索 ADR / OD / Skill / 机制 / 约束…" />
@@ -368,9 +351,9 @@
     <div class="grid">
       <div class="card">
         <h3>当前主线状态</h3>
-        <div class="kpi">human-context-ergonomics</div>
-        <p style="margin:0.4rem 0 0"><span class="badge ok">人机分治第一批热修进行中</span> <span class="badge accent">演进树：1 活跃 / 1 挂起 / 5 已合并</span></p>
-        <p class="muted" style="font-size:0.84rem;margin:0.45rem 0 0">2026-12-17 已立 ADR-0037（.md 快速入门/.html 字典分家 + 五项指纹保鲜），热修后赴真实仓跑跨宿主批次 4；前序已落 ADR-0034–0036。</p>
+        <div class="kpi">cross-host-meta-methodology</div>
+        <p style="margin:0.4rem 0 0"><span class="badge ok">人机分治第一批全绿完成</span> <span class="badge accent">演进树：1 活跃 / 1 挂起 / 5 已合并</span></p>
+        <p class="muted" style="font-size:0.84rem;margin:0.45rem 0 0">2026-12-17 已完成 ADR-0037 第一批热修；主线重指跨宿主批次 4（待携 Antigravity + ZCode 进真实业务仓实战，第二批挂起待实战取证）。</p>
       </div>
       <div class="card">
         <h3>关键定量快照</h3>

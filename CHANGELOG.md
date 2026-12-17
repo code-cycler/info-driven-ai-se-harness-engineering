@@ -4,6 +4,11 @@
 
 > **记录规则**:本节是仓库级对外变更的唯一记录——凡**采用者可感知**的变更(skill 行为 / 产物结构 / 方法论内容)必记,纯仓库内部治理(问卷归档、链接修复等)不记。倒序排列。skill 无独立版本号,这里是感知 `skills/` 变更的唯一窗口。
 
+## 人机双上下文分治、总览分家与全局四意图纠偏（2026-12-17, ADR-0037）
+
+- **`proj-overview` 双格式职责分家与跨页徽章搜索([ADR-0037](harness/adr/0037-human-context-ergonomics-and-overview-split.md))**:重写 `PROJECT-OVERVIEW.md` 为四段极简快速入门（含五项明文保鲜指纹、去缩写三层图与四意图卡），升级 `PROJECT-OVERVIEW.html` 为全覆盖离线字典（全 6 页 `.search-hit` 外框 + 可点击分页命中徽章，打字绝不跳页，静态下一步直指 `TODO.md` 并统一 11 技能四意图口径）；同步更新 `skills/proj-overview/SKILL.md` 及 `en/` 镜像（总净改动行数下降）。
+- **`host-bootstrap` 全局入口跨项目四意图自纠偏与状态去黑话**:[ENTRY-TEMPLATES.md](skills/host-bootstrap/ENTRY-TEMPLATES.md) 与 [SKILL.md](skills/host-bootstrap/SKILL.md) 将全局 `hb` 围栏路由原地升级为跨新老项目通用的四意图自纠偏提示（替代按文件数分流门槛），[scripts/audit-check.py](scripts/audit-check.py) 改用五项明文指纹取代 `st_mtime`（新增 `--selftest` 7/7 绿），状态机摘要与 `TODO.md` 同步完成白话化并赴四宿主同步。
+
 ## 脱敏门禁非零退出修复与自测补强(2026-12-12)
 
 - **修复 [scripts/desensitize.py](scripts/desensitize.py) 检查模式退出码漏洞**:检查模式(`--check` 或默认无参)命中敏感词时由原先返回 `0` 改为返回退出码 `1`,消除 `gate.py check` 仅凭进程退出码误判 `[PASS]` 的假绿隐患;同步过滤映射表空键、按词条长度降序构造正则并新增 `--selftest`(4/4 用例)与 `--check` 互斥参数。

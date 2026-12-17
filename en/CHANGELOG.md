@@ -1,7 +1,7 @@
 ---
 lang: en
 en-source: CHANGELOG.md
-zh-hash: 8f78bf945681
+zh-hash: 78551764ccb6
 ---
 
 [中文](../CHANGELOG.md) · **English**
@@ -13,6 +13,11 @@ zh-hash: 8f78bf945681
 > The single record of repository-level, externally visible changes (migrated from the README's "release notes" section, 2026-08-20).
 
 > **Recording rules**: this file is the single record of repository-level, externally visible changes — every change **perceivable to adopters** (skill behavior / artifact structure / methodology content) must be recorded; purely internal repository governance (questionnaire archiving, link repairs, etc.) is not. Reverse-chronological. Skills carry no independent version numbers; this file is the only window for perceiving `skills/` changes.
+
+## Human-context ergonomics, overview split & global 4-intent routing (2026-12-17, ADR-0037)
+
+- **`proj-overview` quick-starter / dictionary split & cross-tab badge search ([ADR-0037](../harness/adr/0037-human-context-ergonomics-and-overview-split.md))**: simplified `PROJECT-OVERVIEW.md` into a 4-section quick-starter (5-field plaintext fingerprint, acronym-free 3-tier map, 4-intent cards, links to `TODO.md`/`.html`), elevated `PROJECT-OVERVIEW.html` to the full offline project dictionary with zero-tab-jump cross-6-tab `.search-hit` badges and aligned all 11 skills under the canonical 4 intents, and updated `skills/proj-overview/SKILL.md` + `en/` mirrors (net repository line count reduced).
+- **`host-bootstrap` cross-project 4-intent prompt & plain state projection**: upgraded `ENTRY-TEMPLATES.md` and `SKILL.md` global `hb` fence routing to a compact cross-project 4-intent self-correction prompt (dropping file-count gating), replaced `st_mtime` checks in `scripts/audit-check.py` with the 5-field plaintext fingerprint (`--selftest` 7/7 pass), de-jargonized `state.json` projections and `TODO.md`, and synced across all 4 hosts.
 
 ## Fix non-zero exit code and selftests in desensitize gate (2026-12-12)
 

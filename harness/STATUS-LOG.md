@@ -1,5 +1,9 @@
 # STATUS-LOG · 仓库内部工作状态史
 
+## human-context-ergonomics 第一批热修（F091–F096）收口与准备赴双宿主真仓实战（2026-12-17, main）
+
+基于 2026-12-14 `proj-overview v3` 失忆测试实证完成 L0/L1 设计与 6 卷归档（`e871125`），随后严格串行交付 `F091–F096`（全批净增减行数维持为负）：立 [ADR-0037](adr/0037-human-context-ergonomics-and-overview-split.md) 与正典过渡声明并完成 `state.json`/`TODO.md` 去黑话（`F091`，保留批次 3 待真仓核验）；将 `audit-check.py` 升级为五项明文保鲜指纹配 `--selftest` 7/7 全绿（`F092`）；将 `PROJECT-OVERVIEW.md` 重构为极简快速入门、`.html` 升级为跨 6 页点击徽章高亮字典（`F093`）；同步双 `SKILL`、`ENTRY-TEMPLATES` 1A/1B 四意图自纠偏、`README`/`en/` 与四宿主技能（`F094`）；备份 `.bak-2026-12-17` 并经人逐份确认 diff 刷新共链 `~/.claude/CLAUDE.md` 与 `~/.codex/AGENTS.md`（`F095`）；完成 `batch-scan`、浏览器 Q5 检索实测与新老仓全局规则对照核验，待 `OD-1` 人审推送后立即携 `Antigravity` + `ZCode` 进真实业务仓跑通跨宿主闭环并在第二批凭实证重估 `OD-22` 与正典同步。
+
 ## 本仓 Git Hooks 实装与脱敏脚本假绿前滚修复(2026-12-12,main)
 
 完成 `f93ed55` 推送至 `origin/main` 并于本仓装入 `.git/hooks/{pre-commit,pre-push}`(原 `.git/hooks/commit-msg` 校验和不变)。实测新装 `pre-commit` 输出暴露两个隐性问题:① [h2-hooks-probe-evidence.md](design/cross-host-meta-methodology/h2-hooks-probe-evidence.md) 第 13 行留有 1 处本地家目录绝对路径;② [scripts/desensitize.py](../scripts/desensitize.py) 检查模式命中后仍返回 `0`,致使 `gate.py check` 误报 `[PASS]`。经人授权 A1 前滚修复后:改写探查文档为波浪线路径 `` `~/.local/bin/claude` ``,修复 `desensitize.py` 检查模式命中退出 `1` 并新增 `--selftest`(4/4 绿)、空键过滤与最长优先匹配;先以未改文档反测验证 `pre-commit`、`gate.py` 与 `pre-push` 均真实阻断(`rc=1`),修复后 8 门与双钩子全绿通过。

@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-17T15:05:00+08:00",
+    "generated_at": "2026-12-17T15:25:00+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "完成第一批总览分家、五项指纹保鲜、全局规则纠偏与门禁复核后，立即携 Antigravity 与 ZCode 进真实业务代码仓跑跨宿主实战",
-    "status_line": "人机双上下文分治第一批热修进行中（总览快速入门与字典分家决策已落盘，共 426 实体）；接下来升级保鲜指纹、重排双视图并更新全局规则提示"
+    "next": "经推送审核后携 Antigravity 与 ZCode 进入真实业务代码仓跑通多宿主闭环实战，并保留总览隔期失忆复测窗口",
+    "status_line": "完成人机双上下文分治第一批热修（总览快速入门与字典分家、五项指纹保鲜、状态白话化、全局四意图自纠偏）；待携双宿主进真实业务仓实战"
   },
   "entities": {
     ".gitignore": {
@@ -1740,13 +1740,13 @@
     }
   },
   "tree": {
-    "mainline": "human-context-ergonomics",
+    "mainline": "cross-host-meta-methodology",
     "nodes": [
       {
         "id": "cross-host-meta-methodology",
         "type": "feature",
         "title": "跨工具元方法架构总改造——原语解耦、自包含打包、预算门禁、三档治理、双层钩子与影子交互(ADR-0033)",
-        "status": "挂起",
+        "status": "活跃",
         "started": "2026-12-06",
         "links": {
           "design": "harness/design/cross-host-meta-methodology/",
@@ -1819,7 +1819,7 @@
         "id": "human-context-ergonomics",
         "type": "feature",
         "title": "人机双上下文分治与工作流人因减负——.md快速入门/.html字典分家、指纹保鲜、状态去黑话与全局规则纠偏",
-        "status": "活跃",
+        "status": "挂起",
         "started": "2026-12-17",
         "links": {
           "design": "harness/design/human-context-ergonomics/",
@@ -1829,7 +1829,7 @@
             "harness/adr/0037-human-context-ergonomics-and-overview-split.md"
           ],
           "feature_list": "F091–F096",
-          "state": "第一批实现中（分家决策已落盘，状态投影白话化推进中）"
+          "state": "第一批全绿完成；第二批挂起待真实仓跨宿主实战取证"
         },
         "note": "源起 2026-12-14 proj-overview v3 失忆测试条件通过（~20 分钟超线、Q5 因 36 ADR/20 OD 过载失败、audit-check 漏报批次 3、数文件分流违背直觉、grill-with-docs 闲置）；经 L0(W00/W01) 与 L1(W00+B2 提问波)定稿确立两步走节奏与净行数不增门槛；2026-12-17 归档 6 份问卷并反推第一批 F091–F096 落盘 feature_list.json，停实现前闸门待人拍板启动"
       },

@@ -1439,9 +1439,9 @@
         "完成两项 dogfood 自验:① 实测新版 .html 字典跨 6 页点击徽章搜答原 Q5 决策定位与约束(于 skills/proj-overview/DESIGN.md 登记隔期 >=3 天失忆复测基线);② 在对照对话场景验证全局规则能识别偏离意图并主动纠偏",
         "按严格档收尾:更新 CHANGELOG.md/en/CHANGELOG.md(--stamp)、STATUS-LOG.md、TODO.md 与 progress.txt,本地提交并就绪带 Antigravity + ZCode 进真实业务仓跑批次 4(随后另行经 OD-1 人审推送)"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规划段反推自 L1-contract §4 与设计收尾面板 A3 dogfood 授权",
+      "passes": true,
+      "last_tested": "2026-12-17T15:25:00+08:00",
+      "notes": "规划段反推自 L1-contract §4 与设计收尾面板 A3 dogfood 授权;2026-12-17 batch-scan 426实体(0新增)、浏览器 Q5 检索实测与新老仓对照组自纠偏核验(已诚实标注独立单向门依赖下游兜底边界)、desensitize/audit --selftest 与 gate.py check --verbose 8/8 PASS 且第一批净行数下降",
       "created_at": "2026-12-17T14:35:00+08:00"
     }
   ]

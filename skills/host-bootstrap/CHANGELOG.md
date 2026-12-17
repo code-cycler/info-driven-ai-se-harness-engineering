@@ -1,5 +1,9 @@
 # host-bootstrap · CHANGELOG(项目侧历史层)
 
+## 2026-12-17 · 全局 `hb` 围栏写入跨新老项目四意图自纠偏提示([ADR-0037](../../harness/adr/0037-human-context-ergonomics-and-overview-split.md))
+- **变更**:重写 [ENTRY-TEMPLATES.md](ENTRY-TEMPLATES.md) 模板 1A/1B 末行为 2 行「跨新老项目通用四意图自纠偏紧凑提示 + 体检路由」，同步更新 [SKILL.md](SKILL.md) 第 5 步说明并按人逐份确认 diff 刷新本机共链 `~/.claude/CLAUDE.md` 与 `~/.codex/AGENTS.md`（同步拆除前者围栏外旧按文件数条款）。
+- **出处**:`human-context-ergonomics` 第一批（L1 §2.4 + 提问波 B2），并同步至四宿主。
+
 ## 2026-12-11 · 批次 3：双层确定性门禁模板、无损安装器与 H2 多宿主 Hooks 适配(cross-host 批次 3)
 
 - **变更**：① 新增跨工具 Git Hooks 底线模板 `hook-templates/git/{pre-commit,pre-push}` 与无损安装器 `scripts/install-git-hooks.py`（支持 `--dry-run`、`core.hooksPath` 保护阻断、既有钩子 `.local` 链式共存透传退出码、`--uninstall` 还原及 `--selftest` 3 组隔离仓自测）；② 新增可选原生 Agent Hooks 模板 `hook-templates/agents/`（抽离 `guard_common.py` 共用拦截规则，适配 Claude Code `exit 2`、ZCode `hooks.events` 与 Antigravity `camelCase + exit 0 deny JSON` 协议，诚实标注 `verified` / `unverified` 状态）；③ 新增按需参考文档 [HOOKS-GUIDE.md](HOOKS-GUIDE.md) 并接入 [SKILL.md](SKILL.md) 第 5 步，微调 [HOST-MATRIX.json](HOST-MATRIX.json) Antigravity hooks 路径与 `last_probed`；④ 留存实测证据 [h2-hooks-probe-evidence.md](../../harness/design/cross-host-meta-methodology/h2-hooks-probe-evidence.md)。

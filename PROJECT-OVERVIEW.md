@@ -1,8 +1,8 @@
 # PROJECT-OVERVIEW — 人类快速入门（隔期失忆重建导航）
 
-<!-- overview-fingerprint: mainline=human-context-ergonomics;tree=cross-host-meta-methodology:挂起,decision-unburden:合并,destructive-update:合并,host-bootstrap:合并,human-context-ergonomics:活跃,project-state-machine:合并,state-sqlite:合并;adr=37:0037;od=20;skills=11:55 -->
+<!-- overview-fingerprint: mainline=cross-host-meta-methodology;tree=cross-host-meta-methodology:活跃,decision-unburden:合并,destructive-update:合并,host-bootstrap:合并,human-context-ergonomics:挂起,project-state-machine:合并,state-sqlite:合并;adr=37:0037;od=20;skills=11:55 -->
 
-> **只读派生快速入门** · 生成时间 `2026-12-17T15:20:00+08:00` · 本文件帮你在 **5 分钟内重建项目全貌**；要查全量历史决策、待决事项、模块细节或全页检索，请用浏览器打开离线项目字典 [PROJECT-OVERVIEW.html](PROJECT-OVERVIEW.html)。
+> **只读派生快速入门** · 生成时间 `2026-12-17T15:25:00+08:00` · 本文件帮你在 **5 分钟内重建项目全貌**；要查全量历史决策、待决事项、模块细节或全页检索，请用浏览器打开离线项目字典 [PROJECT-OVERVIEW.html](PROJECT-OVERVIEW.html)。
 > **实时进度不在此静态书写**：当前状态与下一步第一动作请直接看 [TODO.md](TODO.md) 与 [AGENTS.md](AGENTS.md)。
 
 ## 1. 一句话定位与三条护栏底线
