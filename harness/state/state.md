@@ -4,12 +4,12 @@
 
 ## 概览
 
-- 实体 **417** 个(时点 = 2026-12-12T00:04:10+08:00)
-- role 分布:归档 139 / 设计套 90 / 代码 77 / 治理 47 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
-- lifecycle 分布:生效 293 / 已收口 120 / 已退役 4
+- 实体 **425** 个(时点 = 2026-12-17T14:25:00+08:00)
+- role 分布:归档 145 / 设计套 92 / 代码 77 / 治理 47 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
+- lifecycle 分布:生效 295 / 已收口 126 / 已退役 4
 - 状态树:节点 6,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
-## 需关注与特别注记实体(共 137 个;常态无注记实体已折叠归 state.json)
+## 需关注与特别注记实体(共 143 个;常态无注记实体已折叠归 state.json)
 
 | 路径 | role | lifecycle / 注记 |
 |---|---|---|
@@ -80,6 +80,12 @@
 | harness/questionnaires/archive/harness-file-mgmt/grill-harness-file-mgmt-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/howtospeak/grill-howtospeak-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/howtospeak/grill-howtospeak-w02.md | 归档 | 已收口 |
+| harness/questionnaires/archive/human-context-ergonomics/feature-human-context-ergonomics-L0-vision-w00-shadow.md | 归档 | 已收口 |
+| harness/questionnaires/archive/human-context-ergonomics/feature-human-context-ergonomics-L0-vision-w00.md | 归档 | 已收口 |
+| harness/questionnaires/archive/human-context-ergonomics/feature-human-context-ergonomics-L0-vision-w01-shadow.md | 归档 | 已收口 |
+| harness/questionnaires/archive/human-context-ergonomics/feature-human-context-ergonomics-L0-vision-w01.md | 归档 | 已收口 |
+| harness/questionnaires/archive/human-context-ergonomics/feature-human-context-ergonomics-L1-contract-w00-shadow.md | 归档 | 已收口 |
+| harness/questionnaires/archive/human-context-ergonomics/feature-human-context-ergonomics-L1-contract-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/human-project-view/feature-human-project-view-L0-vision-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/human-project-view/feature-human-project-view-L0-vision-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/human-project-view/feature-human-project-view-L1-contract-w00.md | 归档 | 已收口 |

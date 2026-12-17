@@ -47,6 +47,7 @@
 | `cross-host-meta-methodology/` | 跨工具元方法四批次总改造(ADR-0033):L0(W00+W01 不预勾对照)+ L1(W00 改采影子 9/9+盲点 5/5)+ L2-batch1-2(W00 改采影子 9/9+盲点 5/5,10 条 feature)+ 四影子卷 + grill W01(8 题 D1–D8 压测,R1–R8 全回灌) | 9 |
 | `grill-questionnaire/` | grill-questionnaire 自压测问卷(`grill-own-design-w01.md`;2026-12 从 `skills/grill-questionnaire/docs/` 保史迁入) | 1 |
 | `retro-questionnaire/` | retro-questionnaire 创建期三波问卷(`vision-w01`/`vision-w02`/`hld-w01`;2026-12 从 `skills/retro-questionnaire/docs/` 保史迁入) | 3 |
+| `human-context-ergonomics/` | 人机双上下文分治与工作流人因减负 feature:`L0-vision W00/W01`(含影子) + `L1-contract W00`(吸收 9/10 红队修正、盲点 1–3 与 `B2` 提问波收口) + `W00-shadow` | 6 |
 
 ## 检索说明
 

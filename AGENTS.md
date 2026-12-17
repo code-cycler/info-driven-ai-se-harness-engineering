@@ -117,7 +117,7 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-12-12T00:04:10+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+<!-- 自声明:生成于 2026-12-17T14:25:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
 - 当前状态:方法论双 canonical(v5/v7)+ 11 skill;df2cbf4 已推 main(ADR-0034–0036);cross-host 批次 3(git hooks 底线+无损安装器+多宿主原生 Hooks 模板+H2 四宿主实测)落地同步 4 宿主(417 实体)——历史见 harness/STATUS-LOG.md
 - 下一步:cross-host-meta-methodology 接入真实业务靶仓解锁 H1(含本仓 .git/hooks 安装确认)并推进批次 4 实战收口 OD-2 / proj-overview v3 双视图隔期失忆自验 / dogfood 验收 6 与形态 #B7 采集 / OD-14、OD-23 与 OD-34 观察窗口持续采集 / F073 试点挂起待 b 级实锤
 <!-- psm:end -->
