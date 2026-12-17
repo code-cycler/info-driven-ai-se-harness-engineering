@@ -247,8 +247,78 @@ def check_todo_vs_features(repo: Path) -> tuple[list[str], list[str], bool]:
     return violations, notes, False
 
 
+RE_ADR_NUM = re.compile(r"^(\d{4})-.*\.md$")
+RE_OD_HEADING = re.compile(r"^## OD-\d+\b", re.MULTILINE)
+RE_OVERVIEW_FP = re.compile(r"<!--\s*overview-fingerprint:\s*([^\n>]+?)\s*-->")
+SKILL_HISTORY_FILES = {"CHANGELOG.md", "DESIGN.md"}
+
+
+def compute_overview_fingerprint(repo: Path) -> str:
+    """计算双视图五项明文轻量指纹:mainline/tree/adr/od/skills(非历史层分发文件数)。"""
+    import json
+
+    state_file = repo / "harness" / "state" / "state.json"
+    mainline = "missing"
+    tree = ""
+    if state_file.is_file():
+        try:
+            data = json.loads(state_file.read_text(encoding="utf-8"))
+            tree_obj = data.get("tree", {})
+            mainline = str(tree_obj.get("mainline", "unknown"))
+            nodes = sorted(tree_obj.get("nodes", []), key=lambda n: str(n.get("id", "")))
+            tree = ",".join(f"{n.get('id', '')}:{n.get('status', '')}" for n in nodes)
+        except Exception:
+            mainline = "invalid"
+
+    adr_dir = repo / "harness" / "adr"
+    adr_nums: list[int] = []
+    if adr_dir.is_dir():
+        for p in adr_dir.iterdir():
+            if p.is_file():
+                m = RE_ADR_NUM.match(p.name)
+                if m:
+                    adr_nums.append(int(m.group(1)))
+    adr_str = f"{len(adr_nums)}:{max(adr_nums):04d}" if adr_nums else "0:0000"
+
+    od_file = repo / "harness" / "OPEN-DECISIONS.md"
+    od_count = len(RE_OD_HEADING.findall(od_file.read_text(encoding="utf-8"))) if od_file.is_file() else 0
+
+    skills_dir = repo / "skills"
+    dirs_count = 0
+    dist_files = 0
+    if skills_dir.is_dir():
+        skill_dirs = sorted(
+            d for d in skills_dir.iterdir()
+            if d.is_dir() and not d.name.startswith(".") and d.name != "__pycache__"
+        )
+        dirs_count = len(skill_dirs)
+        for sd in skill_dirs:
+            for f in sd.rglob("*"):
+                if not f.is_file():
+                    continue
+                rel = f.relative_to(sd)
+                if any(part.startswith(".") or part == "__pycache__" for part in rel.parts):
+                    continue
+                if rel.as_posix() in SKILL_HISTORY_FILES:
+                    continue
+                dist_files += 1
+
+    return f"mainline={mainline};tree={tree};adr={adr_str};od={od_count};skills={dirs_count}:{dist_files}"
+
+
+def _parse_overview_fp(fp: str) -> dict[str, str]:
+    parsed: dict[str, str] = {}
+    for part in fp.split(";"):
+        if "=" not in part:
+            return {}
+        k, v = part.split("=", 1)
+        parsed[k.strip()] = v.strip()
+    expected_keys = {"mainline", "tree", "adr", "od", "skills"}
+    return parsed if expected_keys.issubset(parsed.keys()) else {}
+
+
 def check_overview_freshness(repo: Path) -> list[str]:
-    """里程碑保鲜非阻断提醒:对比 PROJECT-OVERVIEW.{md,html} 与 ADR/状态机时间点(ADR-0034)。"""
+    """里程碑保鲜非阻断提醒:校验双视图五项明文指纹与当前仓库一致性(ADR-0037)。"""
     advisories: list[str] = []
     po_md = repo / "PROJECT-OVERVIEW.md"
     po_html = repo / "PROJECT-OVERVIEW.html"
@@ -256,12 +326,135 @@ def check_overview_freshness(repo: Path) -> list[str]:
         missing = [n for n, p in (("PROJECT-OVERVIEW.md", po_md), ("PROJECT-OVERVIEW.html", po_html)) if not p.is_file()]
         advisories.append(f"[overview] 缺少掌控视图双件({', '.join(missing)}),里程碑收口时请运行 proj-overview 刷新")
         return advisories
-    po_mtime = min(po_md.stat().st_mtime, po_html.stat().st_mtime)
-    adr_dir = repo / "harness" / "adr"
-    newer_adrs = sorted(p.name for p in adr_dir.glob("*.md") if p.stat().st_mtime > po_mtime + 60) if adr_dir.is_dir() else []
-    if newer_adrs:
-        advisories.append(f"[overview] 检测到 {len(newer_adrs)} 份新 ADR 晚于双视图刷新({newer_adrs[0]} 等),建议里程碑收口时重刷双视图(非阻断)")
+
+    md_m = RE_OVERVIEW_FP.search(po_md.read_text(encoding="utf-8"))
+    html_m = RE_OVERVIEW_FP.search(po_html.read_text(encoding="utf-8"))
+    missing_fp = [n for n, m in (("PROJECT-OVERVIEW.md", md_m), ("PROJECT-OVERVIEW.html", html_m)) if m is None]
+    if missing_fp:
+        advisories.append(
+            f"[overview] 双视图缺少五项保鲜指纹({', '.join(missing_fp)}),建议刷新双视图并写入 overview-fingerprint 声明(非阻断)"
+        )
+        return advisories
+
+    expected = compute_overview_fingerprint(repo)
+    md_fp = md_m.group(1).strip()
+    html_fp = html_m.group(1).strip()
+    if md_fp == expected and html_fp == expected:
+        return advisories
+
+    exp_map = _parse_overview_fp(expected)
+    md_map = _parse_overview_fp(md_fp)
+    html_map = _parse_overview_fp(html_fp)
+    fields = ("mainline", "tree", "adr", "od", "skills")
+    if not md_map or not html_map:
+        changed = ["format"]
+    else:
+        changed = [k for k in fields if md_map.get(k) != exp_map.get(k) or html_map.get(k) != exp_map.get(k)]
+        if not changed:
+            changed = ["sync"]
+    advisories.append(
+        f"[overview] 双视图五项保鲜指纹落后于当前仓库(变化项: {', '.join(changed)}),建议里程碑收口时重刷双视图(非阻断)"
+    )
     return advisories
+
+
+def run_overview_selftest() -> int:
+    """隔离自测:覆盖五项指纹增删改灵敏度、历史/文案/mtime 0 误报与无指纹兼容提示。"""
+    import json
+    import os
+    import tempfile
+
+    def stamp_both(root: Path, fp_md: str, fp_html: str | None = None) -> None:
+        h = fp_md if fp_html is None else fp_html
+        (root / "PROJECT-OVERVIEW.md").write_text(f"# PO\n<!-- overview-fingerprint: {fp_md} -->\n", encoding="utf-8")
+        (root / "PROJECT-OVERVIEW.html").write_text(f"<!doctype html><!-- overview-fingerprint: {h} -->\n", encoding="utf-8")
+
+    with tempfile.TemporaryDirectory(prefix="audit-fp-test-") as td:
+        root = Path(td)
+        (root / "harness" / "state").mkdir(parents=True)
+        (root / "harness" / "adr").mkdir(parents=True)
+        (root / "skills" / "foo").mkdir(parents=True)
+        (root / "skills" / "bar").mkdir(parents=True)
+
+        state_data = {
+            "tree": {
+                "mainline": "alpha",
+                "nodes": [
+                    {"id": "alpha", "status": "活跃"},
+                    {"id": "beta", "status": "合并"},
+                ],
+            }
+        }
+        state_path = root / "harness" / "state" / "state.json"
+        state_path.write_text(json.dumps(state_data, ensure_ascii=False), encoding="utf-8")
+        (root / "harness" / "adr" / "0001-a.md").write_text("# A\n", encoding="utf-8")
+        (root / "harness" / "adr" / "0002-b.md").write_text("# B\n", encoding="utf-8")
+        od_path = root / "harness" / "OPEN-DECISIONS.md"
+        od_path.write_text("## OD-1 A\n\n## OD-2 B\n", encoding="utf-8")
+        (root / "skills" / "foo" / "SKILL.md").write_text("foo\n", encoding="utf-8")
+        (root / "skills" / "foo" / "CHANGELOG.md").write_text("hist\n", encoding="utf-8")
+        (root / "skills" / "bar" / "SKILL.md").write_text("bar\n", encoding="utf-8")
+        (root / "skills" / "bar" / "GUIDE.md").write_text("guide\n", encoding="utf-8")
+        (root / "TODO.md").write_text("- [ ] item\n", encoding="utf-8")
+
+        base_fp = compute_overview_fingerprint(root)
+        assert "mainline=alpha;" in base_fp and "adr=2:0002;" in base_fp and "od=2;" in base_fp and "skills=2:3" in base_fp, base_fp
+        stamp_both(root, base_fp)
+
+        # 1. 基线一致
+        assert check_overview_freshness(root) == [], "baseline should pass"
+
+        # 2. 零误报测试: TODO 勾选、已有 SKILL 正文、历史层增改、mtime 偏移
+        (root / "TODO.md").write_text("- [x] item\n", encoding="utf-8")
+        (root / "skills" / "foo" / "SKILL.md").write_text("foo typo fixed\n", encoding="utf-8")
+        (root / "skills" / "foo" / "DESIGN.md").write_text("design notes\n", encoding="utf-8")
+        (root / "skills" / "foo" / "CHANGELOG.md").write_text("hist updated\n", encoding="utf-8")
+        os.utime(root / "harness" / "adr" / "0001-a.md", (2000000000, 2000000000))
+        os.utime(root / "PROJECT-OVERVIEW.md", (1000000000, 1000000000))
+        assert check_overview_freshness(root) == [], f"false positive on zero-impact edits: {check_overview_freshness(root)}"
+
+        # 3. 缺指纹兼容提示
+        (root / "PROJECT-OVERVIEW.html").write_text("<!doctype html><html></html>\n", encoding="utf-8")
+        adv = check_overview_freshness(root)
+        assert len(adv) == 1 and "缺少五项保鲜指纹" in adv[0] and "PROJECT-OVERVIEW.html" in adv[0], adv
+        stamp_both(root, base_fp)
+
+        # 4. 五项字段正触发测试
+        adr3 = root / "harness" / "adr" / "0003-c.md"
+        adr3.write_text("# C\n", encoding="utf-8")
+        adv = check_overview_freshness(root)
+        assert len(adv) == 1 and "adr" in adv[0], adv
+        adr3.unlink()
+
+        od_path.write_text("## OD-1 A\n\n## OD-2 B\n\n## OD-3 C\n", encoding="utf-8")
+        adv = check_overview_freshness(root)
+        assert len(adv) == 1 and "od" in adv[0], adv
+        od_path.write_text("## OD-1 A\n\n## OD-2 B\n", encoding="utf-8")
+
+        new_tpl = root / "skills" / "foo" / "NEW-TEMPLATE.md"
+        new_tpl.write_text("tpl\n", encoding="utf-8")
+        adv = check_overview_freshness(root)
+        assert len(adv) == 1 and "skills" in adv[0], adv
+        new_tpl.unlink()
+
+        state_data["tree"]["nodes"][1]["status"] = "活跃"
+        state_path.write_text(json.dumps(state_data, ensure_ascii=False), encoding="utf-8")
+        adv = check_overview_freshness(root)
+        assert len(adv) == 1 and "tree" in adv[0], adv
+        state_data["tree"]["nodes"][1]["status"] = "合并"
+        state_data["tree"]["mainline"] = "beta"
+        state_path.write_text(json.dumps(state_data, ensure_ascii=False), encoding="utf-8")
+        adv = check_overview_freshness(root)
+        assert len(adv) == 1 and "mainline" in adv[0], adv
+
+        # 5. 双视图各自不一致检测
+        cur_fp = compute_overview_fingerprint(root)
+        stamp_both(root, cur_fp, base_fp)
+        adv = check_overview_freshness(root)
+        assert len(adv) == 1 and "变化项:" in adv[0], adv
+
+    print("audit-check --selftest: 7/7 场景全绿 (基线/0误报/无指纹兼容/5项触发/双件脱节)")
+    return 0
 
 
 def main(argv=None) -> int:
@@ -269,13 +462,22 @@ def main(argv=None) -> int:
     ap.add_argument("pos_repo", nargs="?", default=None, help="repo 根(与 --repo-root 互斥)")
     ap.add_argument("--repo-root", default=None, help="repo 根(与位置参数互斥)")
     ap.add_argument("--verbose", action="store_true", help="打印非违规明细")
+    ap.add_argument("--selftest", action="store_true", help="运行五项明文指纹隔离自测")
+    ap.add_argument("--print-fingerprint", action="store_true", help="打印当前仓库五项明文指纹并退出")
     args = ap.parse_args(argv)
+
+    if args.selftest:
+        return run_overview_selftest()
 
     if args.pos_repo is not None and args.repo_root is not None:
         print("错误: --repo-root 与位置参数 repo 互斥,请仅传其一", file=sys.stderr)
         return 2
     raw_repo = args.repo_root if args.repo_root is not None else args.pos_repo
     repo = Path(raw_repo).resolve() if raw_repo else Path(__file__).resolve().parent.parent
+
+    if args.print_fingerprint:
+        print(compute_overview_fingerprint(repo))
+        return 0
 
     skills_dir = repo / "skills"
     if not skills_dir.is_dir():

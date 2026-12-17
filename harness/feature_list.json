@@ -1385,9 +1385,9 @@
         "新增 audit-check.py --selftest(覆盖 5 项指纹触发正反用例与无指纹兼容提示)",
         "跑通 python3 scripts/audit-check.py --selftest 全绿"
       ],
-      "passes": false,
-      "last_tested": null,
-      "notes": "规划段反推自 L1-contract §2.3 & §4",
+      "passes": true,
+      "last_tested": "2026-12-17T15:10:00+08:00",
+      "notes": "规划段反推自 L1-contract §2.3 & §4;2026-12-17 实测 audit-check.py --selftest 7/7 场景全绿且无指纹兼容性提醒正常",
       "created_at": "2026-12-17T14:35:00+08:00"
     },
     {
