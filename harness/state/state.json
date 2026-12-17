@@ -1,12 +1,12 @@
 {
   "meta": {
     "schema_version": 1,
-    "generated_at": "2026-12-17T14:25:00+08:00",
+    "generated_at": "2026-12-17T14:40:00+08:00",
     "description": "项目状态机机读主档(AI 读事实源)。四顶层键序 = meta/entities/tree/host;entities 键 = 文件相对路径(路径序)、tree.nodes 按 id 序——键序稳定为硬约束(降 git 合并冲突面,L1 W01-Q2);机械状态不入档(git 实时派生);覆盖式更新、git 即版本;不加 events(git 提交即状态变更史)",
     "source_of_truth": "harness/design/project-state-machine/L1-contract-project-state.md",
     "bootstrap": "P1 自举首登记(F054,L2 P1 第 2 条):首批实体 = 本 feature 工件 + 根状态五件锚点 + 修订涉及文件;全仓登记随 batch-scan 渐进",
-    "next": "cross-host-meta-methodology 接入真实业务靶仓解锁 H1(含本仓 .git/hooks 安装确认)并推进批次 4 实战收口 OD-2 / proj-overview v3 双视图隔期失忆自验 / dogfood 验收 6 与形态 #B7 采集 / OD-14、OD-23 与 OD-34 观察窗口持续采集 / F073 试点挂起待 b 级实锤",
-    "status_line": "方法论双 canonical(v5/v7)+ 11 skill;df2cbf4 已推 main(ADR-0034–0036);cross-host 批次 3(git hooks 底线+无损安装器+多宿主原生 Hooks 模板+H2 四宿主实测)落地同步 4 宿主(417 实体)——历史见 harness/STATUS-LOG.md"
+    "next": "停在实现前确认点待拍板启动 F091–F096（总览快速入门/字典分家、明文指纹保鲜、状态投影白话与全局规则四意图自纠偏），随后带 Antigravity 与 ZCode 进真实业务仓跑批次 4",
+    "status_line": "完成 L0/L1 人机双上下文分治设计与 F091–F096 规划（设计提交 e871125，共 425 实体）；准备第一批轻量化热修后再赴双宿主跑跨工具批次 4"
   },
   "entities": {
     ".gitignore": {
@@ -1736,13 +1736,13 @@
     }
   },
   "tree": {
-    "mainline": "cross-host-meta-methodology",
+    "mainline": "human-context-ergonomics",
     "nodes": [
       {
         "id": "cross-host-meta-methodology",
         "type": "feature",
         "title": "跨工具元方法架构总改造——原语解耦、自包含打包、预算门禁、三档治理、双层钩子与影子交互(ADR-0033)",
-        "status": "活跃",
+        "status": "挂起",
         "started": "2026-12-06",
         "links": {
           "design": "harness/design/cross-host-meta-methodology/",
@@ -1754,7 +1754,7 @@
           "feature_list": "F081–F090",
           "state": "TODO.md(批次 1–2 勾销)"
         },
-        "note": "fork 2026-12-06 自 decision-unburden(已合并);ADR-0033 九锚点定调后启动 design-Q 四批次总设计(L0+L1+两份 L2);L0-W00 18/18 全采纳(4 单向门显式确认 + 补充声明纳入影子交互优化);L0-W01 6 题不预勾对照轮(Q1-C/Q1.1-C 影子双入口交互、Q2-C 在途小批分流、Q3-A 非推荐本仓标准化、Q4-A 非推荐仅锁红线①②、Q5-D L2 拆两份+en 双轨 + 吸收影子盲点 2/3,推荐率 67% 破连续 4 波 0% 取消惯性);2026-12-08 L0 层闸门无补充定稿过闸,进入 L1-contract(继续不预勾);2026-12-08 L1-W00 不预勾单波收口(12/12+7/7+改采影子 9/9+盲点 5/5)并过 L1 层闸门(3 单向门复核确认),进入 L2-build-batch1-2(继续不预勾);2026-12-08 L2-build-batch1-2 W00 不预勾单波收口(11/11+6/6+改采影子 9/9+盲点 5/5,10 条串行 feature P0-1 至 P5)并过 L2 层闸门,三层设计套定稿全归档(8 份问卷),待收尾四问面板裁决;2026-12-08 design-Q 收尾面板四裁决:单线程串行 / dogfood 随 P5 五组仓外实测内建 / 接受 grill-Q 单波压测(L0+L1+L2-batch1-2) / 压测毕衔接 long-running 规划段(反推 10 条 feature 不写代码);2026-12-08 grill-Q 单波代码库压测 8 题全答(0 跑偏 0 逃生舱,D1–D8 全覆),分层授权 R1–R8 全回灌 L0/L1/L2-batch1-2 + 归档(9 份问卷全齐);long-running 规划段反推 F081–F090 落盘 feature_list.json(总 90 条,不写实现代码),停实现停点待人裁决;2026-12-08 批次 1–2 实现期 F081–F090 串行收口全绿(P0–P5:sync 缓存与历史清理/P0-2 全局文风/P1 三脚本入 skill 包+计数回迁/P2 docs 迁 harness+AGENTS 单锚/P3 4 宿主矩阵+realpath hb 围栏/P4a budget 门禁/P4c 影子 3 级优先级/P4b 11 skill 瘦身拆 5 参考件+4 宿主 44/44 同步/P5 CONTEXT 速查附节+17 份 en 回译 stamp+5 组 /tmp 仓外实测全过),树节点按 L2 P5 契约保持「活跃」,待解锁 4 项(H1 业务靶仓+基线 / H2 双宿主 Hooks 实测 / 跨宿主连通冒烟 / 人定合入 main)后启动 L2-build-batch3-4"
+        "note": "fork 2026-12-06 自 decision-unburden(已合并);ADR-0033 九锚点定调后启动 design-Q 四批次总设计(L0+L1+两份 L2);L0-W00 18/18 全采纳(4 单向门显式确认 + 补充声明纳入影子交互优化);L0-W01 6 题不预勾对照轮(Q1-C/Q1.1-C 影子双入口交互、Q2-C 在途小批分流、Q3-A 非推荐本仓标准化、Q4-A 非推荐仅锁红线①②、Q5-D L2 拆两份+en 双轨 + 吸收影子盲点 2/3,推荐率 67% 破连续 4 波 0% 取消惯性);2026-12-08 L0 层闸门无补充定稿过闸,进入 L1-contract(继续不预勾);2026-12-08 L1-W00 不预勾单波收口(12/12+7/7+改采影子 9/9+盲点 5/5)并过 L1 层闸门(3 单向门复核确认),进入 L2-build-batch1-2(继续不预勾);2026-12-08 L2-build-batch1-2 W00 不预勾单波收口(11/11+6/6+改采影子 9/9+盲点 5/5,10 条串行 feature P0-1 至 P5)并过 L2 层闸门,三层设计套定稿全归档(8 份问卷),待收尾四问面板裁决;2026-12-08 design-Q 收尾面板四裁决:单线程串行 / dogfood 随 P5 五组仓外实测内建 / 接受 grill-Q 单波压测(L0+L1+L2-batch1-2) / 压测毕衔接 long-running 规划段(反推 10 条 feature 不写代码);2026-12-08 grill-Q 单波代码库压测 8 题全答(0 跑偏 0 逃生舱,D1–D8 全覆),分层授权 R1–R8 全回灌 L0/L1/L2-batch1-2 + 归档(9 份问卷全齐);long-running 规划段反推 F081–F090 落盘 feature_list.json(总 90 条,不写实现代码),停实现停点待人裁决;2026-12-08 批次 1–2 实现期 F081–F090 串行收口全绿(P0–P5:sync 缓存与历史清理/P0-2 全局文风/P1 三脚本入 skill 包+计数回迁/P2 docs 迁 harness+AGENTS 单锚/P3 4 宿主矩阵+realpath hb 围栏/P4a budget 门禁/P4c 影子 3 级优先级/P4b 11 skill 瘦身拆 5 参考件+4 宿主 44/44 同步/P5 CONTEXT 速查附节+17 份 en 回译 stamp+5 组 /tmp 仓外实测全过),树节点按 L2 P5 契约保持「活跃」,待解锁 4 项(H1 业务靶仓+基线 / H2 双宿主 Hooks 实测 / 跨宿主连通冒烟 / 人定合入 main)后启动 L2-build-batch3-4；2026-12-17 因 v3 失忆测试暴露信息过载，暂挂起优先执行前置 human-context-ergonomics 第一批热修（F091–F096），完成后即携 Antigravity 与 ZCode 恢复推进批次 4"
       },
       {
         "id": "decision-unburden",
@@ -1810,6 +1810,22 @@
         },
         "note": "fork 2026-11-01 自 state-sqlite(双活);design-Q 三层全链 + grill-Q 单波压测(10/10)+ 修订 10/10 全执行(含 ⚠Q7 逐条确认毕)——write→review 闭环完成;long-running 规划段落盘(2026-11-02,F065–F068 对应 P0–P3,单线程串行);实现停点待人裁决(本会话/压缩后/新会话/暂不衔接);实现期 F065–F068 单会话全链(2026-11-02,停点裁决 = 本会话继续):本体五件/矩阵驱动 N 锚(回归字节等价)/家族 10→11 联动批/双宿主 dogfood(Codex 路径实测修正 unverified 销项 + 补齐 8→11;绿地未获实证如实注记)——OD-2 触发②首命中;全轨迹见 STATUS-LOG",
         "merged_into": "mainline"
+      },
+      {
+        "id": "human-context-ergonomics",
+        "type": "feature",
+        "title": "人机双上下文分治与工作流人因减负——.md快速入门/.html字典分家、指纹保鲜、状态去黑话与全局规则纠偏",
+        "status": "活跃",
+        "started": "2026-12-17",
+        "links": {
+          "design": "harness/design/human-context-ergonomics/",
+          "questionnaires": "harness/questionnaires/archive/human-context-ergonomics/",
+          "todo": "TODO.md",
+          "adr": [],
+          "feature_list": "F091–F096",
+          "state": "第一批规划毕（F091–F096 待实现）"
+        },
+        "note": "源起 2026-12-14 proj-overview v3 失忆测试条件通过（~20 分钟超线、Q5 因 36 ADR/20 OD 过载失败、audit-check 漏报批次 3、数文件分流违背直觉、grill-with-docs 闲置）；经 L0(W00/W01) 与 L1(W00+B2 提问波)定稿确立两步走节奏与净行数不增门槛；2026-12-17 归档 6 份问卷并反推第一批 F091–F096 落盘 feature_list.json，停实现前闸门待人拍板启动"
       },
       {
         "id": "project-state-machine",

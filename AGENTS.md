@@ -117,9 +117,9 @@ flowchart LR
 
 <!-- psm:begin -->
 <!-- 指针:全量机器状态见 harness/state/state.json(人读见 harness/state/state.md)-->
-<!-- 自声明:生成于 2026-12-17T14:25:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
-- 当前状态:方法论双 canonical(v5/v7)+ 11 skill;df2cbf4 已推 main(ADR-0034–0036);cross-host 批次 3(git hooks 底线+无损安装器+多宿主原生 Hooks 模板+H2 四宿主实测)落地同步 4 宿主(417 实体)——历史见 harness/STATUS-LOG.md
-- 下一步:cross-host-meta-methodology 接入真实业务靶仓解锁 H1(含本仓 .git/hooks 安装确认)并推进批次 4 实战收口 OD-2 / proj-overview v3 双视图隔期失忆自验 / dogfood 验收 6 与形态 #B7 采集 / OD-14、OD-23 与 OD-34 观察窗口持续采集 / F073 试点挂起待 b 级实锤
+<!-- 自声明:生成于 2026-12-17T14:40:00+08:00 · 以 state.json 为准 · 围栏内禁手改(漂移即断言失败)-->
+- 当前状态:完成 L0/L1 人机双上下文分治设计与 F091–F096 规划（设计提交 e871125，共 425 实体）；准备第一批轻量化热修后再赴双宿主跑跨工具批次 4
+- 下一步:停在实现前确认点待拍板启动 F091–F096（总览快速入门/字典分家、明文指纹保鲜、状态投影白话与全局规则四意图自纠偏），随后带 Antigravity 与 ZCode 进真实业务仓跑批次 4
 <!-- psm:end -->
 **历史时间线**:内部工作状态见 [harness/STATUS-LOG.md](harness/STATUS-LOG.md);对外可感知变更见 [CHANGELOG.md](CHANGELOG.md)。
 **下一步主线**:见 [TODO.md](TODO.md)。

@@ -1361,6 +1361,88 @@
       "last_tested": "2026-12-08T21:42:00+08:00",
       "notes": "CONTEXT 附节+影子词条/OD-2·14/CHANGELOG/README/TODO/STATUS-LOG 已落;17 份 en/ 集中回译 --stamp(i18n=0);desensitize=0/sync=0/budget --strict=0/audit=0/3×selftest=0/state-check 0 阻断(仅 1 未跟踪提醒)/活文档 0 断链;harness-check --strict 仅 1 历史豁免 confirm-项目A-reference-w00.md(0 新增违规);5 组 /tmp 仓外实测全过;树节点 cross-host-meta-methodology 保持活跃待 Batch 3–4",
       "created_at": "2026-12-08T00:00:00+08:00"
+    },
+    {
+      "id": "F091",
+      "name": "human-context-ergonomics 第一批-1: 立 ADR-0037 与规范过渡声明 + state.json/TODO.md 状态去黑话",
+      "steps": [
+        "新建 harness/adr/0037-human-context-ergonomics-and-overview-split.md(记录 .md快速入门/.html字典分家、全局规则自纠偏、5项明文指纹保鲜与被否决方案;注局部修订 ADR-0034 且显式声明 methodology_v5.md:324 与 HARNESS-RULES.md:66 第一批暂滞至第二批),并在 ADR-0034 关联节加指针",
+        "不动 state-db.py 与 state-check.py 且保留 psm 围栏;重写 harness/state/state.json meta.status_line 与 meta.next 为无黑话大白话并刷新 meta.generated_at,运行 state-db.py register ADR-0037 + re-import 刷新 TODO.md 与 AGENTS.md",
+        "清理 TODO.md 非围栏区 21-31 行裸内部编号表述(保留批次 3 待真仓核验状态)并新增第一批热修待办条",
+        "跑通 python3 scripts/gate.py check 全 8 项 PASS"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L1-contract §1/§3/§4(含盲点 1/2 约束:不改 state-db/state-check,防 gate.py:230 误报 exit 1)",
+      "created_at": "2026-12-17T14:35:00+08:00"
+    },
+    {
+      "id": "F092",
+      "name": "human-context-ergonomics 第一批-2: 升级 scripts/audit-check.py 为 5 项明文轻量指纹保鲜 + --selftest",
+      "steps": [
+        "修改 scripts/audit-check.py check_overview_freshness(),废弃 st_mtime 比对,改为解析双视图页眉 <!-- overview-fingerprint: mainline=<id>;tree=<id:status,...>;adr=<N>:<max>;od=<N>;skills=<dirs>:<dist_files> --> 并与当前仓实算值比对",
+        "确保改 TODO.md 勾选项、文件 mtime 或已有 SKILL.md 正文时 0 误报;增删 adr/od/tree 状态或新增非历史分发文件时必出 [overview] 非阻断提醒;保留 COUNT_FILES 11 计数校验不动",
+        "新增 audit-check.py --selftest(覆盖 5 项指纹触发正反用例与无指纹兼容提示)",
+        "跑通 python3 scripts/audit-check.py --selftest 全绿"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L1-contract §2.3 & §4",
+      "created_at": "2026-12-17T14:35:00+08:00"
+    },
+    {
+      "id": "F093",
+      "name": "human-context-ergonomics 第一批-3: 重构 PROJECT-OVERVIEW.md(快速入门)与 PROJECT-OVERVIEW.html(全覆盖去双写字典)",
+      "steps": [
+        "重写 PROJECT-OVERVIEW.md 为四段极简快速入门(无硬行数上限):页眉声明与5项指纹 / 一句话定位与3条底线 / 去缩写三层通俗图 + 4行核心运行链白话摘要 + 5行目录定位 + 唯一4意图动作卡 / 直链 TODO.md·.html·CONTEXT.md;彻底清空 36 ADR/20 OD 长表、SUB1-4 环状箭头与静态下一步",
+        "更新 PROJECT-OVERVIEW.html(全覆盖项目字典):嵌入同串 5 项指纹,删 372-379 静态下一步改为直链 TODO.md,刷新 351-352/516 过期里程碑,清理内置 SKILLS 的6分类与<=2文件旧表述",
+        "用 ~25 行零 DOM 破坏脚本升级 #globalSearch(遍历全6页 .card/tr/details 标 .search-hit 外框 + #searchBanner 出可点击命中徽章由人点击切页滚动,禁止打字中跳页)",
+        "跑通 audit-check.py、desensitize.py . 与手动全6页检索自验(含本批净行数大幅下降核对)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L1-contract §2.1 & §2.2(含 W00 补充声明与 L1 补充声明去硬行数上限)",
+      "created_at": "2026-12-17T14:35:00+08:00"
+    },
+    {
+      "id": "F094",
+      "name": "human-context-ergonomics 第一批-4: 统一全仓 4 意图、更新 ENTRY-TEMPLATES.md 紧凑 hb 路由与双 SKILL/README/en 同步",
+      "steps": [
+        "更新 skills/proj-overview/SKILL.md 锁定「.md快速入门/.html全覆盖字典 + 页眉指纹」规格(禁硬编码仓内私有 audit-check.py);更新 skills/host-bootstrap/SKILL.md 全局规则维护口径",
+        "修改 skills/host-bootstrap/ENTRY-TEMPLATES.md 模板 1A/1B 原地重写既有单行路由为 1-2 行跨项目紧凑四意图自纠偏提示(围栏外严守 skill-budget-check 纯度正则零违规)",
+        "同步 README.md 与 en/README.md 的 4 意图与 proj-overview 卡片表述,回译变动 SKILL.md 与 CHANGELOG.md 并逐一 --stamp",
+        "跑通 skill-budget-check.py --strict、i18n-check.py .、gate.py sync-skills --from-repo 与 skills-sync-check.py 全 0 违规"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L1-contract §1/§2.4 & 提问波 B2 A2 折中原地精写版",
+      "created_at": "2026-12-17T14:35:00+08:00"
+    },
+    {
+      "id": "F095",
+      "name": "human-context-ergonomics 第一批-5: 单向门人工审阅更新本机四宿主全局入口文件(hb 围栏 + 围栏外旧表拆删)",
+      "steps": [
+        "按 realpath 归组备份 ~/.claude/CLAUDE.md 与 ~/.codex/AGENTS.md 至 .bak-2026-12-17,核验 ~/.zcode/AGENTS.md 与 ~/.gemini/GEMINI.md 软链现状",
+        "向用户逐份呈示完整 diff 并获得显式人工确认:动作 A 原地刷新全局 hb 围栏四意图纠偏紧凑提示,动作 B 单独清理 ~/.claude/CLAUDE.md 围栏外第 34-47 行旧触发边界与按文件数条款",
+        "写入后验证两条 symlink 完好未断、围栏外未审正文 0 误改,且跨新老项目场景全局规则均生效"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L1-contract §2.4(单向门必经人逐份审 diff 确认)",
+      "created_at": "2026-12-17T14:35:00+08:00"
+    },
+    {
+      "id": "F096",
+      "name": "human-context-ergonomics 第一批-6: 全量门禁复核、dogfood 双自验与赴批次 4 实战前收尾",
+      "steps": [
+        "执行 state-db.py batch-scan(确保新增/变更文件全入账,不留 exit 1)与 python3 scripts/gate.py check --verbose 全 8 项 PASS,确认第一批整体净行数下降",
+        "完成两项 dogfood 自验:① 实测新版 .html 字典跨 6 页点击徽章搜答原 Q5 决策定位与约束(于 skills/proj-overview/DESIGN.md 登记隔期 >=3 天失忆复测基线);② 在对照对话场景验证全局规则能识别偏离意图并主动纠偏",
+        "按严格档收尾:更新 CHANGELOG.md/en/CHANGELOG.md(--stamp)、STATUS-LOG.md、TODO.md 与 progress.txt,本地提交并就绪带 Antigravity + ZCode 进真实业务仓跑批次 4(随后另行经 OD-1 人审推送)"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L1-contract §4 与设计收尾面板 A3 dogfood 授权",
+      "created_at": "2026-12-17T14:35:00+08:00"
     }
   ]
 }
