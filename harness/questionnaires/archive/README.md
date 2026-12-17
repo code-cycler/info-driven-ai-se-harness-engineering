@@ -44,7 +44,7 @@
 | `global-agents-language/` | 全局 AGENTS.md 写作语言规范 feature(OD-32 触发②正式立项·全局侧,单层交付):L0 W00 18/18 全采 + 影子卷(一致率 8/13≈62%,3 条框架新论点采纳)+ grill W01 压测(全 10 题,粒度·质量信号·每次备份·层级阈值) | 3 |
 | `questionnaire-readability/` | questionnaire-readability 问卷引擎可读性更新批(范式裁决落地·影子时序改并行硬时限·OD-14 正式回评·四方同步):L0 W00 5/5+7/7 全采 + 影子卷(一致率 75%,3 分歧全吸收,第三方案胜出)+ grill W01 压测(全 10 题,超时兜底·en 豁免·OD 检索·日落条款·60 字扫描) | 3 |
 | **—— 2026-12 批 ——** | | |
-| `cross-host-meta-methodology/` | 跨工具元方法四批次总改造(ADR-0033):L0(W00+W01 不预勾对照)+ L1(W00 改采影子 9/9+盲点 5/5)+ L2-batch1-2(W00 改采影子 9/9+盲点 5/5,10 条 feature)+ 四影子卷 + grill W01(8 题 D1–D8 压测,R1–R8 全回灌) | 9 |
+| `cross-host-meta-methodology/` | 跨工具元方法四批次总改造(ADR-0033):L0(W00+W01 不预勾对照)+ L1(W00 改采影子 9/9+盲点 5/5)+ L2-batch1-2(W00 改采影子 9/9+盲点 5/5,10 条 feature)+ L2-batch3-4(W00 分段卡片+改采影子 7/7+盲点 3/3,3 条 feature)+ 五影子卷 + grill W01(2 份:batch1-2 8 题 R1–R8 + batch3-4 8 题 R1–R8) | 12 |
 | `grill-questionnaire/` | grill-questionnaire 自压测问卷(`grill-own-design-w01.md`;2026-12 从 `skills/grill-questionnaire/docs/` 保史迁入) | 1 |
 | `retro-questionnaire/` | retro-questionnaire 创建期三波问卷(`vision-w01`/`vision-w02`/`hld-w01`;2026-12 从 `skills/retro-questionnaire/docs/` 保史迁入) | 3 |
 | `human-context-ergonomics/` | 人机双上下文分治与工作流人因减负 feature:`L0-vision W00/W01`(含影子) + `L1-contract W00`(吸收 9/10 红队修正、盲点 1–3 与 `B2` 提问波收口) + `W00-shadow` | 6 |

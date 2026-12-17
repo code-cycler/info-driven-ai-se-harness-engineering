@@ -4,12 +4,12 @@
 
 ## 概览
 
-- 实体 **426** 个(时点 = 2026-12-17T15:25:00+08:00)
-- role 分布:归档 145 / 设计套 92 / 代码 77 / 治理 48 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
-- lifecycle 分布:生效 296 / 已收口 126 / 已退役 4
+- 实体 **430** 个(时点 = 2026-12-18T01:38:00+08:00)
+- role 分布:归档 148 / 设计套 93 / 代码 77 / 治理 48 / 镜像 23 / 其他 14 / 方法论 canonical 9 / 脚本 9 / 核心状态 7 / 问卷 2
+- lifecycle 分布:生效 297 / 已收口 129 / 已退役 4
 - 状态树:节点 7,主线指针 = `cross-host-meta-methodology`(活跃);活跃:cross-host-meta-methodology;前链 decision-unburden/destructive-update/host-bootstrap/project-state-machine/state-sqlite 已合并
 
-## 需关注与特别注记实体(共 143 个;常态无注记实体已折叠归 state.json)
+## 需关注与特别注记实体(共 146 个;常态无注记实体已折叠归 state.json)
 
 | 路径 | role | lifecycle / 注记 |
 |---|---|---|
@@ -58,6 +58,9 @@
 | harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L1-contract-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L2-build-batch1-2-w00-shadow.md | 归档 | 已收口 |
 | harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L2-build-batch1-2-w00.md | 归档 | 已收口 |
+| harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L2-build-batch3-4-w00-shadow.md | 归档 | 已收口 |
+| harness/questionnaires/archive/cross-host-meta-methodology/feature-cross-host-meta-methodology-L2-build-batch3-4-w00.md | 归档 | 已收口 |
+| harness/questionnaires/archive/cross-host-meta-methodology/grill-cross-host-meta-methodology-batch3-4-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/cross-host-meta-methodology/grill-cross-host-meta-methodology-w01.md | 归档 | 已收口 |
 | harness/questionnaires/archive/designq-digital-levels/feature-designq-digital-levels-hld-w00.md | 归档 | 已收口 |
 | harness/questionnaires/archive/designq-digital-levels/feature-designq-digital-levels-lld-w00.md | 归档 | 已收口 |

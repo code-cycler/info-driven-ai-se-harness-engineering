@@ -1443,6 +1443,48 @@
       "last_tested": "2026-12-17T15:25:00+08:00",
       "notes": "规划段反推自 L1-contract §4 与设计收尾面板 A3 dogfood 授权;2026-12-17 batch-scan 426实体(0新增)、浏览器 Q5 检索实测与新老仓对照组自纠偏核验(已诚实标注独立单向门依赖下游兜底边界)、desensitize/audit --selftest 与 gate.py check --verbose 8/8 PASS 且第一批净行数下降",
       "created_at": "2026-12-17T14:35:00+08:00"
+    },
+    {
+      "id": "F097",
+      "name": "跨工具棕地源码反提入 design-Q/host-bootstrap 与合并刷新微钩入 project-state/retro-Q (+ 对应 en/)",
+      "steps": [
+        "修订 design-questionnaire/SKILL.md（第1步 ≤2行入口）与 WORKFLOW-DETAILS.md（新增棕地源码反提节：与入口校准合停、标准/严格直出 CONTEXT 最小词表与入口运行命令且委托 proj-overview 刷新双视图、轻量仅进对话与 L0、严禁建 current/ 与碰 HARNESS-RULES §8）",
+        "修订 host-bootstrap/SKILL.md 棕地步 1 句桥接、project-state/SKILL.md 树 merge 1 句微钩（不虚构 state-db merge）、retro-questionnaire/RETRO-SKELETONS.md §5 1 条微钩",
+        "先改 zh 后改 en 补译 en/skills/{design-questionnaire,host-bootstrap,project-state}/SKILL.md 并 --stamp，跑通 sync-skills 与 gate.py check --verbose 8/8 PASS 后本地提交"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L2-build-batch3-4 §2 F097 与 grill W01 R1/R3/R4；待进入实现批执行",
+      "created_at": "2026-12-18T01:36:00+08:00",
+      "verification": null
+    },
+    {
+      "id": "F098",
+      "name": "long-running-agent 合并升级（verification 客观验证、防 HB_SKIP_TESTS=1、name/created_at 对齐与收尾刷新 + en/）",
+      "steps": [
+        "一次升级 skills/long-running-agent/SKILL.md（硬控 ≤9.2 KiB）：复核 ./harness/ 默认与 compat 注释；§3 字段表对齐 name（兼容 description）+ created_at + 就地括注 verification 四键；§6 强制 passes 置 true 时必填真实 command/exit_code==0 与禁删改断言及禁 HB_SKIP_TESTS=1；§7 严格/标准档增刷新总览双视图与 CONTEXT 项",
+        "同步升级 skills/long-running-agent/MULTI-WORKTREE.md 第2节 JSON 示例（含 name/created_at/verification 且仅用占位符过 PURITY_PATTERNS）及 skills/host-bootstrap/HOOKS-GUIDE.md L25 禁跳过旁路句",
+        "补译 en/skills/long-running-agent/SKILL.md 并 --stamp，跑通 sync-skills 与 gate.py check --verbose 8/8 PASS 后本地提交"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L2-build-batch3-4 §2 F098 与 grill W01 R5–R8；待 F097 完成后串行执行",
+      "created_at": "2026-12-18T01:36:00+08:00",
+      "verification": null
+    },
+    {
+      "id": "F099",
+      "name": "五家技能 CHANGELOG、状态库收口、Antigravity 实测四要素沉淀与 8 门自验",
+      "steps": [
+        "向实际改动的 5 个 skill（design-Q/host-bootstrap/project-state/retro-Q/long-running）仅项目侧 CHANGELOG.md 追加修订流水（不写未改动项）",
+        "在 OPEN-DECISIONS.md OD-2（保持 open）与 STATUS-LOG.md 按固定四要素（Antigravity / Google Gemini Hydrogen+extra high / 实测原语与闭环 / 未测 hooks 与外仓边界）记录实测结论；更新 CHANGELOG 中英 --stamp、progress.txt、delegation-log.md 与 TODO.md 批4白话进度（保持 [ ] 且括号外禁裸 F 编号）",
+        "更新 state.json（跨宿主树保持活跃不 merge）并跑 batch-scan + re-import，为 F097–F099 首次自填实测 verification 后跑通 gate.py check --verbose 8/8 PASS 与全部 --selftest"
+      ],
+      "passes": false,
+      "last_tested": null,
+      "notes": "规划段反推自 L2-build-batch3-4 §2 F099 与 grill W01 R2/R8；保持 OD-2 open 与薄转发暂不退役",
+      "created_at": "2026-12-18T01:36:00+08:00",
+      "verification": null
     }
   ]
 }

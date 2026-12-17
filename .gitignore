@@ -15,3 +15,5 @@ harness/state/state.db-wal
 harness/state/state.db-shm
 # 退役台账反排除(F069):waste.log 是「决策与理由永不丢」的留底载体,必须进 git(*.log 通配误伤)
 !waste/waste.log
+# Antigravity 运行期插件本地标记(2026-12-18 实测生成,非仓库源码与治理工件)
+.video_agent/
